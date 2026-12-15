@@ -41,6 +41,49 @@ function walk(dir) {
   }
 }
 walk(root);
+
+// Hero: usa o CDN direto do Wikimedia, evitando o redirecionamento instável
+// do endpoint Special:FilePath durante o carregamento da página.
+const heroOld = 'https://commons.wikimedia.org/wiki/Special:FilePath/Map_of_the_world_as_known_to_the_ancients.jpg?width=360';
+const heroNew = 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Map_of_the_world_as_known_to_the_ancients.jpg/500px-Map_of_the_world_as_known_to_the_ancients.jpg';
+const indexPath = path.join(root, 'index.html');
+let indexHtml = fs.readFileSync(indexPath, 'utf8');
+if (!indexHtml.includes(heroOld)) throw new Error('Hero image source not found; refusing incomplete build');
+indexHtml = indexHtml.split(heroOld).join(heroNew);
+fs.writeFileSync(indexPath, indexHtml);
+
+// Navegação mobile: menu com estado visível e painel consistente em todas as larguras.
+const jsPath = path.join(root, 'assets/site.js');
+let js = fs.readFileSync(jsPath, 'utf8');
+const closeOld = "button.setAttribute('aria-label','Abrir navegação');";
+const closeNew = closeOld + "\n   button.textContent='MENU';";
+const toggleOld = "button.setAttribute('aria-label',open?'Fechar navegação':'Abrir navegação');";
+const toggleNew = toggleOld + "\n   button.textContent=open?'FECHAR':'MENU';";
+if (!js.includes(closeOld) || !js.includes(toggleOld)) throw new Error('Navigation handler not found; refusing incomplete build');
+js = js.replace(closeOld, closeNew).replace(toggleOld, toggleNew);
+js = js.replace("button.setAttribute('aria-controls',nav.id);", "button.setAttribute('aria-controls',nav.id);\n  button.textContent=nav.classList.contains('open')?'FECHAR':'MENU';");
+fs.writeFileSync(jsPath, js);
+
+const cssPath = path.join(root, 'assets/site.css');
+fs.appendFileSync(cssPath, `
+/* AVANTY mobile navigation hardening */
+@media(max-width:850px){
+  .header{z-index:50}
+  .header-inner{position:relative}
+  .header .nav{
+    position:absolute;top:100%;left:0;right:0;width:100%;
+    display:none;grid-template-columns:1fr;gap:3px;
+    max-height:min(72vh,560px);overflow-y:auto;
+    padding:10px;background:rgba(11,13,14,.99);
+    border:1px solid rgba(197,163,106,.22);border-top:0;
+    box-shadow:0 18px 38px rgba(0,0,0,.42);
+  }
+  .header .nav.open{display:grid}
+  .header .nav a{display:flex;align-items:center;min-height:48px;padding:12px 14px}
+  .header .menu{min-width:78px;min-height:42px}
+}
+`);
+console.log('HERO_CDN_OK=1 NAVIGATION_PATCH_OK=1');
 console.log('IMAGES_MAPPED=' + mapped + '/' + (manifest.items || []).length);
 NODE
 test -f public/index.html
