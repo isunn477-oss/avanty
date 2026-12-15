@@ -1079,7 +1079,7 @@ const homePath = 'public/index.html';
 let home = fs.readFileSync(homePath,'utf8');
 if (!home.includes('class="av-home-plate"')) throw new Error('Homepage historical map plate missing');
 if (!home.includes('class="home-proof-strip"')) {
- const proof = '<div class="home-proof-strip" aria-label="Atributos editoriais da AVANTY"><div class="home-proof-inner"><div><b>07</b><span>campos de estudo</span></div><div><b>01</b><span>mapa intelectual integrado</span></div><div><b>FONTES</b><span>documentos e referências</span></div><div><b>MÉTODO</b><span>comparação e investigação</span></div><a href="/academia/">Conheça a Academia <span aria-hidden="true">↗</span></a></div></div>';
+ const proof = '<div class="home-proof-strip" aria-label="Atributos editoriais da AVANTY"><div class="home-proof-inner"><div><b>07</b><span>campos de estudo</span></div><div><b>CONTEXTO</b><span>histórico e comparativo</span></div><div><b>FONTES</b><span>documentos e referências</span></div><div><b>MÉTODO</b><span>comparação e investigação</span></div><a href="/academia/">Conheça a Academia <span aria-hidden="true">↗</span></a></div></div>';
  const pattern = /<\/section>\s*<section class="section">/;
  if (!pattern.test(home)) throw new Error('Homepage hero boundary not found');
  home=home.replace(pattern,match=>match.replace('<section class="section">',proof+'<section class="section">'));
@@ -1401,3 +1401,17 @@ function walk(dir){for(const ent of fs.readdirSync(dir,{withFileTypes:true})){co
 walk('public');
 console.log('EDITORIAL_STYLESHEET_CACHE_BUST=OK');
 NODE
+cat >> public/assets/site.css <<'CSS'
+/* AVANTY Academy FAQ — compact editorial accordion */
+.academy-page .academy-faq{padding-top:38px}
+.academy-faq-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.academy-faq-list details{min-width:0;border:1px solid rgba(213,181,139,.24);background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.012));transition:border-color .2s,background .2s}
+.academy-faq-list details[open]{border-color:rgba(213,181,139,.48);background:linear-gradient(145deg,rgba(116,48,68,.18),rgba(255,255,255,.015))}
+.academy-faq-list summary{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:17px 19px;list-style:none;cursor:pointer;color:#f2e9dd;font:500 18px/1.2 var(--av-display,Georgia,serif)}
+.academy-faq-list summary::-webkit-details-marker{display:none}
+.academy-faq-list summary:after{content:"+";flex:0 0 auto;color:#d5b58b;font:400 24px/1 var(--av-display,Georgia,serif);transition:transform .2s}
+.academy-faq-list details[open] summary:after{content:"−";transform:rotate(180deg)}
+.academy-faq-list details p{margin:0;padding:0 19px 20px;color:#d0c5bd;font-size:12px;line-height:1.8}
+.academy-faq-list details p em{color:#e4c69e}
+@media(max-width:760px){.academy-faq-list{grid-template-columns:1fr}.academy-page .academy-faq{padding-top:20px}.academy-faq-list summary{min-height:58px;padding:15px;font-size:17px}.academy-faq-list details p{padding:0 15px 17px}}
+CSS
