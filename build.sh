@@ -434,7 +434,7 @@ function walk(dir) {
     if (!ent.name.endsWith('.html') || p.startsWith(path.join(root, 'academy') + path.sep)) continue;
     let html = fs.readFileSync(p, 'utf8');
     if (html.includes('href="/academy/"')) continue;
-    const re = /(<nav\\b(?=[^>]*\\bclass=["'][^"']*\\bnav\\b)[^>]*>[\\s\\S]*?)(<\\/nav>)/i;
+    const re = /(<nav\b(?=[^>]*\bclass=["'][^"']*\bnav\b)[^>]*>[\s\S]*?)(<\/nav>)/i;
     if (!re.test(html)) continue;
     html = html.replace(re, '$1<a href="/academy/" class="academy-entry">ACADEMY</a>$2');
     fs.writeFileSync(p, html);
@@ -444,7 +444,7 @@ function walk(dir) {
 walk(root);
 if (patched === 0) throw new Error('Academy navigation insertion failed: no existing primary navigation was matched.');
 const css = path.join(root, 'assets', 'site.css');
-fs.appendFileSync(css, '\\n/* Academy entry in the existing AVANTY navigation */\\n.header .nav a.academy-entry{color:#c6a77f;border-bottom-color:rgba(185,154,112,.35)}\\n.header .nav a.academy-entry:hover{color:#f0dfc5;border-bottom-color:#b99a70}\\n');
+fs.appendFileSync(css, '\n/* Academy entry in the existing AVANTY navigation */\n.header .nav a.academy-entry{color:#c6a77f;border-bottom-color:rgba(185,154,112,.35)}\n.header .nav a.academy-entry:hover{color:#f0dfc5;border-bottom-color:#b99a70}\n');
 console.log('ACADEMY_PAGES_COPIED=1 NAV_PAGES_UPDATED=' + patched);
 NODE
 
