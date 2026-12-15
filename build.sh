@@ -1491,3 +1491,59 @@ cat >> public/assets/lab.css <<'CSS'
 .glossary-item{border-top-color:rgba(200,170,129,.13)!important}
 .lab-outro{background:transparent!important}
 CSS
+
+# AVANTY editorial interaction layer
+cat >> public/assets/site.css <<'CSS'
+.library-tools,.glossary-tools{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 18px;padding:14px 16px;border:1px solid rgba(197,163,106,.22);background:linear-gradient(100deg,rgba(197,163,106,.07),rgba(255,255,255,.012) 58%,rgba(113,52,67,.08))}
+.library-filters,.glossary-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.library-filter,.glossary-tabs button{border:1px solid rgba(197,163,106,.25);background:rgba(255,255,255,.02);color:#bfb5a7;padding:8px 11px;border-radius:2px;font:600 9px var(--sans);letter-spacing:.09em;text-transform:uppercase;cursor:pointer;transition:.2s}
+.library-filter:hover,.library-filter[aria-pressed=true],.glossary-tabs button[aria-pressed=true]{background:#c5a36a;color:#171411;border-color:#c5a36a}
+.library-status{color:#c5a36a;font-size:10px;letter-spacing:.08em}
+.grid .card{display:flex;flex-direction:column;align-items:flex-start;min-height:315px;padding:25px 24px 20px;overflow:hidden;isolation:isolate;border:1px solid rgba(197,163,106,.2);border-radius:3px;background:linear-gradient(150deg,#1a1a19,#111415 68%,#171115);box-shadow:0 14px 36px rgba(0,0,0,.19);transition:transform .25s,border-color .25s,box-shadow .25s}
+.grid .card:after{content:attr(data-card-no);position:absolute;z-index:-1;right:12px;top:0;color:rgba(197,163,106,.055);font:400 clamp(100px,12vw,165px)/1 var(--serif);letter-spacing:-.09em}
+.grid .card:before{width:52px;height:2px;background:linear-gradient(90deg,#d0ad77,transparent)}
+.grid .card:hover{transform:translateY(-5px);border-color:rgba(197,163,106,.58);box-shadow:0 22px 46px rgba(0,0,0,.32)}
+.grid .card .num{display:flex;align-items:center;gap:9px;color:#d2b58a;font:500 12px var(--sans);letter-spacing:.18em}
+.grid .card .num:after{content:"CAMPO DE ESTUDO";font:600 8px var(--sans);letter-spacing:.16em;color:#8f8273}
+.grid .card h3{margin:25px 0 12px;font:500 clamp(25px,2.1vw,31px)/1.05 var(--serif);letter-spacing:-.025em}
+.grid .card p{max-width:44ch;color:#bdb5aa;font-size:12px;line-height:1.85}
+.grid .card p strong{color:#e3d4bb;font-size:10px;letter-spacing:.04em}
+.grid .card .more{display:inline-flex;align-items:center;gap:12px;margin-top:auto;padding-top:18px;border-top:1px solid rgba(197,163,106,.17);width:100%;font-weight:700;color:#d7b98e}
+.grid .card .more:after{content:"↗";font-size:15px;transition:transform .2s}
+.grid .card:hover .more:after{transform:translate(3px,-3px)}
+.library-save{position:absolute;right:15px;top:15px;z-index:2;width:32px;height:32px;border:1px solid rgba(197,163,106,.25);border-radius:50%;background:#141516;color:#c5a36a;cursor:pointer}
+.library-save[aria-pressed=true]{background:#c5a36a;color:#171411}
+.grid .card.hidden{display:none!important}
+.library-empty{grid-column:1/-1;padding:42px;text-align:center;border:1px dashed rgba(197,163,106,.28);color:#bcb1a3}
+.search{min-height:54px;padding:0 18px!important;border:1px solid rgba(197,163,106,.32)!important;border-radius:3px!important;background:#141718!important;color:#f0e9df!important;box-shadow:inset 0 -2px rgba(197,163,106,.1)!important}
+.thinker-groups{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.thinker-group{position:relative;min-height:255px;padding:25px!important;border:1px solid rgba(197,163,106,.19)!important;border-radius:3px!important;background:linear-gradient(145deg,#1a1b1a,#111415 72%,#1a1216)!important;box-shadow:0 12px 32px rgba(0,0,0,.17)!important;overflow:hidden;transition:.25s}
+.thinker-group:after{content:"";position:absolute;right:-55px;bottom:-95px;width:190px;height:190px;border:1px solid rgba(197,163,106,.13);border-radius:50%;box-shadow:0 0 0 18px rgba(197,163,106,.025),0 0 0 38px rgba(197,163,106,.018);pointer-events:none}
+.thinker-group:hover{transform:translateY(-4px);border-color:rgba(197,163,106,.45)!important}
+.thinker-group h3{font-size:28px!important;margin:20px 0 10px!important}
+.thinker-group a{display:inline-flex!important;margin:8px 10px 0 0;padding:7px 10px;border:1px solid rgba(197,163,106,.18);background:rgba(255,255,255,.025);font-size:10px!important}
+.glossary-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+.glossary-item{position:relative;display:grid;grid-template-columns:1fr!important;gap:10px!important;min-height:176px;padding:21px!important;border:1px solid rgba(197,163,106,.18)!important;border-radius:3px;background:linear-gradient(145deg,#1b1b1a,#111415 75%,#191317);box-shadow:0 10px 28px rgba(0,0,0,.14);transition:.22s}
+.glossary-item:before{content:"";position:absolute;top:0;left:0;width:42px;height:2px;background:linear-gradient(90deg,#c5a36a,transparent)}
+.glossary-item:hover{transform:translateY(-3px);border-color:rgba(197,163,106,.48)!important}
+.glossary-item h3{font-size:23px!important;line-height:1.1!important;color:#f0e8dc!important}
+.glossary-item p{font-size:12px!important;line-height:1.8!important;color:#bdb5aa!important}
+.glossary-item .glossary-actions{display:flex;gap:8px;margin-top:auto;padding-top:10px;border-top:1px solid rgba(197,163,106,.13)}
+.glossary-action{border:1px solid rgba(197,163,106,.2);background:rgba(255,255,255,.025);color:#cdb28b;padding:6px 9px;border-radius:2px;font-size:9px;letter-spacing:.08em;cursor:pointer}
+.glossary-action:hover,.glossary-action[aria-pressed=true]{background:#c5a36a;color:#171411}
+@media(max-width:900px){.thinker-groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.library-tools{align-items:flex-start}.library-filters{width:100%}.library-filter{flex:1}.grid .card{min-height:0}.thinker-groups,.glossary-list{grid-template-columns:1fr!important}.thinker-group{min-height:0!important}}
+CSS
+cat > public/assets/library-enhancements.js <<'JS'
+(()=>{const input=document.querySelector('[data-search]'),grid=document.querySelector('.grid');if(!input||!grid)return;const cards=[...grid.querySelectorAll('[data-index]')],labels=['Filosofia','Teorias','Economia','Instituições','Democracia','Relações internacionais','Brasil & América Latina'],keys=['filosofia','teorias','economia','estado','democracia','ri','brasil'],store='avanty.library.saved.v1';let saved=[];try{saved=JSON.parse(localStorage.getItem(store)||'[]')}catch{}let active='all';const bar=document.createElement('div');bar.className='library-tools';bar.innerHTML='<div class="library-filters" role="group" aria-label="Filtrar campos de estudo"></div><span class="library-status" aria-live="polite"></span>';input.insertAdjacentElement('afterend',bar);const filters=bar.querySelector('.library-filters'),status=bar.querySelector('.library-status');function filter(label,key){const b=document.createElement('button');b.type='button';b.className='library-filter';b.textContent=label;b.dataset.key=key;b.setAttribute('aria-pressed',String(key===active));b.onclick=()=>{active=key;filters.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()};filters.append(b)}filter('Todos','all');labels.forEach((x,i)=>filter(x,keys[i]));filter('Salvos ★','saved');cards.forEach((c,i)=>{c.dataset.cardNo=String(i+1).padStart(2,'0');c.dataset.sector=keys[i]||'all';const b=document.createElement('button');b.type='button';b.className='library-save';b.textContent=saved.includes(i)?'★':'☆';b.setAttribute('aria-label','Salvar percurso');b.setAttribute('aria-pressed',String(saved.includes(i)));b.onclick=()=>{saved=saved.includes(i)?saved.filter(x=>x!==i):[...saved,i];try{localStorage.setItem(store,JSON.stringify(saved))}catch{}b.textContent=saved.includes(i)?'★':'☆';b.setAttribute('aria-pressed',String(saved.includes(i)));render()};c.append(b)});function render(){let n=0;cards.forEach((c,i)=>{const show=c.textContent.toLocaleLowerCase('pt-BR').includes(input.value.trim().toLocaleLowerCase('pt-BR'))&&(active==='all'||(active==='saved'?saved.includes(i):c.dataset.sector===active));c.classList.toggle('hidden',!show);if(show)n++});status.textContent=n+' de '+cards.length+' percursos';let empty=grid.querySelector('.library-empty');if(!n&&!empty){empty=document.createElement('div');empty.className='library-empty';empty.textContent='Nenhum percurso encontrado. Altere a busca ou o filtro.';grid.append(empty)}else if(n&&empty)empty.remove()}input.addEventListener('input',render);render()})();
+JS
+cat > public/assets/lab-enhancements.js <<'JS'
+(()=>{const list=document.querySelector('#glossary-list'),q=document.querySelector('#glossary-q');if(!list||!q)return;const store='avanty.glossary.saved.v1';let saved=[];try{saved=JSON.parse(localStorage.getItem(store)||'[]')}catch{}let mode='all';const bar=document.createElement('div');bar.className='glossary-tools';bar.innerHTML='<div class="glossary-tabs"><button data-mode="all" aria-pressed="true">Todos os termos</button><button data-mode="saved" aria-pressed="false">Minha seleção ★</button></div><span class="library-status">Glossário de estudo</span>';list.parentElement.insertBefore(bar,list);bar.querySelectorAll('button').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;bar.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));decorate()});const observer=new MutationObserver(decorate);observer.observe(list,{childList:true});function decorate(){const cards=[...list.querySelectorAll('.glossary-item')];cards.forEach(card=>{const term=card.querySelector('h3')?.textContent||'',definition=card.querySelector('p')?.textContent||'',id=term.toLocaleLowerCase('pt-BR');let actions=card.querySelector('.glossary-actions');if(!actions){actions=document.createElement('div');actions.className='glossary-actions';card.append(actions)}actions.innerHTML='';const save=document.createElement('button');save.className='glossary-action';save.type='button';save.textContent=saved.includes(id)?'★ SALVO':'☆ SALVAR';save.setAttribute('aria-pressed',String(saved.includes(id)));save.onclick=()=>{saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];try{localStorage.setItem(store,JSON.stringify(saved))}catch{}decorate()};const copy=document.createElement('button');copy.className='glossary-action';copy.type='button';copy.textContent='COPIAR DEFINIÇÃO';copy.onclick=async()=>{try{await navigator.clipboard.writeText(term+' — '+definition);copy.textContent='COPIADO ✓'}catch{copy.textContent='COPIE MANUALMENTE'}};actions.append(save,copy);card.hidden=mode==='saved'&&!saved.includes(id)});bar.querySelector('.library-status').textContent=cards.filter(x=>!x.hidden).length+' termos · '+saved.length+' salvos'}decorate()})();
+JS
+node <<'NODE'
+const fs=require('fs');
+const a='public/biblioteca/index.html',b='public/laboratorio/index.html';
+if(fs.existsSync(a)){let h=fs.readFileSync(a,'utf8');if(!h.includes('library-enhancements.js'))h=h.replace('<script src="/assets/site.js" defer></script>','<script src="/assets/site.js" defer></script><script src="/assets/library-enhancements.js" defer></script>');fs.writeFileSync(a,h)}
+if(fs.existsSync(b)){let h=fs.readFileSync(b,'utf8');if(!h.includes('lab-enhancements.js'))h=h.replace('<script src="/assets/lab.js"></script>','<script src="/assets/lab.js"></script><script src="/assets/lab-enhancements.js" defer></script>');fs.writeFileSync(b,h)}
+console.log('AVANTY_INTERACTIVE_EDITORIAL_LAYER=OK');
+NODE
