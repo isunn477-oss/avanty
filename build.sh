@@ -421,6 +421,19 @@ NODE
 mkdir -p public/academia
 cp -R academy/. public/academia/
 
+# Rebuild the Academy book-cover asset from the verified source payload.
+node <<'NODE'
+const fs=require('fs'),crypto=require('crypto');
+const encoded=[1,2,3,4,5].map(n=>fs.readFileSync('.cover-source/part-'+String(n).padStart(2,'0')+'.b64','utf8').trim()).join('');
+const image=Buffer.from(encoded,'base64');
+const sha=crypto.createHash('sha1').update(image).digest('hex');
+if(image.length!==10287 || sha!=='9415de6ba3ecda0c3a998d7acced433f53a6da03') throw new Error('Academy cover integrity check failed: '+image.length+' bytes / '+sha);
+if(image[0]!==0xff || image[1]!==0xd8 || image[image.length-2]!==0xff || image[image.length-1]!==0xd9) throw new Error('Academy cover is not a complete JPEG');
+fs.mkdirSync('public/academia/assets',{recursive:true});
+fs.writeFileSync('public/academia/assets/ebook-cover-original.jpg',image);
+console.log('AVANTY_ACADEMY_COVER=OK '+image.length+' bytes '+sha);
+NODE
+
 # Render the authored Markdown study guides as accessible, browser-readable pages.
 node <<'NODE'
 const fs = require('fs');
@@ -979,7 +992,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
    <div class="academy-visual" aria-label="Capa original do e-book incluído na oferta">
     <div class="academy-halo"></div><div class="academy-orbit"><i class="academy-orbit-dot"></i></div>
     <div class="academy-book-wrap">
-     <img class="academy-book-cover" src="/academia/assets/ebook-cover.webp" alt="Capa original do e-book A Política como Eixo Fundante, com arquitetura clássica e identidade AVANTY Academy" width="420" height="598" fetchpriority="high" decoding="async">
+     <img class="academy-book-cover" src="/academia/assets/ebook-cover-original.jpg?v=avanty-cover-20261215-1" alt="Capa original do e-book A Política como Eixo Fundante, com arquitetura clássica e identidade AVANTY Academy" width="420" height="598" fetchpriority="high" decoding="async">
      <div class="academy-book-stamp">E-BOOK<br>INCLUÍDO<br>NA OFERTA</div>
      <div class="academy-book-caption"><small>PUBLICAÇÃO AUTORAL</small><strong>A Política como Eixo Fundante</strong></div>
     </div>
@@ -1047,6 +1060,32 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 </html>
 HTML
 
+node <<'NODE'
+const fs=require('fs');
+const p='public/academia/index.html';
+let html=fs.readFileSync(p,'utf8');
+const style=`
+<style id="academy-cover-final">
+body .academy-page .academy-visual{min-height:520px!important;overflow:visible!important;isolation:isolate}
+body .academy-page .academy-book-wrap{display:block!important;position:relative!important;width:clamp(230px,28vw,340px)!important;max-width:100%!important;padding:6px!important;background:linear-gradient(135deg,#f0e7d8,#c7b69e)!important;border:1px solid rgba(224,205,174,.7)!important;border-radius:2px!important;box-shadow:0 22px 52px rgba(0,0,0,.42)!important;transform:none!important;perspective:none!important}
+body .academy-page .academy-book-wrap:before,body .academy-page .academy-book-wrap:after{display:none!important;content:none!important}
+body .academy-page img.academy-book-cover{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important;object-position:center!important;background:#e8dfd0!important;border:0!important;box-shadow:none!important;transform:none!important}
+body .academy-page .academy-visual:hover .academy-book-cover{transform:none!important;box-shadow:none!important}
+body .academy-page .academy-book-stamp{right:-22px!important;top:9%!important;width:78px!important;height:78px!important;background:#211219!important;border-color:rgba(224,192,153,.68)!important}
+body .academy-page .academy-book-caption{left:-25px!important;bottom:4%!important;background:rgba(20,14,16,.96)!important;border-left:2px solid #c5a36a!important;box-shadow:0 8px 24px rgba(0,0,0,.22)!important}
+@media(max-width:760px){
+ body .academy-page .academy-visual{min-height:410px!important;margin:0 auto 6px!important}
+ body .academy-page .academy-book-wrap{width:min(70vw,255px)!important}
+ body .academy-page .academy-book-stamp{right:-17px!important;width:68px!important;height:68px!important}
+ body .academy-page .academy-book-caption{left:-10px!important;bottom:3%!important}
+}
+</style>`;
+if(!html.includes('id="academy-cover-final"')) html=html.replace('</head>',style+'\\n</head>');
+if(!html.includes('ebook-cover-original.jpg?v=avanty-cover-20261215-1')) throw new Error('Academy cover URL not installed');
+fs.writeFileSync(p,html);
+console.log('ACADEMY_COVER_PRESENTATION=OK');
+NODE
+
 # Build-time checks for the one-hub offer, original cover, amount and responsive layout.
 node <<'NODE'
 const fs=require('fs');
@@ -1054,7 +1093,7 @@ const p='public/academia/index.html';
 const html=fs.readFileSync(p,'utf8');
 const checks=[
  ['original institutional navigation',html.includes('data-nav="academy"')&&html.includes('href="/biblioteca/"')],
- ['real ebook cover asset',fs.existsSync('public/academia/assets/ebook-cover.webp')&&html.includes('/academia/assets/ebook-cover.webp')],
+ ['real ebook cover asset',fs.existsSync('public/academia/assets/ebook-cover-original.jpg')&&html.includes('/academia/assets/ebook-cover-original.jpg?v=avanty-cover-20261215-1')],
  ['price 29,99',html.includes('29</strong><sup>,99</sup>')],
  ['lifetime access',html.includes('Acesso vitalício')],
  ['three course titles',html.includes('Matrizes do Pensamento Humano')&&html.includes('Ordem Mundial')&&html.includes('Estado, Poder e Estratégia')],
@@ -1389,14 +1428,14 @@ const checks=[
  ['laboratory tools',fs.readFileSync('public/laboratorio/index.html','utf8').includes('compare-panel')],
  ['laboratory style system',fs.existsSync('public/assets/lab.css')],
  ['institution page',fs.readFileSync('public/sobre/index.html','utf8').includes('institution-hero')],
- ['academy original cover',fs.existsSync('public/academia/assets/ebook-cover.webp')&&fs.readFileSync('public/academia/index.html','utf8').includes('/academia/assets/ebook-cover.webp')],
+ ['academy original cover',fs.existsSync('public/academia/assets/ebook-cover-original.jpg')&&fs.readFileSync('public/academia/index.html','utf8').includes('/academia/assets/ebook-cover-original.jpg?v=avanty-cover-20261215-1')],
  ['academy FAQ',fs.readFileSync('public/academia/index.html','utf8').includes('academy-faq')],
  ['unique academy navigation',(fs.readFileSync('public/academia/index.html','utf8').match(/data-nav="academy"/g)||[]).length===1],
  ['single Academy price module',(fs.readFileSync('public/academia/index.html','utf8').match(/class="academy-price-panel"/g)||[]).length===1]
 ];
 for(const [name,ok] of checks){console.log((ok?'OK ':'FAIL ')+name);if(!ok)process.exitCode=1;}
 console.log('AVANTY_CROSS_PAGE_DESIGN_QA='+checks.filter(x=>x[1]).length+'/'+checks.length);
-const version='avanty-editorial-20261216-1';
+const version='avanty-editorial-20261216-2';
 function walk(dir){for(const ent of fs.readdirSync(dir,{withFileTypes:true})){const p=path.join(dir,ent.name);if(ent.isDirectory())walk(p);else if(ent.name.endsWith('.html')){let html=fs.readFileSync(p,'utf8');html=html.replace(/href=(["'])\/assets\/site\.css(?:\?[^"']*)?\1/g,'href="/assets/site.css?v='+version+'"');fs.writeFileSync(p,html);}}}
 walk('public');
 console.log('EDITORIAL_STYLESHEET_CACHE_BUST=OK');
@@ -1414,4 +1453,41 @@ cat >> public/assets/site.css <<'CSS'
 .academy-faq-list details p{margin:0;padding:0 19px 20px;color:#d0c5bd;font-size:12px;line-height:1.8}
 .academy-faq-list details p em{color:#e4c69e}
 @media(max-width:760px){.academy-faq-list{grid-template-columns:1fr}.academy-page .academy-faq{padding-top:20px}.academy-faq-list summary{min-height:58px;padding:15px;font-size:17px}.academy-faq-list details p{padding:0 15px 17px}}
+CSS
+
+cat >> public/assets/site.css <<'CSS'
+/* AVANTY — final editorial refinement: calm surfaces, fewer competing boxes */
+.card,.thinker-group,.timeline article,.institution-principle,.av-contextual,.av-library-plate{
+ border-radius:12px!important;border-color:rgba(200,170,129,.15)!important;
+ box-shadow:0 8px 24px rgba(0,0,0,.14)!important;
+}
+.card,.thinker-group,.timeline article,.institution-principle{
+ background:linear-gradient(145deg,rgba(29,28,29,.9),rgba(18,19,20,.94))!important;
+}
+.card:before{width:32px!important;height:1px!important;opacity:.8}
+.card:hover,.thinker-group:hover{transform:translateY(-2px)!important;box-shadow:0 13px 30px rgba(0,0,0,.2)!important}
+.callout{border-left:2px solid #b99b70!important;border-radius:0 9px 9px 0!important;background:rgba(255,255,255,.025)!important;padding:16px 20px!important}
+.search,.search-panel input,.notebook-panel input,.notebook-panel textarea{
+ border-radius:9px!important;box-shadow:none!important;background:#121516!important;border:1px solid rgba(200,170,129,.22)!important;color:#f0ece5!important;
+}
+.search:focus,.search-panel input:focus,.notebook-panel input:focus,.notebook-panel textarea:focus{
+ outline:2px solid rgba(200,170,129,.5)!important;outline-offset:2px!important;border-color:#c5a36a!important;box-shadow:none!important;
+}
+.av-contextual,.av-library-plate{background:linear-gradient(125deg,rgba(255,255,255,.025),rgba(101,48,68,.035))!important;border-radius:14px!important;box-shadow:none!important}
+.institution-principle{min-height:210px!important}
+.archive-integrated{background:transparent!important}
+@media(max-width:760px){.card,.thinker-group,.institution-principle{box-shadow:none!important}.av-contextual,.av-library-plate{border-radius:10px!important}}
+CSS
+cat >> public/assets/lab.css <<'CSS'
+/* Laboratory controls and content — quiet, usable, editorial */
+.compare-panel,.shelf-panel{border:1px solid rgba(200,170,129,.14)!important;border-radius:12px!important;background:rgba(255,255,255,.018)!important;box-shadow:none!important;padding:clamp(18px,2.5vw,28px)!important}
+.path-card,.source-grid a{border:1px solid rgba(200,170,129,.14)!important;border-radius:11px!important;background:rgba(255,255,255,.018)!important;box-shadow:none!important}
+.path-card:before{opacity:.45}
+.path-card:hover,.source-grid a:hover{transform:translateY(-2px)!important;border-color:rgba(200,170,129,.38)!important;box-shadow:0 10px 26px rgba(0,0,0,.16)!important}
+.compare-selects select,.glossary-search input,.note-area textarea,.custom-reading input{width:100%;min-height:48px;padding:13px 14px!important;border-radius:8px!important;background:#111415!important;border:1px solid rgba(200,170,129,.22)!important;color:#f0ece5!important;box-shadow:none!important}
+.note-area textarea{min-height:132px;line-height:1.7;resize:vertical}
+.compare-selects select:focus,.glossary-search input:focus,.note-area textarea:focus,.custom-reading input:focus{outline:2px solid rgba(200,170,129,.42)!important;outline-offset:2px!important;border-color:#c5a36a!important;box-shadow:none!important}
+.compare-selects label,.glossary-search label,.note-area label{letter-spacing:.1em!important}
+.glossary-item{border-top-color:rgba(200,170,129,.13)!important}
+.lab-outro{background:transparent!important}
 CSS
