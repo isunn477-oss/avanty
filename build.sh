@@ -472,8 +472,9 @@ NODE
 node <<'NODE'
 const fs = require('fs');
 const home = fs.readFileSync('public/index.html','utf8');
-const matches = [...home.matchAll(/<a\\b[^>]*data-nav="academy"[^>]*href="\\/academia\\/"|<a\\b[^>]*href="\\/academia\\/"[^>]*data-nav="academy"/g)];
+const matches = home.match(/data-nav="academy"/g) || [];
 if (matches.length !== 1) throw new Error('Expected exactly one original Academia navigation entry; found ' + matches.length);
+if (!home.includes('href="/academia/" data-nav="academy"')) throw new Error('Original Academia navigation does not target /academia/');
 if (home.includes('class="academy-entry"')) throw new Error('Duplicate Academy navigation entry detected');
 console.log('ORIGINAL_ACADEMIA_NAVIGATION=1/1');
 NODE
@@ -595,7 +596,7 @@ for (const slug of ['pensamento','mundo','poder']) {
   if (lessons !== 10) throw new Error('Expected 10 lessons in ' + slug + ', found ' + lessons);
 }
 const home = fs.readFileSync(path.join(root,'index.html'),'utf8');
-if (!home.includes('href="/academia/" class="academy-entry"')) throw new Error('Academy missing from original site navigation');
+if ((home.match(/data-nav="academy"/g) || []).length !== 1 || !home.includes('href="/academia/" data-nav="academy"')) throw new Error('Original Academia navigation is missing or duplicated');
 if (!fs.existsSync(path.join(root,'assets/avanty-emblem.svg'))) throw new Error('Official AVANTY emblem missing from output');
 for (const rel of [
   'academia/materiais/matrizes-do-pensamento-humano.md',
@@ -615,7 +616,7 @@ for (const [rel, href] of [
   if (!fs.readFileSync(path.join(root,rel),'utf8').includes(href)) throw new Error('Missing material link ' + href + ' in ' + rel);
 }
 for (const slug of ['matrizes-do-pensamento-humano','ordem-mundial','estado-poder-e-estrategia']) {
-  const reader = path.join(root,'academy/materiais',slug,'index.html');
+  const reader = path.join(root,'academia/materiais',slug,'index.html');
   if (!fs.existsSync(reader)) throw new Error('Missing browser-readable study guide: ' + slug);
   const html = fs.readFileSync(reader,'utf8');
   if (!html.includes('<article class="guide-body">') || !html.includes('Caderno didático integral')) throw new Error('Incomplete study guide reader: ' + slug);
