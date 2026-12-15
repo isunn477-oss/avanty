@@ -628,3 +628,98 @@ console.log('ACADEMIA_LOCAL_ASSETS_AND_ANCHORS=OK');
 console.log('ACADEMIA_CURRICULUM_TESTS=30/30');
 console.log('ORIGINAL_ACADEMIA_NAVIGATION=OK');
 NODE
+
+# AVANTY ACADEMY — single integrated hub inside the original institutional site.
+# Keep the original AVANTY global header, navigation, typography, footer and assets.
+# Academy is one category and one hub: one unified announcement for the course + ebook.
+node <<'NODE'
+const fs = require('fs');
+const path = require('path');
+const root = 'public/academia';
+const page = path.join(root, 'index.html');
+if (!fs.existsSync(page)) throw new Error('Academia source page missing');
+const html = `<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101112">
+<meta name="description" content="AVANTY Academy — uma formação intelectual e uma publicação autoral reunidas em uma única experiência.">
+<title>Academia — AVANTY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=avanty-brand-20261215-2">
+<style>
+.academy-hub{background:#101112;color:#eee9df;min-height:68vh}
+.academy-hub .hub-hero{padding:88px 0 58px;border-bottom:1px solid rgba(190,169,139,.16)}
+.academy-hub .eyebrow{color:#b89a70;font-size:9px;letter-spacing:.2em}
+.academy-hub h1{font:400 clamp(44px,6vw,72px)/1.02 Newsreader,Georgia,serif;letter-spacing:-.03em;margin:18px 0}
+.academy-hub h1 em{color:#c1a47e}
+.academy-hub .intro{max-width:650px;color:#b9b3aa;line-height:1.9;font-size:14px}
+.academy-hub .hub-wrap{width:min(1120px,90%);margin:0 auto}
+.academy-hub .offer{margin:0 auto;padding:54px 0 76px}
+.academy-hub .offer-card{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:0;border:1px solid rgba(184,154,112,.42);background:linear-gradient(135deg,#171819 0%,#191516 55%,#211519 100%);box-shadow:0 24px 70px rgba(0,0,0,.24)}
+.academy-hub .offer-main{padding:clamp(28px,5vw,58px);border-right:1px solid rgba(190,169,139,.18)}
+.academy-hub .offer-side{padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;justify-content:center}
+.academy-hub .offer-label{color:#c4a77e;font-size:9px;letter-spacing:.19em}
+.academy-hub .offer h2{font:400 clamp(32px,4vw,48px)/1.08 Newsreader,Georgia,serif;margin:18px 0 16px}
+.academy-hub .offer h2 em{color:#c1a47e}
+.academy-hub .offer p{color:#b9b2a8;font-size:13px;line-height:1.85}
+.academy-hub .offer h3{font:400 25px/1.15 Newsreader,Georgia,serif;color:#eee9df;margin:0 0 10px}
+.academy-hub .offer .divider{height:1px;background:rgba(190,169,139,.2);margin:25px 0}
+.academy-hub .tracks{display:grid;gap:12px;margin-top:24px}
+.academy-hub .track{display:flex;gap:13px;align-items:baseline;color:#d8d0c4;font-size:12px}
+.academy-hub .track b{color:#b89a70;font:400 13px Newsreader,Georgia,serif}
+.academy-hub .book-title{font:italic 28px/1.15 Newsreader,Georgia,serif;color:#d9c29e;margin:10px 0}
+.academy-hub .single-cta{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;margin-top:28px;padding:14px 20px;min-height:46px;background:#b89a70;color:#171514;text-decoration:none;font-size:9px;font-weight:700;letter-spacing:.14em}
+.academy-hub .single-cta:hover{background:#d0b58d}
+.academy-hub .fineprint{margin-top:22px;color:#8f8981;font-size:10px;line-height:1.7}
+@media(max-width:760px){.academy-hub .hub-hero{padding:64px 0 42px}.academy-hub .offer{padding:32px 0 54px}.academy-hub .offer-card{grid-template-columns:1fr}.academy-hub .offer-main{border-right:0;border-bottom:1px solid rgba(190,169,139,.18)}}
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<header class="header"><div class="header-inner">
+<a class="brand" href="/"><span class="brand-mark"><img src="/assets/avanty-emblem.svg" alt="" width="48" height="44"></span><span class="brand-copy"><strong>AVANTY</strong><small>IDEIAS EM PERSPECTIVA</small></span></a>
+<button class="menu" type="button" aria-label="Abrir navegação" aria-expanded="false" aria-controls="primary-nav">MENU</button>
+<nav class="nav" id="primary-nav" aria-label="Navegação principal">
+<a href="/" data-nav="home"><span>Início</span></a><a href="/biblioteca/" data-nav="library"><span>Biblioteca</span></a><a href="/academia/" data-nav="academy" class="active" aria-current="page"><span>Academia</span></a><a href="/laboratorio/" data-nav="lab"><span>Laboratório</span></a><a href="/sobre/" data-nav="institution"><span>Instituição</span></a>
+</nav></div></header>
+<main class="academy-hub">
+<section class="hub-hero"><div class="hub-wrap">
+<p class="eyebrow">FORMAÇÃO E PUBLICAÇÃO · AVANTY</p>
+<h1>AVANTY <em>Academia.</em></h1>
+<p class="intro">Um espaço de formação intelectual para compreender as ideias, interpretar as transformações do mundo e investigar as estruturas do poder. Curso e e-book reunidos em uma única proposta.</p>
+</div></section>
+<section class="offer" id="oferta"><div class="hub-wrap">
+<article class="offer-card" aria-label="Anúncio integrado do curso e do e-book AVANTY Academy">
+<div class="offer-main">
+<p class="offer-label">PROGRAMA DE FORMAÇÃO · CURSO</p>
+<h2>Três perspectivas.<br><em>Uma formação integrada.</em></h2>
+<p>Uma jornada de estudo organizada em três eixos complementares, do desenvolvimento das ideias à leitura da ordem internacional e das instituições.</p>
+<div class="tracks">
+<div class="track"><b>I.</b><span><strong>Matrizes do Pensamento Humano</strong> — filosofia, história das ideias e pensamento político.</span></div>
+<div class="track"><b>II.</b><span><strong>Ordem Mundial</strong> — geopolítica, relações internacionais e economia global.</span></div>
+<div class="track"><b>III.</b><span><strong>Estado, Poder e Estratégia</strong> — instituições, governança e decisão.</span></div>
+</div>
+</div>
+<div class="offer-side">
+<p class="offer-label">PUBLICAÇÃO AUTORAL · E-BOOK</p>
+<h3>O conhecimento continua na leitura.</h3>
+<div class="book-title">A Política como Eixo Fundante</div>
+<p>Uma investigação sobre poder, sociedade, Estado e civilização, concebida como leitura complementar à formação.</p>
+<div class="divider"></div>
+<p><strong>Curso + e-book.</strong> Uma única proposta para estudar, aprofundar e construir repertório intelectual com contexto, rigor e continuidade.</p>
+<a class="single-cta" href="#oferta">CONHECER A PROPOSTA INTEGRADA</a>
+<p class="fineprint">Conteúdo textual de estudo publicado. Formato de oferta, calendário, carga horária, condições de inscrição e distribuição comercial serão divulgados quando definidos. Não há promessa de aulas gravadas ou certificação ativa.</p>
+</div>
+</article>
+</div></section>
+</main>
+<footer class="footer"><div class="wrap footer-inner"><span>AVANTY · IDEIAS EM PERSPECTIVA</span><span>Projeto editorial independente · Conteúdo em revisão contínua</span><a href="/">Voltar ao início</a></div></footer>
+<script src="/assets/site.js" defer></script>
+</body></html>`;
+fs.writeFileSync(page, html);
+console.log('ACADEMIA_SINGLE_HUB=OK');
+console.log('ACADEMIA_ONE_COMBINED_COURSE_EBOOK_ANNOUNCEMENT=OK');
+console.log('ACADEMIA_ORIGINAL_SITE_SHELL=OK');
+NODE
