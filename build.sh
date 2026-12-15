@@ -133,3 +133,54 @@ NODE
 test -f public/index.html
 test -f public/assets/site.css
 echo 'AVANTY_BUILD_OK'
+
+# Final identity polish: no enclosing frame, only a restrained vertical divider.
+cat >> public/assets/site.css <<'CSS'
+/* AVANTY — official horizontal signature, unframed */
+.header .brand{
+  display:flex;align-items:center;gap:14px;min-width:0;
+  text-decoration:none;
+}
+.header .brand-mark{
+  position:relative;isolation:isolate;
+  width:66px;height:48px;flex:0 0 66px;
+  display:flex;align-items:center;justify-content:flex-start;
+  padding:0 16px 0 0;margin:0;
+  border:0!important;outline:0!important;box-shadow:none!important;
+  background:transparent!important;border-radius:0!important;
+  transform:none!important;
+}
+.header .brand-mark::before{content:none!important}
+.header .brand-mark::after{
+  content:"";position:absolute;right:0;top:8px;bottom:8px;
+  width:1px;background:rgba(197,163,106,.62);
+}
+.header .brand-mark img{
+  display:block;width:48px;height:44px;max-width:none;
+  object-fit:contain;filter:none;transform:none!important;
+}
+.header .brand-copy{display:flex;flex-direction:column;gap:4px}
+.header .brand-copy strong{
+  color:var(--ink);font:600 20px/1 var(--serif);
+  letter-spacing:.22em;
+}
+.header .brand-copy small{
+  color:var(--gold);font-size:8px;line-height:1.2;
+  letter-spacing:.25em;
+}
+@media(max-width:850px){
+  .header .brand{gap:11px}
+  .header .brand-mark{width:57px;height:44px;flex-basis:57px;padding-right:12px}
+  .header .brand-mark img{width:43px;height:40px}
+  .header .brand-copy strong{font-size:18px;letter-spacing:.18em}
+}
+@media(max-width:420px){
+  .header-inner{gap:10px}
+  .header .brand-copy small{font-size:7px;letter-spacing:.16em}
+  .header .brand-mark{width:51px;flex-basis:51px}
+  .header .brand-mark img{width:39px}
+  .header .menu{padding:8px 10px;min-width:70px}
+}
+/* Remove the obsolete empty image plate from the homepage hero. */
+.hero .av-home-plate{display:none!important}
+CSS
