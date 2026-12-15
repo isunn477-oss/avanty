@@ -454,3 +454,64 @@ test -f public/academy/formacoes/pensamento/index.html
 test -f public/academy/formacoes/mundo/index.html
 test -f public/academy/formacoes/poder/index.html
 echo 'AVANTY_ACADEMY_BUILD_OK'
+
+# Academy route, navigation, asset and curriculum smoke tests.
+node <<'NODE'
+const fs = require('fs');
+const path = require('path');
+const root = path.resolve('public');
+const routes = [
+  '/academy/',
+  '/academy/formacoes/pensamento/',
+  '/academy/formacoes/mundo/',
+  '/academy/formacoes/poder/'
+];
+function resolvePublicRoute(route) {
+  const clean = decodeURIComponent(route.split('?')[0].split('#')[0]);
+  let target = path.join(root, clean.replace(/^\/+/, ''));
+  if (clean.endsWith('/')) target = path.join(target, 'index.html');
+  else if (fs.existsSync(target) && fs.statSync(target).isDirectory()) target = path.join(target, 'index.html');
+  return target;
+}
+for (const route of routes) {
+  const file = resolvePublicRoute(route);
+  if (!fs.existsSync(file)) throw new Error('Missing published route: ' + route + ' -> ' + file);
+}
+const academyPages = [
+  'academy/index.html',
+  'academy/formacoes/pensamento/index.html',
+  'academy/formacoes/mundo/index.html',
+  'academy/formacoes/poder/index.html'
+];
+for (const rel of academyPages) {
+  const file = path.join(root, rel);
+  const html = fs.readFileSync(file, 'utf8');
+  if (!/<html\b[^>]*lang="pt-BR"/i.test(html)) throw new Error('Missing pt-BR document language: ' + rel);
+  if (!/<meta\s+name="viewport"/i.test(html)) throw new Error('Missing viewport: ' + rel);
+  if (!html.includes('/academy/academy.css') || !html.includes('/academy/academy.js')) throw new Error('Missing Academy stylesheet/script: ' + rel);
+  const ids = new Set([...html.matchAll(/\bid=["']([^"']+)["']/g)].map(m => m[1]));
+  for (const match of html.matchAll(/\bhref=["'](#[^"']+)["']/g)) {
+    const id = decodeURIComponent(match[1].slice(1));
+    if (!ids.has(id)) throw new Error('Broken in-page anchor #' + id + ' in ' + rel);
+  }
+  for (const match of html.matchAll(/\b(?:href|src)=["'](\/[^"'#?]*)(?:[?#][^"']*)?["']/g)) {
+    const route = match[1];
+    if (/^\/\//.test(route)) continue;
+    const target = resolvePublicRoute(route);
+    if (!fs.existsSync(target)) throw new Error('Broken local reference ' + route + ' in ' + rel);
+  }
+}
+for (const slug of ['pensamento','mundo','poder']) {
+  const rel = 'academy/formacoes/' + slug + '/index.html';
+  const html = fs.readFileSync(path.join(root, rel), 'utf8');
+  const lessons = (html.match(/class="lesson"/g) || []).length;
+  if (lessons !== 10) throw new Error('Expected 10 lessons in ' + slug + ', found ' + lessons);
+}
+const home = fs.readFileSync(path.join(root,'index.html'),'utf8');
+if (!home.includes('href="/academy/" class="academy-entry"')) throw new Error('Academy missing from original site navigation');
+if (!fs.existsSync(path.join(root,'assets/avanty-emblem.svg'))) throw new Error('Official AVANTY emblem missing from output');
+console.log('ACADEMY_ROUTE_SMOKE_TESTS=4/4');
+console.log('ACADEMY_LOCAL_ASSETS_AND_ANCHORS=OK');
+console.log('ACADEMY_CURRICULUM_TESTS=30/30');
+console.log('ORIGINAL_NAVIGATION_LINK=OK');
+NODE
