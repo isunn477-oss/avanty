@@ -723,3 +723,348 @@ console.log('ACADEMIA_SINGLE_HUB=OK');
 console.log('ACADEMIA_ONE_COMBINED_COURSE_EBOOK_ANNOUNCEMENT=OK');
 console.log('ACADEMIA_ORIGINAL_SITE_SHELL=OK');
 NODE
+
+ 
+# AVANTY ACADEMY — visual commerce redesign 2026
+# Rebuild the single official Academy hub as an editorial, high-contrast product page.
+# The real book-cover image is sourced from the approved Academy PDF in academy/assets.
+cat > public/academia/index.html <<'HTML'
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#160d12">
+<meta name="description" content="AVANTY Academy: três formações intelectuais e o e-book A Política como Eixo Fundante. Acesso vitalício por R$ 29,99.">
+<title>AVANTY Academy — Três formações. Uma visão.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=avanty-brand-20261215-2">
+<style>
+:root{
+ --av-ink:#f4eee5;--av-paper:#e9dfd2;--av-muted:#c9bbc0;
+ --av-wine:#160d12;--av-wine-2:#211018;--av-wine-3:#351624;
+ --av-rose:#74364b;--av-gold:#d5b58b;--av-gold-bright:#e8cda7;
+ --av-line:rgba(233,213,187,.20);--av-display:"Newsreader",Georgia,serif;
+ --av-sans:"DM Sans",Arial,sans-serif;
+}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;background:var(--av-wine)!important;color:var(--av-ink);font-family:var(--av-sans);-webkit-font-smoothing:antialiased}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 84% 18%,rgba(111,42,65,.16),transparent 36%),linear-gradient(180deg,#160d12 0%,#120d11 100%)}
+.academy-page{overflow:hidden;background:var(--av-wine);color:var(--av-ink)}
+.academy-page *{box-sizing:border-box}
+.academy-page a{outline-offset:4px}
+.academy-page a:focus-visible{outline:2px solid var(--av-gold-bright)}
+.academy-wrap{width:min(1220px,calc(100% - 64px));margin:0 auto}
+.academy-hero{
+ position:relative;isolation:isolate;min-height:680px;display:flex;align-items:center;
+ border-bottom:1px solid var(--av-line);
+ background:
+  radial-gradient(ellipse at 79% 47%,rgba(131,56,78,.32),transparent 34%),
+  radial-gradient(ellipse at 18% 70%,rgba(74,29,48,.34),transparent 44%),
+  linear-gradient(112deg,#170d13 0%,#211018 49%,#180d13 100%);
+}
+.academy-hero:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.18;pointer-events:none;
+ background-image:linear-gradient(rgba(225,204,175,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(225,204,175,.10) 1px,transparent 1px);
+ background-size:86px 86px;mask-image:linear-gradient(90deg,transparent,black 55%,transparent)}
+.academy-hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(213,181,139,.7),transparent)}
+.academy-hero-grid{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(360px,.94fr);gap:44px;align-items:center;padding:74px 0 76px}
+.academy-kicker{display:flex;align-items:center;gap:13px;color:var(--av-gold-bright);font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase}
+.academy-kicker:before{content:"";width:34px;height:1px;background:var(--av-gold)}
+.academy-edition{display:inline-flex;align-items:center;gap:8px;margin-top:29px;padding:8px 12px;border:1px solid rgba(213,181,139,.34);background:rgba(255,255,255,.035);color:#e5d4bf;font-size:9px;letter-spacing:.16em;text-transform:uppercase}
+.academy-edition:before{content:"";width:6px;height:6px;border-radius:50%;background:#d5b58b;box-shadow:0 0 12px rgba(213,181,139,.7)}
+.academy-hero h1{max-width:690px;margin:23px 0 18px;color:#f8f2e9;font:400 clamp(54px,6vw,82px)/.98 var(--av-display);letter-spacing:-.045em}
+.academy-hero h1 em{display:block;color:var(--av-gold-bright);font-weight:400}
+.academy-hero-copy{max-width:580px;margin:0;color:#d8cbd0;font-size:15px;line-height:1.8}
+.academy-includes{display:flex;flex-wrap:wrap;gap:9px;margin:27px 0 31px}
+.academy-includes span{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid rgba(233,213,187,.20);background:rgba(9,5,8,.2);color:#eee4dc;font-size:10px;letter-spacing:.06em}
+.academy-includes span:before{content:"";width:5px;height:5px;background:var(--av-gold);transform:rotate(45deg)}
+.academy-price-panel{display:flex;align-items:center;gap:28px;flex-wrap:wrap;padding:19px 20px 19px 22px;max-width:580px;border:1px solid rgba(213,181,139,.48);background:linear-gradient(105deg,rgba(66,28,44,.82),rgba(39,19,29,.9));box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.academy-price-copy{min-width:145px}
+.academy-price-label{display:block;color:#e8d5bc;font-size:8px;font-weight:700;letter-spacing:.19em;text-transform:uppercase}
+.academy-price{display:flex;align-items:flex-start;gap:4px;margin:2px 0;color:#fff6e9;font-family:var(--av-display);font-weight:500;line-height:.92}
+.academy-price .currency{margin-top:9px;font:600 13px var(--av-sans);letter-spacing:.05em}
+.academy-price strong{font-size:58px;font-weight:500;letter-spacing:-.06em}
+.academy-price sup{margin-top:9px;font:500 25px var(--av-display)}
+.academy-price-note{display:block;margin-top:4px;color:#d7c5c5;font-size:9px;letter-spacing:.08em}
+.academy-primary-cta{display:inline-flex;align-items:center;justify-content:center;gap:20px;min-height:51px;padding:0 19px;background:linear-gradient(110deg,#e4c89f,#c49a6d);color:#24151a!important;border:1px solid #e9cda5;text-decoration:none!important;font-size:9px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;transition:transform .2s ease,filter .2s ease,box-shadow .2s ease}
+.academy-primary-cta span{font-size:17px;line-height:1;transition:transform .2s ease}
+.academy-primary-cta:hover{transform:translateY(-2px);filter:brightness(1.07);box-shadow:0 12px 30px rgba(0,0,0,.28)}
+.academy-primary-cta:hover span{transform:translate(3px,-2px)}
+.academy-price-footnote{margin:12px 0 0;color:#bcaeb3;font-size:10px;line-height:1.6}
+.academy-visual{position:relative;min-height:500px;display:flex;align-items:center;justify-content:center;isolation:isolate}
+.academy-halo{position:absolute;z-index:-2;width:min(94%,480px);aspect-ratio:1;border-radius:50%;
+ background:radial-gradient(circle,rgba(214,162,121,.22) 0%,rgba(131,56,78,.21) 31%,rgba(80,30,49,.12) 51%,transparent 72%);
+ filter:blur(13px)}
+.academy-orbit{position:absolute;z-index:-1;width:440px;height:440px;max-width:96%;border:1px solid rgba(221,190,155,.22);border-radius:50%;transform:rotate(-22deg) scaleY(.72)}
+.academy-orbit:before,.academy-orbit:after{content:"";position:absolute;border:1px solid rgba(221,190,155,.14);border-radius:50%;inset:28px}
+.academy-orbit:after{inset:62px;border-color:rgba(221,190,155,.10)}
+.academy-orbit-dot{position:absolute;top:14%;right:17%;width:9px;height:9px;border-radius:50%;background:var(--av-gold-bright);box-shadow:0 0 24px 8px rgba(211,166,124,.4)}
+.academy-book-wrap{position:relative;width:clamp(250px,27vw,350px);perspective:1300px;transform:translateY(-9px)}
+.academy-book-wrap:before{content:"";position:absolute;inset:12% -12% -4% 8%;z-index:-1;background:rgba(11,5,9,.75);filter:blur(40px);transform:translate(6px,26px) rotate(7deg)}
+.academy-book-wrap:after{content:"";position:absolute;inset:3% -4% -2% 9%;z-index:-1;border:1px solid rgba(226,194,151,.34);transform:translate(18px,10px) rotate(5deg);background:linear-gradient(120deg,#e8dece,#c5b59f 45%,#efe5d4)}
+.academy-book-cover{position:relative;display:block;width:100%;height:auto;max-height:480px;object-fit:cover;border:1px solid rgba(245,229,203,.42);box-shadow:0 22px 70px rgba(0,0,0,.55),0 0 38px rgba(213,181,139,.13);transform:rotateY(-8deg) rotateZ(-2deg);transform-origin:center center;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s ease}
+.academy-visual:hover .academy-book-cover{transform:rotateY(-2deg) rotateZ(0deg) translateY(-5px);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 50px rgba(213,181,139,.18)}
+.academy-book-stamp{position:absolute;right:-31px;top:13%;z-index:2;display:flex;align-items:center;justify-content:center;width:91px;height:91px;border:1px solid rgba(224,192,153,.7);border-radius:50%;background:rgba(31,15,23,.86);box-shadow:0 10px 30px rgba(0,0,0,.35);color:#e7cba4;text-align:center;font-size:8px;line-height:1.5;letter-spacing:.15em;transform:rotate(10deg)}
+.academy-book-caption{position:absolute;left:-40px;bottom:9%;z-index:3;max-width:225px;padding:13px 16px;border-left:2px solid var(--av-gold);background:rgba(20,10,15,.9);box-shadow:0 12px 36px rgba(0,0,0,.3)}
+.academy-book-caption small{display:block;margin-bottom:5px;color:#dfbd91;font-size:8px;font-weight:700;letter-spacing:.18em}
+.academy-book-caption strong{display:block;color:#f5ecdf;font:500 17px/1.14 var(--av-display)}
+.academy-visual-index{position:absolute;right:0;bottom:30px;color:rgba(241,223,201,.65);font:italic 13px var(--av-display);letter-spacing:.08em}
+.academy-ribbon{border-bottom:1px solid var(--av-line);background:#100a0e}
+.academy-ribbon-inner{min-height:67px;display:grid;grid-template-columns:repeat(4,1fr);align-items:center}
+.academy-ribbon-item{display:flex;align-items:center;justify-content:center;gap:10px;color:#e2d4d3;font-size:9px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.academy-ribbon-item+ .academy-ribbon-item{border-left:1px solid var(--av-line)}
+.academy-ribbon-item b{color:var(--av-gold-bright);font:500 20px var(--av-display)}
+.academy-section{padding:98px 0 104px}
+.academy-section-head{display:grid;grid-template-columns:1fr minmax(240px,410px);gap:40px;align-items:end;margin-bottom:37px}
+.academy-overline{display:flex;align-items:center;gap:12px;color:var(--av-gold);font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.academy-overline:before{content:"";width:24px;height:1px;background:var(--av-gold)}
+.academy-section h2{margin:15px 0 0;color:#f3eadf;font:400 clamp(38px,4.5vw,58px)/1.04 var(--av-display);letter-spacing:-.025em}
+.academy-section h2 em{color:var(--av-gold-bright)}
+.academy-section-intro{margin:0;color:#c8bbc0;font-size:13px;line-height:1.8}
+.academy-course-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.academy-course{
+ position:relative;isolation:isolate;min-height:300px;display:flex;flex-direction:column;overflow:hidden;
+ padding:25px 25px 23px;border:1px solid rgba(226,197,164,.22);
+ background:linear-gradient(145deg,#24131c 0%,#1a1016 58%,#171015 100%);
+ transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease
+}
+.academy-course:before{content:"";position:absolute;z-index:-1;width:230px;height:230px;right:-95px;top:-100px;border-radius:50%;background:radial-gradient(circle,rgba(137,61,83,.34),transparent 68%);transition:transform .35s ease}
+.academy-course:after{content:"";position:absolute;right:0;bottom:0;left:0;height:2px;background:linear-gradient(90deg,transparent,var(--av-gold),transparent);opacity:.7}
+.academy-course:hover{transform:translateY(-6px);border-color:rgba(225,191,150,.52);box-shadow:0 20px 46px rgba(0,0,0,.25)}
+.academy-course:hover:before{transform:scale(1.25)}
+.academy-course-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.academy-course-num{color:#e2c49f;font:italic 33px/1 var(--av-display)}
+.academy-course-symbol{width:47px;height:47px;display:grid;place-items:center;border:1px solid rgba(213,181,139,.35);border-radius:50%;background:rgba(13,7,11,.3)}
+.academy-course-symbol svg{width:24px;height:24px;fill:none;stroke:#e1c39e;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+.academy-course-label{margin:26px 0 9px;color:#d9b88c;font-size:8px;font-weight:700;letter-spacing:.21em;text-transform:uppercase}
+.academy-course h3{max-width:330px;margin:0;color:#f3eadf;font:500 clamp(24px,2.3vw,31px)/1.06 var(--av-display);letter-spacing:-.015em}
+.academy-course p{max-width:340px;margin:14px 0 0;color:#c8bbc0;font-size:12px;line-height:1.75}
+.academy-course-foot{display:flex;align-items:center;gap:9px;margin-top:auto;padding-top:23px;color:#e3d4c6;font-size:8px;letter-spacing:.16em;text-transform:uppercase}
+.academy-course-foot:before{content:"";width:17px;height:1px;background:var(--av-gold)}
+.academy-course-foot span{margin-left:auto;color:#c6a77d}
+.academy-course-note{display:flex;align-items:center;justify-content:center;gap:13px;margin:26px 0 0;padding:17px;border-top:1px solid var(--av-line);border-bottom:1px solid var(--av-line);color:#ddd0cb;text-align:center;font-size:11px;letter-spacing:.05em}
+.academy-course-note strong{color:var(--av-gold-bright);font-weight:600}
+.academy-close{position:relative;margin:0 auto 100px;padding:34px 40px;display:flex;align-items:center;justify-content:space-between;gap:25px;border:1px solid rgba(213,181,139,.34);background:linear-gradient(110deg,rgba(62,27,43,.9),rgba(32,16,24,.98));overflow:hidden}
+.academy-close:before{content:"";position:absolute;right:12%;top:-120px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(178,111,104,.14),transparent 70%);pointer-events:none}
+.academy-close-copy{position:relative}
+.academy-close-copy small{color:var(--av-gold);font-size:8px;font-weight:700;letter-spacing:.2em}
+.academy-close-copy h2{max-width:600px;margin:10px 0 0;color:#f5ede2;font:400 clamp(27px,3vw,39px)/1.12 var(--av-display)}
+.academy-close .academy-primary-cta{position:relative;flex-shrink:0}
+.academy-bottom-mobile{display:none}
+.academy-footer{background:#0c080b;border-top:1px solid rgba(229,203,173,.17)}
+.academy-footer .footer-inner{min-height:80px}
+@media(max-width:1040px){
+ .academy-hero-grid{grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);gap:20px}
+ .academy-hero h1{font-size:clamp(48px,6.2vw,68px)}
+ .academy-price-panel{gap:17px}
+ .academy-primary-cta{padding:0 14px;gap:12px}
+ .academy-book-caption{left:-18px}
+}
+@media(max-width:760px){
+ .academy-wrap{width:min(100% - 38px,560px)}
+ .academy-hero{min-height:auto}
+ .academy-hero-grid{grid-template-columns:1fr;gap:3px;padding:56px 0 44px}
+ .academy-kicker{font-size:8px;letter-spacing:.16em}
+ .academy-edition{margin-top:22px}
+ .academy-hero h1{max-width:540px;margin-top:18px;font-size:clamp(47px,12vw,66px);line-height:.99}
+ .academy-hero-copy{font-size:13px;line-height:1.72}
+ .academy-includes{gap:7px;margin:20px 0 22px}
+ .academy-includes span{font-size:9px;padding:8px 9px}
+ .academy-price-panel{max-width:none;width:100%;padding:15px;gap:13px;justify-content:space-between}
+ .academy-price{margin:3px 0}
+ .academy-price strong{font-size:48px}
+ .academy-price sup{font-size:21px;margin-top:7px}
+ .academy-price .currency{font-size:11px;margin-top:7px}
+ .academy-price-label{font-size:7px}
+ .academy-price-note{font-size:8px}
+ .academy-primary-cta{min-height:48px;font-size:8px;padding:0 12px;gap:9px}
+ .academy-price-footnote{font-size:9px}
+ .academy-visual{min-height:370px;margin-top:1px}
+ .academy-book-wrap{width:clamp(218px,56vw,275px);transform:translateY(0)}
+ .academy-book-cover{max-height:370px}
+ .academy-book-stamp{width:75px;height:75px;right:-20px;font-size:7px}
+ .academy-book-caption{left:-8px;bottom:6%;max-width:190px;padding:10px 12px}
+ .academy-book-caption strong{font-size:15px}
+ .academy-visual-index{right:3px;bottom:15px;font-size:11px}
+ .academy-orbit{width:345px;height:345px}
+ .academy-ribbon-inner{grid-template-columns:repeat(2,1fr);padding:9px 0}
+ .academy-ribbon-item{justify-content:flex-start;padding:12px 9px;font-size:8px;letter-spacing:.1em}
+ .academy-ribbon-item:nth-child(3){border-left:0}
+ .academy-ribbon-item:nth-child(n+3){border-top:1px solid var(--av-line)}
+ .academy-ribbon-item b{font-size:17px}
+ .academy-section{padding:69px 0 72px}
+ .academy-section-head{grid-template-columns:1fr;gap:12px;margin-bottom:24px}
+ .academy-section h2{font-size:clamp(37px,9vw,48px)}
+ .academy-section-intro{max-width:520px;font-size:12px}
+ .academy-course-grid{grid-template-columns:1fr;gap:11px}
+ .academy-course{min-height:0;padding:21px 20px 19px}
+ .academy-course-top{align-items:center}
+ .academy-course-num{font-size:29px}
+ .academy-course-symbol{width:42px;height:42px}
+ .academy-course-label{margin:17px 0 7px}
+ .academy-course h3{font-size:27px}
+ .academy-course p{margin-top:9px;font-size:11px}
+ .academy-course-foot{padding-top:17px;font-size:8px}
+ .academy-course-note{font-size:10px;line-height:1.6;padding:14px 4px}
+ .academy-close{display:block;margin:0 auto 76px;padding:25px 21px}
+ .academy-close-copy h2{font-size:30px}
+ .academy-close .academy-primary-cta{margin-top:19px;width:100%}
+ .academy-bottom-mobile{position:fixed;z-index:90;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-top:1px solid rgba(229,203,173,.27);background:rgba(18,9,14,.96);backdrop-filter:blur(16px);box-shadow:0 -10px 35px rgba(0,0,0,.35)}
+ .academy-bottom-mobile .mobile-price{display:flex;align-items:baseline;gap:5px;color:#f5eadb}
+ .academy-bottom-mobile .mobile-price small{font-size:8px;color:#d4bd9e;letter-spacing:.13em}
+ .academy-bottom-mobile .mobile-price strong{font:500 28px var(--av-display)}
+ .academy-bottom-mobile a{padding:12px 14px;background:#d8ba91;color:#201319;text-decoration:none;font-size:8px;font-weight:700;letter-spacing:.11em}
+ body{padding-bottom:62px}
+}
+@media(max-width:390px){
+ .academy-wrap{width:calc(100% - 30px)}
+ .academy-hero-grid{padding-top:45px}
+ .academy-hero h1{font-size:47px}
+ .academy-price-panel{align-items:flex-start;flex-direction:column}
+ .academy-primary-cta{width:100%}
+ .academy-visual{min-height:340px}
+ .academy-book-wrap{width:220px}
+ .academy-book-stamp{right:-15px;width:67px;height:67px}
+ .academy-book-caption{max-width:170px}
+ .academy-ribbon-item{font-size:7px;gap:7px}
+ .academy-course h3{font-size:25px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<header class="header">
+ <div class="header-inner">
+  <a class="brand" href="/">
+   <span class="brand-mark"><img src="/assets/avanty-emblem.svg" alt="" width="48" height="44"></span>
+   <span class="brand-copy"><strong>AVANTY</strong><small>IDEIAS EM PERSPECTIVA</small></span>
+  </a>
+  <button class="menu" type="button" aria-label="Abrir navegação" aria-expanded="false" aria-controls="primary-nav">MENU</button>
+  <nav class="nav" id="primary-nav" aria-label="Navegação principal">
+   <a href="/" data-nav="home"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>Início</span></a>
+   <a href="/biblioteca/" data-nav="library"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8M8 10h6"/></svg></span><span>Biblioteca</span></a>
+   <a href="/academia/" data-nav="academy" class="active" aria-current="page"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 9 9.5-5 9.5 5-9.5 5z"/><path d="M6 11v5.5c3.8 3 8.2 3 12 0V11M21.5 9v6"/></svg></span><span>Academia</span></a>
+   <a href="/laboratorio/" data-nav="lab"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.5 9.2A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.8L14 9V3M8 15h8"/></svg></span><span>Laboratório</span></a>
+   <a href="/sobre/" data-nav="institution"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-6 9 6M4 10h16M5 10v9m4-9v9m6-9v9m4-9v9M3 21h18M3 19h18"/></svg></span><span>Instituição</span></a>
+  </nav>
+ </div>
+</header>
+<main class="academy-page">
+ <section class="academy-hero" aria-labelledby="academy-title">
+  <div class="academy-wrap academy-hero-grid">
+   <div class="academy-copy">
+    <div class="academy-kicker">AVANTY ACADEMY · FORMAÇÃO INTELECTUAL</div>
+    <div class="academy-edition">TRILOGIA DE ESTUDOS · EDIÇÃO 2026</div>
+    <h1 id="academy-title">Leia o mundo.<em>Compreenda o poder.</em></h1>
+    <p class="academy-hero-copy">Três cursos para ampliar seu repertório — do pensamento humano à ordem mundial e às estruturas do Estado. O e-book autoral acompanha o percurso.</p>
+    <div class="academy-includes" aria-label="Itens incluídos no acesso">
+     <span>03 cursos completos</span><span>01 e-book autoral</span><span>Acesso vitalício</span>
+    </div>
+    <div class="academy-price-panel" id="oferta">
+     <div class="academy-price-copy">
+      <span class="academy-price-label">Pagamento único</span>
+      <div class="academy-price"><span class="currency">R$</span><strong>29</strong><sup>,99</sup></div>
+      <span class="academy-price-note">Acesso vitalício à trilogia + e-book</span>
+     </div>
+     <a class="academy-primary-cta" href="#trilogia">VER O QUE ESTÁ INCLUÍDO <span aria-hidden="true">↗</span></a>
+    </div>
+    <p class="academy-price-footnote">Uma única oferta. Todo o conteúdo reunido em um só acesso.</p>
+   </div>
+   <div class="academy-visual" aria-label="Capa original do e-book incluído na oferta">
+    <div class="academy-halo"></div><div class="academy-orbit"><i class="academy-orbit-dot"></i></div>
+    <div class="academy-book-wrap">
+     <img class="academy-book-cover" src="/academia/assets/ebook-cover.webp" alt="Capa original do e-book A Política como Eixo Fundante, com arquitetura clássica e identidade AVANTY Academy" width="420" height="598" fetchpriority="high" decoding="async">
+     <div class="academy-book-stamp">E-BOOK<br>INCLUÍDO<br>NA OFERTA</div>
+     <div class="academy-book-caption"><small>PUBLICAÇÃO AUTORAL</small><strong>A Política como Eixo Fundante</strong></div>
+    </div>
+    <span class="academy-visual-index">AVANTY · 01 / 03</span>
+   </div>
+  </div>
+ </section>
+ <div class="academy-ribbon" aria-label="Resumo do acesso">
+  <div class="academy-wrap academy-ribbon-inner">
+   <div class="academy-ribbon-item"><b>03</b> formações</div>
+   <div class="academy-ribbon-item"><b>01</b> e-book</div>
+   <div class="academy-ribbon-item"><b>∞</b> acesso vitalício</div>
+   <div class="academy-ribbon-item"><b>R$</b> 29,99 · único</div>
+  </div>
+ </div>
+ <section class="academy-section" id="trilogia">
+  <div class="academy-wrap">
+   <div class="academy-section-head">
+    <div><p class="academy-overline">A TRILOGIA AVANTY</p><h2>Três cursos.<br><em>Uma visão integrada.</em></h2></div>
+    <p class="academy-section-intro">Cada formação abre uma perspectiva. Juntas, constroem uma leitura mais ampla das ideias, das relações internacionais e das instituições.</p>
+   </div>
+   <div class="academy-course-grid">
+    <article class="academy-course">
+     <div class="academy-course-top"><span class="academy-course-num">I.</span><span class="academy-course-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 14 9l6 3-6 2-2 7-2-7-6-2 6-3 2-6Z"/><path d="M18 4v4M16 6h4"/></svg></span></div>
+     <p class="academy-course-label">PENSAMENTO · FORMAÇÃO I</p>
+     <h3>Matrizes do Pensamento Humano</h3>
+     <p>As ideias que moldaram a civilização — da filosofia clássica ao pensamento contemporâneo.</p>
+     <div class="academy-course-foot">10 unidades de estudo <span>01 / 03</span></div>
+    </article>
+    <article class="academy-course">
+     <div class="academy-course-top"><span class="academy-course-num">II.</span><span class="academy-course-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 4.5 6 4.5 9S15 18 12 21c-3-3-4.5-6-4.5-9S9 6 12 3Z"/></svg></span></div>
+     <p class="academy-course-label">MUNDO · FORMAÇÃO II</p>
+     <h3>Ordem Mundial</h3>
+     <p>Poder, território e economia na arquitetura do sistema internacional.</p>
+     <div class="academy-course-foot">10 unidades de estudo <span>02 / 03</span></div>
+    </article>
+    <article class="academy-course">
+     <div class="academy-course-top"><span class="academy-course-num">III.</span><span class="academy-course-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 8h14M7 8V6l5-3 5 3v2M7 10v8m5-8v8m5-8v8M5 20v-2h14v2"/></svg></span></div>
+     <p class="academy-course-label">PODER · FORMAÇÃO III</p>
+     <h3>Estado, Poder e Estratégia</h3>
+     <p>Instituições, legitimidade e os mecanismos da decisão política.</p>
+     <div class="academy-course-foot">10 unidades de estudo <span>03 / 03</span></div>
+    </article>
+   </div>
+   <div class="academy-course-note"><strong>INCLUÍDO:</strong> os três percursos de formação e o e-book <em>A Política como Eixo Fundante</em> por R$ 29,99, em pagamento único.</div>
+  </div>
+ </section>
+ <section class="academy-wrap academy-close">
+  <div class="academy-close-copy">
+   <small>UMA ÚNICA OFERTA · AVANTY ACADEMY</small>
+   <h2>Três perspectivas para pensar. Uma obra para aprofundar.</h2>
+  </div>
+  <a class="academy-primary-cta" href="#oferta">REVER A OFERTA <span aria-hidden="true">↑</span></a>
+ </section>
+</main>
+<footer class="footer academy-footer">
+ <div class="wrap footer-inner"><span>AVANTY · IDEIAS EM PERSPECTIVA</span><span>AVANTY ACADEMY · PENSAMENTO · MUNDO · PODER</span><a href="/">Voltar ao início</a></div>
+</footer>
+<div class="academy-bottom-mobile" aria-label="Oferta AVANTY Academy">
+ <div class="mobile-price"><small>ACESSO VITALÍCIO</small><strong>R$ 29,99</strong></div>
+ <a href="#oferta">VER OFERTA ↗</a>
+</div>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
+HTML
+
+# Build-time checks for the one-hub offer, original cover, amount and responsive layout.
+node <<'NODE'
+const fs=require('fs');
+const p='public/academia/index.html';
+const html=fs.readFileSync(p,'utf8');
+const checks=[
+ ['original institutional navigation',html.includes('data-nav="academy"')&&html.includes('href="/biblioteca/"')],
+ ['real ebook cover asset',fs.existsSync('public/academia/assets/ebook-cover.webp')&&html.includes('/academia/assets/ebook-cover.webp')],
+ ['price 29,99',html.includes('29</strong><sup>,99</sup>')],
+ ['lifetime access',html.includes('Acesso vitalício')],
+ ['three course titles',html.includes('Matrizes do Pensamento Humano')&&html.includes('Ordem Mundial')&&html.includes('Estado, Poder e Estratégia')],
+ ['single offer CTA',html.includes('VER O QUE ESTÁ INCLUÍDO')],
+ ['mobile sticky offer',html.includes('academy-bottom-mobile')],
+ ['responsive layout',html.includes('@media(max-width:760px)')],
+ ['accessibility reduced motion',html.includes('prefers-reduced-motion')],
+ ['no standalone academy nav',!html.includes('academy-nav')]
+];
+for(const [name,ok] of checks){console.log((ok?'OK ':'FAIL ')+name);if(!ok)process.exitCode=1;}
+if((html.match(/data-nav="academy"/g)||[]).length!==1)throw new Error('Academia navigation is not unique');
+console.log('ACADEMY_EDITORIAL_COMMERCE_QA='+checks.filter(x=>x[1]).length+'/'+checks.length);
+NODE
