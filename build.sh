@@ -418,14 +418,14 @@ NODE
 
 
 # AVANTY Academy — publish the editorial learning experience without replacing the existing site.
-mkdir -p public/academy
-cp -R academy/. public/academy/
+mkdir -p public/academia
+cp -R academy/. public/academia/
 
 # Render the authored Markdown study guides as accessible, browser-readable pages.
 node <<'NODE'
 const fs = require('fs');
 const path = require('path');
-const root = path.resolve('public/academy');
+const root = path.resolve('public/academia');
 const guides = [
   {slug:'matrizes-do-pensamento-humano',title:'Matrizes do Pensamento Humano',course:'pensamento',label:'FORMAÇÃO I · PENSAMENTO'},
   {slug:'ordem-mundial',title:'Ordem Mundial',course:'mundo',label:'FORMAÇÃO II · MUNDO'},
@@ -460,53 +460,66 @@ for(const guide of guides){
   const source=path.join(root,'materiais',guide.slug+'.md');
   if(!fs.existsSync(source)) throw new Error('Missing Academy guide: '+guide.slug);
   const body=render(fs.readFileSync(source,'utf8'));
-  const html='<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101112"><meta name="description" content="Caderno didático de '+escape(guide.title)+' — AVANTY Academy."><title>'+escape(guide.title)+' — Caderno didático · AVANTY Academy</title><link rel="stylesheet" href="/academy/academy.css"><style>.guide-reader{max-width:920px;margin:0 auto;padding:56px 24px 110px}.guide-reader h1{font:clamp(38px,6vw,68px)/1.08 Georgia,serif;max-width:780px;margin:22px 0}.guide-reader h2{font:clamp(25px,3vw,36px)/1.2 Georgia,serif;color:#d8c4a5;margin:48px 0 16px}.guide-reader h3{font:22px Georgia,serif;color:#eee9df;margin:32px 0 10px}.guide-reader p,.guide-reader li{color:#c9c1b6;line-height:1.9}.guide-reader ul{padding-left:22px}.guide-reader blockquote{border-left:2px solid #b99a70;padding:4px 20px;color:#d5c5ae}.guide-reader hr{border:0;border-top:1px solid rgba(190,169,139,.2);margin:36px 0}.guide-reader code{color:#e4c99f}.guide-reader .guide-meta{font-size:10px;letter-spacing:.18em;color:#b99a70}.guide-reader .guide-actions{display:flex;gap:18px;flex-wrap:wrap;margin:28px 0 40px}.guide-reader .guide-actions a{font-size:11px;letter-spacing:.12em;color:#d6b98f}.guide-reader .guide-body{border-top:1px solid rgba(190,169,139,.2);padding-top:25px}.guide-reader .guide-body>h1:first-child{display:none}@media(max-width:600px){.guide-reader{padding:38px 20px 76px}.guide-reader h2{margin-top:36px}}</style></head><body class="academy"><header class="academy-header"><a class="wordmark" href="/academy/"><img src="/assets/avanty-emblem.svg" alt="" width="48" height="44"><span><strong>AVANTY</strong><small>ACADEMY</small></span></a><a class="back-link" href="/academy/formacoes/'+guide.course+'/">VOLTAR À FORMAÇÃO</a></header><main class="guide-reader"><p class="guide-meta">AVANTY ACADEMY · '+guide.label+'</p><h1>'+escape(guide.title)+'</h1><p class="course-lead">Caderno didático integral · dez unidades de estudo</p><div class="guide-actions"><a href="/academy/materiais/'+guide.slug+'.md" download>BAIXAR VERSÃO MARKDOWN ↓</a><a href="/academy/formacoes/'+guide.course+'/">VOLTAR À EMENTA ↗</a></div><article class="guide-body">'+body+'</article></main><footer class="academy-footer"><a class="wordmark" href="/academy/"><strong>AVANTY ACADEMY</strong></a><p>PENSAMENTO · MUNDO · PODER</p><a href="/">VOLTAR À AVANTY ↗</a></footer></body></html>';
+  const html='<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101112"><meta name="description" content="Caderno didático de '+escape(guide.title)+' — AVANTY Academy."><title>'+escape(guide.title)+' — Caderno didático · AVANTY Academy</title><link rel="stylesheet" href="/academia/academy.css"><style>.guide-reader{max-width:920px;margin:0 auto;padding:56px 24px 110px}.guide-reader h1{font:clamp(38px,6vw,68px)/1.08 Georgia,serif;max-width:780px;margin:22px 0}.guide-reader h2{font:clamp(25px,3vw,36px)/1.2 Georgia,serif;color:#d8c4a5;margin:48px 0 16px}.guide-reader h3{font:22px Georgia,serif;color:#eee9df;margin:32px 0 10px}.guide-reader p,.guide-reader li{color:#c9c1b6;line-height:1.9}.guide-reader ul{padding-left:22px}.guide-reader blockquote{border-left:2px solid #b99a70;padding:4px 20px;color:#d5c5ae}.guide-reader hr{border:0;border-top:1px solid rgba(190,169,139,.2);margin:36px 0}.guide-reader code{color:#e4c99f}.guide-reader .guide-meta{font-size:10px;letter-spacing:.18em;color:#b99a70}.guide-reader .guide-actions{display:flex;gap:18px;flex-wrap:wrap;margin:28px 0 40px}.guide-reader .guide-actions a{font-size:11px;letter-spacing:.12em;color:#d6b98f}.guide-reader .guide-body{border-top:1px solid rgba(190,169,139,.2);padding-top:25px}.guide-reader .guide-body>h1:first-child{display:none}@media(max-width:600px){.guide-reader{padding:38px 20px 76px}.guide-reader h2{margin-top:36px}}</style></head><body class="academy"><header class="academy-header"><a class="wordmark" href="/academia/"><img src="/assets/avanty-emblem.svg" alt="" width="48" height="44"><span><strong>AVANTY</strong><small>ACADEMY</small></span></a><a class="back-link" href="/academia/formacoes/'+guide.course+'/">VOLTAR À FORMAÇÃO</a></header><main class="guide-reader"><p class="guide-meta">AVANTY ACADEMY · '+guide.label+'</p><h1>'+escape(guide.title)+'</h1><p class="course-lead">Caderno didático integral · dez unidades de estudo</p><div class="guide-actions"><a href="/academia/materiais/'+guide.slug+'.md" download>BAIXAR VERSÃO MARKDOWN ↓</a><a href="/academia/formacoes/'+guide.course+'/">VOLTAR À EMENTA ↗</a></div><article class="guide-body">'+body+'</article></main><footer class="academy-footer"><a class="wordmark" href="/academia/"><strong>AVANTY ACADEMY</strong></a><p>PENSAMENTO · MUNDO · PODER</p><a href="/">VOLTAR À AVANTY ↗</a></footer></body></html>';
   const out=path.join(root,'materiais',guide.slug,'index.html');
   fs.mkdirSync(path.dirname(out),{recursive:true});fs.writeFileSync(out,html);
 }
-console.log('ACADEMY_BROWSER_READERS=3/3');
+console.log('ACADEMIA_BROWSER_READERS=3/3');
 NODE
 
-# Add Academy to the existing primary navigation on the institutional site.
+# Use the existing AVANTY navigation category. The original payload already contains
+# /academia/ (data-nav="academy"); never add a second Academy/Academia entry.
+node <<'NODE'
+const fs = require('fs');
+const home = fs.readFileSync('public/index.html','utf8');
+const matches = [...home.matchAll(/<a\\b[^>]*data-nav="academy"[^>]*href="\\/academia\\/"|<a\\b[^>]*href="\\/academia\\/"[^>]*data-nav="academy"/g)];
+if (matches.length !== 1) throw new Error('Expected exactly one original Academia navigation entry; found ' + matches.length);
+if (home.includes('class="academy-entry"')) throw new Error('Duplicate Academy navigation entry detected');
+console.log('ORIGINAL_ACADEMIA_NAVIGATION=1/1');
+NODE
+
+test -f public/academia/index.html
+test -f public/academia/academy.css
+test -f public/academia/formacoes/pensamento/index.html
+test -f public/academia/formacoes/mundo/index.html
+test -f public/academia/formacoes/poder/index.html
+echo 'AVANTY_ACADEMY_BUILD_OK'
+
+# Publish the Academy under the original site's existing /academia/ category.
+# Normalize all internal links and assets to that canonical route.
 node <<'NODE'
 const fs = require('fs');
 const path = require('path');
-const root = path.resolve('public');
-let patched = 0;
+const root = path.resolve('public/academia');
+if (!fs.existsSync(root)) throw new Error('Original Academia destination is missing');
+let changed = 0;
 function walk(dir) {
   for (const ent of fs.readdirSync(dir, {withFileTypes:true})) {
-    const p = path.join(dir, ent.name);
-    if (ent.isDirectory()) { walk(p); continue; }
-    if (!ent.name.endsWith('.html') || p.startsWith(path.join(root, 'academy') + path.sep)) continue;
-    let html = fs.readFileSync(p, 'utf8');
-    const re = /(<nav\b(?=[^>]*\bclass=["'][^"']*\bnav\b)[^>]*>[\s\S]*?)(<\/nav>)/i;
-    const match = html.match(re);
-    if (!match || /href=["']\/academy\/?(?:["'#?])/i.test(match[1])) continue;
-    html = html.replace(re, '$1<a href="/academy/" class="academy-entry">ACADEMY</a>$2');
-    fs.writeFileSync(p, html);
-    patched++;
+    const file = path.join(dir, ent.name);
+    if (ent.isDirectory()) walk(file);
+    else if (/\\.(html|css|js|md|json)$/i.test(ent.name)) {
+      const before = fs.readFileSync(file,'utf8');
+      const after = before.split('/academy/').join('/academia/');
+      if (after !== before) { fs.writeFileSync(file,after); changed++; }
+    }
   }
 }
 walk(root);
-if (patched === 0) throw new Error('Academy navigation insertion failed: no existing primary navigation was matched.');
-const css = path.join(root, 'assets', 'site.css');
-fs.appendFileSync(css, '\n/* Academy entry in the existing AVANTY navigation */\n.header .nav a.academy-entry{color:#c6a77f;border-bottom-color:rgba(185,154,112,.35)}\n.header .nav a.academy-entry:hover{color:#f0dfc5;border-bottom-color:#b99a70}\n');
-console.log('ACADEMY_PAGES_COPIED=1 NAV_PAGES_UPDATED=' + patched);
+console.log('ACADEMIA_CANONICAL_ROUTE_FILES=' + changed);
 NODE
 
-test -f public/academy/index.html
-test -f public/academy/academy.css
-test -f public/academy/formacoes/pensamento/index.html
-test -f public/academy/formacoes/mundo/index.html
-test -f public/academy/formacoes/poder/index.html
-echo 'AVANTY_ACADEMY_BUILD_OK'
+# Keep the former /academy/ URL as a lightweight compatibility redirect only.
+mkdir -p public/academy
+cat > public/academy/index.html <<'HTML'
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=/academia/"><link rel="canonical" href="/academia/"><title>Academia — AVANTY</title></head><body><p>Esta área foi integrada à <a href="/academia/">Academia oficial da AVANTY</a>.</p><script>location.replace('/academia/')</script></body></html>
+HTML
 
 # Force a fresh Academy stylesheet and script after each release. This prevents stale
 # browser/CDN assets from masking the published Academy changes on mobile and desktop.
 node <<'NODE'
 const fs = require('fs');
 const path = require('path');
-const root = path.resolve('public/academy');
+const root = path.resolve('public/academia');
 if (!fs.existsSync(root)) throw new Error('Published Academy directory is missing');
 let updated = 0;
 function walk(dir) {
@@ -516,14 +529,14 @@ function walk(dir) {
     if (!entry.name.endsWith('.html')) continue;
     let html = fs.readFileSync(file, 'utf8');
     const before = html;
-    html = html.split('href="/academy/academy.css"').join('href="/academy/academy.css?v=20261215-avanty-academy-fix2"');
-    html = html.split('src="/academy/academy.js"').join('src="/academy/academy.js?v=20261215-avanty-academy-fix2"');
+    html = html.split('href="/academia/academy.css"').join('href="/academia/academy.css?v=20261215-avanty-academy-fix2"');
+    html = html.split('src="/academia/academy.js"').join('src="/academia/academy.js?v=20261215-avanty-academy-fix2"');
     if (html !== before) { fs.writeFileSync(file, html); updated++; }
   }
 }
 walk(root);
 if (updated < 5) throw new Error('Academy cache-busting did not cover all main pages and readers: ' + updated);
-console.log('ACADEMY_ASSET_CACHE_BUST=OK PAGES=' + updated);
+console.log('ACADEMIA_ASSET_CACHE_BUST=OK PAGES=' + updated);
 NODE
 
 # Academy route, navigation, asset and curriculum smoke tests.
@@ -532,13 +545,13 @@ const fs = require('fs');
 const path = require('path');
 const root = path.resolve('public');
 const routes = [
-  '/academy/',
-  '/academy/formacoes/pensamento/',
-  '/academy/formacoes/mundo/',
-  '/academy/formacoes/poder/',
-  '/academy/materiais/matrizes-do-pensamento-humano/',
-  '/academy/materiais/ordem-mundial/',
-  '/academy/materiais/estado-poder-e-estrategia/'
+  '/academia/',
+  '/academia/formacoes/pensamento/',
+  '/academia/formacoes/mundo/',
+  '/academia/formacoes/poder/',
+  '/academia/materiais/matrizes-do-pensamento-humano/',
+  '/academia/materiais/ordem-mundial/',
+  '/academia/materiais/estado-poder-e-estrategia/'
 ];
 function resolvePublicRoute(route) {
   const clean = decodeURIComponent(route.split('?')[0].split('#')[0]);
@@ -552,17 +565,17 @@ for (const route of routes) {
   if (!fs.existsSync(file)) throw new Error('Missing published route: ' + route + ' -> ' + file);
 }
 const academyPages = [
-  'academy/index.html',
-  'academy/formacoes/pensamento/index.html',
-  'academy/formacoes/mundo/index.html',
-  'academy/formacoes/poder/index.html'
+  'academia/index.html',
+  'academia/formacoes/pensamento/index.html',
+  'academia/formacoes/mundo/index.html',
+  'academia/formacoes/poder/index.html'
 ];
 for (const rel of academyPages) {
   const file = path.join(root, rel);
   const html = fs.readFileSync(file, 'utf8');
   if (!/<html\b[^>]*lang="pt-BR"/i.test(html)) throw new Error('Missing pt-BR document language: ' + rel);
   if (!/<meta\s+name="viewport"/i.test(html)) throw new Error('Missing viewport: ' + rel);
-  if (!html.includes('/academy/academy.css') || !html.includes('/academy/academy.js')) throw new Error('Missing Academy stylesheet/script: ' + rel);
+  if (!html.includes('/academia/academy.css') || !html.includes('/academia/academy.js')) throw new Error('Missing Academy stylesheet/script: ' + rel);
   const ids = new Set([...html.matchAll(/\bid=["']([^"']+)["']/g)].map(m => m[1]));
   for (const match of html.matchAll(/\bhref=["'](#[^"']+)["']/g)) {
     const id = decodeURIComponent(match[1].slice(1));
@@ -576,28 +589,28 @@ for (const rel of academyPages) {
   }
 }
 for (const slug of ['pensamento','mundo','poder']) {
-  const rel = 'academy/formacoes/' + slug + '/index.html';
+  const rel = 'academia/formacoes/' + slug + '/index.html';
   const html = fs.readFileSync(path.join(root, rel), 'utf8');
   const lessons = (html.match(/class="lesson"/g) || []).length;
   if (lessons !== 10) throw new Error('Expected 10 lessons in ' + slug + ', found ' + lessons);
 }
 const home = fs.readFileSync(path.join(root,'index.html'),'utf8');
-if (!home.includes('href="/academy/" class="academy-entry"')) throw new Error('Academy missing from original site navigation');
+if (!home.includes('href="/academia/" class="academy-entry"')) throw new Error('Academy missing from original site navigation');
 if (!fs.existsSync(path.join(root,'assets/avanty-emblem.svg'))) throw new Error('Official AVANTY emblem missing from output');
 for (const rel of [
-  'academy/materiais/matrizes-do-pensamento-humano.md',
-  'academy/materiais/ordem-mundial.md',
-  'academy/materiais/estado-poder-e-estrategia.md',
-  'academy/publicacao/a-politica-como-eixo-fundante.md',
-  'academy/publicacao/index.html'
+  'academia/materiais/matrizes-do-pensamento-humano.md',
+  'academia/materiais/ordem-mundial.md',
+  'academia/materiais/estado-poder-e-estrategia.md',
+  'academia/publicacao/a-politica-como-eixo-fundante.md',
+  'academia/publicacao/index.html'
 ]) {
   if (!fs.existsSync(path.join(root, rel))) throw new Error('Missing published learning material: ' + rel);
 }
 for (const [rel, href] of [
-  ['academy/formacoes/pensamento/index.html','/academy/materiais/matrizes-do-pensamento-humano/'],
-  ['academy/formacoes/mundo/index.html','/academy/materiais/ordem-mundial/'],
-  ['academy/formacoes/poder/index.html','/academy/materiais/estado-poder-e-estrategia/'],
-  ['academy/index.html','/academy/publicacao/']
+  ['academia/formacoes/pensamento/index.html','/academia/materiais/matrizes-do-pensamento-humano/'],
+  ['academia/formacoes/mundo/index.html','/academia/materiais/ordem-mundial/'],
+  ['academia/formacoes/poder/index.html','/academia/materiais/estado-poder-e-estrategia/'],
+  ['academia/index.html','/academia/publicacao/']
 ]) {
   if (!fs.readFileSync(path.join(root,rel),'utf8').includes(href)) throw new Error('Missing material link ' + href + ' in ' + rel);
 }
@@ -607,10 +620,10 @@ for (const slug of ['matrizes-do-pensamento-humano','ordem-mundial','estado-pode
   const html = fs.readFileSync(reader,'utf8');
   if (!html.includes('<article class="guide-body">') || !html.includes('Caderno didático integral')) throw new Error('Incomplete study guide reader: ' + slug);
 }
-console.log('ACADEMY_BROWSER_READERS=3/3');
-console.log('ACADEMY_LEARNING_MATERIALS=4/4');
-console.log('ACADEMY_ROUTE_SMOKE_TESTS=4/4');
-console.log('ACADEMY_LOCAL_ASSETS_AND_ANCHORS=OK');
-console.log('ACADEMY_CURRICULUM_TESTS=30/30');
-console.log('ORIGINAL_NAVIGATION_LINK=OK');
+console.log('ACADEMIA_BROWSER_READERS=3/3');
+console.log('ACADEMIA_LEARNING_MATERIALS=4/4');
+console.log('ACADEMIA_ROUTE_SMOKE_TESTS=4/4');
+console.log('ACADEMIA_LOCAL_ASSETS_AND_ANCHORS=OK');
+console.log('ACADEMIA_CURRICULUM_TESTS=30/30');
+console.log('ORIGINAL_ACADEMIA_NAVIGATION=OK');
 NODE
