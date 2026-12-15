@@ -516,8 +516,8 @@ function walk(dir) {
     if (!entry.name.endsWith('.html')) continue;
     let html = fs.readFileSync(file, 'utf8');
     const before = html;
-    html = html.replace(/href=(["'])\/academy\/academy\.css(?:\\?[^"']*)?\\1/g, 'href="/academy/academy.css?v=20261215-avanty-academy-fix1"');
-    html = html.replace(/src=(["'])\/academy\/academy\.js(?:\\?[^"']*)?\\1/g, 'src="/academy/academy.js?v=20261215-avanty-academy-fix1"');
+    html = html.replace(/href=(["'])\/academy\/academy\.css(?:\?[^"']*)?\1/g, 'href="/academy/academy.css?v=20261215-avanty-academy-fix1"');
+    html = html.replace(/src=(["'])\/academy\/academy\.js(?:\?[^"']*)?\1/g, 'src="/academy/academy.js?v=20261215-avanty-academy-fix1"');
     if (html !== before) { fs.writeFileSync(file, html); updated++; }
   }
 }
