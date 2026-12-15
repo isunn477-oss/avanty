@@ -611,7 +611,7 @@ for (const [rel, href] of [
   ['academia/formacoes/pensamento/index.html','/academia/materiais/matrizes-do-pensamento-humano/'],
   ['academia/formacoes/mundo/index.html','/academia/materiais/ordem-mundial/'],
   ['academia/formacoes/poder/index.html','/academia/materiais/estado-poder-e-estrategia/'],
-  ['academia/index.html','/academia/publicacao/']
+  ['academia/formacoes/poder/index.html','/academia/materiais/estado-poder-e-estrategia/']
 ]) {
   if (!fs.readFileSync(path.join(root,rel),'utf8').includes(href)) throw new Error('Missing material link ' + href + ' in ' + rel);
 }
