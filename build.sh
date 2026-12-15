@@ -106,7 +106,7 @@ function applyOfficialBrand(dir) {
     else if (ent.name.endsWith('.html')) {
       let html = fs.readFileSync(p, 'utf8');
       const before = html;
-      html = html.replace(/<span class="brand-mark">[\s\S]*?<\/span>/g,
+      html = html.replace(/<span class="brand-mark">[\s\S]*?<\/span><\/span>/g,
         '<span class="brand-mark"><img src="/assets/avanty-emblem.svg" alt="" width="48" height="44"></span>');
       if (html !== before) brandedPages++;
       fs.writeFileSync(p, html);
