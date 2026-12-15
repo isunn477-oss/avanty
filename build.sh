@@ -501,6 +501,31 @@ test -f public/academy/formacoes/mundo/index.html
 test -f public/academy/formacoes/poder/index.html
 echo 'AVANTY_ACADEMY_BUILD_OK'
 
+# Force a fresh Academy stylesheet and script after each release. This prevents stale
+# browser/CDN assets from masking the published Academy changes on mobile and desktop.
+node <<'NODE'
+const fs = require('fs');
+const path = require('path');
+const root = path.resolve('public/academy');
+if (!fs.existsSync(root)) throw new Error('Published Academy directory is missing');
+let updated = 0;
+function walk(dir) {
+  for (const entry of fs.readdirSync(dir, {withFileTypes:true})) {
+    const file = path.join(dir, entry.name);
+    if (entry.isDirectory()) { walk(file); continue; }
+    if (!entry.name.endsWith('.html')) continue;
+    let html = fs.readFileSync(file, 'utf8');
+    const before = html;
+    html = html.replace(/href=(["'])\/academy\/academy\\.css(?:\\?[^"']*)?\\1/g, 'href="/academy/academy.css?v=20261215-avanty-academy-fix1"');
+    html = html.replace(/src=(["'])\/academy\/academy\\.js(?:\\?[^"']*)?\\1/g, 'src="/academy/academy.js?v=20261215-avanty-academy-fix1"');
+    if (html !== before) { fs.writeFileSync(file, html); updated++; }
+  }
+}
+walk(root);
+if (updated < 5) throw new Error('Academy cache-busting did not cover all main pages and readers: ' + updated);
+console.log('ACADEMY_ASSET_CACHE_BUST=OK PAGES=' + updated);
+NODE
+
 # Academy route, navigation, asset and curriculum smoke tests.
 node <<'NODE'
 const fs = require('fs');
