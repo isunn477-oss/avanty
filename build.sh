@@ -1422,8 +1422,8 @@ const path=require('path');
 const pages=['public/index.html','public/biblioteca/index.html','public/laboratorio/index.html','public/sobre/index.html','public/academia/index.html'];
 for(const p of pages)if(!fs.existsSync(p))throw new Error('Missing page '+p);
 const checks=[
- ['homepage historical visual',fs.readFileSync('public/index.html','utf8').includes('class="av-home-plate"')],
- ['homepage editorial strip',fs.readFileSync('public/index.html','utf8').includes('home-proof-strip')],
+ ['homepage premium hero',fs.readFileSync('public/index.html','utf8').includes('class="home-hero"')&&fs.readFileSync('public/index.html','utf8').includes('home-archive-visual')],
+ ['homepage exploration ribbon',fs.readFileSync('public/index.html','utf8').includes('home-trust-ribbon')&&fs.readFileSync('public/index.html','utf8').includes('home-explorer')],
  ['library archive presentation',fs.readFileSync('public/biblioteca/index.html','utf8').includes('av-library-plate')],
  ['laboratory tools',fs.readFileSync('public/laboratorio/index.html','utf8').includes('compare-panel')],
  ['laboratory style system',fs.existsSync('public/assets/lab.css')],
@@ -1435,7 +1435,7 @@ const checks=[
 ];
 for(const [name,ok] of checks){console.log((ok?'OK ':'FAIL ')+name);if(!ok)process.exitCode=1;}
 console.log('AVANTY_CROSS_PAGE_DESIGN_QA='+checks.filter(x=>x[1]).length+'/'+checks.length);
-const version='avanty-editorial-20261216-2';
+const version='avanty-premium-20261217-1';
 function walk(dir){for(const ent of fs.readdirSync(dir,{withFileTypes:true})){const p=path.join(dir,ent.name);if(ent.isDirectory())walk(p);else if(ent.name.endsWith('.html')){let html=fs.readFileSync(p,'utf8');html=html.replace(/href=(["'])\/assets\/site\.css(?:\?[^"']*)?\1/g,'href="/assets/site.css?v='+version+'"');fs.writeFileSync(p,html);}}}
 walk('public');
 console.log('EDITORIAL_STYLESHEET_CACHE_BUST=OK');
@@ -1546,4 +1546,373 @@ const a='public/biblioteca/index.html',b='public/laboratorio/index.html';
 if(fs.existsSync(a)){let h=fs.readFileSync(a,'utf8');if(!h.includes('library-enhancements.js'))h=h.replace('<script src="/assets/site.js" defer></script>','<script src="/assets/site.js" defer></script><script src="/assets/library-enhancements.js" defer></script>');fs.writeFileSync(a,h)}
 if(fs.existsSync(b)){let h=fs.readFileSync(b,'utf8');if(!h.includes('lab-enhancements.js'))h=h.replace('<script src="/assets/lab.js"></script>','<script src="/assets/lab.js"></script><script src="/assets/lab-enhancements.js" defer></script>');fs.writeFileSync(b,h)}
 console.log('AVANTY_INTERACTIVE_EDITORIAL_LAYER=OK');
+NODE
+
+# AVANTY HOME — rebuilt as a distinctive, interactive editorial front door.
+node <<'NODE'
+const fs=require('fs');
+const path=require('path');
+const p='public/index.html';
+let html=fs.readFileSync(p,'utf8');
+const heroStart=html.indexOf('<section class="hero">');
+const firstSection=html.indexOf('<section class="section">',heroStart);
+if(heroStart<0||firstSection<0)throw new Error('Homepage hero/section anchors missing');
+const hero=[
+'<section class="home-hero" aria-labelledby="home-title">',
+'<div class="home-hero-shell">',
+'<div class="home-hero-copy">',
+'<div class="home-overline"><span class="home-overline-mark"></span> AVANTY · IDEIAS EM PERSPECTIVA</div>',
+'<p class="home-kicker">POLÍTICA · ECONOMIA · HISTÓRIA · PENSAMENTO</p>',
+'<h1 id="home-title">Leia o mundo<br><em>em profundidade.</em></h1>',
+'<p class="home-lead">As ideias que organizam a vida coletiva não existem isoladas. Explore autores, instituições, correntes e documentos para compreender as forças que moldam o presente.</p>',
+'<div class="home-hero-actions">',
+'<a class="home-primary-link" href="/biblioteca/">Explorar a Biblioteca <span aria-hidden="true">↗</span></a>',
+'<a class="home-secondary-link" href="#como-explorar">Descobrir a AVANTY <span aria-hidden="true">↓</span></a>',
+'</div>',
+'<div class="home-hero-note"><span class="home-note-rule"></span><span>Comece por uma pergunta. Siga as ideias até suas fontes.</span></div>',
+'</div>',
+'<figure class="home-archive-visual">',
+'<div class="home-archive-top"><span>ARQUIVO VISUAL · 01</span><span>LEITURAS EM PERSPECTIVA</span></div>',
+'<div class="home-archive-frame">',
+'<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Map_of_the_world_as_known_to_the_ancients.jpg/500px-Map_of_the_world_as_known_to_the_ancients.jpg" alt="Mapa histórico do mundo conhecido na Antiguidade." loading="eager" fetchpriority="high" decoding="async" width="1280" height="1005">',
+'<span class="home-archive-seal">A<br><small>01</small></span>',
+'</div>',
+'<figcaption class="home-archive-caption"><span>O mundo como foi imaginado.</span><small>Cartografia histórica · domínio público</small></figcaption>',
+'<div class="home-archive-index"><span>CONTEXTO HISTÓRICO</span><i></i><span>VISÃO COMPARATIVA</span></div>',
+'</figure>',
+'</div>',
+'<div class="home-hero-bottomline"><span>CONHECIMENTO PARA IR ALÉM DA SUPERFÍCIE</span><span>01 — 07 CAMPOS DE INVESTIGAÇÃO</span></div>',
+'</section>',
+'<section class="home-trust-ribbon" aria-label="Princípios editoriais">',
+'<div class="home-trust-inner">',
+'<div><b>01</b><span>Contexto antes da conclusão</span></div>',
+'<div><b>02</b><span>Pluralidade de tradições</span></div>',
+'<div><b>03</b><span>Fontes e documentos</span></div>',
+'<div><b>04</b><span>Pensamento com método</span></div>',
+'<a href="/sobre/">Conheça nossos princípios <span aria-hidden="true">↗</span></a>',
+'</div></section>'
+].join('');
+html=html.slice(0,heroStart)+hero+html.slice(firstSection);
+const secStart=html.indexOf('<section class="section">',html.indexOf('</section>',heroStart));
+const secNext=html.indexOf('<section class="section">',secStart+1);
+if(secStart<0||secNext<0)throw new Error('Homepage topic/next section anchors missing');
+const explorer=[
+'<section class="home-explorer" id="explorar" aria-labelledby="home-explorer-title">',
+'<div class="home-shell">',
+'<div class="home-section-heading"><div><span class="home-eyebrow">01 / MAPA DE CONHECIMENTO</span><h2 id="home-explorer-title">Por onde começa<br><em>a sua investigação?</em></h2></div><p>Sete campos conectados. Escolha um tema, encontre uma pergunta e avance por autores, debates e fontes.</p></div>',
+'<div class="home-discovery-bar">',
+'<label class="home-search-wrap" for="home-topic-search"><span aria-hidden="true">⌕</span><input id="home-topic-search" type="search" placeholder="Pesquise um tema, conceito ou campo..." autocomplete="off"><kbd>/</kbd></label>',
+'<div class="home-filter-row" role="group" aria-label="Filtrar campos de conhecimento">',
+'<button type="button" data-home-filter="all" aria-pressed="true">Todos</button>',
+'<button type="button" data-home-filter="ideas" aria-pressed="false">Ideias</button>',
+'<button type="button" data-home-filter="economy" aria-pressed="false">Economia</button>',
+'<button type="button" data-home-filter="institutions" aria-pressed="false">Instituições</button>',
+'<button type="button" data-home-filter="democracy" aria-pressed="false">Democracia</button>',
+'<button type="button" data-home-filter="world" aria-pressed="false">Mundo</button>',
+'<button type="button" data-home-filter="brazil" aria-pressed="false">Brasil</button>',
+'</div></div>',
+'<div class="home-topic-meta"><span>SELECIONE UM CAMPO PARA COMEÇAR</span><span id="home-topic-count" aria-live="polite">07 campos disponíveis</span></div>',
+'<div class="home-topic-grid" id="home-topic-grid">',
+'<article class="home-topic-card" data-home-topic data-category="ideas"><div class="home-topic-top"><span>01 / FUNDAMENTOS</span><span class="home-topic-glyph">◈</span></div><h3>Filosofia política</h3><p>Justiça, liberdade, autoridade, legitimidade e bem comum: as perguntas que atravessam a vida coletiva.</p><div class="home-topic-question"><small>PERGUNTA DE PARTIDA</small><strong>O que torna o poder legítimo?</strong></div><a href="/biblioteca/#filosofia">Explorar o campo <span aria-hidden="true">↗</span></a></article>',
+'<article class="home-topic-card" data-home-topic data-category="ideas"><div class="home-topic-top"><span>02 / TRADIÇÕES</span><span class="home-topic-glyph">⌘</span></div><h3>Teorias políticas</h3><p>Liberalismos, conservadorismos, socialismos e outras tradições em diálogo e disputa.</p><div class="home-topic-question"><small>PERGUNTA DE PARTIDA</small><strong>Que sociedade cada corrente procura construir?</strong></div><a href="/biblioteca/teorias-politicas.html">Comparar correntes <span aria-hidden="true">↗</span></a></article>',
+'<article class="home-topic-card" data-home-topic data-category="economy"><div class="home-topic-top"><span>03 / PRODUÇÃO E DISTRIBUIÇÃO</span><span class="home-topic-glyph">◫</span></div><h3>Economia política</h3><p>Mercado, Estado, trabalho, capital, desenvolvimento, moeda e desigualdade.</p><div class="home-topic-question"><small>PERGUNTA DE PARTIDA</small><strong>Como riqueza e poder se distribuem?</strong></div><a href="/biblioteca/#economia">Investigar economia <span aria-hidden="true">↗</span></a></article>',
+'<article class="home-topic-card" data-home-topic data-category="institutions"><div class="home-topic-top"><span>04 / ORGANIZAÇÃO DO PODER</span><span class="home-topic-glyph">⌂</span></div><h3>Estado e instituições</h3><p>Soberania, burocracia, constituição, federalismo e desenho institucional.</p><div class="home-topic-question"><small>PERGUNTA DE PARTIDA</small><strong>Como as instituições limitam e organizam o poder?</strong></div><a href="/biblioteca/#estado">Conhecer instituições <span aria-hidden="true">↗</span></a></article>',
+'<article class="home-topic-card" data-home-topic data-category="democracy"><div class="home-topic-top"><span>05 / REGIMES E PARTICIPAÇÃO</span><span class="home-topic-glyph">◎</span></div><h3>Democracia e regimes</h3><p>Representação, participação, partidos, autoritarismo e qualidade democrática.</p><div class="home-topic-question"><small>PERGUNTA DE PARTIDA</small><strong>O que sustenta uma democracia?</strong></div><a href="/biblioteca/#democracia">Examinar regimes <span aria-hidden="true">↗</span></a></article>',
+'<article class="home-topic-card" data-home-topic data-category="world"><div class="home-topic-top"><span>06 / SISTEMA INTERNACIONAL</span><span class="home-topic-glyph">◎</span></div><h3>Relações internacionais</h3><p>Ordem global, diplomacia, segurança, guerra, cooperação e dependência.</p><div class="home-topic-question"><small>PERGUNTA DE PARTIDA</small><strong>Quem define as regras da ordem mundial?</strong></div><a href="/biblioteca/#ri">Ler o mundo <span aria-hidden="true">↗</span></a></article>',
+'<article class="home-topic-card home-topic-card-featured" data-home-topic data-category="brazil"><div class="home-topic-top"><span>07 / PERSPECTIVAS REGIONAIS</span><span class="home-topic-glyph">✳</span></div><h3>Brasil e América Latina</h3><p>Formação do Estado, dependência, desenvolvimento, raça, classe e democracia na experiência regional.</p><div class="home-topic-question"><small>PERGUNTA DE PARTIDA</small><strong>Como a história moldou nossas instituições?</strong></div><a href="/biblioteca/#pensadores-na-biblioteca">Explorar o pensamento regional <span aria-hidden="true">↗</span></a></article>',
+'<div class="home-topic-empty" id="home-topic-empty" hidden><strong>Nenhum campo encontrado.</strong><span>Experimente outro termo ou selecione “Todos”.</span></div>',
+'</div>',
+'<div class="home-explorer-footer"><span>UM CAMPO LEVA A OUTRO.</span><a href="/biblioteca/">Abra o mapa completo da Biblioteca <span aria-hidden="true">↗</span></a></div>',
+'</div></section>'
+].join('');
+const pathways=[
+'<section class="home-pathways" id="como-explorar" aria-labelledby="home-pathways-title"><div class="home-shell">',
+'<div class="home-section-heading home-pathways-heading"><div><span class="home-eyebrow">02 / UMA EXPERIÊNCIA EM CAMADAS</span><h2 id="home-pathways-title">Conhecimento para<br><em>explorar, estudar e testar.</em></h2></div><p>Entre pelo caminho que combina com sua curiosidade. Você pode começar por uma leitura, seguir uma formação ou investigar com ferramentas próprias.</p></div>',
+'<div class="home-path-layout"><div class="home-path-tabs" role="tablist" aria-label="Áreas da AVANTY">',
+'<button type="button" role="tab" data-home-path="library" aria-selected="true" aria-controls="home-panel-library"><span>01</span><b>Biblioteca</b><small>Leia e conecte ideias</small><i aria-hidden="true">↗</i></button>',
+'<button type="button" role="tab" data-home-path="academy" aria-selected="false" aria-controls="home-panel-academy"><span>02</span><b>Academia</b><small>Avance em formações</small><i aria-hidden="true">↗</i></button>',
+'<button type="button" role="tab" data-home-path="lab" aria-selected="false" aria-controls="home-panel-lab"><span>03</span><b>Laboratório</b><small>Compare e investigue</small><i aria-hidden="true">↗</i></button>',
+'</div>',
+'<div class="home-path-content">',
+'<article class="home-path-panel" id="home-panel-library" role="tabpanel" data-home-panel="library"><span class="home-panel-index">CAMPO 01 — LEITURA E REPERTÓRIO</span><h3>Uma biblioteca para pensar por relações.</h3><p>Explore campos de estudo, autores, correntes, conceitos e documentos. Percorra diferentes interpretações e acompanhe cada debate até suas referências.</p><div class="home-panel-tags"><span>Autores</span><span>Teorias</span><span>Fontes primárias</span><span>Documentos</span></div><a href="/biblioteca/" class="home-panel-link">Entrar na Biblioteca <span>↗</span></a></article>',
+'<article class="home-path-panel" id="home-panel-academy" role="tabpanel" data-home-panel="academy" hidden><span class="home-panel-index">CAMPO 02 — FORMAÇÃO E ESTUDO</span><h3>Formações para construir uma visão mais ampla.</h3><p>Três percursos estruturados atravessam pensamento humano, ordem mundial, Estado, poder e estratégia, acompanhados pelo e-book da Academia.</p><div class="home-panel-tags"><span>Matrizes do pensamento</span><span>Ordem mundial</span><span>Estado e poder</span></div><a href="/academia/" class="home-panel-link">Conhecer a Academia <span>↗</span></a></article>',
+'<article class="home-path-panel" id="home-panel-lab" role="tabpanel" data-home-panel="lab" hidden><span class="home-panel-index">CAMPO 03 — FERRAMENTAS DE INVESTIGAÇÃO</span><h3>Transforme curiosidade em método.</h3><p>Compare tradições políticas, percorra trilhas guiadas, consulte o glossário e organize referências e notas em seu caderno de estudo.</p><div class="home-panel-tags"><span>Comparador</span><span>Trilhas</span><span>Glossário</span><span>Caderno</span></div><a href="/laboratorio/" class="home-panel-link">Abrir o Laboratório <span>↗</span></a></article>',
+'</div></div></div></section>'
+].join('');
+html=html.slice(0,secStart)+explorer+pathways+html.slice(secNext);
+const pillarsStart=html.indexOf('<section class="section">',html.indexOf('home-pathways'));
+const archiveStart=html.indexOf('<section class="av-archive-section"',pillarsStart);
+if(pillarsStart<0||archiveStart<0)throw new Error('Homepage editorial pillar section anchors missing');
+let pillars=html.slice(pillarsStart,archiveStart);
+pillars=pillars.replace('<section class="section">','<section class="home-pillars">');
+pillars=pillars.replace(/class="card"/g,'class="home-pillar"').replace('class="callout"','class="home-editorial-note"');
+html=html.slice(0,pillarsStart)+pillars+[
+'<section class="home-final-cta"><div class="home-shell home-final-inner"><span class="home-eyebrow">AVANTY / IDEIAS EM PERSPECTIVA</span><h2>A próxima pergunta<br><em>pode ser sua.</em></h2><p>Entre, escolha um tema e siga os caminhos que conectam ideias, instituições e acontecimentos.</p><div class="home-final-actions"><a href="/biblioteca/" class="home-primary-link">Começar pela Biblioteca <span>↗</span></a><a href="/sobre/" class="home-secondary-link">Conhecer a instituição <span>↗</span></a></div></div></section>',
+html.slice(archiveStart)
+].join('');
+html=html.replace('content="AVANTY — biblioteca intelectual de política, filosofia, economia, história e relações internacionais."','content="AVANTY — ideias em perspectiva. Explore política, filosofia, economia, história e relações internacionais por meio de autores, fontes, formações e ferramentas de estudo."');
+if(!html.includes('home-hero')||!html.includes('home-topic-search')||!html.includes('home-path-tabs'))throw new Error('Homepage premium components were not inserted');
+if(!html.includes('/assets/home-enhancements.js'))html=html.replace('<script src="/assets/site.js" defer></script>','<script src="/assets/site.js" defer></script><script src="/assets/home-enhancements.js" defer></script>');
+fs.writeFileSync(p,html);
+console.log('AVANTY_HOME_PREMIUM_STRUCTURE=OK');
+NODE
+
+cat >> public/assets/site.css <<'CSS'
+/* AVANTY / HOME 2026 — a calm, persuasive editorial entry point */
+.home-shell{width:min(1240px,90%);margin-inline:auto}
+.home-hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 80% 26%,rgba(111,50,70,.24),transparent 34%),linear-gradient(115deg,#111314 0%,#181416 53%,#101314 100%);border-bottom:1px solid rgba(200,170,129,.16)}
+.home-hero:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.17;background-image:linear-gradient(rgba(200,170,129,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(200,170,129,.09) 1px,transparent 1px);background-size:72px 72px;mask-image:linear-gradient(90deg,transparent 22%,#000 72%,transparent)}
+.home-hero-shell{width:min(1320px,90%);min-height:660px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(370px,.86fr);gap:clamp(36px,6vw,92px);align-items:center;padding:74px 0 60px}
+.home-hero-copy{position:relative;z-index:2;max-width:700px}
+.home-overline,.home-kicker,.home-eyebrow{display:flex;align-items:center;gap:11px;color:#d6b995;font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.home-overline-mark{width:28px;height:1px;background:#c7a77d}
+.home-kicker{margin:36px 0 0;color:#bcb0a2;font-size:9px;letter-spacing:.16em}
+.home-hero-title,.home-hero h1{margin:20px 0 24px;color:#f5f0e8;font:400 clamp(62px,7.1vw,104px)/.91 var(--serif);letter-spacing:-.052em;text-wrap:balance}
+.home-hero h1 em{font-weight:400;color:#d8b3b5;font-style:italic}
+.home-lead{max-width:590px;margin:0;color:#c5beb5;font-size:15px;line-height:1.9}
+.home-hero-actions,.home-final-actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:34px}
+.home-primary-link{display:inline-flex;align-items:center;justify-content:center;gap:26px;min-height:52px;padding:0 19px;background:linear-gradient(120deg,#d8bd97,#b9956e);color:#171514!important;border:1px solid #dec49f;font-size:9px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;transition:transform .2s,filter .2s,box-shadow .2s}
+.home-primary-link span,.home-secondary-link span{font-size:17px;transition:transform .2s}
+.home-primary-link:hover{transform:translateY(-3px);filter:brightness(1.06);box-shadow:0 13px 34px rgba(0,0,0,.28)}
+.home-primary-link:hover span,.home-secondary-link:hover span{transform:translate(3px,-2px)}
+.home-secondary-link{display:inline-flex;align-items:center;gap:12px;color:#e1d2c1!important;font-size:9px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+.home-secondary-link:hover{color:#e4c79f!important}
+.home-hero-note{display:flex;align-items:center;gap:12px;margin-top:36px;color:#99938a;font-size:10px;letter-spacing:.045em}
+.home-note-rule{width:30px;height:1px;background:#8d6e55}
+.home-archive-visual{position:relative;align-self:center;max-width:520px;width:100%;margin:0 auto}
+.home-archive-top,.home-archive-index{display:flex;justify-content:space-between;gap:12px;color:#c1a985;font-size:8px;font-weight:700;letter-spacing:.14em}
+.home-archive-frame{position:relative;margin:14px 0 0;padding:12px;background:linear-gradient(145deg,rgba(235,223,204,.17),rgba(255,255,255,.025));border:1px solid rgba(204,174,133,.38);box-shadow:0 26px 72px rgba(0,0,0,.43),0 0 55px rgba(103,50,71,.13)}
+.home-archive-frame:before{content:"";position:absolute;inset:9px -10px -10px 9px;border:1px solid rgba(204,174,133,.18);z-index:-1;pointer-events:none}
+.home-archive-frame img{display:block;width:100%;height:auto;aspect-ratio:1.21;object-fit:cover;object-position:center;filter:sepia(.13) saturate(.78) contrast(1.06);transition:filter .5s,transform .5s}
+.home-archive-visual:hover .home-archive-frame img{filter:sepia(.04) saturate(.9) contrast(1.05);transform:scale(1.012)}
+.home-archive-seal{position:absolute;right:24px;top:24px;width:56px;height:56px;display:grid;place-content:center;text-align:center;border:1px solid rgba(230,203,163,.64);border-radius:50%;background:rgba(20,17,17,.84);color:#e6cda7;font:italic 24px var(--serif);box-shadow:0 5px 20px rgba(0,0,0,.3)}
+.home-archive-seal small{font:700 7px var(--sans);letter-spacing:.15em}
+.home-archive-caption{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-top:15px;color:#e6ded3;font:italic 19px var(--serif)}
+.home-archive-caption small{color:#aaa198;font:8px var(--sans);letter-spacing:.1em;text-transform:uppercase;text-align:right}
+.home-archive-index{align-items:center;margin-top:21px;color:#8f867a;font-size:7px}
+.home-archive-index i{height:1px;flex:1;background:linear-gradient(90deg,rgba(200,170,129,.5),transparent)}
+.home-hero-bottomline{width:min(1320px,90%);margin:0 auto;display:flex;justify-content:space-between;gap:15px;padding:14px 0;border-top:1px solid rgba(200,170,129,.16);color:#8f897f;font-size:8px;letter-spacing:.14em}
+.home-trust-ribbon{background:#151617;border-bottom:1px solid rgba(200,170,129,.15)}
+.home-trust-inner{width:min(1320px,90%);min-height:91px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;align-items:center}
+.home-trust-inner>div{display:grid;gap:6px;padding:14px 17px;border-right:1px solid rgba(200,170,129,.13)}
+.home-trust-inner b{color:#d5b58d;font:italic 20px var(--serif)}
+.home-trust-inner span{color:#bbb2a8;font-size:9px;line-height:1.4}
+.home-trust-inner>a{display:inline-flex;align-items:center;gap:11px;padding:14px 16px;color:#dfc19b;font-size:8px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.home-explorer{position:relative;padding:clamp(75px,8vw,112px) 0 92px;background:linear-gradient(180deg,#101213,#141416 100%);border-bottom:1px solid rgba(200,170,129,.13)}
+.home-section-heading{display:flex;align-items:end;justify-content:space-between;gap:36px;margin-bottom:34px}
+.home-eyebrow{color:#c7a77e}
+.home-section-heading h2,.home-final-inner h2{margin:15px 0 0;color:#f0e9df;font:400 clamp(42px,5vw,66px)/.99 var(--serif);letter-spacing:-.04em}
+.home-section-heading h2 em,.home-final-inner h2 em{color:#d6b1b4}
+.home-section-heading>p{max-width:455px;margin:0;color:#b6aea5;font-size:13px;line-height:1.9}
+.home-discovery-bar{display:grid;gap:15px;margin:0 0 22px;padding:18px;border:1px solid rgba(200,170,129,.17);background:linear-gradient(100deg,rgba(200,170,129,.055),rgba(255,255,255,.012) 70%,rgba(103,50,71,.06))}
+.home-search-wrap{display:flex;align-items:center;gap:13px;min-height:50px;padding:0 15px;border:1px solid rgba(200,170,129,.28);background:#101213;color:#d2b68e}
+.home-search-wrap>span{font:26px var(--serif)}
+.home-search-wrap input{min-width:0;width:100%;min-height:48px;border:0;outline:0;background:transparent;color:#f0ece5;font:13px var(--sans)}
+.home-search-wrap input::placeholder{color:#8f8b84}
+.home-search-wrap:focus-within{outline:2px solid rgba(200,170,129,.38);outline-offset:2px;border-color:#c5a36a}
+.home-search-wrap kbd{display:grid;place-items:center;width:23px;height:23px;border:1px solid rgba(200,170,129,.2);color:#8f867a;font:10px var(--sans)}
+.home-filter-row{display:flex;gap:7px;flex-wrap:wrap}
+.home-filter-row button{min-height:34px;padding:0 13px;border:1px solid rgba(200,170,129,.2);background:rgba(255,255,255,.015);color:#bbb2a7;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background .18s,color .18s,border-color .18s}
+.home-filter-row button:hover,.home-filter-row button[aria-pressed=true]{border-color:#c5a36a;background:#c5a36a;color:#171514}
+.home-topic-meta{display:flex;justify-content:space-between;gap:12px;margin:22px 0 13px;color:#9b9081;font-size:8px;font-weight:700;letter-spacing:.15em}
+.home-topic-meta span:last-child{color:#d3b58e}
+.home-topic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.home-topic-card{position:relative;display:flex;flex-direction:column;min-height:310px;padding:22px 22px 19px;border:1px solid rgba(200,170,129,.18);background:linear-gradient(145deg,#1b1b1b,#131516 75%,#1b1418);overflow:hidden;transition:transform .22s,border-color .22s,box-shadow .22s}
+.home-topic-card:before{content:"";position:absolute;top:0;left:0;width:45px;height:2px;background:linear-gradient(90deg,#d4b58d,transparent)}
+.home-topic-card:after{content:attr(data-index);position:absolute;right:9px;top:5px;color:rgba(200,170,129,.045);font:400 112px/1 var(--serif);pointer-events:none}
+.home-topic-card:hover{transform:translateY(-4px);border-color:rgba(200,170,129,.5);box-shadow:0 16px 34px rgba(0,0,0,.25)}
+.home-topic-top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;color:#b69a77;font-size:8px;font-weight:700;letter-spacing:.12em}
+.home-topic-glyph{color:#d8b7b8;font:24px var(--serif)}
+.home-topic-card h3{position:relative;z-index:1;margin:27px 0 10px;color:#f0e9df;font:500 28px/1.04 var(--serif);letter-spacing:-.025em}
+.home-topic-card>p{position:relative;z-index:1;margin:0;color:#bdb5ac;font-size:11px;line-height:1.8}
+.home-topic-question{margin:17px 0 18px;padding:10px 12px;border-left:1px solid rgba(200,170,129,.55);background:rgba(200,170,129,.045)}
+.home-topic-question small{display:block;margin-bottom:5px;color:#a78e70;font-size:7px;font-weight:700;letter-spacing:.14em}
+.home-topic-question strong{color:#ddd1c2;font:italic 16px/1.25 var(--serif)}
+.home-topic-card>a{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:13px;border-top:1px solid rgba(200,170,129,.14);color:#d6b68d;font-size:8px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.home-topic-card>a span{font-size:15px;transition:transform .2s}
+.home-topic-card:hover>a span{transform:translate(3px,-2px)}
+.home-topic-empty{grid-column:1/-1;min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1px dashed rgba(200,170,129,.28);color:#b9afa3;text-align:center}
+.home-topic-empty strong{color:#e7dccd;font:500 25px var(--serif)}
+.home-topic-empty[hidden]{display:none}
+.home-explorer-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:25px;padding-top:15px;border-top:1px solid rgba(200,170,129,.13);color:#948a7e;font-size:8px;font-weight:700;letter-spacing:.12em}
+.home-explorer-footer a{color:#d4b58d}
+.home-pathways{padding:clamp(75px,8vw,110px) 0;background:#151416;border-bottom:1px solid rgba(200,170,129,.13)}
+.home-pathways-heading{margin-bottom:37px}
+.home-path-layout{display:grid;grid-template-columns:minmax(240px,.74fr) minmax(0,1.26fr);gap:15px}
+.home-path-tabs{display:grid;gap:8px}
+.home-path-tabs button{position:relative;display:grid;grid-template-columns:31px 1fr auto;grid-template-rows:auto auto;align-items:center;gap:5px 13px;min-height:94px;padding:17px 18px;border:1px solid rgba(200,170,129,.16);background:rgba(255,255,255,.018);text-align:left;cursor:pointer;transition:background .2s,border-color .2s}
+.home-path-tabs button>span{grid-row:1/3;color:#b89b75;font:italic 19px var(--serif)}
+.home-path-tabs button>b{color:#eee5d9;font:500 24px var(--serif)}
+.home-path-tabs button>small{grid-column:2;color:#a69e94;font-size:9px;letter-spacing:.06em}
+.home-path-tabs button>i{grid-column:3;grid-row:1/3;color:#c4a47e;font-style:normal;font-size:17px;transition:transform .2s}
+.home-path-tabs button:hover,.home-path-tabs button[aria-selected=true]{border-color:rgba(200,170,129,.48);background:linear-gradient(105deg,rgba(200,170,129,.12),rgba(103,50,71,.08))}
+.home-path-tabs button[aria-selected=true]>i{transform:translate(3px,-3px)}
+.home-path-content{min-height:300px}
+.home-path-panel{height:100%;min-height:300px;padding:clamp(24px,4vw,43px);border:1px solid rgba(200,170,129,.23);background:radial-gradient(ellipse at 90% 5%,rgba(103,50,71,.15),transparent 42%),linear-gradient(140deg,#1b1b1b,#131516);animation:home-panel-in .24s ease both}
+.home-path-panel[hidden]{display:none}
+.home-panel-index{color:#c2a580;font-size:8px;font-weight:700;letter-spacing:.15em}
+.home-path-panel h3{max-width:560px;margin:24px 0 12px;color:#f1e9df;font:500 clamp(28px,3vw,39px)/1.04 var(--serif)}
+.home-path-panel>p{max-width:620px;color:#bcb4aa;font-size:12px;line-height:1.9}
+.home-panel-tags{display:flex;flex-wrap:wrap;gap:7px;margin:22px 0 25px}
+.home-panel-tags span{padding:7px 10px;border:1px solid rgba(200,170,129,.18);color:#c7b7a4;font-size:8px;letter-spacing:.08em}
+.home-panel-link{display:inline-flex;align-items:center;gap:17px;padding:13px 0;border-bottom:1px solid rgba(200,170,129,.45);color:#e0c29a;font-size:9px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.home-panel-link span{font-size:16px}
+.home-pillars{padding:76px 0 82px;background:#101213;border-bottom:1px solid rgba(200,170,129,.13)}
+.home-pillars .home-shell,.home-pillars>.wrap{width:min(1240px,90%);margin-inline:auto}
+.home-pillars .section-head{display:flex;align-items:end;justify-content:space-between;gap:35px;margin-bottom:30px}
+.home-pillars .section-head h2{color:#eee8df;font:400 clamp(38px,4.5vw,59px)/1 var(--serif)}
+.home-pillars .section-head h2 em{color:#d2adb1}
+.home-pillars .section-head p{max-width:450px;color:#b7aea4;font-size:12px;line-height:1.85}
+.home-pillars .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.home-pillar{position:relative;min-height:205px;padding:23px;border:1px solid rgba(200,170,129,.16);background:linear-gradient(145deg,#1a1b1b,#121516);transition:transform .2s,border-color .2s}
+.home-pillar:before{content:"";position:absolute;top:0;left:0;width:40px;height:2px;background:#b99a74}
+.home-pillar:hover{transform:translateY(-3px);border-color:rgba(200,170,129,.42)}
+.home-pillar .num{color:#c7a981;font:italic 20px var(--serif)}
+.home-pillar h3{margin:22px 0 8px;color:#f1e9df;font:500 26px/1.05 var(--serif)}
+.home-pillar p{color:#b8b1a7;font-size:11px;line-height:1.8}
+.home-pillar .more{display:inline-flex;gap:9px;color:#d8b88e;font-size:8px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.home-editorial-note{margin:26px 0 0;padding:17px 20px;border-left:2px solid #bd9e78;background:rgba(200,170,129,.04);color:#c9bfb2;font-size:11px;line-height:1.8}
+.home-final-cta{position:relative;overflow:hidden;padding:clamp(64px,8vw,100px) 0;background:radial-gradient(ellipse at 85% 50%,rgba(104,48,68,.22),transparent 44%),linear-gradient(110deg,#181517,#111415);border-bottom:1px solid rgba(200,170,129,.18)}
+.home-final-cta:after{content:"A";position:absolute;right:7%;top:50%;transform:translateY(-56%);color:rgba(200,170,129,.045);font:italic 330px/.8 var(--serif);pointer-events:none}
+.home-final-inner{position:relative;z-index:1}
+.home-final-inner h2{font-size:clamp(48px,6vw,78px)}
+.home-final-inner>p{max-width:550px;color:#c2b8ad;font-size:13px;line-height:1.85}
+.home-final-actions{margin-top:25px}
+.home-final-cta .home-secondary-link{color:#c5b7a8!important}
+@keyframes home-panel-in{from{opacity:.45;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:1000px){
+ .home-hero-shell{grid-template-columns:minmax(0,1fr) minmax(300px,.82fr);gap:30px;min-height:590px}
+ .home-hero h1{font-size:clamp(58px,7vw,78px)}
+ .home-trust-inner{grid-template-columns:repeat(2,minmax(0,1fr));padding:8px 0}
+ .home-trust-inner>div{min-height:62px}
+ .home-trust-inner>div:nth-child(2){border-right:0}
+ .home-trust-inner>a{grid-column:1/-1;justify-content:center;border-top:1px solid rgba(200,170,129,.13)}
+ .home-topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .home-path-layout{grid-template-columns:1fr}
+ .home-path-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .home-path-tabs button{min-height:88px;padding:14px 12px;grid-template-columns:25px 1fr;grid-template-rows:auto auto}
+ .home-path-tabs button>span{grid-row:1/3}
+ .home-path-tabs button>b{font-size:21px}
+ .home-path-tabs button>small{font-size:8px}
+ .home-path-tabs button>i{display:none}
+}
+@media(max-width:700px){
+ .home-hero-shell{width:90%;grid-template-columns:1fr;gap:20px;min-height:0;padding:55px 0 30px}
+ .home-overline,.home-kicker{font-size:8px;letter-spacing:.15em}
+ .home-kicker{margin-top:28px}
+ .home-hero h1{font-size:clamp(54px,13vw,76px);line-height:.94;margin:17px 0}
+ .home-lead{font-size:13px;line-height:1.8}
+ .home-hero-actions{align-items:stretch;gap:15px;margin-top:25px}
+ .home-primary-link{min-height:48px;justify-content:space-between}
+ .home-secondary-link{font-size:8px}
+ .home-hero-note{margin-top:23px;font-size:9px}
+ .home-archive-visual{width:min(100%,500px);margin:8px auto 0}
+ .home-archive-frame{padding:8px}
+ .home-archive-frame img{aspect-ratio:1.3}
+ .home-archive-caption{font-size:16px}
+ .home-archive-caption small{font-size:7px}
+ .home-hero-bottomline{font-size:7px;letter-spacing:.08em;flex-wrap:wrap}
+ .home-trust-inner{width:90%}
+ .home-trust-inner>div{padding:12px 9px}
+ .home-trust-inner>div span{font-size:8px}
+ .home-section-heading{display:block;margin-bottom:26px}
+ .home-section-heading h2{font-size:clamp(39px,10vw,55px)}
+ .home-section-heading>p{margin-top:15px;font-size:12px}
+ .home-explorer,.home-pathways{padding:58px 0}
+ .home-discovery-bar{padding:12px}
+ .home-filter-row{gap:5px}
+ .home-filter-row button{padding:0 9px;font-size:8px}
+ .home-topic-grid{grid-template-columns:1fr}
+ .home-topic-card{min-height:0;padding:21px}
+ .home-topic-card h3{margin-top:19px}
+ .home-topic-question{margin:14px 0}
+ .home-explorer-footer{align-items:flex-start;flex-direction:column;font-size:8px}
+ .home-path-tabs{grid-template-columns:1fr;gap:6px}
+ .home-path-tabs button{min-height:68px;grid-template-columns:28px 1fr auto;grid-template-rows:auto auto}
+ .home-path-tabs button>i{display:block;grid-column:3;grid-row:1/3}
+ .home-path-tabs button>b{font-size:22px}
+ .home-path-panel{min-height:0;padding:22px}
+ .home-path-panel h3{font-size:30px;margin:18px 0 10px}
+ .home-path-panel>p{font-size:11px}
+ .home-pillars{padding:58px 0}
+ .home-pillars .section-head{display:block}
+ .home-pillars .section-head p{margin-top:15px}
+ .home-pillars .grid{grid-template-columns:1fr;gap:9px}
+ .home-pillar{min-height:0;padding:20px}
+ .home-pillar h3{margin:14px 0 6px}
+ .home-final-inner h2{font-size:clamp(48px,12vw,64px)}
+ .home-final-cta:after{right:-55px;font-size:230px}
+ .home-final-actions{align-items:flex-start;flex-direction:column;gap:18px}
+}
+@media(prefers-reduced-motion:reduce){.home-path-panel{animation:none}.home-topic-card,.home-primary-link,.home-archive-frame img,.home-path-tabs button{transition:none}}
+CSS
+
+cat > public/assets/home-enhancements.js <<'JS'
+(()=>{
+  const search=document.querySelector('#home-topic-search');
+  const cards=[...document.querySelectorAll('[data-home-topic]')];
+  const filters=[...document.querySelectorAll('[data-home-filter]')];
+  const count=document.querySelector('#home-topic-count');
+  const empty=document.querySelector('#home-topic-empty');
+  if(search&&cards.length){
+    let active='all';
+    const render=()=>{
+      const q=search.value.trim().toLocaleLowerCase('pt-BR');
+      let visible=0;
+      cards.forEach(card=>{
+        const text=card.textContent.toLocaleLowerCase('pt-BR');
+        const category=card.dataset.category||'';
+        const show=text.includes(q)&&(active==='all'||category===active);
+        card.hidden=!show;
+        if(show)visible++;
+      });
+      if(count)count.textContent=String(visible).padStart(2,'0')+' de 07 campos disponíveis';
+      if(empty)empty.hidden=visible!==0;
+    };
+    search.addEventListener('input',render);
+    filters.forEach(button=>button.addEventListener('click',()=>{
+      active=button.dataset.homeFilter||'all';
+      filters.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+      render();
+    }));
+    document.addEventListener('keydown',event=>{
+      if(event.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement?.tagName)){
+        event.preventDefault();search.focus();
+      }
+      if(event.key==='Escape'&&document.activeElement===search){search.value='';render();search.blur();}
+    });
+    render();
+  }
+  const tabs=[...document.querySelectorAll('[data-home-path]')];
+  const panels=[...document.querySelectorAll('[data-home-panel]')];
+  tabs.forEach((tab,index)=>tab.addEventListener('click',()=>{
+    const target=tab.dataset.homePath;
+    tabs.forEach((item,i)=>{
+      item.setAttribute('aria-selected',String(item===tab));
+      item.tabIndex=item===tab?0:-1;
+    });
+    panels.forEach(panel=>{panel.hidden=panel.dataset.homePanel!==target;});
+  }));
+  tabs.forEach((tab,index)=>tab.addEventListener('keydown',event=>{
+    if(!['ArrowRight','ArrowLeft','Home','End'].includes(event.key))return;
+    event.preventDefault();
+    const next=event.key==='Home'?0:event.key==='End'?tabs.length-1:
+      (index+(event.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;
+    tabs[next].focus();tabs[next].click();
+  }));
+})();
+JS
+node <<'NODE'
+const fs=require('fs');
+const p='public/index.html';
+const h=fs.readFileSync(p,'utf8');
+const checks=[
+ ['isolated homepage hero',h.includes('class="home-hero"')],
+ ['interactive topic search',h.includes('home-topic-search')&&h.includes('data-home-filter')],
+ ['interactive exploration tabs',h.includes('data-home-path')&&h.includes('data-home-panel')],
+ ['premium homepage stylesheet',fs.readFileSync('public/assets/site.css','utf8').includes('.home-archive-visual')],
+ ['homepage interaction script',fs.existsSync('public/assets/home-enhancements.js')&&h.includes('home-enhancements.js')]
+];
+for(const [name,ok] of checks){console.log((ok?'OK ':'FAIL ')+name);if(!ok)process.exitCode=1;}
+console.log('AVANTY_HOME_EXPERIENCE_QA='+checks.filter(x=>x[1]).length+'/'+checks.length);
 NODE
