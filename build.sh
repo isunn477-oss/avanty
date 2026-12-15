@@ -1422,8 +1422,8 @@ const path=require('path');
 const pages=['public/index.html','public/biblioteca/index.html','public/laboratorio/index.html','public/sobre/index.html','public/academia/index.html'];
 for(const p of pages)if(!fs.existsSync(p))throw new Error('Missing page '+p);
 const checks=[
- ['homepage premium hero',fs.readFileSync('public/index.html','utf8').includes('class="home-hero"')&&fs.readFileSync('public/index.html','utf8').includes('home-archive-visual')],
- ['homepage exploration ribbon',fs.readFileSync('public/index.html','utf8').includes('home-trust-ribbon')&&fs.readFileSync('public/index.html','utf8').includes('home-explorer')],
+ ['homepage historical visual',fs.readFileSync('public/index.html','utf8').includes('class="av-home-plate"')],
+ ['homepage editorial strip',fs.readFileSync('public/index.html','utf8').includes('home-proof-strip')],
  ['library archive presentation',fs.readFileSync('public/biblioteca/index.html','utf8').includes('av-library-plate')],
  ['laboratory tools',fs.readFileSync('public/laboratorio/index.html','utf8').includes('compare-panel')],
  ['laboratory style system',fs.existsSync('public/assets/lab.css')],
