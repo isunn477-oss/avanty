@@ -421,6 +421,52 @@ NODE
 mkdir -p public/academy
 cp -R academy/. public/academy/
 
+# Render the authored Markdown study guides as accessible, browser-readable pages.
+node <<'NODE'
+const fs = require('fs');
+const path = require('path');
+const root = path.resolve('public/academy');
+const guides = [
+  {slug:'matrizes-do-pensamento-humano',title:'Matrizes do Pensamento Humano',course:'pensamento',label:'FORMAÇÃO I · PENSAMENTO'},
+  {slug:'ordem-mundial',title:'Ordem Mundial',course:'mundo',label:'FORMAÇÃO II · MUNDO'},
+  {slug:'estado-poder-e-estrategia',title:'Estado, Poder e Estratégia',course:'poder',label:'FORMAÇÃO III · PODER'}
+];
+const escape = value => value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+function inline(value) {
+  return escape(value)
+    .replace(/\`([^\`]+)\`/g,'<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
+    .replace(/\*([^*]+)\*/g,'<em>$1</em>');
+}
+function render(markdown) {
+  const out=[]; let paragraph=[]; let list=false;
+  const flush=()=>{if(paragraph.length){out.push('<p>'+inline(paragraph.join(' '))+'</p>');paragraph=[];}};
+  const closeList=()=>{if(list){out.push('</ul>');list=false;}};
+  for(const raw of markdown.split(/\r?\n/)){
+    const line=raw.trim();
+    if(!line){flush();closeList();continue;}
+    let m;
+    if((m=line.match(/^###\s+(.+)$/))){flush();closeList();out.push('<h3>'+inline(m[1])+'</h3>');}
+    else if((m=line.match(/^##\s+(.+)$/))){flush();closeList();out.push('<h2>'+inline(m[1])+'</h2>');}
+    else if((m=line.match(/^#\s+(.+)$/))){flush();closeList();out.push('<h1>'+inline(m[1])+'</h1>');}
+    else if(line==='---'){flush();closeList();out.push('<hr>');}
+    else if(line.startsWith('> ')){flush();closeList();out.push('<blockquote>'+inline(line.slice(2))+'</blockquote>');}
+    else if(line.startsWith('- ')){flush();if(!list){out.push('<ul>');list=true;}out.push('<li>'+inline(line.slice(2))+'</li>');}
+    else {closeList();paragraph.push(line);}
+  }
+  flush();closeList();return out.join('\n');
+}
+for(const guide of guides){
+  const source=path.join(root,'materiais',guide.slug+'.md');
+  if(!fs.existsSync(source)) throw new Error('Missing Academy guide: '+guide.slug);
+  const body=render(fs.readFileSync(source,'utf8'));
+  const html='<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101112"><meta name="description" content="Caderno didático de '+escape(guide.title)+' — AVANTY Academy."><title>'+escape(guide.title)+' — Caderno didático · AVANTY Academy</title><link rel="stylesheet" href="/academy/academy.css"><style>.guide-reader{max-width:920px;margin:0 auto;padding:56px 24px 110px}.guide-reader h1{font:clamp(38px,6vw,68px)/1.08 Georgia,serif;max-width:780px;margin:22px 0}.guide-reader h2{font:clamp(25px,3vw,36px)/1.2 Georgia,serif;color:#d8c4a5;margin:48px 0 16px}.guide-reader h3{font:22px Georgia,serif;color:#eee9df;margin:32px 0 10px}.guide-reader p,.guide-reader li{color:#c9c1b6;line-height:1.9}.guide-reader ul{padding-left:22px}.guide-reader blockquote{border-left:2px solid #b99a70;padding:4px 20px;color:#d5c5ae}.guide-reader hr{border:0;border-top:1px solid rgba(190,169,139,.2);margin:36px 0}.guide-reader code{color:#e4c99f}.guide-reader .guide-meta{font-size:10px;letter-spacing:.18em;color:#b99a70}.guide-reader .guide-actions{display:flex;gap:18px;flex-wrap:wrap;margin:28px 0 40px}.guide-reader .guide-actions a{font-size:11px;letter-spacing:.12em;color:#d6b98f}.guide-reader .guide-body{border-top:1px solid rgba(190,169,139,.2);padding-top:25px}.guide-reader .guide-body>h1:first-child{display:none}@media(max-width:600px){.guide-reader{padding:38px 20px 76px}.guide-reader h2{margin-top:36px}}</style></head><body class="academy"><header class="academy-header"><a class="wordmark" href="/academy/"><img src="/assets/avanty-emblem.svg" alt="" width="48" height="44"><span><strong>AVANTY</strong><small>ACADEMY</small></span></a><a class="back-link" href="/academy/formacoes/'+guide.course+'/">VOLTAR À FORMAÇÃO</a></header><main class="guide-reader"><p class="guide-meta">AVANTY ACADEMY · '+guide.label+'</p><h1>'+escape(guide.title)+'</h1><p class="course-lead">Caderno didático integral · dez unidades de estudo</p><div class="guide-actions"><a href="/academy/materiais/'+guide.slug+'.md" download>BAIXAR VERSÃO MARKDOWN ↓</a><a href="/academy/formacoes/'+guide.course+'/">VOLTAR À EMENTA ↗</a></div><article class="guide-body">'+body+'</article></main><footer class="academy-footer"><a class="wordmark" href="/academy/"><strong>AVANTY ACADEMY</strong></a><p>PENSAMENTO · MUNDO · PODER</p><a href="/">VOLTAR À AVANTY ↗</a></footer></body></html>';
+  const out=path.join(root,'materiais',guide.slug,'index.html');
+  fs.mkdirSync(path.dirname(out),{recursive:true});fs.writeFileSync(out,html);
+}
+console.log('ACADEMY_BROWSER_READERS=3/3');
+NODE
+
 # Add Academy to the existing primary navigation on the institutional site.
 node <<'NODE'
 const fs = require('fs');
