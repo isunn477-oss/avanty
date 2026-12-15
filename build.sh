@@ -1916,3 +1916,18 @@ const checks=[
 for(const [name,ok] of checks){console.log((ok?'OK ':'FAIL ')+name);if(!ok)process.exitCode=1;}
 console.log('AVANTY_HOME_EXPERIENCE_QA='+checks.filter(x=>x[1]).length+'/'+checks.length);
 NODE
+
+# Final homepage interaction accessibility details.
+cat >> public/assets/site.css <<'CSS'
+.home-topic-card[hidden]{display:none!important}
+CSS
+node <<'NODE'
+const fs=require('fs');
+const p='public/assets/home-enhancements.js';
+let s=fs.readFileSync(p,'utf8');
+const anchor="  const panels=[...document.querySelectorAll('[data-home-panel]')];";
+if(!s.includes(anchor))throw new Error('Homepage tab controller missing');
+if(!s.includes('tabIndex=item===tab?0:-1;'))s=s.replace(anchor,anchor+"\n  tabs.forEach(tab=>{tab.tabIndex=tab.getAttribute('aria-selected')==='true'?0:-1;});");
+fs.writeFileSync(p,s);
+console.log('AVANTY_HOME_HIDDEN_AND_TAB_FOCUS=OK');
+NODE
