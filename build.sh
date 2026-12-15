@@ -83,6 +83,19 @@ fs.appendFileSync(cssPath, `
   .header .menu{min-width:78px;min-height:42px}
 }
 `);
+// Página inicial: remove a fotografia do fundo do hero. Mantém apenas uma composição tipográfica e tonal escura. 
+const homeCss = `
+/* AVANTY homepage: remove the remaining hero photograph */
+body .hero, body .hero-media {
+  background-image: linear-gradient(115deg, rgba(12,14,15,.98), rgba(25,20,20,.94) 58%, rgba(12,14,15,.98)) !important;
+}
+body .hero::before, body .hero::after,
+body .hero-media::before, body .hero-media::after {
+  background-image: none !important;
+}
+body .hero img, body .hero-media img { display: none !important; }
+`;
+fs.appendFileSync(cssPath, homeCss);
 console.log('HERO_CDN_OK=1 NAVIGATION_PATCH_OK=1');
 console.log('IMAGES_MAPPED=' + mapped + '/' + (manifest.items || []).length);
 NODE
