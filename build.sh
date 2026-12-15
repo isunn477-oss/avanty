@@ -498,7 +498,7 @@ function walk(dir) {
   for (const ent of fs.readdirSync(dir, {withFileTypes:true})) {
     const file = path.join(dir, ent.name);
     if (ent.isDirectory()) walk(file);
-    else if (/\\.(html|css|js|md|json)$/i.test(ent.name)) {
+    else if (/\.(html|css|js|md|json)$/i.test(ent.name)) {
       const before = fs.readFileSync(file,'utf8');
       const after = before.split('/academy/').join('/academia/');
       if (after !== before) { fs.writeFileSync(file,after); changed++; }
