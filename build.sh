@@ -387,3 +387,31 @@ button,.btn,.card,.av-image-trigger{-webkit-tap-highlight-color:transparent}
 @media(max-width:420px){.hero h1{font-size:clamp(43px,12vw,54px);line-height:1.01}.hero p{font-size:13px}.actions{gap:10px}.btn{padding:12px 13px;font-size:8px}.header .brand-mark{width:52px!important;flex-basis:52px!important}.header .brand-mark img{width:39px!important}.header .brand-copy strong{font-size:17px!important;letter-spacing:.15em!important}.header .brand-copy small{letter-spacing:.14em!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
 CSS
+
+
+# Replace the temporary AV monogram on the Institution page with the official owl-and-sword emblem.
+node <<'NODE'
+const fs = require('fs');
+const path = require('path');
+const p = path.join('public', 'sobre', 'index.html');
+if (!fs.existsSync(p)) throw new Error('Institution page not found');
+let html = fs.readFileSync(p, 'utf8');
+const old = '<div class="institution-mark"><span>AV</span><i></i><small>INDEPENDÊNCIA · RIGOR · CONTEXTO</small></div>';
+const replacement = '<div class="institution-mark"><img class="institution-emblem" src="/assets/avanty-emblem.svg" alt="Símbolo oficial da AVANTY: coruja e espada" width="76" height="76"><i></i><small>INDEPENDÊNCIA · RIGOR · CONTEXTO</small></div>';
+if (!html.includes(old)) throw new Error('AV monogram not found on Institution page; refusing blind replacement');
+html = html.replace(old, replacement);
+html = html.replace(/href=("|')\/assets\/site\.css(?:\?[^"']*)?\1/, 'href="/assets/site.css?v=avanty-institution-emblem-20261215-3"');
+fs.writeFileSync(p, html);
+const css = path.join('public','assets','site.css');
+fs.appendFileSync(css, [
+'',
+'/* Institution signature: use the official AVANTY emblem, never the AV monogram. */',
+'.institution-mark{gap:20px}',
+'.institution-mark .institution-emblem{display:block;width:76px;height:76px;flex:0 0 76px;object-fit:contain;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}',
+'.institution-mark i{width:54px;background:rgba(184,154,112,.62)}',
+'.institution-mark small{color:#b7a58c;letter-spacing:.17em}',
+'@media(max-width:600px){.institution-mark{gap:14px;flex-wrap:wrap}.institution-mark .institution-emblem{width:64px;height:64px;flex-basis:64px}.institution-mark i{width:36px}}',
+''
+].join('\n'));
+console.log('INSTITUTION_OFFICIAL_EMBLEM_OK=1');
+NODE
