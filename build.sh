@@ -184,3 +184,66 @@ cat >> public/assets/site.css <<'CSS'
 /* Remove the obsolete empty image plate from the homepage hero. */
 .hero .av-home-plate{display:none!important}
 CSS
+
+# Cache-bust the shared stylesheet on every generated page so the brand correction is visible.
+node <<'NODE'
+const fs = require('fs');
+const path = require('path');
+const root = 'public';
+let pages = 0;
+function walk(dir) {
+  for (const ent of fs.readdirSync(dir, {withFileTypes:true})) {
+    const p = path.join(dir, ent.name);
+    if (ent.isDirectory()) walk(p);
+    else if (ent.name.endsWith('.html')) {
+      let html = fs.readFileSync(p, 'utf8');
+      html = html.replace(/href=(["'])\/assets\/site\.css(?:\?[^"']*)?\1/g,
+        'href="/assets/site.css?v=avanty-brand-20261215-2"');
+      fs.writeFileSync(p, html);
+      pages++;
+    }
+  }
+}
+walk(root);
+if (!pages) throw new Error('No HTML pages found for stylesheet cache bust');
+console.log('CSS_CACHE_BUST_PAGES=' + pages);
+NODE
+cat >> public/assets/site.css <<'CSS'
+/* Hard reset of the former rotated square brand container */
+.header a.brand .brand-mark,
+.header a.brand .brand-mark:hover,
+.header a.brand .brand-mark:focus{
+  all:unset!important;
+  position:relative!important;
+  box-sizing:border-box!important;
+  width:66px!important;height:48px!important;flex:0 0 66px!important;
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  padding:0 16px 0 0!important;margin:0!important;
+  border:0!important;outline:0!important;box-shadow:none!important;
+  background:transparent!important;border-radius:0!important;
+  transform:none!important;rotate:none!important;filter:none!important;
+}
+.header a.brand .brand-mark::before{content:none!important;display:none!important}
+.header a.brand .brand-mark::after{
+  content:""!important;display:block!important;
+  position:absolute!important;right:0!important;top:8px!important;bottom:8px!important;
+  width:1px!important;height:auto!important;
+  background:rgba(197,163,106,.62)!important;
+  border:0!important;transform:none!important;
+}
+.header a.brand .brand-mark img{
+  display:block!important;width:48px!important;height:44px!important;
+  max-width:none!important;max-height:none!important;object-fit:contain!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+  background:transparent!important;transform:none!important;filter:none!important;
+}
+.header a.brand .brand-copy{margin:0!important;padding:0!important}
+@media(max-width:850px){
+  .header a.brand .brand-mark{width:57px!important;height:44px!important;flex-basis:57px!important;padding-right:12px!important}
+  .header a.brand .brand-mark img{width:43px!important;height:40px!important}
+}
+@media(max-width:420px){
+  .header a.brand .brand-mark{width:51px!important;flex-basis:51px!important}
+  .header a.brand .brand-mark img{width:39px!important}
+}
+CSS
