@@ -510,6 +510,24 @@ for (const slug of ['pensamento','mundo','poder']) {
 const home = fs.readFileSync(path.join(root,'index.html'),'utf8');
 if (!home.includes('href="/academy/" class="academy-entry"')) throw new Error('Academy missing from original site navigation');
 if (!fs.existsSync(path.join(root,'assets/avanty-emblem.svg'))) throw new Error('Official AVANTY emblem missing from output');
+for (const rel of [
+  'academy/materiais/matrizes-do-pensamento-humano.md',
+  'academy/materiais/ordem-mundial.md',
+  'academy/materiais/estado-poder-e-estrategia.md',
+  'academy/publicacao/a-politica-como-eixo-fundante.md',
+  'academy/publicacao/index.html'
+]) {
+  if (!fs.existsSync(path.join(root, rel))) throw new Error('Missing published learning material: ' + rel);
+}
+for (const [rel, href] of [
+  ['academy/formacoes/pensamento/index.html','/academy/materiais/matrizes-do-pensamento-humano.md'],
+  ['academy/formacoes/mundo/index.html','/academy/materiais/ordem-mundial.md'],
+  ['academy/formacoes/poder/index.html','/academy/materiais/estado-poder-e-estrategia.md'],
+  ['academy/index.html','/academy/publicacao/']
+]) {
+  if (!fs.readFileSync(path.join(root,rel),'utf8').includes(href)) throw new Error('Missing material link ' + href + ' in ' + rel);
+}
+console.log('ACADEMY_LEARNING_MATERIALS=4/4');
 console.log('ACADEMY_ROUTE_SMOKE_TESTS=4/4');
 console.log('ACADEMY_LOCAL_ASSETS_AND_ANCHORS=OK');
 console.log('ACADEMY_CURRICULUM_TESTS=30/30');
