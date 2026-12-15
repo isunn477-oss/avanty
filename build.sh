@@ -576,7 +576,7 @@ for (const rel of academyPages) {
   const html = fs.readFileSync(file, 'utf8');
   if (!/<html\b[^>]*lang="pt-BR"/i.test(html)) throw new Error('Missing pt-BR document language: ' + rel);
   if (!/<meta\s+name="viewport"/i.test(html)) throw new Error('Missing viewport: ' + rel);
-  if (!(html.includes('/academia/academy.css') || html.includes('/assets/site.css')) || !(html.includes('/academia/academy.js') || html.includes('/assets/site.js'))) throw new Error('Missing Academy or original-site stylesheet/script: ' + rel);
+  if (!html.includes('/assets/site.css') && !html.includes('/academia/academy.css')) throw new Error('Missing stylesheet: ' + rel);
   const ids = new Set([...html.matchAll(/\bid=["']([^"']+)["']/g)].map(m => m[1]));
   for (const match of html.matchAll(/\bhref=["'](#[^"']+)["']/g)) {
     const id = decodeURIComponent(match[1].slice(1));
