@@ -510,7 +510,10 @@ const routes = [
   '/academy/',
   '/academy/formacoes/pensamento/',
   '/academy/formacoes/mundo/',
-  '/academy/formacoes/poder/'
+  '/academy/formacoes/poder/',
+  '/academy/materiais/matrizes-do-pensamento-humano/',
+  '/academy/materiais/ordem-mundial/',
+  '/academy/materiais/estado-poder-e-estrategia/'
 ];
 function resolvePublicRoute(route) {
   const clean = decodeURIComponent(route.split('?')[0].split('#')[0]);
@@ -566,13 +569,20 @@ for (const rel of [
   if (!fs.existsSync(path.join(root, rel))) throw new Error('Missing published learning material: ' + rel);
 }
 for (const [rel, href] of [
-  ['academy/formacoes/pensamento/index.html','/academy/materiais/matrizes-do-pensamento-humano.md'],
-  ['academy/formacoes/mundo/index.html','/academy/materiais/ordem-mundial.md'],
-  ['academy/formacoes/poder/index.html','/academy/materiais/estado-poder-e-estrategia.md'],
+  ['academy/formacoes/pensamento/index.html','/academy/materiais/matrizes-do-pensamento-humano/'],
+  ['academy/formacoes/mundo/index.html','/academy/materiais/ordem-mundial/'],
+  ['academy/formacoes/poder/index.html','/academy/materiais/estado-poder-e-estrategia/'],
   ['academy/index.html','/academy/publicacao/']
 ]) {
   if (!fs.readFileSync(path.join(root,rel),'utf8').includes(href)) throw new Error('Missing material link ' + href + ' in ' + rel);
 }
+for (const slug of ['matrizes-do-pensamento-humano','ordem-mundial','estado-poder-e-estrategia']) {
+  const reader = path.join(root,'academy/materiais',slug,'index.html');
+  if (!fs.existsSync(reader)) throw new Error('Missing browser-readable study guide: ' + slug);
+  const html = fs.readFileSync(reader,'utf8');
+  if (!html.includes('<article class="guide-body">') || !html.includes('Caderno didático integral')) throw new Error('Incomplete study guide reader: ' + slug);
+}
+console.log('ACADEMY_BROWSER_READERS=3/3');
 console.log('ACADEMY_LEARNING_MATERIALS=4/4');
 console.log('ACADEMY_ROUTE_SMOKE_TESTS=4/4');
 console.log('ACADEMY_LOCAL_ASSETS_AND_ANCHORS=OK');
