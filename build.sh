@@ -433,9 +433,9 @@ function walk(dir) {
     if (ent.isDirectory()) { walk(p); continue; }
     if (!ent.name.endsWith('.html') || p.startsWith(path.join(root, 'academy') + path.sep)) continue;
     let html = fs.readFileSync(p, 'utf8');
-    if (html.includes('href="/academy/"')) continue;
     const re = /(<nav\b(?=[^>]*\bclass=["'][^"']*\bnav\b)[^>]*>[\s\S]*?)(<\/nav>)/i;
-    if (!re.test(html)) continue;
+    const match = html.match(re);
+    if (!match || /href=["']\/academy\/?(?:["'#?])/i.test(match[1])) continue;
     html = html.replace(re, '$1<a href="/academy/" class="academy-entry">ACADEMY</a>$2');
     fs.writeFileSync(p, html);
     patched++;
