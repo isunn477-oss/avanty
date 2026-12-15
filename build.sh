@@ -18,12 +18,14 @@ for (const item of manifest.items || []) {
   const idx = source.pathname.indexOf(marker);
   if (idx < 0) continue;
   const title = decodeURIComponent(source.pathname.slice(idx + marker.length));
-  const remote = 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(title);
-  if (item.local_file) replacements.push([item.local_file, remote]);
-  if (item.thumbnail_file) replacements.push([item.thumbnail_file, remote]);
-  item.local_file = remote;
-  item.thumbnail_file = remote;
-  item.format = 'Remoto · Wikimedia Commons';
+  const endpoint = 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(title);
+  const original = endpoint;
+  const thumbnail = endpoint + '?width=360';
+  if (item.local_file) replacements.push([item.local_file, original]);
+  if (item.thumbnail_file) replacements.push([item.thumbnail_file, thumbnail]);
+  item.local_file = original;
+  item.thumbnail_file = thumbnail;
+  item.format = 'Wikimedia Commons · imagem remota';
   mapped++;
 }
 fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));
