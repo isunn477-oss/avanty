@@ -96,6 +96,37 @@ body .hero-media::before, body .hero-media::after {
 body .hero img, body .hero-media img { display: none !important; }
 `;
 fs.appendFileSync(cssPath, homeCss);
+// Marca oficial AVANTY: coruja compacta com espada, ao lado do nome no cabeçalho.
+fs.copyFileSync(path.resolve('brand/avanty-emblem.svg'), path.join(root, 'assets/avanty-emblem.svg'));
+let brandedPages = 0;
+function applyOfficialBrand(dir) {
+  for (const ent of fs.readdirSync(dir, {withFileTypes:true})) {
+    const p = path.join(dir, ent.name);
+    if (ent.isDirectory()) applyOfficialBrand(p);
+    else if (ent.name.endsWith('.html')) {
+      let html = fs.readFileSync(p, 'utf8');
+      const before = html;
+      html = html.replace(/<span class="brand-mark">[\\s\\S]*?<\\/span>/g,
+        '<span class="brand-mark"><img src="/assets/avanty-emblem.svg" alt="" width="48" height="44"></span>');
+      if (html !== before) brandedPages++;
+      fs.writeFileSync(p, html);
+    }
+  }
+}
+applyOfficialBrand(root);
+if (brandedPages === 0) throw new Error('Official AVANTY brand anchor not found');
+fs.appendFileSync(cssPath, `
+/* Official AVANTY identity: compact owl-and-sword icon | wordmark */
+.brand{gap:13px;min-width:220px}
+.brand-mark{
+  width:62px;height:48px;flex:0 0 62px;
+  display:flex;align-items:center;justify-content:flex-start;
+  padding-right:12px;border:0;border-right:1px solid rgba(197,163,106,.58);
+  transform:none;color:inherit;
+}
+.brand-mark img{display:block;width:48px;height:44px;object-fit:contain;transform:none}
+`);
+console.log('OFFICIAL_BRAND_OK=' + brandedPages);
 console.log('HERO_CDN_OK=1 NAVIGATION_PATCH_OK=1');
 console.log('IMAGES_MAPPED=' + mapped + '/' + (manifest.items || []).length);
 NODE
