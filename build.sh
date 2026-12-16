@@ -3122,8 +3122,6 @@ NODE
 # Audit generated HTML for missing image descriptions and unsafe external links.
 node experiences/audit-html.js
 
-node <<'NODE'
-NODE
 # Syntax checks for the source scripts and built browser assets.
 bash -n build.sh
 node --check experiences/inject.js
