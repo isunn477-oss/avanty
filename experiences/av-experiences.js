@@ -506,7 +506,9 @@ function initStudyStudio(){
  try{const v=JSON.parse(localStorage.getItem(storageKey)||'[]');if(Array.isArray(v))notes=v.filter(n=>n&&typeof n.title==='string'&&typeof n.body==='string').slice(0,100)}catch(e){}
  function persist(){try{localStorage.setItem(storageKey,JSON.stringify(notes));status.textContent=notes.length+' nota(s) armazenada(s) neste navegador.'}catch(e){status.textContent='Armazenamento local indisponível ou cheio.'}}
  function renderNotes(){list.replaceChildren();if(!notes.length){const p=document.createElement('p');p.className='av-studio-empty';p.textContent='Seu caderno ainda está vazio.';list.append(p);return}notes.forEach((n,i)=>{const art=document.createElement('article');art.className='av-studio-note';const h=document.createElement('h4');h.textContent=n.title;const p=document.createElement('p');p.textContent=n.body;const sm=document.createElement('small');sm.textContent=n.date||'Nota local';const del=document.createElement('button');del.type='button';del.className='av-studio-delete';del.textContent='Excluir';del.setAttribute('aria-label','Excluir nota '+n.title);del.addEventListener('click',()=>{notes.splice(i,1);persist();renderNotes()});art.append(h,p,sm,del);list.append(art)})}
- function addNote(title,body){const v=String(body||'').trim();if(!v){status.textContent='Não há conteúdo para salvar.';return}notes.unshift({title:String(title||'Nota de pesquisa').slice(0,100),body:v.slice(0,12000),date:new Date().toLocaleString('pt-BR')});notes=notes.slice(0,100);persist();renderNotes();status.textContent='Nota salva localmente.'}
+ function makeLocalId(prefix){return prefix+'-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8)}
+ function addNote(title,body){const v=String(body||'').trim();if(!v){status.textContent='Não há conteúdo para salvar.';return}notes.unshift({id:makeLocalId('note'),title:String(title||'Nota de pesquisa').slice(0,100),body:v.slice(0,12000),date:new Date().toLocaleString('pt-BR')});notes=notes.slice(0,100);persist();renderNotes();status.textContent='Nota salva localmente.'}
+ let migratedNoteIds=false;notes.forEach(n=>{if(!n.id){n.id=makeLocalId('note');migratedNoteIds=true}});if(migratedNoteIds)persist();
  one('#av-studio-save-question').addEventListener('click',()=>{if(!topic.value.trim()){topic.focus();return}addNote('Pergunta de pesquisa',qout.textContent)});
  const refFields=['surname','name','title','city','publisher','year'].map(k=>one('#av-ref-'+k)),refOut=one('#av-ref-output');
  function reference(){const v=refFields.map(x=>x.value.trim()),[sn,n,title,city,publisher,year]=v;if(!sn||!title)return '';return sn.toLocaleUpperCase('pt-BR')+(n?', '+n:'')+'. '+title+'. '+(city||'[S. l.]')+': '+(publisher||'[s. n.]')+', '+(year||'[s. d.]')+'.'}
@@ -516,6 +518,109 @@ function initStudyStudio(){
  one('#av-note-save').addEventListener('click',()=>{if(!noteBody.value.trim()){noteBody.focus();status.textContent='Escreva uma anotação antes de salvar.';return}addNote(noteTitle.value.trim()||'Nota de pesquisa',noteBody.value);noteTitle.value='';noteBody.value=''});
  one('#av-note-export').addEventListener('click',()=>{if(!notes.length){status.textContent='Não há notas para exportar.';return}const content=notes.map(n=>n.title+'\n'+(n.date||'')+'\n\n'+n.body).join('\n\n------------------------\n\n');const blob=new Blob(['\uFEFF'+content],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='avanty-caderno-de-pesquisa.txt';document.body.append(link);link.click();link.remove();URL.revokeObjectURL(url)});
  one('#av-note-clear').addEventListener('click',()=>{if(!notes.length||!confirm('Apagar todas as notas salvas neste navegador?'))return;notes=[];persist();renderNotes()});persist();renderNotes();
+
+ const exportMarkdown=(filename,content)=>{
+  const blob=new Blob(['\uFEFF'+content],{type:'text/markdown;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');
+  link.href=url;link.download=filename;document.body.append(link);link.click();link.remove();URL.revokeObjectURL(url);
+ };
+ const briefFields=[
+  ['Pergunta central','#av-brief-question'],['Contexto e recorte','#av-brief-context'],
+  ['Principais achados','#av-brief-findings'],['Evidências e fontes','#av-brief-evidence'],
+  ['Limites e incertezas','#av-brief-limits'],['Implicações e próximos passos','#av-brief-next']
+ ];
+ function buildBrief(){
+  const title=one('#av-brief-title').value.trim()||'Briefing estratégico';
+  const question=one('#av-brief-question').value.trim();
+  if(!question){one('#av-brief-preview').textContent='Registre a pergunta central antes de gerar o briefing.';one('#av-brief-question').focus();return '';}
+  const parts=['# '+title,'','> Documento de trabalho estruturado a partir das informações registradas pelo pesquisador.',''];
+  briefFields.forEach(([label,selector])=>{const value=one(selector).value.trim();if(value)parts.push('## '+label,'',value,'');});
+  parts.push('---','','**Nota metodológica:** a estrutura organiza registros do usuário; não substitui verificação documental, análise de fontes ou revisão crítica.');
+  const result=parts.join('\n');one('#av-brief-preview').textContent=result;return result;
+ }
+ one('#av-brief-generate').addEventListener('click',buildBrief);
+ one('#av-brief-save').addEventListener('click',()=>{const result=buildBrief();if(result)addNote('Briefing estratégico — '+(one('#av-brief-title').value.trim()||'sem título'),result)});
+ one('#av-brief-export').addEventListener('click',()=>{const result=buildBrief();if(result)exportMarkdown('avanty-briefing-estrategico.md',result)});
+ const hypothesisFields=[
+  ['Hipótese ou proposição','#av-hypothesis-claim'],['Fator explicativo','#av-hypothesis-cause'],
+  ['Resultado a compreender','#av-hypothesis-outcome'],['Mecanismo proposto','#av-hypothesis-mechanism'],
+  ['Explicação alternativa','#av-hypothesis-alternative'],['Indicadores e evidências','#av-hypothesis-evidence'],
+  ['Limitações e riscos de inferência','#av-hypothesis-limits']
+ ];
+ function buildHypothesis(){
+  const claim=one('#av-hypothesis-claim').value.trim();
+  if(!claim){one('#av-hypothesis-preview').textContent='Escreva a proposição que deseja examinar.';one('#av-hypothesis-claim').focus();return '';}
+  const parts=['# Matriz de hipótese','','> Proposição provisória para investigação. Não constitui conclusão empírica.',''];
+  hypothesisFields.forEach(([label,selector])=>{const value=one(selector).value.trim();if(value)parts.push('## '+label,'',value,'');});
+  parts.push('---','','**Cautela inferencial:** associação estatística, sequência temporal ou plausibilidade teórica, isoladamente, não demonstram causalidade.');
+  const result=parts.join('\n');one('#av-hypothesis-preview').textContent=result;return result;
+ }
+ one('#av-hypothesis-generate').addEventListener('click',buildHypothesis);
+ one('#av-hypothesis-save').addEventListener('click',()=>{const result=buildHypothesis();if(result)addNote('Matriz de hipótese',result)});
+ one('#av-hypothesis-export').addEventListener('click',()=>{const result=buildHypothesis();if(result)exportMarkdown('avanty-matriz-de-hipotese.md',result)});
+ const collectionKey='avanty-research-collections-v1';let collections=[],activeCollectionId='';
+ try{const stored=JSON.parse(localStorage.getItem(collectionKey)||'[]');if(Array.isArray(stored))collections=stored.filter(c=>c&&typeof c.id==='string'&&typeof c.name==='string'&&Array.isArray(c.noteIds)).slice(0,100);}catch(e){}
+ function saveCollections(){try{localStorage.setItem(collectionKey,JSON.stringify(collections));return true}catch(e){one('#av-collection-status').textContent='Não foi possível salvar coleções neste navegador.';return false}}
+ function renderCollections(){
+  const collectionSelect=one('#av-collection-select'),noteSelect=one('#av-collection-note-select'),list=one('#av-collection-list');
+  const previous=activeCollectionId||collectionSelect.value;
+  collectionSelect.replaceChildren();
+  const empty=document.createElement('option');empty.value='';empty.textContent=collections.length?'Selecione uma coleção':'Nenhuma coleção criada';collectionSelect.append(empty);
+  collections.forEach(c=>{const option=document.createElement('option');option.value=c.id;option.textContent=c.name;collectionSelect.append(option)});
+  activeCollectionId=collections.some(c=>c.id===previous)?previous:(collections[0]?.id||'');
+  collectionSelect.value=activeCollectionId;
+  const active=collections.find(c=>c.id===activeCollectionId);
+  noteSelect.replaceChildren();
+  const available=active?notes.filter(n=>!active.noteIds.includes(n.id)):[];
+  const notePlaceholder=document.createElement('option');notePlaceholder.value='';notePlaceholder.textContent=available.length?'Selecione uma nota':'Sem notas disponíveis para adicionar';noteSelect.append(notePlaceholder);
+  available.forEach(n=>{const option=document.createElement('option');option.value=n.id;option.textContent=n.title;noteSelect.append(option)});
+  list.replaceChildren();
+  if(!active){const p=document.createElement('p');p.className='av-studio-empty';p.textContent='As coleções ajudam a reunir notas por tema, projeto ou percurso de leitura.';list.append(p);}
+  else{
+   const linked=active.noteIds.map(id=>notes.find(n=>n.id===id)).filter(Boolean);
+   if(!linked.length){const p=document.createElement('p');p.className='av-studio-empty';p.textContent='Esta coleção ainda não contém notas.';list.append(p);}
+   linked.forEach(note=>{
+    const article=document.createElement('article');article.className='av-studio-collection-item';
+    const heading=document.createElement('strong');heading.textContent=note.title;
+    const preview=document.createElement('p');preview.textContent=note.body.slice(0,260)+(note.body.length>260?'…':'');
+    const remove=document.createElement('button');remove.type='button';remove.className='av-studio-delete';remove.textContent='Remover da coleção';remove.addEventListener('click',()=>{active.noteIds=active.noteIds.filter(id=>id!==note.id);saveCollections();renderCollections()});
+    article.append(heading,preview,remove);list.append(article);
+   });
+  }
+  one('#av-collection-add-note').disabled=!active||!available.length;
+  one('#av-collection-export').disabled=!active;
+  one('#av-collection-delete').disabled=!active;
+ }
+ one('#av-collection-create').addEventListener('click',()=>{
+  const field=one('#av-collection-name'),name=field.value.trim();
+  if(name.length<2){one('#av-collection-status').textContent='Informe um nome com pelo menos dois caracteres.';field.focus();return;}
+  if(collections.length>=100){one('#av-collection-status').textContent='Limite local de 100 coleções atingido.';return;}
+  const item={id:makeLocalId('collection'),name:name.slice(0,80),created:new Date().toLocaleString('pt-BR'),noteIds:[]};
+  collections.unshift(item);activeCollectionId=item.id;
+  if(saveCollections()){field.value='';one('#av-collection-status').textContent='Coleção criada neste navegador.';renderCollections();}
+ });
+ one('#av-collection-select').addEventListener('change',()=>{activeCollectionId=one('#av-collection-select').value;renderCollections()});
+ one('#av-collection-add-note').addEventListener('click',()=>{
+  const active=collections.find(c=>c.id===one('#av-collection-select').value),noteId=one('#av-collection-note-select').value;
+  if(!active||!noteId){one('#av-collection-status').textContent='Selecione uma coleção e uma nota.';return;}
+  if(!notes.some(n=>n.id===noteId)){one('#av-collection-status').textContent='A nota selecionada não está mais disponível.';return;}
+  if(!active.noteIds.includes(noteId))active.noteIds.push(noteId);
+  if(saveCollections()){one('#av-collection-status').textContent='Nota adicionada à coleção.';renderCollections();}
+ });
+ one('#av-collection-delete').addEventListener('click',()=>{
+  const active=collections.find(c=>c.id===one('#av-collection-select').value);
+  if(!active||!confirm('Excluir a coleção “'+active.name+'”? As notas originais não serão apagadas.'))return;
+  collections=collections.filter(c=>c.id!==active.id);activeCollectionId=collections[0]?.id||'';
+  if(saveCollections()){one('#av-collection-status').textContent='Coleção excluída. As notas originais foram preservadas.';renderCollections();}
+ });
+ one('#av-collection-export').addEventListener('click',()=>{
+  const active=collections.find(c=>c.id===one('#av-collection-select').value);if(!active)return;
+  const linked=active.noteIds.map(id=>notes.find(n=>n.id===id)).filter(Boolean);
+  const content=['# '+active.name,'','Coleção local AVANTY · '+(active.created||''),'',...linked.flatMap(n=>['## '+n.title,'',n.body,'','---',''])].join('\n');
+  exportMarkdown('avanty-colecao-'+active.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.md',content);
+  one('#av-collection-status').textContent=linked.length+' nota(s) incluídas na exportação.';
+ });
+ renderCollections();
+
  const clock=one('#av-focus-clock'),focusStatus=one('#av-focus-status'),toggle=one('#av-focus-toggle'),reset=one('#av-focus-reset'),presets=all('[data-focus-minutes]');let duration=1500,remaining=duration,interval=0,deadline=0;
  const format=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');function draw(){clock.textContent=format(remaining)}
  function stop(label){if(interval)clearInterval(interval);interval=0;toggle.textContent=remaining===0?'Concluído':'Continuar sessão';if(label)focusStatus.textContent=label}
