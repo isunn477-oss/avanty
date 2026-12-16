@@ -450,8 +450,11 @@ function initMethod(){
 
 /* HOME — monumental editorial entrance. The sculpture is original inline vector artwork, not a stock photograph. */
 function initHomeMonument(){
- const hero=$('.hero'); if(!hero||hero.querySelector('.av-home-monument'))return;
- const content=$('.hero-content',hero); if(!content)return;
+ const hero=$('.home-hero'); if(!hero||hero.querySelector('.av-home-monument'))return;
+ const content=$('.home-hero-copy',hero); if(!content)return;
+ $('.home-archive-visual',hero)?.remove();
+ const title=$('#home-title',hero); if(title)title.innerHTML='Pensar o mundo.<br><em>Compreender o poder.</em>';
+ const lead=$('.home-lead',hero); if(lead)lead.textContent='Política, economia, história e filosofia em perspectiva. Explore as ideias, instituições e disputas que moldam a vida coletiva — e encontre as fontes para ir além da superfície.';
  const edition=document.createElement('div');
  edition.className='av-home-edition';
  edition.innerHTML='<span>AVANTY</span><i></i><span>INSTITUTO DE PENSAMENTO POLÍTICO</span>';
