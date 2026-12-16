@@ -4118,3 +4118,45 @@ console.log('AVANTY_EDITORIAL_ATLAS_CSS=OK');
 console.log('AVANTY_EDITORIAL_ATLAS_PAGES=' + pages);
 console.log('AVANTY_ORIGINAL_COVER=OK');
 NODE
+
+
+# Remove exact duplicate external assets introduced by historical cache-busting passes.
+# This keeps one stylesheet/script reference per URL and preserves every page section.
+node <<'NODE'
+const fs = require('fs');
+const path = require('path');
+const root = path.resolve('public');
+let pages = 0;
+let removed = 0;
+function walk(dir) {
+  for (const entry of fs.readdirSync(dir, {withFileTypes:true})) {
+    const file = path.join(dir, entry.name);
+    if (entry.isDirectory()) { walk(file); continue; }
+    if (!entry.name.endsWith('.html')) continue;
+    let html = fs.readFileSync(file, 'utf8');
+    const seen = new Set();
+    html = html.replace(/<link\\b[^>]*>|<script\\b[^>]*src=["'][^"']+["'][^>]*>/gi, tag => {
+      const isLink = /^<link\\b/i.test(tag);
+      const target = (tag.match(isLink ? /\\bhref=["']([^"']+)["']/i : /\\bsrc=["']([^"']+)["']/i) || [])[1];
+      if (!target) return tag;
+      const rel = isLink ? ((tag.match(/\\brel=["']([^"']+)["']/i) || [,''])[1]).toLowerCase() : 'script';
+      const key = rel + '|' + target;
+      if (seen.has(key)) { removed++; return ''; }
+      seen.add(key);
+      return tag;
+    });
+    fs.writeFileSync(file, html);
+    pages++;
+    const urls = [...html.matchAll(/<link\\b[^>]*>|<script\\b[^>]*src=["'][^"']+["'][^>]*>/gi)].map(m => {
+      const tag = m[0], isLink = /^<link\\b/i.test(tag);
+      const target = (tag.match(isLink ? /\\bhref=["']([^"']+)["']/i : /\\bsrc=["']([^"']+)["']/i) || [])[1];
+      const rel = isLink ? ((tag.match(/\\brel=["']([^"']+)["']/i) || [,''])[1]).toLowerCase() : 'script';
+      return target ? rel + '|' + target : '';
+    }).filter(Boolean);
+    if (new Set(urls).size !== urls.length) throw new Error('Duplicate asset references remain in ' + file);
+  }
+}
+walk(root);
+if (pages < 10) throw new Error('Asset normalization covered too few pages: ' + pages);
+console.log('AVANTY_ASSET_DEDUPLICATION=OK pages=' + pages + ' removed=' + removed);
+NODE
