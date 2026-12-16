@@ -17,7 +17,7 @@ const home=read('index.html');
 // Replace the old map artwork in the generated HTML with the single canonical hero image.
 // This avoids downloading an image that is immediately removed by the browser script.
 const legacyHeroFigure = /<figure class="home-archive-visual">[\s\S]*?<\/figure>/i;
-const heroArtwork = \`<figure class="av-home-artwork" aria-labelledby="av-home-artwork-caption">
+const heroArtwork = `<figure class="av-home-artwork" aria-labelledby="av-home-artwork-caption">
  <div class="av-home-artwork-index"><span>ARQUIVO VISUAL · 01</span><span>RENASCIMENTO ITALIANO</span></div>
  <div class="av-home-artwork-frame">
   <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/84/Raphael_School_of_Athens.jpg/1280px-Raphael_School_of_Athens.jpg"
@@ -32,7 +32,7 @@ const heroArtwork = \`<figure class="av-home-artwork" aria-labelledby="av-home-a
   <span>1509–1511 · Afresco · Vaticano · <a href="https://commons.wikimedia.org/wiki/File:Raphael_School_of_Athens.jpg" target="_blank" rel="noopener noreferrer">Domínio público e registro da obra ↗</a></span>
  </figcaption>
  <div class="av-home-artwork-foot"><span>PLATÃO · ARISTÓTELES · A TRADIÇÃO DO PENSAMENTO</span><i></i><span>01 / 07</span></div>
-</figure>\`;
+</figure>`;
 if (!legacyHeroFigure.test(home.html)) throw new Error('Original homepage artwork anchor missing; refusing to ship a duplicate hero image.');
 home.html = home.html.replace(legacyHeroFigure, heroArtwork);
 const heroPreload = '<link rel="preconnect" href="https://upload.wikimedia.org" crossorigin>' +
