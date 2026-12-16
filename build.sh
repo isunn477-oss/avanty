@@ -525,7 +525,7 @@ NODE
 # Keep the former /academy/ URL as a lightweight compatibility redirect only.
 mkdir -p public/academy
 cat > public/academy/index.html <<'HTML'
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=/academia/"><link rel="canonical" href="/academia/"><title>Academia — AVANTY</title></head><body><p>Esta área foi integrada à <a href="/academia/">Academia oficial da AVANTY</a>.</p><script>location.replace('/academia/')</script></body></html>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=/academia/"><link rel="canonical" href="/academia/"><title>Academia — AVANTY</title></head><body><p>Esta área foi integrada à <a href="/academia/">Academia oficial da AVANTY</a>.</p></body></html>
 HTML
 
 # Force a fresh Academy stylesheet and script after each release. This prevents stale
