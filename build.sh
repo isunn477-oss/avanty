@@ -2035,6 +2035,11 @@ console.log('AVANTY_STYLESHEET_CACHE_BUST='+count);
 NODE
 
 
+
+# Ensure Academy styles and the committed original cover are present in the final public tree.
+mkdir -p public/academia/assets
+cp academy/course.css public/academia/course.css
+cp academy/assets/ebook-cover.webp public/academia/assets/ebook-cover.webp
 # AVANTY Academy — publish the existing curricular content inside the official site.
 node <<'NODE'
 const fs = require('fs');
@@ -2372,21 +2377,7 @@ fs.appendFileSync(path.join(root,'assets/site.css'), `
 }
 `);
 
-// Reading mode works on both course and material pages.
-const readingPatch=`<script>
-document.addEventListener('click',function(e){
- const b=e.target.closest('[data-reading-mode]');if(!b)return;
- document.body.classList.toggle('reading-mode');
- b.setAttribute('aria-pressed',String(document.body.classList.contains('reading-mode')));
-});
-</script>`;
-for(const course of courses){
-  const page=path.join(hub,'materiais',course.materialSlug,'index.html');
-  let h=fs.readFileSync(page,'utf8');
-  h=h.replace('</body>',readingPatch+'</body>');
-  fs.writeFileSync(page,h);
-}
-
+// The shared course-interactions.js owns reading-mode toggles for both course and material pages.
 const checks=[];
 for(const c of courses){
  checks.push(fs.existsSync(path.join(hub,'formacoes',c.slug,'index.html')));
