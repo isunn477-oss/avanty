@@ -4160,3 +4160,24 @@ walk(root);
 if (pages < 10) throw new Error('Asset normalization covered too few pages: ' + pages);
 console.log('AVANTY_ASSET_DEDUPLICATION=OK pages=' + pages + ' removed=' + removed);
 NODE
+
+// AVANTY regression guards: keep the Laboratory research tools and mount one hero artwork.
+node <<'NODE'
+const fs = require('fs');
+const path = require('path');
+const root = path.resolve('public');
+const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+const lab = read('laboratorio/index.html');
+const globalJs = read('assets/av-experiences.js');
+const globalCss = read('assets/av-experiences.css');
+const homeJs = read('assets/avanty-home.js');
+if (!lab.includes('data-av-experience="study-studio"')) throw new Error('Study Studio markup missing from Laboratory');
+if (!globalJs.includes('function initStudyStudio()') || !globalJs.includes('initStudyStudio()')) throw new Error('Study Studio initializer missing');
+if (!globalCss.includes('.av-studio-tabs') || !globalCss.includes('.av-studio-focus')) throw new Error('Study Studio styles missing');
+if (globalJs.includes('function initHomeMonument()')) throw new Error('Obsolete homepage monument initializer remains in global JS');
+if (globalCss.includes('AVANTY HOME — monumental entrance')) throw new Error('Obsolete homepage monument CSS remains in global CSS');
+if (!homeJs.includes("hero.querySelector('.home-archive-visual')?.remove();")) throw new Error('Homepage does not explicitly remove its legacy artwork');
+if (!homeJs.includes("artwork.className = 'av-home-artwork'")) throw new Error('Primary homepage artwork is missing');
+if ((homeJs.match(/artwork\.className\s*=\s*'av-home-artwork'/g) || []).length !== 1) throw new Error('Homepage should create exactly one primary artwork');
+console.log('AVANTY_REGRESSION_GUARDS=OK');
+NODE
