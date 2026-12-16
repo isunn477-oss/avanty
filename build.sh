@@ -3107,6 +3107,14 @@ if (globalCss.includes('AVANTY HOME — monumental entrance')) throw new Error('
 if (!homeJs.includes("hero.querySelector('.home-archive-visual')?.remove();")) throw new Error('Homepage does not explicitly remove its legacy artwork');
 if (!homeJs.includes("artwork.className = 'av-home-artwork'")) throw new Error('Primary homepage artwork is missing');
 if ((homeJs.match(/artwork\.className\s*=\s*'av-home-artwork'/g) || []).length !== 1) throw new Error('Homepage should create exactly one primary artwork');
+const security = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'vercel.json'), 'utf8'));
+const securityHeaders = security.headers[0].headers;
+const csp = securityHeaders.find(h => h.key === 'Content-Security-Policy')?.value || '';
+for (const directive of ["default-src 'self'","object-src 'none'","base-uri 'self'","frame-ancestors 'self'","https://api.worldbank.org","https://fonts.googleapis.com","https://fonts.gstatic.com","https://upload.wikimedia.org"]) {
+  if (!csp.includes(directive)) throw new Error('CSP directive or trusted source missing: ' + directive);
+}
+if (!securityHeaders.some(h => h.key === 'Strict-Transport-Security')) throw new Error('HSTS header missing');
+if (!securityHeaders.some(h => h.key === 'X-Content-Type-Options' && h.value === 'nosniff')) throw new Error('nosniff header missing');
 console.log('AVANTY_REGRESSION_GUARDS=OK');
 NODE
 # Syntax checks for the source scripts and built browser assets.
