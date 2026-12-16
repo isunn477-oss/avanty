@@ -10,7 +10,9 @@ const focusTab = '<button type="button" role="tab" data-studio-tab="focus" id="a
 const extraTabs = [
   '<button type="button" role="tab" data-studio-tab="briefing" id="av-studio-tab-briefing" aria-controls="av-studio-panel-briefing" aria-selected="false" tabindex="-1">Briefing estratégico</button>',
   '<button type="button" role="tab" data-studio-tab="hypothesis" id="av-studio-tab-hypothesis" aria-controls="av-studio-panel-hypothesis" aria-selected="false" tabindex="-1">Oficina de hipóteses</button>',
-  '<button type="button" role="tab" data-studio-tab="collections" id="av-studio-tab-collections" aria-controls="av-studio-panel-collections" aria-selected="false" tabindex="-1">Coleções</button>'
+  '<button type="button" role="tab" data-studio-tab="collections" id="av-studio-tab-collections" aria-controls="av-studio-panel-collections" aria-selected="false" tabindex="-1">Coleções</button>',
+  '<button type="button" role="tab" data-studio-tab="country-profile" id="av-studio-tab-country-profile" aria-controls="av-studio-panel-country-profile" aria-selected="false" tabindex="-1">Perfis de países</button>',
+  '<button type="button" role="tab" data-studio-tab="report" id="av-studio-tab-report" aria-controls="av-studio-panel-report" aria-selected="false" tabindex="-1">Relatório analítico</button>'
 ].join('');
 
 if (html.split(focusTab).length !== 2) throw new Error('Expected exactly one focus tab in the canonical Study Studio.');
@@ -56,14 +58,44 @@ const panels = `
   <div class="av-studio-collection-list" id="av-collection-list"></div>
  </section>
 `;
+const additionalPanels = `
+ <section class="av-studio-panel" data-studio-panel="country-profile" id="av-studio-panel-country-profile" aria-labelledby="av-studio-tab-country-profile" role="tabpanel" tabindex="0" hidden>
+  <div class="av-studio-intro"><span>09 / PERFIL ECONÔMICO COMPARADO</span><p>Consulte os quatro indicadores oficiais do Observatório para uma economia. Cada métrica informa seu próprio ano mais recente disponível; valores ausentes não são estimados.</p></div>
+  <div class="av-studio-collection-toolbar av-country-profile-toolbar">
+   <label for="av-country-profile-country">ECONOMIA<select id="av-country-profile-country"><option value="BRA">Brasil</option><option value="USA">Estados Unidos</option><option value="CHN">China</option><option value="DEU">Alemanha</option><option value="IND">Índia</option><option value="JPN">Japão</option></select></label>
+   <label for="av-country-profile-start">ANO INICIAL<input id="av-country-profile-start" type="number" min="1960" max="2026" value="2000"></label>
+   <button type="button" class="av-studio-button" id="av-country-profile-run">Consultar perfil</button>
+  </div>
+  <div class="av-studio-actions"><button type="button" class="av-studio-button is-quiet" id="av-country-profile-export" disabled>Exportar ficha (.csv)</button></div>
+  <div class="av-studio-note-status" id="av-country-profile-status" role="status">Selecione uma economia para consultar PIB, crescimento, inflação e desemprego.</div>
+  <div class="av-country-profile-grid" id="av-country-profile-results" aria-live="polite"></div>
+  <div class="av-studio-privacy"><span>FONTE: BANCO MUNDIAL · WORLD DEVELOPMENT INDICATORS</span><span id="av-country-profile-updated">Os anos disponíveis serão informados por indicador.</span></div>
+ </section>
+ <section class="av-studio-panel" data-studio-panel="report" id="av-studio-panel-report" aria-labelledby="av-studio-tab-report" role="tabpanel" tabindex="0" hidden>
+  <div class="av-studio-intro"><span>10 / DOCUMENTO DE INVESTIGAÇÃO</span><p>Estruture um relatório analítico com método, evidências, interpretação, conclusões, limites e referências. O instrumento organiza somente o conteúdo registrado pelo pesquisador.</p></div>
+  <div class="av-studio-brief-grid">
+   <label>Título do relatório<input id="av-report-title" maxlength="180" placeholder="Ex.: Instituições e desenvolvimento econômico"></label>
+   <label>Síntese executiva<textarea id="av-report-summary" rows="3" maxlength="4000" placeholder="Síntese dos achados efetivamente sustentados."></textarea></label>
+   <label>Questão e objetivos<textarea id="av-report-question" rows="3" maxlength="3000" placeholder="Pergunta central, objetivos e recorte."></textarea></label>
+   <label>Método e fontes<textarea id="av-report-method" rows="3" maxlength="4000" placeholder="Procedimentos, documentos, indicadores e critérios utilizados."></textarea></label>
+   <label>Evidências e resultados<textarea id="av-report-evidence" rows="4" maxlength="6000" placeholder="Dados, documentos, observações e resultados."></textarea></label>
+   <label>Análise e interpretação<textarea id="av-report-analysis" rows="4" maxlength="6000" placeholder="Interpretação dos achados e confronto com explicações alternativas."></textarea></label>
+   <label>Conclusões e implicações<textarea id="av-report-conclusion" rows="3" maxlength="4000" placeholder="Conclusões proporcionais às evidências."></textarea></label>
+   <label>Limitações e questões em aberto<textarea id="av-report-limits" rows="3" maxlength="4000" placeholder="Incertezas, lacunas e limites do desenho de pesquisa."></textarea></label>
+   <label>Referências e documentos<textarea id="av-report-references" rows="3" maxlength="5000" placeholder="Referências completas, links e documentos consultados."></textarea></label>
+  </div>
+  <div class="av-studio-actions"><button type="button" class="av-studio-button" id="av-report-generate">Construir relatório</button><button type="button" class="av-studio-button is-quiet" id="av-report-save">Enviar ao caderno</button><button type="button" class="av-studio-button is-quiet" id="av-report-export">Exportar relatório (.md)</button></div>
+  <pre class="av-studio-report" id="av-report-preview" aria-live="polite">Preencha os campos e construa o documento de investigação.</pre>
+ </section>
+`;
 const focusIndex = html.indexOf(focusPanel);
 if (focusIndex < 0 || html.indexOf(focusPanel, focusIndex + focusPanel.length) !== -1) throw new Error('Expected exactly one focus panel in the canonical Study Studio.');
-html = html.slice(0, focusIndex) + panels + html.slice(focusIndex);
-for (const id of ['briefing','hypothesis','collections']) {
+html = html.slice(0, focusIndex) + additionalPanels + panels + html.slice(focusIndex);
+for (const id of ['briefing','hypothesis','collections','country-profile','report']) {
   if (!html.includes('data-studio-tab="' + id + '"') || !html.includes('data-studio-panel="' + id + '"')) {
     throw new Error('Research instrument failed structural check: ' + id);
   }
 }
 fs.writeFileSync(file, html);
 console.log('AVANTY_RESEARCH_DESK_TOOLS=3/3');
-console.log('AVANTY_RESEARCH_DESK_TABS=8');
+console.log('AVANTY_RESEARCH_DESK_TABS=10');
