@@ -62,7 +62,9 @@ const additionalPanels = `
  <section class="av-studio-panel" data-studio-panel="country-profile" id="av-studio-panel-country-profile" aria-labelledby="av-studio-tab-country-profile" role="tabpanel" tabindex="0" hidden>
   <div class="av-studio-intro"><span>09 / PERFIL ECONÔMICO COMPARADO</span><p>Consulte os quatro indicadores oficiais do Observatório para uma economia. Cada métrica informa seu próprio ano mais recente disponível; valores ausentes não são estimados.</p></div>
   <div class="av-studio-collection-toolbar av-country-profile-toolbar">
-   <label for="av-country-profile-country">ECONOMIA<select id="av-country-profile-country"><option value="BRA">Brasil</option><option value="USA">Estados Unidos</option><option value="CHN">China</option><option value="DEU">Alemanha</option><option value="IND">Índia</option><option value="JPN">Japão</option></select></label>
+   <div class="av-country-profile-countries" id="av-country-profile-countries" role="group" aria-label="Economias para comparar">
+    <label><input type="checkbox" value="BRA" checked> Brasil</label><label><input type="checkbox" value="USA" checked> Estados Unidos</label><label><input type="checkbox" value="CHN" checked> China</label><label><input type="checkbox" value="DEU"> Alemanha</label><label><input type="checkbox" value="IND"> Índia</label><label><input type="checkbox" value="JPN"> Japão</label>
+   </div>
    <label for="av-country-profile-start">ANO INICIAL<input id="av-country-profile-start" type="number" min="1960" max="2026" value="2000"></label>
    <button type="button" class="av-studio-button" id="av-country-profile-run">Consultar perfil</button>
   </div>
@@ -90,12 +92,12 @@ const additionalPanels = `
 `;
 const focusIndex = html.indexOf(focusPanel);
 if (focusIndex < 0 || html.indexOf(focusPanel, focusIndex + focusPanel.length) !== -1) throw new Error('Expected exactly one focus panel in the canonical Study Studio.');
-html = html.slice(0, focusIndex) + additionalPanels + panels + html.slice(focusIndex);
+html = html.slice(0, focusIndex) + panels + additionalPanels + html.slice(focusIndex);
 for (const id of ['briefing','hypothesis','collections','country-profile','report']) {
   if (!html.includes('data-studio-tab="' + id + '"') || !html.includes('data-studio-panel="' + id + '"')) {
     throw new Error('Research instrument failed structural check: ' + id);
   }
 }
 fs.writeFileSync(file, html);
-console.log('AVANTY_RESEARCH_DESK_TOOLS=3/3');
+console.log('AVANTY_RESEARCH_DESK_TOOLS=5/5');
 console.log('AVANTY_RESEARCH_DESK_TABS=10');
