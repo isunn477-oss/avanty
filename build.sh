@@ -3198,6 +3198,10 @@ for (const id of ['briefing','hypothesis','collections']) {
     throw new Error('Research desk tab/panel missing: ' + id);
   }
 }
+const tabOrder=['compare','question','reference','notebook','focus','briefing','hypothesis','collections'];
+const actualTabOrder=[...lab.matchAll(/data-studio-tab="([^"]+)"/g)].map(match=>match[1]);
+const scopedTabs=actualTabOrder.filter(id=>tabOrder.includes(id));
+if (tabOrder.some((id,index)=>scopedTabs[index]!==id)) throw new Error('Research desk tabs are not in their intended 01–08 order');
 for (const marker of ['buildBrief','buildHypothesis','avanty-research-collections-v1','av-collection-export']) {
   if (!labJs.includes(marker)) throw new Error('Research desk behavior missing: ' + marker);
 }
