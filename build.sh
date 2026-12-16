@@ -4161,7 +4161,7 @@ if (pages < 10) throw new Error('Asset normalization covered too few pages: ' + 
 console.log('AVANTY_ASSET_DEDUPLICATION=OK pages=' + pages + ' removed=' + removed);
 NODE
 
-// AVANTY regression guards: keep the Laboratory research tools and mount one hero artwork.
+# AVANTY regression guards: keep the Laboratory research tools and mount one hero artwork.
 node <<'NODE'
 const fs = require('fs');
 const path = require('path');
