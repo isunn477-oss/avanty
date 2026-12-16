@@ -3043,47 +3043,8 @@ console.log('AVANTY_LIVING_ATLAS_EXPERIENCES=9/9');
 NODE
 
 
-# AVANTY Editorial Atlas — global art-direction pass, applied after every page is generated.
-cat experiences/editorial-theme.css >> public/assets/av-experiences.css
-
-# Load the final visual layer on every generated page, including course and reading pages.
-node <<'NODE'
-const fs = require('fs');
-const path = require('path');
-const root = path.resolve('public');
-const href = '/assets/av-experiences.css?v=av-editorial-graphite-20261216-2';
-let pages = 0;
-function walk(dir) {
-  for (const entry of fs.readdirSync(dir, {withFileTypes:true})) {
-    const file = path.join(dir, entry.name);
-    if (entry.isDirectory()) walk(file);
-    else if (entry.name.endsWith('.html')) {
-      let html = fs.readFileSync(file, 'utf8');
-      if (!/<\/head>/i.test(html)) throw new Error('HTML head closing tag missing: ' + file);
-      html = html.replace(/<link\b[^>]*href=["']\/assets\/av-experiences\.css(?:\?[^"']*)?["'][^>]*>/gi, '');
-      html = html.replace(/<\/head>/i, '<link rel="stylesheet" href="' + href + '"></head>');
-      fs.writeFileSync(file, html);
-      pages++;
-    }
-  }
-}
-walk(root);
-if (pages < 10) throw new Error('Unexpected HTML page count after Editorial Atlas pass: ' + pages);
-const css = fs.readFileSync(path.join(root, 'assets/av-experiences.css'), 'utf8');
-let depth = 0;
-for (const ch of css) { if (ch === '{') depth++; else if (ch === '}') depth--; if (depth < 0) throw new Error('Editorial CSS has an unmatched closing brace'); }
-if (depth !== 0) throw new Error('Editorial CSS has ' + depth + ' unmatched opening braces');
-for (const file of ['index.html','biblioteca/index.html','academia/index.html','laboratorio/index.html','sobre/index.html']) {
-  const html = fs.readFileSync(path.join(root, file), 'utf8');
-  if (!html.includes('av-editorial-graphite-20261216-2')) throw new Error('Editorial stylesheet not loaded on ' + file);
-}
-const cover = path.join(root, 'academia/assets/ebook-cover-original.jpg');
-if (!fs.existsSync(cover) || fs.statSync(cover).size !== 10287) throw new Error('Original Academy cover integrity check failed');
-console.log('AVANTY_EDITORIAL_ATLAS_CSS=OK');
-console.log('AVANTY_EDITORIAL_ATLAS_PAGES=' + pages);
-console.log('AVANTY_ORIGINAL_COVER=OK');
-NODE
-
+# AVANTY route-based CSS bundler: deliver only the visual layers each page uses.
+node experiences/build-theme.js
 
 # Remove exact duplicate external assets introduced by historical cache-busting passes.
 # This keeps one stylesheet/script reference per URL and preserves every page section.
@@ -3134,7 +3095,7 @@ const root = path.resolve('public');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const lab = read('laboratorio/index.html');
 const globalJs = read('assets/av-experiences.js');
-const globalCss = read('assets/av-experiences.css');
+const globalCss = read('assets/av-experiences-lab.css') + read('assets/av-experiences-core.css');
 const homeJs = read('assets/avanty-home.js');
 if (!lab.includes('data-av-experience="study-studio"')) throw new Error('Study Studio markup missing from Laboratory');
 if (!globalJs.includes('function initStudyStudio()') || !globalJs.includes('initStudyStudio()')) throw new Error('Study Studio initializer missing');
@@ -3153,5 +3114,6 @@ bash -n build.sh
 node --check experiences/inject.js
 node --check experiences/av-experiences.js
 node --check experiences/homepage.js
+node --check experiences/build-theme.js
 node --check public/assets/av-experiences.js
 node --check public/assets/avanty-home.js
