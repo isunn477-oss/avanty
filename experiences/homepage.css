@@ -1,3 +1,6 @@
+/* Prevent the original map artwork from flashing before the homepage script replaces it. */
+.home-hero .home-archive-visual{display:none!important}
+
 /* AVANTY — THE INTELLECTUAL HOUSE / homepage only */
 html.av-home-editorial{scroll-behavior:smooth;scroll-padding-top:92px}
 body.av-home-editorial{background:#160d12!important;color:#eee7dc!important;font-family:'DM Sans',Arial,sans-serif}
