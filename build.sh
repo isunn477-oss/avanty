@@ -3001,7 +3001,7 @@ function walk(dir) {
 walk(root);
 if (pages < 10) throw new Error('Unexpectedly few generated pages found: ' + pages);
 const css = fs.readFileSync(path.join(root,'assets/site.css'),'utf8');
-for (const marker of ['AVANTY — EDITORIAL ART DIRECTION','ACADEMY — restore the real publication','HOME — first impression']) {
+for (const marker of ['AVANTY — EDITORIAL ART DIRECTION','Academy — restore the real publication','Home — first impression']) {
   if (!css.includes(marker)) throw new Error('Missing visual system marker: ' + marker);
 }
 console.log('ART_DIRECTION_APPLIED_TO_PAGES=' + pages);
