@@ -680,7 +680,7 @@ function initStudyStudio(){
     const series=rows.filter(row=>row.countryiso3code===code)
      .map(row=>({year:Number(row.date),value:Number(row.value)}))
      .sort((a,b)=>b.year-a.year);
-    return {code,name:countryNames(code),series,latest:series[0]||null};
+    return {code,name:(economies[code]||code),series,latest:series[0]||null};
    });
    return {indicatorCode,meta,metadata,countryData,rows};
   }));
