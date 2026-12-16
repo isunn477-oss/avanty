@@ -448,53 +448,68 @@ function initMethod(){
 }
 
 
-/* HOME — monumental editorial entrance. The sculpture is original inline vector artwork, not a stock photograph. */
-function initHomeMonument(){
- const hero=$('.home-hero'); if(!hero||hero.querySelector('.av-home-monument'))return;
- const content=$('.home-hero-copy',hero); if(!content)return;
- $('.home-archive-visual',hero)?.remove();
- const title=$('#home-title',hero); if(title)title.innerHTML='Pensar o mundo.<br><em>Compreender o poder.</em>';
- const lead=$('.home-lead',hero); if(lead)lead.textContent='Política, economia, história e filosofia em perspectiva. Explore as ideias, instituições e disputas que moldam a vida coletiva — e encontre as fontes para ir além da superfície.';
- const edition=document.createElement('div');
- edition.className='av-home-edition';
- edition.innerHTML='<span>AVANTY</span><i></i><span>INSTITUTO DE PENSAMENTO POLÍTICO</span>';
- content.prepend(edition);
- const figure=document.createElement('div');
- figure.className='av-home-monument';
- figure.setAttribute('aria-hidden','true');
- figure.innerHTML=`
- <svg viewBox="0 0 560 690" role="presentation" focusable="false">
-  <defs>
-   <linearGradient id="av-marble" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1e8d8"/><stop offset=".38" stop-color="#b9ad9a"/><stop offset=".72" stop-color="#81796f"/><stop offset="1" stop-color="#d4c8b5"/></linearGradient>
-   <linearGradient id="av-plinth" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#bba98e"/><stop offset=".5" stop-color="#746b60"/><stop offset="1" stop-color="#393637"/></linearGradient>
-   <radialGradient id="av-halo"><stop stop-color="#9b795b" stop-opacity=".25"/><stop offset="1" stop-color="#9b795b" stop-opacity="0"/></radialGradient>
-   <filter id="av-stone-shadow" x="-40%" y="-30%" width="180%" height="180%"><feGaussianBlur stdDeviation="16"/></filter>
-  </defs>
-  <ellipse cx="296" cy="610" rx="180" ry="34" fill="#000" opacity=".48" filter="url(#av-stone-shadow)"/>
-  <circle cx="292" cy="270" r="220" fill="url(#av-halo)"/>
-  <circle cx="292" cy="270" r="202" fill="none" stroke="#b89a70" stroke-opacity=".28" stroke-width="1"/>
-  <circle cx="292" cy="270" r="184" fill="none" stroke="#b89a70" stroke-opacity=".18" stroke-dasharray="2 9"/>
-  <g fill="url(#av-marble)" stroke="#4a403a" stroke-opacity=".25" stroke-width="1.5">
-   <path d="M183 564c9-58 37-91 84-111l13-58h72l14 58c50 18 81 53 91 111l8 44H169z"/>
-   <path d="M222 260c-8-74 26-137 91-151 61-13 118 31 121 105 2 48-12 102-34 137-20 32-52 54-88 52-37-2-68-29-83-65-10-23-13-50-7-78z"/>
-   <path d="M223 230c-11-61 9-115 50-145 28-20 71-26 103-9 33 17 56 52 60 94-18-24-37-38-62-43-35 28-82 42-151 38z"/>
-   <path d="M225 252c-16-13-26-4-24 17 2 22 12 36 27 38M434 251c16-13 26-4 24 17-2 22-12 36-27 38" />
-   <path d="M271 273c11-7 24-8 36-2M357 271c11-6 23-5 34 2" fill="none" stroke="#5d5148" stroke-width="4" stroke-linecap="round"/>
-   <path d="M314 278c-4 24-10 44-19 61 10 8 22 10 35 5" fill="none" stroke="#74675c" stroke-width="3" stroke-linecap="round"/>
-   <path d="M291 374c18 10 39 10 57-1" fill="none" stroke="#665a51" stroke-width="3" stroke-linecap="round"/>
-   <path d="M273 420c22 20 57 22 82 0l-5 39c-21 18-53 18-74 0z"/>
-   <path d="M226 514c42 21 109 22 157-1l25 94H202z" opacity=".72"/>
-  </g>
-  <path d="M179 575h286v25H179zM158 600h328v24H158zM137 624h370v28H137z" fill="url(#av-plinth)" stroke="#c2a47d" stroke-opacity=".55"/>
-  <path d="M176 587h292M156 612h332M137 638h370" stroke="#e0cfb4" stroke-opacity=".25"/>
-  <text x="322" y="671" text-anchor="middle" fill="#c3a37c" font-family="Georgia,serif" font-size="10" letter-spacing="4">SAPIENTIA · VIRTUS · CIVITAS</text>
- </svg>
- <span class="av-monument-caption"><i></i> O PENSAMENTO COMO ARTE DE CONSTRUIR O MUNDO</span>
- </div>`;
- hero.append(figure);
- hero.classList.add('av-home-monumental');
+/* 10 — Research desk tools for structured study and personal notes. */
+function initStudyStudio(){
+ const root=$('[data-av-experience="study-studio"]');if(!root)return;
+ const one=s=>$(s,root),all=s=>Array.from(root.querySelectorAll(s));
+ const tabs=all('[data-studio-tab]'),panels=all('[data-studio-panel]');
+ const activate=(button,focus=false)=>{
+  const activeId=button.dataset.studioTab;
+  tabs.forEach(tab=>{const active=tab===button;tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1});
+  panels.forEach(panel=>{panel.hidden=panel.dataset.studioPanel!==activeId});
+  if(focus)button.focus();
+ };
+ tabs.forEach((button,index)=>{
+  button.addEventListener('click',()=>activate(button));
+  button.addEventListener('keydown',event=>{
+   let next=index;
+   if(event.key==='ArrowRight')next=(index+1)%tabs.length;
+   else if(event.key==='ArrowLeft')next=(index-1+tabs.length)%tabs.length;
+   else if(event.key==='Home')next=0;
+   else if(event.key==='End')next=tabs.length-1;
+   else return;
+   event.preventDefault();
+   activate(tabs[next],true);
+  });
+ });
+ if(tabs[0])activate(tabs[0]);
+ const data={
+ liberalismo:{name:'Liberalismo',rows:['Direitos individuais, liberdade e limitação do poder.','Instituições constitucionais, garantias e limites jurídicos; correntes divergem sobre o alcance da ação estatal.','Liberdade como proteção de direitos e espaço para escolhas individuais.','Em geral, reconhece a propriedade privada; diverge sobre regulação e distribuição.','Pode subestimar desigualdades estruturais ou condições materiais de liberdade.','John Locke, John Stuart Mill; tradições liberais distintas.']},
+ conservadorismo:{name:'Conservadorismo',rows:['Continuidade institucional, prudência e valor das tradições.','Preservação da ordem e reforma gradual; posições variam conforme o contexto.','Associada a deveres, costumes, instituições e limites à mudança abrupta.','Frequentemente vinculada à propriedade e à continuidade social, com variações.','Pode proteger hierarquias existentes ou resistir a reformas necessárias.','Edmund Burke, Michael Oakeshott; tradições conservadoras distintas.']},
+ socialismo:{name:'Socialismo',rows:['Igualdade substantiva, cooperação e crítica a relações de exploração.','Varia entre reformas democráticas, planejamento público e transformação estrutural.','Depende também de condições materiais e relações sociais.','Questiona a concentração da propriedade produtiva; propõe formas diversas de propriedade social.','Pode concentrar poder quando instituições de controle e pluralismo são frágeis.','Karl Marx, Rosa Luxemburg; tradições socialistas distintas.']},
+ republicanismo:{name:'Republicanismo',rows:['Bem comum, cidadania e liberdade como não dominação.','Leis públicas, controle do poder e participação cívica.','Ser livre é não estar sujeito à vontade arbitrária de outro.','Subordinada a regras públicas e ao interesse cívico, com diferentes leituras.','Pode exigir participação intensa e consenso difícil em sociedades plurais.','Cícero, Maquiavel, Philip Pettit; tradições republicanas distintas.']},
+ anarquismo:{name:'Anarquismo',rows:['Autogestão, associação voluntária e crítica à dominação hierárquica.','Questiona ou rejeita o Estado coercitivo; propõe formas descentralizadas.','Liberdade como autonomia e ausência de coerção hierárquica.','Varia entre mutualismo, coletivismo, comunismo libertário e outras correntes.','Enfrenta questões de coordenação, escala, defesa e resolução de conflitos.','Pierre-Joseph Proudhon, Mikhail Bakunin, Piotr Kropotkin.']}
+ };
+ const dims=['Ênfase central','Papel do Estado','Concepção de liberdade','Propriedade e economia','Crítica recorrente','Referências de entrada'];
+ const a=one('#av-studio-ideology-a'),b=one('#av-studio-ideology-b'),out=one('#av-studio-comparison');
+ function compare(){const A=data[a.value],B=data[b.value];out.replaceChildren();const table=document.createElement('table');table.className='av-studio-table';const head=document.createElement('thead'),hr=document.createElement('tr');[ 'Dimensão',A.name,B.name ].forEach(v=>{const th=document.createElement('th');th.textContent=v;hr.append(th)});head.append(hr);table.append(head);const body=document.createElement('tbody');dims.forEach((d,i)=>{const tr=document.createElement('tr');[d,A.rows[i],B.rows[i]].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td)});body.append(tr)});table.append(body);out.append(table)}
+ a.addEventListener('change',compare);b.addEventListener('change',compare);compare();
+ const topic=one('#av-studio-topic'),scope=one('#av-studio-scope'),op=one('#av-studio-operation'),qout=one('#av-studio-question-output');
+ function question(){const t=topic.value.trim(),s=scope.value.trim();if(!t){qout.textContent='Preencha um tema para construir uma pergunta de pesquisa.';return}const lead={explain:'Quais fatores ajudam a explicar ',compare:'Como se aproximam e se distinguem ',interpret:'Que sentidos e disputas envolvem ',evaluate:'Em que medida as evidências sustentam a hipótese sobre '};qout.textContent=lead[op.value]+t+(s?' no recorte '+s:'')+'?'}
+ [topic,scope].forEach(x=>x.addEventListener('input',question));op.addEventListener('change',question);
+ const storageKey='avanty-research-notes-v1',status=one('#av-note-status'),list=one('#av-note-list'),noteTitle=one('#av-note-title'),noteBody=one('#av-note-body');let notes=[];
+ try{const v=JSON.parse(localStorage.getItem(storageKey)||'[]');if(Array.isArray(v))notes=v.filter(n=>n&&typeof n.title==='string'&&typeof n.body==='string').slice(0,100)}catch(e){}
+ function persist(){try{localStorage.setItem(storageKey,JSON.stringify(notes));status.textContent=notes.length+' nota(s) armazenada(s) neste navegador.'}catch(e){status.textContent='Armazenamento local indisponível ou cheio.'}}
+ function renderNotes(){list.replaceChildren();if(!notes.length){const p=document.createElement('p');p.className='av-studio-empty';p.textContent='Seu caderno ainda está vazio.';list.append(p);return}notes.forEach((n,i)=>{const art=document.createElement('article');art.className='av-studio-note';const h=document.createElement('h4');h.textContent=n.title;const p=document.createElement('p');p.textContent=n.body;const sm=document.createElement('small');sm.textContent=n.date||'Nota local';const del=document.createElement('button');del.type='button';del.className='av-studio-delete';del.textContent='Excluir';del.setAttribute('aria-label','Excluir nota '+n.title);del.addEventListener('click',()=>{notes.splice(i,1);persist();renderNotes()});art.append(h,p,sm,del);list.append(art)})}
+ function addNote(title,body){const v=String(body||'').trim();if(!v){status.textContent='Não há conteúdo para salvar.';return}notes.unshift({title:String(title||'Nota de pesquisa').slice(0,100),body:v.slice(0,12000),date:new Date().toLocaleString('pt-BR')});notes=notes.slice(0,100);persist();renderNotes();status.textContent='Nota salva localmente.'}
+ one('#av-studio-save-question').addEventListener('click',()=>{if(!topic.value.trim()){topic.focus();return}addNote('Pergunta de pesquisa',qout.textContent)});
+ const refFields=['surname','name','title','city','publisher','year'].map(k=>one('#av-ref-'+k)),refOut=one('#av-ref-output');
+ function reference(){const v=refFields.map(x=>x.value.trim()),[sn,n,title,city,publisher,year]=v;if(!sn||!title)return '';return sn.toLocaleUpperCase('pt-BR')+(n?', '+n:'')+'. '+title+'. '+(city||'[S. l.]')+': '+(publisher||'[s. n.]')+', '+(year||'[s. d.]')+'.'}
+ refFields.forEach(x=>x.addEventListener('input',()=>{refOut.textContent=reference()||'Informe ao menos o sobrenome e o título da obra.'}));
+ one('#av-ref-copy').addEventListener('click',async()=>{const v=reference();if(!v)return;try{await navigator.clipboard.writeText(v);refOut.textContent='Referência copiada: '+v}catch(e){refOut.textContent=v+' — selecione para copiar.'}});
+ one('#av-ref-save').addEventListener('click',()=>{const v=reference();if(v)addNote('Referência bibliográfica',v)});
+ one('#av-note-save').addEventListener('click',()=>{if(!noteBody.value.trim()){noteBody.focus();status.textContent='Escreva uma anotação antes de salvar.';return}addNote(noteTitle.value.trim()||'Nota de pesquisa',noteBody.value);noteTitle.value='';noteBody.value=''});
+ one('#av-note-export').addEventListener('click',()=>{if(!notes.length){status.textContent='Não há notas para exportar.';return}const content=notes.map(n=>n.title+'\n'+(n.date||'')+'\n\n'+n.body).join('\n\n------------------------\n\n');const blob=new Blob(['\uFEFF'+content],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='avanty-caderno-de-pesquisa.txt';document.body.append(link);link.click();link.remove();URL.revokeObjectURL(url)});
+ one('#av-note-clear').addEventListener('click',()=>{if(!notes.length||!confirm('Apagar todas as notas salvas neste navegador?'))return;notes=[];persist();renderNotes()});persist();renderNotes();
+ const clock=one('#av-focus-clock'),focusStatus=one('#av-focus-status'),toggle=one('#av-focus-toggle'),reset=one('#av-focus-reset'),presets=all('[data-focus-minutes]');let duration=1500,remaining=duration,interval=0,deadline=0;
+ const format=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');function draw(){clock.textContent=format(remaining)}
+ function stop(label){if(interval)clearInterval(interval);interval=0;toggle.textContent=remaining===0?'Concluído':'Continuar sessão';if(label)focusStatus.textContent=label}
+ function tick(){remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));draw();if(!remaining)stop('Sessão concluída. Faça uma pausa antes do próximo ciclo.')}
+ toggle.addEventListener('click',()=>{if(interval){stop('Sessão pausada.');return}if(!remaining)remaining=duration;deadline=Date.now()+remaining*1000;toggle.textContent='Pausar';focusStatus.textContent='Concentração em andamento';interval=setInterval(tick,250)});
+ reset.addEventListener('click',()=>{stop('Pronto para começar');remaining=duration;toggle.textContent='Iniciar sessão';draw()});
+ presets.forEach(btn=>btn.addEventListener('click',()=>{if(interval)clearInterval(interval);interval=0;duration=Number(btn.dataset.focusMinutes)*60;remaining=duration;toggle.textContent='Iniciar sessão';focusStatus.textContent='Duração ajustada';presets.forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));draw()}));draw();
 }
 
-function initAll(){initHomeMonument();initHomeAtlas();initConstellation();initTimeline();initTrilogy();initDilemmas();initAuthorCompare();initEconomy();initSystems();initMethod();}
+function initAll(){initHomeAtlas();initConstellation();initTimeline();initTrilogy();initDilemmas();initAuthorCompare();initEconomy();initSystems();initMethod();initStudyStudio();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initAll,{once:true});else initAll();
 })();

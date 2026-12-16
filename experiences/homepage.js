@@ -19,6 +19,7 @@
 
   // 01 — Hero: preserve the official shell, remove the synthetic placeholder.
   hero.querySelector('.av-home-monument')?.remove();
+  hero.querySelector('.home-archive-visual')?.remove();
   hero.querySelector('.av-home-edition')?.remove();
   hero.classList.remove('av-home-monumental');
   const title = hero.querySelector('#home-title');
@@ -36,29 +37,8 @@
     actions.innerHTML = '<a class="home-primary-link" href="#explorar">EXPLORAR A AVANTY <span aria-hidden="true">↗</span></a><a class="home-secondary-link" href="/sobre/">CONHECER A INSTITUIÇÃO <span aria-hidden="true">↗</span></a>';
   }
 
-  const shell = hero.querySelector('.home-hero-shell');
-  if (shell && !shell.querySelector('.av-home-artwork')) {
-    const artwork = document.createElement('figure');
-    artwork.className = 'av-home-artwork';
-    artwork.setAttribute('aria-labelledby', 'av-home-artwork-caption');
-    artwork.innerHTML =
-      '<div class="av-home-artwork-index"><span>ARQUIVO VISUAL · 01</span><span>RENASCIMENTO ITALIANO</span></div>' +
-      '<div class="av-home-artwork-frame">' +
-        '<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/84/Raphael_School_of_Athens.jpg/1920px-Raphael_School_of_Athens.jpg" ' +
-        'srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/4/84/Raphael_School_of_Athens.jpg/960px-Raphael_School_of_Athens.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/84/Raphael_School_of_Athens.jpg/1280px-Raphael_School_of_Athens.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/84/Raphael_School_of_Athens.jpg/1920px-Raphael_School_of_Athens.jpg 1920w" ' +
-        'sizes="(max-width: 900px) 94vw, 47vw" ' +
-        'alt="Afresco A Escola de Atenas, de Rafael, com filósofos da Antiguidade reunidos em uma arquitetura monumental." ' +
-        'width="1920" height="1253" loading="eager" fetchpriority="high" decoding="async">' +
-        '<span class="av-home-artwork-seal" aria-hidden="true">AV<small>01</small></span>' +
-      '</div>' +
-      '<figcaption id="av-home-artwork-caption">' +
-        '<strong>Rafael · A Escola de Atenas</strong>' +
-        '<span>1509–1511 · Afresco · Vaticano · <a href="https://commons.wikimedia.org/wiki/File:Raphael_School_of_Athens.jpg" target="_blank" rel="noopener noreferrer">Domínio público e registro da obra ↗</a></span>' +
-      '</figcaption>' +
-      '<div class="av-home-artwork-foot"><span>PLATÃO · ARISTÓTELES · A TRADIÇÃO DO PENSAMENTO</span><i></i><span>01 / 07</span></div>';
-    shell.append(artwork);
-    artwork.querySelector('img')?.addEventListener('error', () => artwork.classList.add('is-image-unavailable'), { once: true });
-  }
+  const artwork = hero.querySelector('.av-home-artwork');
+  artwork?.querySelector('img')?.addEventListener('error', () => artwork.classList.add('is-image-unavailable'), { once: true });
 
   const bottomline = hero.querySelector('.home-hero-bottomline');
   if (bottomline) {
