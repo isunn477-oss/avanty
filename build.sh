@@ -3097,6 +3097,7 @@ const lab = read('laboratorio/index.html');
 const globalJs = read('assets/av-experiences-lab.js');
 const globalCss = read('assets/av-experiences-lab.css') + read('assets/av-experiences-core.css');
 const homeJs = read('assets/avanty-home.js');
+const homeHtml = read('index.html');
 if (!lab.includes('data-av-experience="study-studio"')) throw new Error('Study Studio markup missing from Laboratory');
 if (!globalJs.includes('function initStudyStudio()') || !globalJs.includes('initStudyStudio()')) throw new Error('Study Studio initializer missing');
 if (!read('laboratorio/index.html').includes('/assets/av-experiences-lab.js?v=avanty-route-bundles-20261216-1')) throw new Error('Laboratory JavaScript bundle not loaded');
@@ -3106,6 +3107,9 @@ if (!globalJs.includes("event.key==='ArrowRight'") || !globalJs.includes("event.
 if (globalJs.includes('function initHomeMonument()')) throw new Error('Obsolete homepage monument initializer remains in global JS');
 if (globalCss.includes('AVANTY HOME — monumental entrance')) throw new Error('Obsolete homepage monument CSS remains in global CSS');
 if (!homeJs.includes("hero.querySelector('.home-archive-visual')?.remove();")) throw new Error('Homepage does not explicitly remove its legacy artwork');
+if (homeHtml.includes('class="home-archive-visual"')) throw new Error('Legacy homepage map image remains in initial HTML');
+if (!homeHtml.includes('rel="preload" as="image"') || !homeHtml.includes('Raphael_School_of_Athens.jpg')) throw new Error('Primary hero artwork is not preloaded');
+if ((homeHtml.match(/rel="preload" as="image"/g) || []).length !== 1) throw new Error('Homepage should preload exactly one hero image');
 if (!homeJs.includes("artwork.className = 'av-home-artwork'")) throw new Error('Primary homepage artwork is missing');
 if ((homeJs.match(/artwork\.className\s*=\s*'av-home-artwork'/g) || []).length !== 1) throw new Error('Homepage should create exactly one primary artwork');
 const security = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'vercel.json'), 'utf8'));
