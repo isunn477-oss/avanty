@@ -3013,3 +3013,31 @@ NODE
 
 # AVANTY Living Atlas — inject the new interactive experiences into the original site.
 node experiences/inject.js
+
+
+# Living Atlas quality gate: verify the new interactive bundle before deployment.
+node --check public/assets/av-experiences.js
+node - <<'NODE'
+const fs = require('fs');
+const path = require('path');
+const pages = [
+  ['index.html', 'home-atlas'],
+  ['biblioteca/index.html', 'thinker-constellation'],
+  ['biblioteca/index.html', 'global-timeline'],
+  ['laboratorio/index.html', 'author-comparison'],
+  ['laboratorio/index.html', 'economic-observatory'],
+  ['laboratorio/index.html', 'systems-causality'],
+  ['academia/index.html', 'academy-trilogy-map'],
+  ['academia/index.html', 'academy-simulations'],
+  ['sobre/index.html', 'editorial-method']
+];
+for (const [file, marker] of pages) {
+  const html = fs.readFileSync(path.join('public', file), 'utf8');
+  if (!html.includes('data-av-experience="' + marker + '"')) throw new Error('Missing experience: ' + marker);
+}
+for (const asset of ['assets/av-experiences.js', 'assets/av-experiences.css']) {
+  if (!fs.existsSync(path.join('public', asset))) throw new Error('Missing asset: ' + asset);
+}
+console.log('AVANTY_LIVING_ATLAS_SYNTAX=OK');
+console.log('AVANTY_LIVING_ATLAS_EXPERIENCES=9/9');
+NODE
