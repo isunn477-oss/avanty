@@ -2033,3 +2033,391 @@ walk('public');
 if(count<5)throw new Error('Expected all five AVANTY routes during cache bust; found '+count);
 console.log('AVANTY_STYLESHEET_CACHE_BUST='+count);
 NODE
+
+
+# AVANTY Academy — publish the existing curricular content inside the official site.
+node <<'NODE'
+const fs = require('fs');
+const path = require('path');
+const root = 'public';
+const hub = path.join(root, 'academia');
+const hubHtmlPath = path.join(hub, 'index.html');
+if (!fs.existsSync(hubHtmlPath)) throw new Error('Official Academy hub is missing');
+
+const courses = [
+  {
+    slug:'pensamento',
+    title:'Matrizes do Pensamento Humano',
+    source:'academy/formacoes/pensamento/index.html',
+    material:'academy/materiais/matrizes-do-pensamento-humano.md',
+    materialSlug:'matrizes-do-pensamento-humano',
+    image:'https://commons.wikimedia.org/wiki/Special:FilePath/Wealth_of_Nations_title.jpg',
+    alt:'Folha de rosto histórica de A Riqueza das Nações, peça de arquivo para o estudo das ideias e da economia política.',
+    caption:'IDEIAS · FILOSOFIA · HISTÓRIA'
+  },
+  {
+    slug:'mundo',
+    title:'Ordem Mundial',
+    source:'academy/formacoes/mundo/index.html',
+    material:'academy/materiais/ordem-mundial.md',
+    materialSlug:'ordem-mundial',
+    image:'https://upload.wikimedia.org/wikipedia/commons/e/e4/Map_of_the_world_as_known_to_the_ancients.jpg',
+    alt:'Mapa histórico do mundo conhecido na Antiguidade.',
+    caption:'TERRITÓRIO · SISTEMA INTERNACIONAL · PODER'
+  },
+  {
+    slug:'poder',
+    title:'Estado, Poder e Estratégia',
+    source:'academy/formacoes/poder/index.html',
+    material:'academy/materiais/estado-poder-e-estrategia.md',
+    materialSlug:'estado-poder-e-estrategia',
+    image:'https://commons.wikimedia.org/wiki/Special:FilePath/1911_Britannica-Architecture-Palace_of_Westminster.png',
+    alt:'Ilustração arquitetônica histórica do Palácio de Westminster.',
+    caption:'ESTADO · INSTITUIÇÕES · DECISÃO'
+  }
+];
+
+const globalHeader = `
+<div class="topline"></div>
+<header class="header">
+ <div class="header-inner">
+  <a class="brand" href="/" aria-label="AVANTY — início">
+   <span class="brand-mark"><img src="/assets/avanty-emblem.svg" alt="" width="48" height="44"></span>
+   <span class="brand-copy"><strong>AVANTY</strong><small>IDEIAS EM PERSPECTIVA</small></span>
+  </a>
+  <button class="menu" type="button" aria-label="Abrir navegação" aria-expanded="false" aria-controls="primary-nav">MENU</button>
+  <nav class="nav" id="primary-nav" aria-label="Navegação principal">
+   <a href="/" data-nav="home"><span>Início</span></a>
+   <a href="/biblioteca/" data-nav="library"><span>Biblioteca</span></a>
+   <a href="/academia/" data-nav="academy" class="active" aria-current="page"><span>Academia</span></a>
+   <a href="/laboratorio/" data-nav="lab"><span>Laboratório</span></a>
+   <a href="/sobre/" data-nav="institution"><span>Instituição</span></a>
+  </nav>
+ </div>
+</header>`;
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function inlineMarkdown(s) {
+  return escapeHtml(s)
+    .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g,'<em>$1</em>')
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+}
+function markdownToHtml(markdown) {
+  const lines = markdown.replace(/\r/g,'').split('\n');
+  const out = [];
+  let para = [], list = [], quote = [];
+  const flushPara = () => { if (para.length) { out.push('<p>'+inlineMarkdown(para.join(' '))+'</p>'); para=[]; } };
+  const flushList = () => { if (list.length) { out.push('<ul>'+list.map(x=>'<li>'+inlineMarkdown(x)+'</li>').join('')+'</ul>'); list=[]; } };
+  const flushQuote = () => { if (quote.length) { out.push('<blockquote>'+quote.map(x=>'<p>'+inlineMarkdown(x)+'</p>').join('')+'</blockquote>'); quote=[]; } };
+  for (const line of lines) {
+    if (!line.trim()) { flushPara(); flushList(); flushQuote(); continue; }
+    if (/^---+$/.test(line.trim())) { flushPara(); flushList(); flushQuote(); out.push('<hr>'); continue; }
+    if (/^#{1,3}\s/.test(line)) {
+      flushPara(); flushList(); flushQuote();
+      const depth=(line.match(/^#+/)[0].length);
+      if (depth===1) continue; // the title is already presented in the page masthead
+      out.push('<h'+depth+'>'+inlineMarkdown(line.replace(/^#{2,3}\s+/,''))+'</h'+depth+'>');
+      continue;
+    }
+    if (/^>\s?/.test(line)) { flushPara(); flushList(); quote.push(line.replace(/^>\s?/,'')); continue; }
+    if (/^[-*]\s/.test(line)) { flushPara(); flushQuote(); list.push(line.replace(/^[-*]\s+/,'')); continue; }
+    flushList(); flushQuote(); para.push(line.trim());
+  }
+  flushPara(); flushList(); flushQuote();
+  return out.join('\n');
+}
+
+for (const course of courses) {
+  const sourcePath=course.source;
+  if (!fs.existsSync(sourcePath)) throw new Error('Missing course source: '+sourcePath);
+  let html=fs.readFileSync(sourcePath,'utf8');
+  html=html.replace(/<link rel="stylesheet" href="\/academy\/academy\.css">/,'<link rel="stylesheet" href="/assets/site.css">');
+  html=html.replace(/<link rel="stylesheet" href="\/academy\/course\.css">/,'<link rel="stylesheet" href="/academia/course.css">');
+  html=html.replace(/<script defer src="\/academy\/academy\.js"><\/script>/,'');
+  html=html.replace(/<body class="academy course-page ([^"]+)">/,'<body class="academy course-page $1" data-course-slug="'+course.slug+'">');
+  html=html.replace(/<div class="course-hero-art"[^>]*>[\s\S]*?<\/div>/,
+    '<figure class="course-visual-art"><img src="'+course.image+'" alt="'+course.alt+'" width="1200" height="800" fetchpriority="high" decoding="async"><figcaption>'+course.caption+'</figcaption></figure>');
+  html=html.replace(/<header class="academy-header">[\s\S]*?<\/header>/,globalHeader);
+  html=html.replace(/<footer class="academy-footer">[\s\S]*?<\/footer>/,
+    '<footer class="footer"><div class="wrap footer-inner"><span>AVANTY · IDEIAS EM PERSPECTIVA</span><span>ACADEMY · PENSAMENTO · MUNDO · PODER</span><a href="/academia/">Voltar à Academia</a></div></footer>');
+  html=html.replace(/\/academy\//g,'/academia/');
+  html=html.replace(/\/academia\/#formacoes/g,'/academia/#trilogia');
+  html=html.replace(/\/academia\/#acervo/g,'/academia/#trilogia');
+  html=html.replace(/\/academia\/#metodo/g,'/academia/#faq');
+  html=html.replace(/<\/head>/,
+    '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet"></head>');
+  html=html.replace('</main>',
+    '<section class="section-shell study-workspace" id="caderno" aria-labelledby="study-workspace-title"><div class="study-workspace-heading"><div><p class="eyebrow">CADERNO DE ESTUDO</p><h2 id="study-workspace-title">O pensamento também <i>se registra.</i></h2></div><p>Guarde perguntas, hipóteses e conexões que surgirem durante a leitura. O progresso e as notas ficam apenas neste navegador e dispositivo.</p></div><label class="study-note-label" for="course-notes">Suas anotações</label><textarea id="course-notes" class="study-note" rows="7" placeholder="Registre uma ideia, uma objeção, uma referência ou uma pergunta para retomar..."></textarea><div class="study-note-actions"><button type="button" class="button button-gold" data-export-notes>EXPORTAR ANOTAÇÕES</button><span class="study-note-status" aria-live="polite">Anotações locais deste percurso.</span><button type="button" class="study-mode-toggle" data-reading-mode>Ativar modo leitura</button></div></section></main>');
+  html=html.replace(/<script defer src="\/assets\/site\.js"><\/script>/g,'');
+  html=html.replace('</body>','<script src="/assets/site.js" defer></script><script src="/academia/course-interactions.js" defer></script></body>');
+  const dest=path.join(hub,'formacoes',course.slug,'index.html');
+  fs.mkdirSync(path.dirname(dest),{recursive:true});
+  fs.writeFileSync(dest,html);
+
+  // Keep old course URLs as explicit redirects instead of 404s.
+  const alias=path.join(root,'academy','formacoes',course.slug,'index.html');
+  fs.mkdirSync(path.dirname(alias),{recursive:true});
+  fs.writeFileSync(alias,'<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=/academia/formacoes/'+course.slug+'/"><link rel="canonical" href="/academia/formacoes/'+course.slug+'/"><title>AVANTY Academy — '+course.title+'</title></head><body><p>Esta formação agora está em <a href="/academia/formacoes/'+course.slug+'/">AVANTY Academy</a>.</p></body></html>');
+
+  const mdPath=course.material;
+  if (!fs.existsSync(mdPath)) throw new Error('Missing course material: '+mdPath);
+  const markdown=fs.readFileSync(mdPath,'utf8');
+  const materialDir=path.join(hub,'materiais',course.materialSlug);
+  fs.mkdirSync(materialDir,{recursive:true});
+  fs.writeFileSync(path.join(materialDir,'material.md'),markdown);
+  const materialHtml='<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101112"><meta name="description" content="Caderno didático AVANTY Academy — '+course.title+'."><title>Caderno didático — '+course.title+' | AVANTY</title><link rel="stylesheet" href="/assets/site.css"></head><body><div class="topline"></div>'+globalHeader+'<main class="reading-shell"><div class="reading-masthead"><a class="reading-back" href="/academia/formacoes/'+course.slug+'/">← VOLTAR À FORMAÇÃO</a><p class="eyebrow">AVANTY ACADEMY · MATERIAL DIDÁTICO</p><h1>'+course.title+'</h1><p class="reading-lead">Caderno de estudo · Dez unidades de investigação</p><div class="reading-actions"><button type="button" data-reading-mode>Modo leitura</button><a href="material.md" download>Baixar material (.md)</a></div></div><article class="reading-content">'+markdownToHtml(markdown)+'</article><div class="reading-end"><a class="button button-gold" href="/academia/formacoes/'+course.slug+'/">RETOMAR A FORMAÇÃO <span>↗</span></a></div></main><footer class="footer"><div class="wrap footer-inner"><span>AVANTY · IDEIAS EM PERSPECTIVA</span><span>ACADEMY · CADERNO DIDÁTICO</span><a href="/academia/">Voltar à Academia</a></div></footer><script src="/assets/site.js" defer></script><script src="/academia/course-interactions.js" defer></script></body></html>';
+  fs.writeFileSync(path.join(materialDir,'index.html'),materialHtml);
+  const oldMaterial=path.join(root,'academy','materiais',course.materialSlug,'index.html');
+  fs.mkdirSync(path.dirname(oldMaterial),{recursive:true});
+  fs.writeFileSync(oldMaterial,'<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/academia/materiais/'+course.materialSlug+'/"><link rel="canonical" href="/academia/materiais/'+course.materialSlug+'/"><title>Caderno AVANTY Academy</title></head><body><a href="/academia/materiais/'+course.materialSlug+'/">Abrir caderno didático</a></body></html>');
+}
+
+// Shared Academy course controls: real local progress, lesson completion, notes and a reading mode.
+fs.writeFileSync(path.join(hub,'course-interactions.js'), `(()=> {
+ const body=document.body;
+ const slug=body.dataset.courseSlug||'';
+ const isMaterial=body.classList.contains('reading-shell')||!!document.querySelector('.reading-shell');
+ const modeButtons=[...document.querySelectorAll('[data-reading-mode]')];
+ const toggleMode=()=>{body.classList.toggle('reading-mode');modeButtons.forEach(b=>b.setAttribute('aria-pressed',String(body.classList.contains('reading-mode'))));};
+ modeButtons.forEach(b=>b.addEventListener('click',toggleMode));
+ if(!slug)return;
+ const KEY='avanty.academy.course.'+slug+'.v1';
+ let state={completed:[],notes:''};
+ try{state=Object.assign(state,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+ const lessons=[...document.querySelectorAll('details.lesson')];
+ const hero=document.querySelector('.course-hero');
+ const progress=document.createElement('section');
+ progress.className='study-progress-strip';
+ progress.setAttribute('aria-label','Progresso local da formação');
+ progress.innerHTML='<div class="study-progress-inner"><div><span class="eyebrow">SEU PERCURSO</span><strong class="study-progress-number">00%</strong></div><div class="study-progress-track" role="progressbar" aria-label="Unidades concluídas" aria-valuemin="0" aria-valuemax="'+lessons.length+'" aria-valuenow="0"><i></i></div><p class="study-progress-count">0 de '+lessons.length+' unidades concluídas</p><small>Progresso salvo neste navegador</small></div>';
+ if(hero)hero.after(progress);
+ const bar=progress.querySelector('.study-progress-track');
+ const render=()=>{
+   const n=lessons.filter((el,i)=>state.completed.includes(i)).length;
+   const pct=lessons.length?Math.round(n/lessons.length*100):0;
+   progress.querySelector('.study-progress-number').textContent=String(pct).padStart(2,'0')+'%';
+   progress.querySelector('.study-progress-count').textContent=n+' de '+lessons.length+' unidades concluídas';
+   bar.setAttribute('aria-valuenow',String(n));
+   bar.querySelector('i').style.width=pct+'%';
+ };
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){noteStatus.textContent='O navegador não permitiu salvar localmente.'}};
+ lessons.forEach((lesson,i)=>{
+   const controls=document.createElement('div');controls.className='lesson-actions';
+   const button=document.createElement('button');button.type='button';button.className='lesson-complete';
+   const status=document.createElement('span');status.className='lesson-state';
+   const update=()=>{const done=state.completed.includes(i);button.textContent=done?'UNIDADE CONCLUÍDA ✓':'MARCAR COMO CONCLUÍDA';button.setAttribute('aria-pressed',String(done));lesson.classList.toggle('is-complete',done);status.textContent=done?'Registrada no seu percurso':'Ainda não concluída';};
+   button.addEventListener('click',()=>{
+     if(state.completed.includes(i))state.completed=state.completed.filter(x=>x!==i);else state.completed.push(i);
+     save();update();render();
+   });
+   controls.append(button,status);lesson.append(controls);update();
+ });
+ render();
+ const notes=document.querySelector('#course-notes');
+ const noteStatus=document.querySelector('.study-note-status');
+ if(notes){
+   notes.value=state.notes||'';
+   let timer;
+   notes.addEventListener('input',()=>{
+     state.notes=notes.value;noteStatus.textContent='Salvando neste dispositivo…';
+     clearTimeout(timer);
+     timer=setTimeout(()=>{save();noteStatus.textContent='Anotações salvas neste dispositivo.'},240);
+   });
+ }
+ document.querySelector('[data-export-notes]')?.addEventListener('click',()=>{
+   const title=document.querySelector('.course-hero h1')?.textContent||'AVANTY Academy';
+   const text=title+'\\n\\n'+(state.notes||'Nenhuma anotação registrada.')+'\\n\\nProgresso: '+state.completed.length+' de '+lessons.length+' unidades concluídas.';
+   const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
+   const a=document.createElement('a');a.href=url;a.download='avanty-'+slug+'-caderno.txt';a.click();URL.revokeObjectURL(url);
+ });
+ document.querySelector('[data-reading-mode]')?.setAttribute('aria-pressed','false');
+})();`);
+
+let hubHtml=fs.readFileSync(hubHtmlPath,'utf8');
+hubHtml=hubHtml.replace('class="academy-section academy-faq"','class="academy-section academy-faq" id="faq"');
+const links=[
+ ['Matrizes do Pensamento Humano','pensamento'],
+ ['Ordem Mundial','mundo'],
+ ['Estado, Poder e Estratégia','poder']
+];
+const cards=hubHtml.split('<article class="academy-course">');
+if(cards.length!==4)throw new Error('Expected exactly three Academy course cards; found '+(cards.length-1));
+for(let i=1;i<cards.length;i++){
+  const found=links.find(x=>cards[i].includes('<h3>'+x[0]+'</h3>'));
+  if(!found)throw new Error('Could not map an Academy course card');
+  const link='<a class="academy-course-link" href="/academia/formacoes/'+found[1]+'/">EXPLORAR FORMAÇÃO <span aria-hidden="true">↗</span></a>';
+  cards[i]=cards[i].replace('</article>',link+'</article>');
+}
+hubHtml=cards.join('<article class="academy-course">');
+const oldCover=hubHtml.match(/<img class="academy-book-cover"[^>]*src="([^"]+)"/);
+if(!oldCover)throw new Error('Academy ebook cover element not found');
+hubHtml=hubHtml.replace(oldCover[0],oldCover[0].replace(oldCover[1],'/academia/assets/ebook-cover.webp?v=avanty-course-materials-20261216-1'));
+fs.writeFileSync(hubHtmlPath,hubHtml);
+
+// Add art direction and functional feedback without changing the authored curricular text.
+fs.appendFileSync(path.join(root,'assets/site.css'), `
+/* AVANTY Academy — course atelier, editorial navigation and reading surfaces */
+.course-hero{
+ display:grid!important;grid-template-columns:minmax(0,1.08fr) minmax(280px,.92fr)!important;
+ align-items:center!important;gap:clamp(28px,5vw,76px)!important;
+ padding:clamp(66px,8vw,108px) clamp(22px,8vw,120px)!important;
+ min-height:620px!important;background:
+ linear-gradient(105deg,rgba(12,12,14,.97),rgba(12,12,14,.87) 47%,rgba(12,12,14,.48)),
+ radial-gradient(ellipse at 83% 45%,rgba(116,48,68,.2),transparent 48%)!important;
+ border-bottom:1px solid rgba(197,163,106,.19)
+}
+.course-hero:after{display:none!important}
+.course-hero-copy{order:1;max-width:690px}
+.course-visual-art{
+ order:2;position:relative;display:block;align-self:stretch;min-height:340px;
+ margin:0;overflow:hidden;border:1px solid rgba(197,163,106,.35);
+ background:#171719;box-shadow:0 25px 65px rgba(0,0,0,.34)
+}
+.course-visual-art:before{content:"";position:absolute;inset:10px;border:1px solid rgba(235,220,196,.12);z-index:1;pointer-events:none}
+.course-visual-art img{display:block;width:100%;height:100%;min-height:340px;object-fit:cover;filter:grayscale(.22) sepia(.18) contrast(1.04);transition:transform .7s ease,filter .45s ease}
+.course-visual-art:hover img{transform:scale(1.035);filter:grayscale(0) sepia(.08) contrast(1.06)}
+.course-visual-art figcaption{position:absolute;z-index:2;left:16px;right:16px;bottom:16px;padding:12px 14px;background:rgba(14,13,14,.82);border-left:2px solid #b89a70;color:#e0cfb9;font-size:8px;letter-spacing:.18em}
+.course-hero h1{font-size:clamp(44px,5.3vw,74px)!important;line-height:1.02!important;text-wrap:balance}
+.course-lead{font-size:clamp(19px,2vw,25px)!important}
+.course-page .header .nav a.active{color:#e0c39b;border-color:#b89a70}
+.academy-course-link{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;
+ margin-top:18px;padding:12px 0 1px;border-top:1px solid rgba(213,181,139,.16);
+ color:#e2c49f;font-size:8px;font-weight:700;letter-spacing:.16em;text-transform:uppercase
+}
+.academy-course-link span{font:18px Georgia,serif;transition:transform .2s}
+.academy-course:hover .academy-course-link span{transform:translate(3px,-2px)}
+.study-progress-strip{background:#151416;border-bottom:1px solid rgba(197,163,106,.15)}
+.study-progress-inner{width:min(1180px,90%);margin:auto;display:grid;grid-template-columns:auto minmax(120px,1fr) auto auto;align-items:center;gap:22px;padding:18px 0}
+.study-progress-inner>div:first-child{display:grid;gap:2px}
+.study-progress-number{font:500 25px/1 Georgia,serif;color:#dfbd91}
+.study-progress-track{height:5px;overflow:hidden;background:rgba(255,255,255,.1)}
+.study-progress-track i{display:block;width:0;height:100%;background:linear-gradient(90deg,#7a3548,#c29b6a);transition:width .3s ease}
+.study-progress-count{margin:0;color:#d5c8ba;font-size:10px;white-space:nowrap}
+.study-progress-inner>small{color:#89827a;font-size:8px;letter-spacing:.08em}
+.lesson-actions{display:flex;align-items:center;gap:12px;margin:18px 0 4px 55px}
+.lesson-complete{border:1px solid rgba(185,154,112,.46);background:rgba(185,154,112,.06);padding:9px 12px;color:#d8bd99;font-size:8px;font-weight:700;letter-spacing:.1em;cursor:pointer}
+.lesson-complete:hover,.lesson.is-complete .lesson-complete{background:#b89a70;color:#171411;border-color:#b89a70}
+.lesson-state{color:#948a7d;font-size:9px}
+.study-workspace{border:1px solid rgba(197,163,106,.18);background:linear-gradient(145deg,#171719,#111214);padding:clamp(24px,4vw,42px)!important;margin:40px auto}
+.study-workspace-heading{display:grid;grid-template-columns:1fr minmax(230px,.8fr);align-items:end;gap:35px;margin-bottom:24px}
+.study-workspace-heading h2{font:400 clamp(31px,4vw,46px)/1.05 Georgia,serif;margin:9px 0 0;color:#eee9df}
+.study-workspace-heading h2 i{color:#c58b99}
+.study-workspace-heading>p{margin:0;color:#aaa39d;font-size:12px;line-height:1.8}
+.study-note-label{display:block;margin:0 0 9px;color:#c5a36a;font-size:9px;letter-spacing:.14em;text-transform:uppercase}
+.study-note{display:block;width:100%;min-height:150px;padding:17px 18px;border:1px solid rgba(197,163,106,.25);border-radius:0;background:#0d0f10;color:#eee9df;font:14px/1.8 'DM Sans',Arial,sans-serif;resize:vertical;outline:none}
+.study-note:focus{border-color:#c5a36a;box-shadow:0 0 0 2px rgba(197,163,106,.12)}
+.study-note::placeholder{color:#77726b}
+.study-note-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px}
+.study-note-actions .button{cursor:pointer}
+.study-note-status{color:#999189;font-size:10px}
+.study-mode-toggle,.reading-actions button,.reading-actions a{border:1px solid rgba(197,163,106,.35);background:transparent;color:#d4bd9e;padding:11px 14px;font-size:9px;letter-spacing:.11em;text-transform:uppercase;cursor:pointer}
+.study-mode-toggle:hover,.reading-actions button:hover,.reading-actions a:hover{background:rgba(197,163,106,.1);border-color:#b89a70}
+.reading-shell{background:#111214;color:#e9e2d5;padding:0 0 80px}
+.reading-masthead{padding:76px 5vw 46px;background:radial-gradient(ellipse at 80% 40%,rgba(116,48,68,.17),transparent 42%),#151416;border-bottom:1px solid rgba(197,163,106,.16)}
+.reading-masthead>*{max-width:1050px;margin-left:auto;margin-right:auto}
+.reading-back{display:block;margin-bottom:30px;color:#c5a36a;font-size:9px;letter-spacing:.17em}
+.reading-masthead h1{font:400 clamp(40px,6vw,70px)/1.02 Georgia,serif;margin-top:16px;margin-bottom:10px;letter-spacing:-.03em}
+.reading-lead{color:#b8ada1;font:italic 19px/1.5 Georgia,serif}
+.reading-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.reading-actions a{text-decoration:none;display:inline-flex;align-items:center}
+.reading-content{width:min(820px,calc(100% - 42px));margin:58px auto 0;font:17px/1.9 'Newsreader',Georgia,serif;color:#e5ded4}
+.reading-content h2{margin:55px 0 16px;padding-top:19px;border-top:1px solid rgba(197,163,106,.2);font:400 34px/1.15 Georgia,serif;color:#efeadf}
+.reading-content h3{margin:34px 0 12px;color:#d8bd99;font:500 24px/1.2 Georgia,serif}
+.reading-content p{margin:0 0 20px;color:#cfc7bc}
+.reading-content strong{color:#f2e8d8}
+.reading-content a{color:#d9b789;text-decoration:underline;text-decoration-color:rgba(217,183,137,.4);text-underline-offset:3px}
+.reading-content ul{padding-left:24px;color:#cfc7bc;margin:12px 0 24px}
+.reading-content li{padding:3px 0}
+.reading-content blockquote{margin:28px 0;padding:21px 26px;border-left:2px solid #b89a70;background:rgba(197,163,106,.055);color:#e4d5c1}
+.reading-content hr{border:0;border-top:1px solid rgba(197,163,106,.22);margin:34px 0}
+.reading-end{width:min(820px,calc(100% - 42px));margin:48px auto 0}
+.reading-mode{background:#f2ede3!important;color:#25211e!important}
+.reading-mode .reading-shell{background:#f2ede3!important;color:#29241f!important}
+.reading-mode .reading-masthead{background:#e8dfd2!important;border-color:#c9bca9}
+.reading-mode .reading-masthead h1,.reading-mode .reading-content h2{color:#251e1d}
+.reading-mode .reading-content,.reading-mode .reading-content p,.reading-mode .reading-content ul{color:#3a3330}
+.reading-mode .reading-content strong{color:#1d1917}
+.reading-mode .reading-content blockquote{background:#e9dfd2;color:#3b2f2b}
+.reading-mode .study-workspace{background:#e8dfd2;color:#2b2521}
+.reading-mode .study-workspace-heading h2{color:#2b2521}
+@media(max-width:900px){
+ .course-hero{grid-template-columns:1fr!important;padding:66px 6vw!important;min-height:0!important}
+ .course-hero-copy{order:1}
+ .course-visual-art{order:2;min-height:280px}
+ .course-visual-art img{min-height:280px}
+ .study-progress-inner{grid-template-columns:auto 1fr;gap:10px 15px}
+ .study-progress-count{grid-column:1/-1}
+ .study-progress-inner>small{grid-column:2;grid-row:1;text-align:right}
+}
+@media(max-width:600px){
+ .course-hero{padding:52px 20px!important;gap:25px!important}
+ .course-hero h1{font-size:clamp(40px,11vw,56px)!important}
+ .course-visual-art,.course-visual-art img{min-height:230px}
+ .study-progress-inner{width:calc(100% - 36px)}
+ .study-progress-inner>small{display:none}
+ .lesson-actions{margin-left:0;align-items:flex-start;flex-direction:column;gap:7px}
+ .study-workspace{margin:25px 18px;padding:22px!important}
+ .study-workspace-heading{grid-template-columns:1fr;gap:10px}
+ .study-note-actions{align-items:flex-start;flex-direction:column}
+ .reading-masthead{padding:55px 20px 34px}
+ .reading-content{margin-top:38px;font-size:16px;line-height:1.82}
+ .reading-content h2{font-size:29px;margin-top:43px}
+}
+@media(prefers-reduced-motion:reduce){
+ .course-visual-art img,.study-progress-track i{transition:none}
+}
+`);
+
+// Reading mode works on both course and material pages.
+const readingPatch=`<script>
+document.addEventListener('click',function(e){
+ const b=e.target.closest('[data-reading-mode]');if(!b)return;
+ document.body.classList.toggle('reading-mode');
+ b.setAttribute('aria-pressed',String(document.body.classList.contains('reading-mode')));
+});
+</script>`;
+for(const course of courses){
+  const page=path.join(hub,'materiais',course.materialSlug,'index.html');
+  let h=fs.readFileSync(page,'utf8');
+  h=h.replace('</body>',readingPatch+'</body>');
+  fs.writeFileSync(page,h);
+}
+
+const checks=[];
+for(const c of courses){
+ checks.push(fs.existsSync(path.join(hub,'formacoes',c.slug,'index.html')));
+ checks.push(fs.existsSync(path.join(hub,'materiais',c.materialSlug,'index.html')));
+}
+if(checks.some(v=>!v))throw new Error('Academy route publishing check failed');
+const h=fs.readFileSync(hubHtmlPath,'utf8');
+if((h.match(/class="academy-course-link"/g)||[]).length!==3)throw new Error('Academy hub does not link all three published courses');
+if(!h.includes('ebook-cover.webp?v=avanty-course-materials-20261216-1'))throw new Error('Academy cover version not updated');
+console.log('AVANTY_ACADEMY_COURSES='+courses.length+'/'+courses.length);
+console.log('AVANTY_ACADEMY_MATERIALS='+courses.length+'/'+courses.length);
+console.log('AVANTY_ACADEMY_HUB_COURSE_LINKS=3/3');
+console.log('AVANTY_ACADEMY_PROGRESS_NOTES_READ_MODE=OK');
+NODE
+
+# Bump shared CSS cache version on all generated pages after the final design system append.
+node <<'NODE'
+const fs=require('fs'),path=require('path');
+let pages=0;
+function walk(dir){
+ for(const ent of fs.readdirSync(dir,{withFileTypes:true})){
+  const p=path.join(dir,ent.name);
+  if(ent.isDirectory())walk(p);
+  else if(ent.name.endsWith('.html')){
+   let s=fs.readFileSync(p,'utf8');
+   s=s.replace(/href=(["'])\/assets\/site\.css(?:\?[^"']*)?\1/g,'href="/assets/site.css?v=avanty-academy-coursework-20261216-1"');
+   fs.writeFileSync(p,s);pages++;
+  }
+ }
+}
+walk('public');
+if(pages<10)throw new Error('Expected Academy course/material routes in stylesheet cache bust; found '+pages);
+console.log('AVANTY_COURSEWORK_CACHE_BUST_PAGES='+pages);
+NODE
