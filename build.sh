@@ -3201,7 +3201,7 @@ for (const id of ['briefing','hypothesis','collections','country-profile','repor
 const tabOrder=['compare','question','reference','notebook','focus','briefing','hypothesis','collections','country-profile','report'];
 const actualTabOrder=[...lab.matchAll(/data-studio-tab="([^"]+)"/g)].map(match=>match[1]);
 const scopedTabs=actualTabOrder.filter(id=>tabOrder.includes(id));
-if (tabOrder.some((id,index)=>scopedTabs[index]!==id)) throw new Error('Research desk tabs are not in their intended 01–08 order');
+if (tabOrder.some((id,index)=>scopedTabs[index]!==id)) throw new Error('Research desk tabs are not in their intended 01–10 order');
 for (const marker of ['buildBrief','buildHypothesis','buildAnalyticalReport','avanty-research-collections-v1','av-collection-export','loadCountryProfile','countryiso3code','text/csv;charset=utf-8']) {
   if (!labJs.includes(marker)) throw new Error('Research desk behavior missing: ' + marker);
 }
@@ -3214,9 +3214,18 @@ if (economy.includes('b>2025') || economy.includes('between 1960 and 2025')) thr
 if (!economy.includes('av-economy-export') || !economy.includes('text/csv;charset=utf-8')) throw new Error('Economic Observatory CSV export missing');
 if (!lab.includes('id="av-economy-export"')) throw new Error('Economic Observatory export control missing');
 if (lab.includes('max="2025"')) throw new Error('Economic Observatory contains a stale fixed year input ceiling');
+for (const id of ['av-country-profile-countries','av-country-profile-start','av-country-profile-run','av-country-profile-export','av-country-profile-results','av-report-title','av-report-generate','av-report-save','av-report-export','av-report-preview']) {
+  if (!lab.includes('id="' + id + '"')) throw new Error('New research instrument control missing: ' + id);
+}
+if (!lab.includes('data-studio-panel="country-profile"') || !lab.includes('data-studio-panel="report"')) throw new Error('Country Profile or Analytical Report panel missing');
+if (!lab.includes('/biblioteca/#av-timeline-title')) throw new Error('Strategic Briefing is not connected to the original historical timeline');
+if (!labJs.includes('new Date().getUTCFullYear()') || !labJs.includes('latestProfile') || !labJs.includes('countryiso3code')) throw new Error('Country profile data logic is missing');
+if (!labJs.includes('buildAnalyticalReport') || !labJs.includes('avanty-relatorio-analitico.md')) throw new Error('Analytical report generator/export is missing');
 console.log('AVANTY_RESEARCH_DESK_TOOLS=5/5');
 console.log('AVANTY_COUNTRY_PROFILES=OK');
 console.log('AVANTY_ANALYTICAL_REPORT=OK');
+console.log('AVANTY_RESEARCH_DESK_TABS=10_ORDERED');
+console.log('AVANTY_HISTORICAL_CONTEXT_LINK=OK');
 console.log('AVANTY_ECONOMIC_LATEST_YEAR=OK');
 console.log('AVANTY_ECONOMIC_CSV_EXPORT=OK');
 NODE
