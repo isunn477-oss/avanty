@@ -4174,6 +4174,8 @@ const homeJs = read('assets/avanty-home.js');
 if (!lab.includes('data-av-experience="study-studio"')) throw new Error('Study Studio markup missing from Laboratory');
 if (!globalJs.includes('function initStudyStudio()') || !globalJs.includes('initStudyStudio()')) throw new Error('Study Studio initializer missing');
 if (!globalCss.includes('.av-studio-tabs') || !globalCss.includes('.av-studio-focus')) throw new Error('Study Studio styles missing');
+if (!lab.includes('id="av-studio-tab-compare"') || !lab.includes('aria-controls="av-studio-panel-focus"')) throw new Error('Accessible tab/panel relationships missing');
+if (!globalJs.includes("event.key==='ArrowRight'") || !globalJs.includes("event.key==='ArrowLeft'")) throw new Error('Study Studio keyboard tab navigation missing');
 if (globalJs.includes('function initHomeMonument()')) throw new Error('Obsolete homepage monument initializer remains in global JS');
 if (globalCss.includes('AVANTY HOME — monumental entrance')) throw new Error('Obsolete homepage monument CSS remains in global CSS');
 if (!homeJs.includes("hero.querySelector('.home-archive-visual')?.remove();")) throw new Error('Homepage does not explicitly remove its legacy artwork');
