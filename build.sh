@@ -3009,3 +3009,7 @@ console.log('COVER_FILE_BYTES=' + fs.statSync(path.join(root,'academia/assets/eb
 console.log('AVANTY_VISUAL_BUILD_OK');
 NODE
 
+
+
+# AVANTY Living Atlas — inject the new interactive experiences into the original site.
+node experiences/inject.js
