@@ -450,3 +450,9 @@
 .av-studio-privacy{display:flex;justify-content:space-between;gap:12px;margin-top:24px;padding-top:13px;border-top:1px solid var(--avx-line);color:#8f8579;font-size:7px;letter-spacing:.14em}
 @media(max-width:760px){.av-studio-intro{display:block}.av-studio-intro>span{display:block;margin-bottom:9px}.av-studio-fields,.av-studio-fields-three{grid-template-columns:1fr;gap:12px}.av-studio-versus{padding:0;text-align:center}.av-studio-notes{grid-template-columns:1fr}.av-studio-privacy{flex-direction:column}.av-studio-tabs button{padding-inline:12px}}
 @media(prefers-reduced-motion:reduce){.av-studio-panel{animation:none}}
+
+/* Economic Observatory — explicit export state and source-data coverage */
+.av-economy-export{min-height:42px;padding:0 14px;border:1px solid rgba(194,162,122,.38);background:rgba(194,162,122,.06);color:#d9c5a8;font-size:8px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .18s,border-color .18s}
+.av-economy-export:hover:not(:disabled){border-color:#d2b18a;background:rgba(194,162,122,.13)}
+.av-economy-export:disabled{opacity:.42;cursor:not-allowed}
+@media(max-width:720px){.av-economy-toolbar{grid-template-columns:1fr 1fr}.av-economy-run,.av-economy-export{grid-column:1/-1;width:100%}}
