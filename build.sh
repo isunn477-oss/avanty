@@ -4181,3 +4181,10 @@ if (!homeJs.includes("artwork.className = 'av-home-artwork'")) throw new Error('
 if ((homeJs.match(/artwork\.className\s*=\s*'av-home-artwork'/g) || []).length !== 1) throw new Error('Homepage should create exactly one primary artwork');
 console.log('AVANTY_REGRESSION_GUARDS=OK');
 NODE
+# Syntax checks for the source scripts and built browser assets.
+bash -n build.sh
+node --check experiences/inject.js
+node --check experiences/av-experiences.js
+node --check experiences/homepage.js
+node --check public/assets/av-experiences.js
+node --check public/assets/avanty-home.js
