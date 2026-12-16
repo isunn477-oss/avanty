@@ -1,0 +1,119 @@
+#!/usr/bin/env node
+const fs = require('fs');
+const path = require('path');
+const root = path.resolve('public');
+const exp = path.resolve('experiences');
+const cssTarget = path.join(root, 'assets/av-experiences.css');
+const jsTarget = path.join(root, 'assets/av-experiences.js');
+fs.mkdirSync(path.dirname(cssTarget), {recursive:true});
+fs.copyFileSync(path.join(exp,'av-experiences.css'), cssTarget);
+fs.copyFileSync(path.join(exp,'av-experiences.js'), jsTarget);
+function read(rel) { const p=path.join(root,rel); if(!fs.existsSync(p)) throw new Error('Required page missing: '+rel); return {p,html:fs.readFileSync(p,'utf8')}; }
+function write(doc) { fs.writeFileSync(doc.p,doc.html); }
+function insertOnce(doc,marker,fragment,label) { if(doc.html.includes('data-av-experience="'+label+'"')) return; const i=doc.html.indexOf(marker); if(i<0) throw new Error('Insertion anchor missing for '+label); doc.html=doc.html.slice(0,i)+fragment+doc.html.slice(i); }
+function addAssets(doc) { if(!doc.html.includes('/assets/av-experiences.css')) doc.html=doc.html.replace('</head>','<link rel="stylesheet" href="/assets/av-experiences.css?v=av-living-atlas-20261216-1"></head>'); if(!doc.html.includes('/assets/av-experiences.js')) doc.html=doc.html.replace('</body>','<script src="/assets/av-experiences.js?v=av-living-atlas-20261216-1" defer></script></body>'); write(doc); }
+
+const home=read('index.html');
+const homeAtlas = `
+<div class="av-home-atlas" data-av-experience="home-atlas" aria-labelledby="av-home-atlas-title">
+ <div class="av-atlas-heading"><div><span class="av-eyebrow">CARTOGRAFIA DO CONHECIMENTO · 07 CAMPOS</span><h3 id="av-home-atlas-title">Um mapa para <em>começar a investigar.</em></h3></div><p>Escolha um campo. Observe suas relações e abra um percurso para continuar a investigação.</p></div>
+ <div class="av-atlas-layout">
+  <div class="av-atlas-map" role="group" aria-label="Mapa interativo dos sete campos de conhecimento">
+   <svg class="av-atlas-lines" viewBox="0 0 800 470" aria-hidden="true"><path d="M392 226 L190 102 M392 226 L596 104 M392 226 L145 260 M392 226 L650 254 M392 226 L252 393 M392 226 L555 390 M190 102 L145 260 M596 104 L650 254 M145 260 L252 393 M650 254 L555 390 M252 393 L555 390"/><circle cx="392" cy="226" r="145"/><circle cx="392" cy="226" r="205"/></svg>
+   <button type="button" class="av-field-node is-active" data-atlas-field="philosophy" style="--x:24%;--y:22%" aria-pressed="true"><small>01</small><span>Filosofia política</span></button>
+   <button type="button" class="av-field-node" data-atlas-field="theories" style="--x:75%;--y:22%" aria-pressed="false"><small>02</small><span>Teorias políticas</span></button>
+   <button type="button" class="av-field-node" data-atlas-field="economy" style="--x:18%;--y:54%" aria-pressed="false"><small>03</small><span>Economia política</span></button>
+   <button type="button" class="av-field-node" data-atlas-field="institutions" style="--x:81%;--y:54%" aria-pressed="false"><small>04</small><span>Estado e instituições</span></button>
+   <button type="button" class="av-field-node" data-atlas-field="democracy" style="--x:31%;--y:84%" aria-pressed="false"><small>05</small><span>Democracia e regimes</span></button>
+   <button type="button" class="av-field-node" data-atlas-field="world" style="--x:69%;--y:84%" aria-pressed="false"><small>06</small><span>Relações internacionais</span></button>
+   <button type="button" class="av-field-node av-field-node-featured" data-atlas-field="brazil" style="--x:50%;--y:49%" aria-pressed="false"><small>07</small><span>Brasil e América Latina</span></button>
+   <div class="av-atlas-coordinate">AV / KNOWLEDGE MAP · 01—07</div>
+  </div>
+  <aside class="av-atlas-detail" aria-live="polite"><span class="av-detail-index" id="av-atlas-index">CAMPO 01 / FUNDAMENTOS</span><h4 id="av-atlas-name">Filosofia política</h4><p id="av-atlas-description">Justiça, liberdade, autoridade, legitimidade e bem comum: as perguntas que atravessam a vida coletiva.</p><div class="av-detail-question"><small>PERGUNTA DE PARTIDA</small><strong id="av-atlas-question">O que torna o poder legítimo?</strong></div><div class="av-detail-tags" id="av-atlas-tags"><span>Justiça</span><span>Liberdade</span><span>Legitimidade</span></div><a id="av-atlas-link" href="/biblioteca/#filosofia">Abrir percurso de estudo <span>↗</span></a></aside>
+ </div>
+ <div class="av-atlas-footer"><span>SELECIONE UM NÓ PARA EXPLORAR</span><span>AS CONEXÕES INDICAM PROXIMIDADE TEMÁTICA, NÃO CAUSALIDADE</span></div>
+</div>
+<div class="av-catalog-toggle-wrap"><button class="av-catalog-toggle" type="button" data-atlas-catalog-toggle aria-expanded="false">Abrir índice detalhado dos sete campos <span>＋</span></button></div>`;
+insertOnce(home,'<div class="home-topic-grid" id="home-topic-grid">',homeAtlas,'home-atlas');
+home.html=home.html.replace('<div class="home-topic-grid" id="home-topic-grid">','<div class="home-topic-grid" id="home-topic-grid" hidden>');
+addAssets(home);
+
+const timeline = `
+<section class="av-timeline-section" data-av-experience="global-timeline" aria-labelledby="av-timeline-title">
+ <div class="av-timeline-head"><div><span class="av-eyebrow">WORLD THROUGH TIME · HISTÓRIA EM PERSPECTIVA</span><h2 id="av-timeline-title">O mundo em <em>movimento.</em></h2></div><p>Selecione um período para observar acontecimentos em diferentes regiões. A cronologia situa eventos; não presume relações causais.</p></div>
+ <div class="av-timeline-controls"><label class="av-timeline-range-label" for="av-timeline-range"><span>PERÍODO</span><strong id="av-timeline-period">Atenas, cidadania e mundo antigo</strong></label><input id="av-timeline-range" type="range" min="0" max="9" step="1" value="0" aria-label="Selecionar período histórico"><div class="av-timeline-range-ends"><span>ANTIGUIDADE</span><span>MUNDO CONTEMPORÂNEO</span></div>
+  <div class="av-timeline-actions"><label class="av-timeline-check"><input type="checkbox" id="av-timeline-compare"> Comparar com outro período</label><select id="av-timeline-second" aria-label="Segundo período" disabled><option value="4">Revoluções atlânticas</option></select><div class="av-timeline-filters" role="group" aria-label="Filtrar regiões"><button type="button" data-timeline-region="all" aria-pressed="true">Todas as regiões</button><button type="button" data-timeline-region="Europa" aria-pressed="false">Europa</button><button type="button" data-timeline-region="Américas" aria-pressed="false">Américas</button><button type="button" data-timeline-region="Global" aria-pressed="false">Global</button><button type="button" data-timeline-region="Brasil" aria-pressed="false">Brasil</button></div></div>
+ </div>
+ <div class="av-timeline-context" id="av-timeline-context" aria-live="polite"></div><div class="av-timeline-events" id="av-timeline-events"></div><div class="av-timeline-compare-output" id="av-timeline-compare-output" hidden></div><div class="av-timeline-note"><span>NOTA METODOLÓGICA</span> A seleção aproxima acontecimentos no tempo e no espaço; simultaneidade não significa influência direta. Datas aproximadas são identificadas como tais.</div>
+</section>`;
+
+const library=read('biblioteca/index.html');
+const constellation = `
+<section class="av-constellation-section section" data-av-experience="thinker-constellation" id="constelacao-intelectual" aria-labelledby="av-constellation-title"><div class="wrap">
+ <div class="av-feature-head"><div><span class="av-eyebrow">INTELLECTUAL ARCHIVE · REDE DE IDEIAS</span><h2 id="av-constellation-title">Pensadores em <em>relação.</em></h2></div><p>Explore um recorte curatorial do acervo. As conexões indicam tradições, debates e problemas compartilhados — não equivalem automaticamente a influência direta.</p></div>
+ <div class="av-constellation-toolbar"><div class="av-constellation-filters" role="group" aria-label="Filtrar nós da constelação"><button type="button" data-graph-filter="all" aria-pressed="true">Tudo</button><button type="button" data-graph-filter="thinker" aria-pressed="false">Pensadores</button><button type="button" data-graph-filter="concept" aria-pressed="false">Conceitos</button></div><label class="av-graph-search"><span>⌕</span><input id="av-graph-search" type="search" placeholder="Encontrar pessoa ou ideia..." aria-label="Buscar na constelação"><kbd>/</kbd></label></div>
+ <div class="av-constellation-layout"><div class="av-graph-stage"><svg id="av-knowledge-graph" viewBox="0 0 900 550" role="group" aria-label="Rede navegável de pensadores e conceitos"></svg><div class="av-graph-legend"><span><i class="av-legend-dot thinker"></i>Pensador</span><span><i class="av-legend-dot concept"></i>Conceito</span><span><i class="av-legend-line"></i>Relação temática</span></div></div>
+ <aside class="av-graph-detail" id="av-graph-detail" aria-live="polite"><small>SELECIONE UM ELEMENTO</small><h3>Uma ideia nunca está isolada.</h3><p>Escolha um pensador ou conceito para revelar seu contexto, seus temas associados e caminhos de leitura.</p><div class="av-graph-detail-relations" id="av-graph-relations"></div><a id="av-graph-open" href="#pensadores-na-biblioteca">Explorar o acervo <span>↗</span></a></aside></div>
+ <div class="av-graph-foot"><span>RECORTE CURATORIAL · CONEXÕES TEMÁTICAS</span><span>O MAPA PODE SER AMPLIADO À MEDIDA QUE O ACERVO CRESCE</span></div>
+</div></section>`;
+insertOnce(library,'<section class="section thinkers-library"',constellation,'thinker-constellation');
+insertOnce(library,'<section class="section"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Sequência de estudo',timeline,'library-timeline');
+addAssets(library);
+
+const lab=read('laboratorio/index.html');
+insertOnce(lab,'<section class="lab-wrap lab-content">',timeline,'lab-timeline');
+const authorCompare = `
+<section class="av-lab-feature" data-av-experience="author-comparison" aria-labelledby="av-author-compare-title"><div class="av-feature-head"><div><span class="av-eyebrow">COMPARATIVE POLITICAL THOUGHT · CÂMARA DE COMPARAÇÃO</span><h2 id="av-author-compare-title">Autores em <em>perspectiva.</em></h2></div><p>Compare argumentos em seus próprios contextos. A matriz apresenta sínteses qualitativas, não notas ou rankings de pensadores.</p></div>
+ <div class="av-author-controls"><label>Primeiro autor<select id="av-author-a"></select></label><span class="av-versus">EM DIÁLOGO</span><label>Segundo autor<select id="av-author-b"></select></label></div>
+ <div class="av-author-modes" role="group" aria-label="Modo de comparação"><button type="button" data-author-mode="visual" aria-pressed="true">Panorama visual</button><button type="button" data-author-mode="analytical" aria-pressed="false">Síntese analítica</button><button type="button" data-author-mode="documentary" aria-pressed="false">Fontes e leituras</button></div><div id="av-author-comparison" class="av-author-comparison" aria-live="polite"></div><p class="av-method-note">As sínteses são introdutórias e contextualizadas. Conceitos semelhantes podem ter significados diferentes em épocas, obras e tradições distintas.</p>
+</section>`;
+const economy = `
+<section class="av-lab-feature av-economy-observatory" data-av-experience="economic-observatory" aria-labelledby="av-economy-title"><div class="av-feature-head"><div><span class="av-eyebrow">ECONOMIC INTELLIGENCE · WORLD DEVELOPMENT INDICATORS</span><h2 id="av-economy-title">Observatório <em>econômico.</em></h2></div><p>Compare séries históricas de países com dados publicados pelo Banco Mundial. Escolha indicador, período e economias; consulte a fonte junto da visualização.</p></div>
+ <div class="av-economy-toolbar"><label>INDICADOR<select id="av-economy-indicator"><option value="NY.GDP.MKTP.CD">PIB · US$ correntes</option><option value="NY.GDP.MKTP.KD.ZG">Crescimento do PIB · % anual</option><option value="FP.CPI.TOTL.ZG">Inflação · % anual</option><option value="SL.UEM.TOTL.ZS">Desemprego · % da força de trabalho</option></select></label><label>ANO INICIAL<input id="av-economy-start" type="number" min="1960" max="2025" value="2000"></label><label>ANO FINAL<input id="av-economy-end" type="number" min="1960" max="2025" value="2024"></label><button type="button" class="av-economy-run" id="av-economy-run">Atualizar análise <span>↗</span></button></div>
+ <div class="av-economy-country-list" role="group" aria-label="Países para comparar"><label><input type="checkbox" value="BRA" checked> Brasil</label><label><input type="checkbox" value="USA" checked> Estados Unidos</label><label><input type="checkbox" value="CHN" checked> China</label><label><input type="checkbox" value="DEU" checked> Alemanha</label><label><input type="checkbox" value="IND"> Índia</label><label><input type="checkbox" value="JPN"> Japão</label></div>
+ <div class="av-economy-status" id="av-economy-status" role="status">Selecione os países e atualize para consultar a série oficial.</div><div class="av-economy-chart-wrap"><svg id="av-economy-chart" viewBox="0 0 1000 420" role="img" aria-label="Gráfico comparativo de indicadores econômicos"><text x="500" y="210" text-anchor="middle">A visualização será carregada após a consulta.</text></svg></div><div class="av-economy-legend" id="av-economy-legend"></div>
+ <div class="av-economy-table-wrap"><table class="av-economy-table"><thead><tr><th>Economia</th><th>Último ano disponível</th><th>Valor</th></tr></thead><tbody id="av-economy-latest"><tr><td colspan="3">Aguardando consulta.</td></tr></tbody></table></div>
+ <div class="av-economy-foot"><span>FONTE: BANCO MUNDIAL · WORLD DEVELOPMENT INDICATORS</span><a href="https://datahelpdesk.worldbank.org/knowledgebase/articles/889392" target="_blank" rel="noopener">Documentação da API ↗</a><span id="av-economy-updated">A atualização será informada pela fonte.</span></div>
+</section>`;
+const systems = `
+<section class="av-lab-feature av-systems-map" data-av-experience="systems-causality" aria-labelledby="av-systems-title"><div class="av-feature-head"><div><span class="av-eyebrow">SYSTEMS THINKING · MAPA DE RELAÇÕES</span><h2 id="av-systems-title">Anatomia de um <em>sistema.</em></h2></div><p>Explore variáveis e relações em um modelo interpretativo. As linhas distinguem mecanismos teóricos, hipóteses e associações; não equivalem a prova causal.</p></div>
+ <div class="av-system-toolbar"><label>MODELO<select id="av-system-model"><option value="institutions">Instituições e desenvolvimento</option><option value="legitimacy">Poder e legitimidade</option><option value="world">Comércio e ordem mundial</option></select></label><div class="av-system-layers" role="group" aria-label="Camadas do modelo"><button type="button" data-system-layer="mechanism" aria-pressed="true">Mecanismos</button><button type="button" data-system-layer="hypothesis" aria-pressed="true">Hipóteses</button><button type="button" data-system-layer="association" aria-pressed="true">Associações</button></div><button type="button" id="av-system-reset" class="av-reset">Restaurar mapa</button></div>
+ <div class="av-system-layout"><div class="av-system-stage"><svg id="av-system-graph" viewBox="0 0 900 510" role="group" aria-label="Diagrama interativo de sistemas e causalidade"></svg><div class="av-graph-legend"><span><i class="av-legend-line"></i>Mecanismo teórico</span><span><i class="av-legend-line hypothesis"></i>Hipótese explicativa</span><span><i class="av-legend-line association"></i>Associação observada</span></div></div><aside class="av-system-detail" id="av-system-detail" aria-live="polite"><small>VARIÁVEL SELECIONADA</small><h3>Instituições</h3><p>Selecione um nó para ver sua função e as relações que o conectam ao restante do sistema.</p><div id="av-system-links"></div></aside></div>
+ <div class="av-system-scenario"><label for="av-system-shock">Explore uma pergunta de investigação</label><select id="av-system-shock"><option value="investment">O que pode acontecer quando o investimento diminui?</option><option value="trust">O que pode enfraquecer a confiança institucional?</option><option value="rules">O que muda quando as regras se tornam previsíveis?</option></select><button type="button" id="av-system-trace">Destacar caminho de relações</button><p id="av-system-scenario-output" aria-live="polite">O destaque representa uma hipótese de percurso, não uma previsão quantitativa.</p></div>
+ <p class="av-method-note">Cada mapa é um instrumento de formulação de hipóteses. Para inferência causal são necessários desenho de pesquisa, identificação, dados e evidências adequados.</p>
+</section>`;
+insertOnce(lab,'<div class="lab-section-head paths-head">',authorCompare+economy+systems,'lab-experiences');
+addAssets(lab);
+
+const academy=read('academia/index.html');
+const trilogyMap = `
+<section class="av-academy-map-section" data-av-experience="academy-trilogy-map" aria-labelledby="av-trilogy-map-title"><div class="academy-wrap">
+ <div class="av-academy-feature-head"><div><span class="av-academy-eyebrow">MAPA DE FORMAÇÃO · PENSAMENTO / MUNDO / PODER</span><h2 id="av-trilogy-map-title">Uma trilogia. <em>Três perspectivas conectadas.</em></h2></div><p>Selecione um eixo para ver seu papel na jornada intelectual e abrir a formação correspondente.</p></div>
+ <div class="av-trilogy-layout"><div class="av-trilogy-track" role="group" aria-label="Mapa visual das três formações"><svg viewBox="0 0 760 210" aria-hidden="true"><path d="M120 105 H640" /></svg><button type="button" class="av-trilogy-node is-active" data-trilogy="thought" aria-pressed="true"><small>I</small><span>Matrizes do<br>pensamento</span><i>10 UNIDADES</i></button><button type="button" class="av-trilogy-node" data-trilogy="world" aria-pressed="false"><small>II</small><span>Ordem<br>mundial</span><i>10 UNIDADES</i></button><button type="button" class="av-trilogy-node" data-trilogy="power" aria-pressed="false"><small>III</small><span>Estado, poder<br>e estratégia</span><i>10 UNIDADES</i></button></div>
+  <aside class="av-trilogy-detail" aria-live="polite"><span id="av-trilogy-index">FORMAÇÃO I / PENSAMENTO</span><h3 id="av-trilogy-name">Matrizes do Pensamento Humano</h3><p id="av-trilogy-description">Investigue as tradições filosóficas e as ideias que moldaram a civilização, compreendendo suas origens, disputas e transformações.</p><div class="av-trilogy-tags" id="av-trilogy-tags"><span>Filosofia</span><span>História das ideias</span><span>Tradições intelectuais</span></div><a id="av-trilogy-link" href="/academia/formacoes/pensamento/">Abrir formação <span>↗</span></a></aside></div>
+ <div class="av-trilogy-note">PERCURSO PROGRESSIVO · OS TRÊS EIXOS SE COMPLEMENTAM, MAS CADA FORMAÇÃO PODE SER EXPLORADA INDIVIDUALMENTE.</div>
+</div></section>`;
+insertOnce(academy,'<section class="academy-section" id="trilogia">',trilogyMap,'academy-trilogy-map');
+const simulations = `
+<section class="av-simulation-section" data-av-experience="academy-simulations" aria-labelledby="av-simulation-title"><div class="academy-wrap">
+ <div class="av-academy-feature-head"><div><span class="av-academy-eyebrow">POLITICAL DECISION ROOM · APRENDIZAGEM APLICADA</span><h2 id="av-simulation-title">Decidir é compreender <em>trade-offs.</em></h2></div><p>Experimente dilemas institucionais hipotéticos. Compare alternativas, identifique tensões e compreenda os princípios que orientam cada escolha.</p></div>
+ <div class="av-simulation-layout"><nav class="av-simulation-list" aria-label="Escolher dilema"><button type="button" data-dilemma="powers" aria-pressed="true"><small>01</small><span>Separação de poderes</span></button><button type="button" data-dilemma="economy" aria-pressed="false"><small>02</small><span>Política econômica</span></button><button type="button" data-dilemma="legitimacy" aria-pressed="false"><small>03</small><span>Crise de legitimidade</span></button><button type="button" data-dilemma="diplomacy" aria-pressed="false"><small>04</small><span>Relações internacionais</span></button></nav>
+  <div class="av-simulation-stage"><div class="av-simulation-meta"><span id="av-dilemma-number">DILEMA 01 / INSTITUIÇÕES</span><span>ESTUDO DE CASO HIPOTÉTICO</span></div><h3 id="av-dilemma-title">Uma decisão executiva sob contestação.</h3><p id="av-dilemma-context">O Executivo propõe uma medida urgente com impacto amplo. Parte do Legislativo questiona a competência utilizada, enquanto organizações civis pedem transparência e controle.</p><div class="av-dilemma-question" id="av-dilemma-question">Qual caminho institucional equilibra capacidade de decisão, controle e legitimidade?</div><div class="av-dilemma-options" id="av-dilemma-options"></div><div class="av-dilemma-result" id="av-dilemma-result" aria-live="polite" hidden></div><div class="av-dilemma-actions"><button type="button" id="av-dilemma-reset">Reiniciar dilema</button><span>As consequências apresentadas são análises qualitativas do cenário, não previsões.</span></div></div>
+ </div>
+</div></section>`;
+insertOnce(academy,'<section class="academy-section academy-faq" id="faq"',simulations,'academy-simulations');
+addAssets(academy);
+
+const institution=read('sobre/index.html');
+const method = `
+<section class="av-method-section" data-av-experience="editorial-method" aria-labelledby="av-method-title"><div class="wrap">
+ <div class="av-feature-head"><div><span class="av-eyebrow">THE EDITORIAL METHOD · TRANSPARÊNCIA E RIGOR</span><h2 id="av-method-title">Como uma investigação <em>ganha forma.</em></h2></div><p>Um percurso editorial apresentado como processo verificável: da pergunta inicial à publicação, com contexto, fontes, comparação e revisão.</p></div>
+ <div class="av-method-flow" role="group" aria-label="Etapas do método editorial"><div class="av-method-rail"><span class="av-method-progress" id="av-method-progress"></span></div><div class="av-method-steps"><button type="button" data-method-step="0" aria-pressed="true"><small>01</small><span>Tema</span></button><button type="button" data-method-step="1" aria-pressed="false"><small>02</small><span>Contexto</span></button><button type="button" data-method-step="2" aria-pressed="false"><small>03</small><span>Pesquisa</span></button><button type="button" data-method-step="3" aria-pressed="false"><small>04</small><span>Verificação</span></button><button type="button" data-method-step="4" aria-pressed="false"><small>05</small><span>Interpretação</span></button><button type="button" data-method-step="5" aria-pressed="false"><small>06</small><span>Construção</span></button><button type="button" data-method-step="6" aria-pressed="false"><small>07</small><span>Publicação</span></button></div></div>
+ <div class="av-method-detail" aria-live="polite"><div><span id="av-method-count">ETAPA 01 / 07</span><h3 id="av-method-name">Identificação do tema</h3><p id="av-method-description">Uma investigação começa com uma pergunta delimitada: qual problema merece atenção, por que ele importa e qual é o objeto que será observado?</p></div><div class="av-method-checks"><small>CRITÉRIOS E ENTREGAS</small><ul id="av-method-checks"><li>Questão de investigação formulada.</li><li>Objeto e relevância identificados.</li><li>Escopo inicial registrado.</li></ul></div></div>
+ <div class="av-method-foot"><span>TRANSPARÊNCIA · CONTEXTUALIZAÇÃO · RESPONSABILIDADE DOCUMENTAL</span><span>SELECIONE UMA ETAPA PARA EXAMINAR O PROCESSO</span></div>
+</div></section>`;
+insertOnce(institution,'<section class="institution-statement">',method,'institution-method');
+addAssets(institution);
+
+console.log('AV_EXPERIENCES_INJECTED=home,library,timeline,academy,lab,institution');
+console.log('AV_ASSETS_COPIED=2');
