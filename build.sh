@@ -3014,6 +3014,8 @@ NODE
 # AVANTY Living Atlas — inject the new interactive experiences into the original site.
 node experiences/inject.js
 
+# Extend the original Laboratory research desk without replacing its source page.
+node experiences/research-desk.js
 
 # Living Atlas quality gate: verify the new interactive bundle before deployment.
 node --check public/assets/av-experiences.js
@@ -3144,3 +3146,35 @@ node --check public/assets/av-experiences-lab.js
 node --check public/assets/av-experiences-academy.js
 node --check public/assets/av-experiences-institution.js
 node --check public/assets/avanty-home.js
+
+node --check experiences/research-desk.js
+
+# Integral revolution regression guards: preserve all research tools and latest-data controls.
+node <<'NODE'
+const fs = require('fs');
+const path = require('path');
+const root = path.resolve('public');
+const read = file => fs.readFileSync(path.join(root,file),'utf8');
+const lab = read('laboratorio/index.html');
+const labJs = read('assets/av-experiences-lab.js');
+const labCss = read('assets/av-experiences-lab.css');
+for (const id of ['briefing','hypothesis','collections']) {
+  if (!lab.includes('data-studio-tab="' + id + '"') || !lab.includes('data-studio-panel="' + id + '"')) {
+    throw new Error('Research desk tab/panel missing: ' + id);
+  }
+}
+for (const marker of ['buildBrief','buildHypothesis','avanty-research-collections-v1','av-collection-export']) {
+  if (!labJs.includes(marker)) throw new Error('Research desk behavior missing: ' + marker);
+}
+for (const marker of ['.av-studio-brief-grid','.av-studio-report','.av-studio-collection-list']) {
+  if (!labCss.includes(marker)) throw new Error('Research desk style missing: ' + marker);
+}
+const economy = read('assets/av-experiences-lab.js');
+if (!economy.includes('new Date().getUTCFullYear()') || !economy.includes('maxYear')) throw new Error('Economic Observatory still lacks a dynamic year ceiling');
+if (economy.includes('b>2025') || economy.includes('between 1960 and 2025')) throw new Error('Economic Observatory retains the obsolete 2025 ceiling');
+if (!economy.includes('av-economy-export') || !economy.includes('text/csv;charset=utf-8')) throw new Error('Economic Observatory CSV export missing');
+if (!lab.includes('id="av-economy-export"')) throw new Error('Economic Observatory export control missing');
+console.log('AVANTY_RESEARCH_DESK_TOOLS=3/3');
+console.log('AVANTY_ECONOMIC_LATEST_YEAR=OK');
+console.log('AVANTY_ECONOMIC_CSV_EXPORT=OK');
+NODE
