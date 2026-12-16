@@ -387,3 +387,20 @@
 @media(prefers-reduced-motion:reduce){
  .av-home-atlas *,[data-av-experience] *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }
+
+
+/* Additional controls for navigable knowledge graph and editable systems map */
+.av-graph-view-controls{display:flex;align-items:center;gap:6px;padding:8px 6px 2px;color:#9c9185}
+.av-graph-view-controls button{min-width:31px;height:28px;border:1px solid rgba(194,162,122,.23);background:rgba(255,255,255,.02);color:#d8c2a1;font:14px var(--avx-serif);cursor:pointer}
+.av-graph-view-controls button:hover{border-color:#c4a47e;background:rgba(194,162,122,.08)}
+.av-graph-view-controls span{margin-left:auto;font-size:7px;letter-spacing:.13em}
+#av-knowledge-graph{touch-action:pan-y;cursor:grab}
+#av-knowledge-graph.is-panning{cursor:grabbing;user-select:none}
+.av-system-builder{display:grid;grid-template-columns:minmax(210px,1fr) auto auto minmax(170px,.8fr);gap:9px;align-items:end;margin-top:12px;padding:14px;border:1px solid rgba(194,162,122,.18);background:rgba(255,255,255,.018)}
+.av-system-builder label{display:grid;gap:6px;color:#c2a17b;font-size:7px;font-weight:700;letter-spacing:.14em}
+.av-system-builder input{width:100%;min-height:38px;padding:0 10px;border:1px solid rgba(194,162,122,.23);background:#101314;color:#eee5d7;font:11px var(--avx-sans);letter-spacing:normal}
+.av-system-builder button{min-height:38px;padding:0 12px;border:1px solid rgba(194,162,122,.28);background:rgba(194,162,122,.08);color:#e0c59e;font-size:8px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.av-system-builder button:hover{border-color:#cfad82;background:rgba(194,162,122,.14)}
+.av-system-builder>span{color:#9d9184;font-size:8px;line-height:1.6}
+@media(max-width:900px){.av-system-builder{grid-template-columns:1fr 1fr}.av-system-builder label,.av-system-builder>span{grid-column:1/-1}}
+@media(max-width:520px){.av-system-builder{grid-template-columns:1fr}.av-system-builder label,.av-system-builder>span{grid-column:1}.av-graph-view-controls span{font-size:6px}}
