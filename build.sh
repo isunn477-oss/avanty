@@ -3858,6 +3858,227 @@ button,.btn,.home-topic-card,.academy-course,.portrait-card,.source,.path-card{
 /* Preserve semantic hidden states even when a page component has an explicit display rule. */
 [hidden]{display:none!important}
 
+
+/* AVANTY — cohesive graphite system: no full-width paper panels */
+:root{
+ --atlas-paper:#17191b;
+ --atlas-paper-light:#1d2022;
+ --atlas-paper-shadow:#101213;
+ --atlas-ink:#eee8df;
+ --atlas-ink-soft:#b9b0a5;
+ --atlas-rule:rgba(195,163,124,.22);
+}
+
+/* Major surfaces: one continuous dark institutional environment */
+.home-trust-ribbon,.home-explorer,.home-pillars,
+.av-library-plate,.av-archive-section,.av-timeline-section,
+.lab-content,.av-lab-feature,
+.academy-section,.av-academy-map-section,
+.av-method-section,.institution-statement{
+ background:linear-gradient(145deg,#17191b 0%,#121516 100%)!important;
+ color:#eee8df!important;
+ border-color:rgba(195,163,124,.2)!important;
+ box-shadow:none!important;
+}
+.home-trust-ribbon{border-top:1px solid rgba(195,163,124,.16)!important}
+.home-explorer{border-top:1px solid rgba(195,163,124,.16)!important}
+.home-pillars{border-top:1px solid rgba(195,163,124,.16)!important}
+.home-trust-inner>div{border-color:rgba(195,163,124,.18)!important}
+.home-trust-inner b{color:#c3a37c!important}
+.home-trust-inner span,.home-trust-inner>a{color:#d2c8bb!important}
+
+/* Home discovery, map and principles */
+.home-explorer .home-section-heading h2,
+.home-explorer .home-section-heading h2 em,
+.home-explorer .home-topic-meta,
+.home-topic-card h3,.home-pillar h3{color:#eee8df!important}
+.home-explorer .home-section-heading>p,
+.home-topic-card p,.home-pillar p,
+.home-topic-card .home-topic-top,.home-topic-card small,
+.home-editorial-note{color:#b9b0a5!important}
+.home-discovery-bar,.home-search-wrap{
+ background:#111416!important;
+ border:1px solid rgba(195,163,124,.24)!important;
+ box-shadow:none!important;
+}
+.home-search-wrap input,.home-search-wrap kbd{
+ background:transparent!important;color:#eee8df!important;
+}
+.home-search-wrap input::placeholder{color:#938a80!important}
+.home-filter-row button{
+ border-color:rgba(195,163,124,.24)!important;
+ color:#d0c5b7!important;background:transparent!important;
+}
+.home-filter-row button[aria-pressed=true],.home-filter-row button.active{
+ background:#542536!important;border-color:#987653!important;color:#f0e8dc!important;
+}
+.home-topic-card,.home-pillar{
+ background:linear-gradient(145deg,#1d1f21,#151719)!important;
+ color:#eee8df!important;
+ border:1px solid rgba(195,163,124,.2)!important;
+ box-shadow:0 14px 34px rgba(0,0,0,.18)!important;
+}
+.home-topic-card:hover,.home-pillar:hover{
+ background:linear-gradient(145deg,#282025,#191719)!important;
+ border-color:rgba(195,163,124,.46)!important;
+}
+.home-topic-card .home-topic-question{
+ background:rgba(84,37,54,.22)!important;
+ border-left:2px solid #987653!important;color:#e5d8ca!important;
+}
+.home-topic-card a,.home-pillar a{color:#d7b98f!important}
+.home-trust-ribbon,.home-explorer,.home-pillars{padding-block:clamp(42px,6vw,78px)!important}
+
+/* Shared research instruments and library plates */
+.av-home-atlas{
+ background:linear-gradient(145deg,#1c1e20,#131618)!important;
+ color:#eee8df!important;border-color:rgba(195,163,124,.24)!important;
+ box-shadow:0 18px 42px rgba(0,0,0,.2)!important;
+}
+.av-atlas-heading h3,.av-atlas-detail h4{color:#eee8df!important}
+.av-atlas-heading>p,.av-atlas-detail p,.av-atlas-detail .av-detail-index{color:#b9b0a5!important}
+.av-atlas-detail{
+ background:linear-gradient(145deg,#202124,#161819)!important;
+ border-color:rgba(195,163,124,.24)!important;color:#eee8df!important;
+}
+.av-detail-question{background:rgba(84,37,54,.24)!important;border-left-color:#b18a62!important}
+.av-detail-question small{color:#c3a37c!important}
+.av-detail-tags span{background:#1a1c1e!important;border-color:rgba(195,163,124,.24)!important;color:#d7cbbb!important}
+.av-atlas-detail>a{color:#dfc39b!important;border-color:rgba(195,163,124,.35)!important}
+.av-catalog-toggle{color:#dec49f!important;border-color:rgba(195,163,124,.3)!important}
+.av-library-plate,.av-archive-section{color:#eee8df!important}
+.library-tools,.library-filters,.library-status{
+ background:#151719!important;border-color:rgba(195,163,124,.22)!important;color:#ddd3c6!important;
+}
+.library-filter{
+ background:#17191b!important;color:#c9c0b4!important;border-color:rgba(195,163,124,.24)!important;
+}
+.library-filter[aria-pressed=true],.library-filter.active{
+ background:#542536!important;color:#f0e8dc!important;border-color:#987653!important;
+}
+.portrait-card{
+ background:linear-gradient(145deg,#1d1f21,#141618)!important;
+ border-color:rgba(195,163,124,.22)!important;color:#eee8df!important;
+}
+.portrait-card h3{color:#eee8df!important}
+.portrait-card p{color:#b9b0a5!important}
+
+/* Timeline: dark reading surface, readable controls and populated event rows */
+.av-timeline-head h2,.av-timeline-head h2 em,
+.av-timeline-range-label strong,.av-era-block-head strong,
+.av-era-events h3{color:#eee8df!important}
+.av-timeline-head>p,.av-timeline-context p,
+.av-era-events p,.av-timeline-note{color:#b9b0a5!important}
+.av-timeline-controls,.av-timeline-context,
+.av-timeline-compare-output>div{
+ background:#17191b!important;border-color:rgba(195,163,124,.2)!important;
+ color:#e4dbcf!important;box-shadow:none!important;
+}
+.av-era-events article{
+ background:#1d1f21!important;border-color:rgba(195,163,124,.22)!important;
+}
+.av-era-events article span,.av-era-block-head small,
+.av-timeline-context>span,.av-timeline-range-label span{color:#c3a37c!important}
+.av-event-date{color:#d7b98f!important}
+.av-era-events a,.av-timeline-note span{color:#d7b98f!important}
+.av-timeline-filters button{
+ background:#17191b!important;color:#d0c5b7!important;
+ border-color:rgba(195,163,124,.24)!important;
+}
+.av-timeline-filters button[aria-pressed=true]{
+ background:#542536!important;color:#f0e8dc!important;border-color:#987653!important;
+}
+
+/* Laboratory: dark observatory, with dark controls and quiet bronze rules */
+.lab-content .lab-section-head h2,.lab-content .lab-section-head h2 em,
+.av-lab-feature h2,.av-lab-feature h3,
+.av-method-section h2,.av-method-detail h3{color:#eee8df!important}
+.lab-content .lab-section-head>p,.av-lab-feature p,
+.av-method-section p,.av-method-detail p{color:#b9b0a5!important}
+.compare-panel,.shelf-panel,.concept-card,.path-card,
+.av-author-controls,.av-economy-toolbar,.av-system-toolbar,.av-system-builder,
+.av-author-pair>article,.av-author-analysis>article,
+.av-system-detail,.av-system-scenario,.av-graph-detail,
+.av-method-detail{
+ background:linear-gradient(145deg,#1d1f21,#151719)!important;
+ border-color:rgba(195,163,124,.22)!important;
+ color:#eee8df!important;box-shadow:0 12px 30px rgba(0,0,0,.16)!important;
+}
+.concept-card h3,.path-card h2,.path-card h3,
+.av-graph-detail h3,.av-system-detail h3{color:#eee8df!important}
+.concept-card p,.concept-card dd,.path-card p,
+.av-graph-detail>p,.av-system-detail p{color:#b9b0a5!important}
+.av-method-steps button{color:#d7cbbb!important}
+.av-method-steps button small{
+ background:#1b1d1f!important;border-color:rgba(195,163,124,.28)!important;color:#d7b98f!important;
+}
+.av-method-steps button[aria-pressed=true] small,
+.av-method-steps button:hover small{background:#542536!important;color:#f0e8dc!important;border-color:#b18a62!important}
+.av-method-steps button[aria-pressed=true] span{color:#e6c99e!important}
+.av-method-checks{background:rgba(84,37,54,.2)!important;border-color:rgba(195,163,124,.2)!important}
+.av-method-checks li{color:#d2c7ba!important}
+.av-method-foot{color:#a9a096!important}
+
+/* Academy: volumes and learning paths stay on the same graphite foundation */
+.academy-section,.av-academy-map-section,.av-simulation-section{
+ background:linear-gradient(145deg,#17191b,#111415)!important;
+ color:#eee8df!important;border-color:rgba(195,163,124,.2)!important;
+}
+.academy-section h2,.academy-section h3,
+.academy-section h2 em,.academy-course h3,
+.av-trilogy-detail h3{color:#eee8df!important}
+.academy-section-intro,.academy-course p,
+.academy-course-foot,.academy-course-note{color:#b9b0a5!important}
+.academy-course{
+ background:linear-gradient(145deg,#211a1e,#161719)!important;
+ border-color:rgba(195,163,124,.25)!important;
+ color:#eee8df!important;box-shadow:0 14px 34px rgba(0,0,0,.2)!important;
+}
+.academy-course:before{opacity:.55}
+.academy-course-label,.academy-course-foot span{color:#d7b98f!important}
+.academy-course:hover{border-color:#c3a37c!important;background:linear-gradient(145deg,#292026,#18191b)!important}
+.av-trilogy-track{
+ background:radial-gradient(ellipse at 50% 50%,rgba(84,37,54,.3),transparent 62%),#151719!important;
+ border-color:rgba(195,163,124,.24)!important;
+}
+.av-trilogy-node{
+ background:linear-gradient(145deg,#1e2022,#151719)!important;
+ border-color:rgba(195,163,124,.24)!important;color:#e8dfd4!important;
+}
+.av-trilogy-node>span{color:#d8c9b5!important}
+.av-trilogy-node.is-active{
+ background:linear-gradient(145deg,#542536,#24171d)!important;
+ border-color:#c3a37c!important;color:#fff0df!important;
+}
+.av-trilogy-node.is-active>small,.av-trilogy-node.is-active>span,
+.av-trilogy-node.is-active>i{color:#f0e5d6!important}
+.av-trilogy-detail{
+ background:linear-gradient(145deg,#542536,#321720)!important;
+ border-color:rgba(195,163,124,.32)!important;
+}
+.av-simulation-section .av-simulation-stage,
+.av-simulation-section .av-dilemma-result{background:#1b1d1f!important;color:#eee8df!important}
+
+/* Institution page and all remaining editorial paper panels */
+.institution-statement{
+ background:linear-gradient(145deg,#1d1f21,#141618)!important;
+ border-color:rgba(195,163,124,.22)!important;
+}
+.institution-statement h2,.institution-statement h3{color:#eee8df!important}
+.institution-statement p,.institution-principle p{color:#b9b0a5!important}
+.institution-principle{background:linear-gradient(145deg,#1b1d1f,#151719)!important;border-color:rgba(195,163,124,.2)!important}
+.institution-principle h3{color:#eee8df!important}
+
+/* Every form control uses the site's dark material rather than browser-white defaults */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select,textarea{
+ background-color:#151719!important;color:#eee8df!important;
+ border-color:rgba(195,163,124,.28)!important;
+}
+input::placeholder,textarea::placeholder{color:#91887d!important;opacity:1}
+input:disabled,select:disabled,textarea:disabled{background:#111314!important;color:#837b73!important;opacity:.8}
+select option{background:#17191b!important;color:#eee8df!important}
+
 AV_EDITORIAL_CSS
 
 # Load the final visual layer on every generated page, including course and reading pages.
@@ -3865,7 +4086,7 @@ node <<'NODE'
 const fs = require('fs');
 const path = require('path');
 const root = path.resolve('public');
-const href = '/assets/av-experiences.css?v=av-editorial-atlas-20261216-1';
+const href = '/assets/av-experiences.css?v=av-editorial-graphite-20261216-2';
 let pages = 0;
 function walk(dir) {
   for (const entry of fs.readdirSync(dir, {withFileTypes:true})) {
@@ -3889,7 +4110,7 @@ for (const ch of css) { if (ch === '{') depth++; else if (ch === '}') depth--; i
 if (depth !== 0) throw new Error('Editorial CSS has ' + depth + ' unmatched opening braces');
 for (const file of ['index.html','biblioteca/index.html','academia/index.html','laboratorio/index.html','sobre/index.html']) {
   const html = fs.readFileSync(path.join(root, file), 'utf8');
-  if (!html.includes('av-editorial-atlas-20261216-1')) throw new Error('Editorial stylesheet not loaded on ' + file);
+  if (!html.includes('av-editorial-graphite-20261216-2')) throw new Error('Editorial stylesheet not loaded on ' + file);
 }
 const cover = path.join(root, 'academia/assets/ebook-cover-original.jpg');
 if (!fs.existsSync(cover) || fs.statSync(cover).size !== 10287) throw new Error('Original Academy cover integrity check failed');
