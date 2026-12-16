@@ -3174,6 +3174,7 @@ if (!economy.includes('new Date().getUTCFullYear()') || !economy.includes('maxYe
 if (economy.includes('b>2025') || economy.includes('between 1960 and 2025')) throw new Error('Economic Observatory retains the obsolete 2025 ceiling');
 if (!economy.includes('av-economy-export') || !economy.includes('text/csv;charset=utf-8')) throw new Error('Economic Observatory CSV export missing');
 if (!lab.includes('id="av-economy-export"')) throw new Error('Economic Observatory export control missing');
+if (lab.includes('max="2025"')) throw new Error('Economic Observatory contains a stale fixed year input ceiling');
 console.log('AVANTY_RESEARCH_DESK_TOOLS=3/3');
 console.log('AVANTY_ECONOMIC_LATEST_YEAR=OK');
 console.log('AVANTY_ECONOMIC_CSV_EXPORT=OK');
