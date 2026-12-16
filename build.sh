@@ -1931,3 +1931,105 @@ if(!s.includes('tabIndex=item===tab?0:-1;'))s=s.replace(anchor,anchor+"\n  tabs.
 fs.writeFileSync(p,s);
 console.log('AVANTY_HOME_HIDDEN_AND_TAB_FOCUS=OK');
 NODE
+
+
+# AVANTY Academy — stable shared navigation and cover source correction.
+node <<'NODE'
+const fs = require('fs');
+const academy = 'public/academia/index.html';
+if (!fs.existsSync(academy)) throw new Error('Academy page missing from build output');
+let html = fs.readFileSync(academy, 'utf8');
+const oldCover = '/academia/assets/ebook-cover-original.jpg?v=avanty-cover-20261215-1';
+const newCover = '/academia/assets/ebook-cover.webp?v=avanty-academy-cover-20261216-2';
+if (!html.includes(oldCover)) throw new Error('Expected Academy cover reference not found');
+html = html.replace(oldCover, newCover);
+fs.writeFileSync(academy, html);
+
+const css = 'public/assets/site.css';
+fs.appendFileSync(css, `
+/* AVANTY — Academy navigation alignment / responsive header correction */
+.header{position:sticky!important;top:0!important;z-index:100!important}
+.header-inner{
+  position:relative!important;display:flex!important;align-items:center!important;
+  flex-wrap:nowrap!important;gap:clamp(12px,2.4vw,30px)!important;
+  min-height:78px!important;width:min(1400px,92%)!important;
+}
+.header-inner>.brand{order:0!important;flex:0 0 auto!important;min-width:0!important;margin:0!important}
+.header-inner>.menu{order:2!important;flex:0 0 auto!important;margin-left:auto!important}
+.header-inner>.nav{
+  order:1!important;position:static!important;inset:auto!important;
+  display:flex!important;flex:1 1 auto!important;align-items:center!important;
+  justify-content:flex-end!important;gap:clamp(2px,.7vw,10px)!important;
+  width:auto!important;min-width:0!important;margin:0 0 0 auto!important;
+  padding:0!important;background:transparent!important;border:0!important;
+  box-shadow:none!important;overflow:visible!important;
+}
+.header-inner>.nav a{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  gap:7px!important;white-space:nowrap!important;min-height:42px!important;
+  padding:10px clamp(6px,.8vw,12px)!important;text-align:center!important;
+}
+.header-inner>.nav .nav-icon{display:inline-flex!important;flex:0 0 auto!important}
+@media(max-width:900px){
+  .header-inner{min-height:68px!important;gap:12px!important}
+  .header-inner>.menu{display:inline-flex!important;align-items:center!important;justify-content:center!important}
+  .header-inner>.nav{
+    position:absolute!important;top:100%!important;left:0!important;right:0!important;
+    display:none!important;grid-template-columns:1fr!important;gap:3px!important;
+    width:100%!important;max-height:min(72vh,560px)!important;overflow-y:auto!important;
+    margin:0!important;padding:10px!important;
+    background:rgba(15,11,14,.985)!important;
+    border:1px solid rgba(213,181,139,.24)!important;border-top:0!important;
+    box-shadow:0 18px 38px rgba(0,0,0,.48)!important;
+  }
+  .header-inner>.nav.open{display:grid!important}
+  .header-inner>.nav a{
+    display:flex!important;justify-content:flex-start!important;
+    width:100%!important;min-height:48px!important;padding:12px 14px!important;
+    text-align:left!important;border-bottom:1px solid rgba(213,181,139,.09)!important;
+  }
+  .header-inner>.nav a .nav-icon{width:20px!important;justify-content:center!important}
+}
+@media(max-width:420px){
+  .header-inner{width:calc(100% - 28px)!important}
+  .header-inner>.brand{gap:9px!important}
+  .header-inner>.brand-copy small{letter-spacing:.12em!important}
+  .header-inner>.menu{min-width:68px!important;padding:9px 10px!important}
+}
+/* Cover: render the repository's WebP source without cropping or artificial filters. */
+.academy-page .academy-book-wrap{width:clamp(250px,29vw,360px)!important}
+.academy-page img.academy-book-cover{
+  display:block!important;width:100%!important;height:auto!important;max-height:none!important;
+  object-fit:contain!important;object-position:center!important;filter:none!important;
+  image-rendering:auto!important;transform:none!important;
+}
+@media(max-width:760px){
+  .academy-page .academy-book-wrap{width:min(72vw,285px)!important}
+}
+`);
+const links = (html.match(/data-nav=/g)||[]).length;
+if (links !== 5) throw new Error('Academy header navigation check failed: expected 5 links, found '+links);
+console.log('ACADEMY_NAVIGATION_ALIGNMENT_PATCH=OK');
+console.log('ACADEMY_COVER_WEBP_REFERENCE=OK');
+console.log('ACADEMY_NAV_LINKS='+links);
+NODE
+
+# Force a fresh shared stylesheet response on every route.
+node <<'NODE'
+const fs=require('fs'),path=require('path');
+let count=0;
+function walk(dir){
+ for(const ent of fs.readdirSync(dir,{withFileTypes:true})){
+  const p=path.join(dir,ent.name);
+  if(ent.isDirectory())walk(p);
+  else if(ent.name.endsWith('.html')){
+   let s=fs.readFileSync(p,'utf8');
+   s=s.replace(/href=(["'])\/assets\/site\.css(?:\?[^"']*)?\1/g,'href="/assets/site.css?v=avanty-academy-nav-20261216-1"');
+   fs.writeFileSync(p,s);count++;
+  }
+ }
+}
+walk('public');
+if(count<5)throw new Error('Expected all five AVANTY routes during cache bust; found '+count);
+console.log('AVANTY_STYLESHEET_CACHE_BUST='+count);
+NODE
