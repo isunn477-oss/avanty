@@ -3202,6 +3202,10 @@ const tabOrder=['compare','question','reference','notebook','focus','briefing','
 const actualTabOrder=[...lab.matchAll(/data-studio-tab="([^"]+)"/g)].map(match=>match[1]);
 const scopedTabs=actualTabOrder.filter(id=>tabOrder.includes(id));
 if (tabOrder.some((id,index)=>scopedTabs[index]!==id)) throw new Error('Research desk tabs are not in their intended 01–10 order');
+const actualPanelOrder=[...lab.matchAll(/data-studio-panel="([^"]+)"/g)].map(match=>match[1]);
+const orderedPanels=['compare','question','reference','notebook','focus','briefing','hypothesis','collections','country-profile','report'];
+const scopedPanels=actualPanelOrder.filter(id=>orderedPanels.includes(id));
+if (orderedPanels.some((id,index)=>scopedPanels[index]!==id)) throw new Error('Research Desk panels are not in tab order');
 for (const marker of ['buildBrief','buildHypothesis','buildAnalyticalReport','avanty-research-collections-v1','av-collection-export','loadCountryProfile','countryiso3code','text/csv;charset=utf-8']) {
   if (!labJs.includes(marker)) throw new Error('Research desk behavior missing: ' + marker);
 }
