@@ -257,12 +257,13 @@ const indicators={
 function initEconomy(){
  const root=$('[data-av-experience="economic-observatory"]');if(!root)return;
  const run=$('#av-economy-run'),indicator=$('#av-economy-indicator'),start=$('#av-economy-start'),end=$('#av-economy-end'),status=$('#av-economy-status'),chart=$('#av-economy-chart'),legend=$('#av-economy-legend'),table=$('#av-economy-latest'),updated=$('#av-economy-updated'),exportButton=$('#av-economy-export');
- const maxYear=new Date().getUTCFullYear();let latestResult=null;
+ const maxYear=new Date().getUTCFullYear();let latestResult=null,requestSequence=0;
  [start,end].forEach(input=>{input.max=String(maxYear);});
  if(Number(end.value)<maxYear)end.value=String(maxYear);
  const fmt=(v,meta)=>meta.unit==='USD'?(v/meta.scale).toLocaleString('pt-BR',{maximumFractionDigits:meta.digits})+meta.suffix:Number(v).toLocaleString('pt-BR',{maximumFractionDigits:meta.digits})+meta.suffix;
  function countryNames(code){return economies[code]||code;}
  async function load(){
+  const sequence=++requestSequence;
   const countries=$$('input[type="checkbox"]:checked',root).map(x=>x.value);
   const metric=indicators[indicator.value];const a=Number(start.value),b=Number(end.value);
   if(!countries.length){status.textContent='Selecione pelo menos uma economia.';return;}
@@ -274,6 +275,7 @@ function initEconomy(){
    const response=await fetch(url,{headers:{Accept:'application/json'},cache:'no-store'});
    if(!response.ok)throw new Error('A fonte respondeu com HTTP '+response.status+'.');
    const payload=await response.json();if(!Array.isArray(payload)||!Array.isArray(payload[1]))throw new Error('A fonte não retornou uma série de observações.');
+   if(sequence!==requestSequence)return;
    const meta=payload[0]||{},rows=payload[1].filter(x=>x.value!==null&&Number.isFinite(Number(x.value)));
    if(!rows.length)throw new Error('Não há observações disponíveis para este recorte.');
    const data=countries.map(code=>({code,name:countryNames(code),values:rows.filter(x=>x.countryiso3code===code).map(x=>({year:Number(x.date),value:Number(x.value)})).sort((x,y)=>x.year-y.year)})).filter(x=>x.values.length);
@@ -284,9 +286,9 @@ function initEconomy(){
    const coverage=data.map(d=>d.name+': '+d.values[d.values.length-1].year).join(' · ');
    status.textContent=rows.length+' observações disponíveis · '+metric.label+' · intervalo consultado '+a+'–'+b+'. Última observação por economia: '+coverage+'.';
    updated.textContent=meta.lastupdated?'Base consultada · última atualização informada pela fonte: '+meta.lastupdated+'. Os anos efetivamente disponíveis aparecem por país na tabela.':'Base consultada · atualização não informada pela fonte. Os anos efetivamente disponíveis aparecem por país na tabela.';
-   latestResult={data,metric,from:a,to:b,updated:meta.lastupdated||''};if(exportButton)exportButton.disabled=false;
-  }catch(e){status.textContent='Não foi possível carregar a série: '+e.message+' Verifique sua conexão e tente novamente.';chart.innerHTML='<text x="500" y="210" text-anchor="middle" class="av-chart-message">Sem dados disponíveis para esta consulta.</text>';table.innerHTML='<tr><td colspan="3">Nenhuma observação carregada.</td></tr>';legend.innerHTML='';}
-  finally{run.disabled=false;run.innerHTML='Atualizar análise <span>↗</span>';}
+   latestResult={data,metric,indicatorCode:indicator.value,from:a,to:b,updated:meta.lastupdated||''};if(exportButton)exportButton.disabled=false;
+  }catch(e){if(sequence!==requestSequence)return;status.textContent='Não foi possível carregar a série: '+e.message+' Verifique sua conexão e tente novamente.';chart.innerHTML='<text x="500" y="210" text-anchor="middle" class="av-chart-message">Sem dados disponíveis para esta consulta.</text>';table.innerHTML='<tr><td colspan="3">Nenhuma observação carregada.</td></tr>';legend.innerHTML='';}
+  finally{if(sequence===requestSequence){run.disabled=false;run.innerHTML='Atualizar análise <span>↗</span>';}}
  }
  function drawChart(data,metric,from,to){
   const W=1000,H=420,L=86,R=32,T=28,B=54,pw=W-L-R,ph=H-T-B;
@@ -303,13 +305,15 @@ function initEconomy(){
   chart.innerHTML=out;
  }
  run.addEventListener('click',load);
+ const invalidateExport=()=>{requestSequence++;latestResult=null;if(exportButton)exportButton.disabled=true;run.disabled=false;run.innerHTML='Atualizar análise <span>↗</span>';status.textContent='Filtros alterados. Atualize a análise antes de exportar.';};
+ [indicator,start,end,...$('input[type="checkbox"]',root)].forEach(control=>control.addEventListener('change',invalidateExport));
  if(exportButton)exportButton.addEventListener('click',()=>{
   if(!latestResult){status.textContent='Consulte uma série antes de exportar.';return;}
   const rows=[['Economia','Código ISO3','Ano','Indicador','Código do indicador','Valor original','Unidade','Fonte','Última atualização da base']];
-  latestResult.data.forEach(country=>country.values.forEach(point=>rows.push([country.name,country.code,point.year,latestResult.metric.label,indicator.value,point.value,latestResult.metric.unit,'Banco Mundial · World Development Indicators',latestResult.updated])));
-  const csv=rows.map(row=>row.map(value=>'"'+String(value??'').replace(/"/g,'""')+'"').join(';')).join('\\r\\n');
-  const blob=new Blob(['\\uFEFF'+csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');
-  link.href=url;link.download='avanty-observatorio-'+indicator.value.replace(/[^a-z0-9.-]/gi,'-')+'-'+latestResult.from+'-'+latestResult.to+'.csv';
+  latestResult.data.forEach(country=>country.values.forEach(point=>rows.push([country.name,country.code,point.year,latestResult.metric.label,latestResult.indicatorCode,point.value,latestResult.metric.unit,'Banco Mundial · World Development Indicators',latestResult.updated])));
+  const csv=rows.map(row=>row.map(value=>'"'+String(value??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');
+  const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');
+  link.href=url;link.download='avanty-observatorio-'+latestResult.indicatorCode.replace(/[^a-z0-9.-]/gi,'-')+'-'+latestResult.from+'-'+latestResult.to+'.csv';
   document.body.append(link);link.click();link.remove();URL.revokeObjectURL(url);status.textContent='Arquivo CSV preparado com '+(rows.length-1)+' observações oficiais.';
  });
  load();
