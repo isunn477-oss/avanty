@@ -1940,7 +1940,7 @@ const academy = 'public/academia/index.html';
 if (!fs.existsSync(academy)) throw new Error('Academy page missing from build output');
 let html = fs.readFileSync(academy, 'utf8');
 const oldCover = '/academia/assets/ebook-cover-original.jpg?v=avanty-cover-20261215-1';
-const newCover = '/academia/assets/ebook-cover.webp?v=avanty-academy-cover-20261216-2';
+const newCover = '/academia/assets/ebook-cover-original.jpg?v=avanty-cover-20261216-2';
 if (!html.includes(oldCover)) throw new Error('Expected Academy cover reference not found');
 html = html.replace(oldCover, newCover);
 fs.writeFileSync(academy, html);
@@ -2010,7 +2010,7 @@ fs.appendFileSync(css, `
 const links = (html.match(/data-nav=/g)||[]).length;
 if (links !== 5) throw new Error('Academy header navigation check failed: expected 5 links, found '+links);
 console.log('ACADEMY_NAVIGATION_ALIGNMENT_PATCH=OK');
-console.log('ACADEMY_COVER_WEBP_REFERENCE=OK');
+console.log('ACADEMY_COVER_SOURCE_REFERENCE=OK');
 console.log('ACADEMY_NAV_LINKS='+links);
 NODE
 
