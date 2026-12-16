@@ -20,6 +20,7 @@
   // 01 — Hero: preserve the official shell, remove the synthetic placeholder.
   hero.querySelector('.av-home-monument')?.remove();
   hero.querySelector('.av-home-edition')?.remove();
+  hero.classList.remove('av-home-monumental');
   const title = hero.querySelector('#home-title');
   if (title) {
     title.innerHTML = '<span>As ideias moldam o mundo.</span><em>Compreendê-las é compreender a civilização.</em>';
