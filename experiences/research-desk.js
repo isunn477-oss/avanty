@@ -14,7 +14,7 @@ const extraTabs = [
 ].join('');
 
 if (html.split(focusTab).length !== 2) throw new Error('Expected exactly one focus tab in the canonical Study Studio.');
-html = html.replace(focusTab, extraTabs + focusTab);
+html = html.replace(focusTab, focusTab + extraTabs);
 
 const focusPanel = '<section class="av-studio-panel" data-studio-panel="focus" id="av-studio-panel-focus"';
 const panels = `
