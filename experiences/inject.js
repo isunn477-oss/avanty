@@ -14,6 +14,16 @@ function insertOnce(doc,marker,fragment,label) { if(doc.html.includes('data-av-e
 function addAssets(doc) { if(!doc.html.includes('/assets/av-experiences.css')) doc.html=doc.html.replace('</head>','<link rel="stylesheet" href="/assets/av-experiences.css?v=av-living-atlas-20261216-1"></head>'); if(!doc.html.includes('/assets/av-experiences.js')) doc.html=doc.html.replace('</body>','<script src="/assets/av-experiences.js?v=av-living-atlas-20261216-1" defer></script></body>'); write(doc); }
 
 const home=read('index.html');
+// Remove the old map artwork from the generated HTML, not only at runtime.
+// CSS hiding alone may still let the browser download the unused image.
+const homeWithoutLegacyArt = home.html.replace(/<figure class="home-archive-visual">[\s\S]*?<\/figure>/i, '');
+if (homeWithoutLegacyArt === home.html) throw new Error('Original homepage artwork anchor missing; refusing to ship a duplicate hero image.');
+home.html = homeWithoutLegacyArt;
+const heroPreload = '<link rel="preconnect" href="https://upload.wikimedia.org" crossorigin>' +
+  '<link rel="preload" as="image" href="https://upload.wikimedia.org/wikipedia/commons/thumb/4/84/Raphael_School_of_Athens.jpg/1280px-Raphael_School_of_Athens.jpg" ' +
+  'imagesrcset="https://upload.wikimedia.org/wikipedia/commons/thumb/4/84/Raphael_School_of_Athens.jpg/960px-Raphael_School_of_Athens.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/84/Raphael_School_of_Athens.jpg/1280px-Raphael_School_of_Athens.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/84/Raphael_School_of_Athens.jpg/1920px-Raphael_School_of_Athens.jpg 1920w" ' +
+  'imagesizes="(max-width: 900px) 94vw, 47vw" fetchpriority="high">';
+if (!home.html.includes('rel="preload" as="image"')) home.html = home.html.replace('</head>', heroPreload + '</head>');
 const homeAtlas = `
 <div class="av-home-atlas" data-av-experience="home-atlas" aria-labelledby="av-home-atlas-title">
  <div class="av-atlas-heading"><div><span class="av-eyebrow">CARTOGRAFIA DO CONHECIMENTO · 07 CAMPOS</span><h3 id="av-home-atlas-title">Um mapa para <em>começar a investigar.</em></h3></div><p>Escolha um campo. Observe suas relações e abra um percurso para continuar a investigação.</p></div>
