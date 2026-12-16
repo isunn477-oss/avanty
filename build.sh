@@ -3193,19 +3193,19 @@ const read = file => fs.readFileSync(path.join(root,file),'utf8');
 const lab = read('laboratorio/index.html');
 const labJs = read('assets/av-experiences-lab.js');
 const labCss = read('assets/av-experiences-lab.css');
-for (const id of ['briefing','hypothesis','collections']) {
+for (const id of ['briefing','hypothesis','collections','country-profile','report']) {
   if (!lab.includes('data-studio-tab="' + id + '"') || !lab.includes('data-studio-panel="' + id + '"')) {
     throw new Error('Research desk tab/panel missing: ' + id);
   }
 }
-const tabOrder=['compare','question','reference','notebook','focus','briefing','hypothesis','collections'];
+const tabOrder=['compare','question','reference','notebook','focus','briefing','hypothesis','collections','country-profile','report'];
 const actualTabOrder=[...lab.matchAll(/data-studio-tab="([^"]+)"/g)].map(match=>match[1]);
 const scopedTabs=actualTabOrder.filter(id=>tabOrder.includes(id));
 if (tabOrder.some((id,index)=>scopedTabs[index]!==id)) throw new Error('Research desk tabs are not in their intended 01–08 order');
-for (const marker of ['buildBrief','buildHypothesis','avanty-research-collections-v1','av-collection-export']) {
+for (const marker of ['buildBrief','buildHypothesis','buildAnalyticalReport','avanty-research-collections-v1','av-collection-export','loadCountryProfile','countryiso3code','text/csv;charset=utf-8']) {
   if (!labJs.includes(marker)) throw new Error('Research desk behavior missing: ' + marker);
 }
-for (const marker of ['.av-studio-brief-grid','.av-studio-report','.av-studio-collection-list']) {
+for (const marker of ['.av-studio-brief-grid','.av-studio-report','.av-studio-collection-list','.av-country-profile-grid','.av-country-profile-countries']) {
   if (!labCss.includes(marker)) throw new Error('Research desk style missing: ' + marker);
 }
 const economy = read('assets/av-experiences-lab.js');
@@ -3214,7 +3214,9 @@ if (economy.includes('b>2025') || economy.includes('between 1960 and 2025')) thr
 if (!economy.includes('av-economy-export') || !economy.includes('text/csv;charset=utf-8')) throw new Error('Economic Observatory CSV export missing');
 if (!lab.includes('id="av-economy-export"')) throw new Error('Economic Observatory export control missing');
 if (lab.includes('max="2025"')) throw new Error('Economic Observatory contains a stale fixed year input ceiling');
-console.log('AVANTY_RESEARCH_DESK_TOOLS=3/3');
+console.log('AVANTY_RESEARCH_DESK_TOOLS=5/5');
+console.log('AVANTY_COUNTRY_PROFILES=OK');
+console.log('AVANTY_ANALYTICAL_REPORT=OK');
 console.log('AVANTY_ECONOMIC_LATEST_YEAR=OK');
 console.log('AVANTY_ECONOMIC_CSV_EXPORT=OK');
 NODE
