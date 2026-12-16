@@ -19,6 +19,7 @@
 
   // 01 — Hero: preserve the official shell, remove the synthetic placeholder.
   hero.querySelector('.av-home-monument')?.remove();
+  hero.querySelector('.home-archive-visual')?.remove();
   hero.querySelector('.av-home-edition')?.remove();
   hero.classList.remove('av-home-monumental');
   const title = hero.querySelector('#home-title');
