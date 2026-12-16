@@ -4,6 +4,22 @@ rm -rf public
 mkdir -p public
 cat .avanty-payload/part-* | base64 -d > /tmp/avanty-site.tar.xz
 tar -xJf /tmp/avanty-site.tar.xz -C public
+# Legacy /acervo/ compatibility page already has a meta refresh and a visible link.
+# Remove its duplicate inline JS redirect so the site can enforce script-src without unsafe-inline.
+node <<'NODE'
+const fs=require('fs');
+const file='public/acervo/index.html';
+if(fs.existsSync(file)){
+ let html=fs.readFileSync(file,'utf8');
+ const inline="<script>location.replace('/biblioteca/#obras-e-documentos');</script>";
+ const count=html.split(inline).length-1;
+ if(count!==1)throw new Error('Expected one legacy Acervo inline redirect, found '+count);
+ html=html.replace(inline,'');
+ if(!html.includes('http-equiv="refresh"')||!html.includes('href="/biblioteca/#obras-e-documentos"')) throw new Error('Acervo redirect fallback was not preserved');
+ fs.writeFileSync(file,html);
+ console.log('AVANTY_ACERVO_NO_INLINE_REDIRECT=OK');
+}
+NODE
 node - <<'NODE'
 const fs = require('fs');
 const path = require('path');
