@@ -625,6 +625,121 @@ function initStudyStudio(){
  });
  renderCollections();
 
+
+ const reportFields=[
+  ['Síntese executiva','#av-report-summary'],['Questão e objetivos','#av-report-question'],
+  ['Método e fontes','#av-report-method'],['Evidências e resultados','#av-report-evidence'],
+  ['Análise e interpretação','#av-report-analysis'],['Conclusões e implicações','#av-report-conclusion'],
+  ['Limitações e questões em aberto','#av-report-limits'],['Referências e documentos','#av-report-references']
+ ];
+ function buildAnalyticalReport(){
+  const title=one('#av-report-title').value.trim()||'Relatório analítico';
+  const question=one('#av-report-question').value.trim();
+  if(!question){one('#av-report-preview').textContent='Registre a questão central e os objetivos antes de construir o relatório.';one('#av-report-question').focus();return '';}
+  const parts=['# '+title,'','> Relatório estruturado a partir dos registros do pesquisador. Não representa validação independente das fontes ou dos resultados.','', '**Data de elaboração:** '+new Date().toLocaleDateString('pt-BR'),''];
+  reportFields.forEach(([label,selector])=>{const value=one(selector).value.trim();if(value)parts.push('## '+label,'',value,'');});
+  parts.push('---','','**Nota de integridade:** afirmações, dados e referências devem ser conferidos com as fontes originais. A estrutura não substitui revisão metodológica nem verificação documental.');
+  const result=parts.join('\n');one('#av-report-preview').textContent=result;return result;
+ }
+ one('#av-report-generate').addEventListener('click',buildAnalyticalReport);
+ one('#av-report-save').addEventListener('click',()=>{const result=buildAnalyticalReport();if(result)addNote('Relatório analítico — '+(one('#av-report-title').value.trim()||'sem título'),result)});
+ one('#av-report-export').addEventListener('click',()=>{const result=buildAnalyticalReport();if(result)exportMarkdown('avanty-relatorio-analitico.md',result)});
+
+ // Comparative country profiles use the same four World Bank indicators as the Observatory.
+ const profileRoot=one('[data-studio-panel="country-profile"]');
+ const profileRun=one('#av-country-profile-run'),profileStatus=one('#av-country-profile-status');
+ const profileStart=one('#av-country-profile-start'),profileResult=one('#av-country-profile-results');
+ const profileExport=one('#av-country-profile-export'),profileUpdated=one('#av-country-profile-updated');
+ const profileCountries=all('#av-country-profile-countries input[type="checkbox"]');
+ const profileMaxYear=new Date().getUTCFullYear();let profileSequence=0,latestProfile=null;
+ profileStart.max=String(profileMaxYear);if(Number(profileStart.value)>profileMaxYear)profileStart.value=String(profileMaxYear);
+ const formatProfileValue=(value,meta)=>meta.unit==='USD'
+  ?(Number(value)/meta.scale).toLocaleString('pt-BR',{maximumFractionDigits:meta.digits})+meta.suffix
+  :Number(value).toLocaleString('pt-BR',{maximumFractionDigits:meta.digits})+meta.suffix;
+ function invalidateProfile(){
+  profileSequence++;latestProfile=null;profileExport.disabled=true;
+  if(!profileRun.disabled)profileStatus.textContent='Filtros alterados. Consulte novamente para atualizar o perfil.';
+ }
+ async function loadCountryProfile(){
+  const sequence=++profileSequence,codes=profileCountries.filter(input=>input.checked).map(input=>input.value);
+  const startYear=Number(profileStart.value);
+  if(!codes.length){profileStatus.textContent='Selecione pelo menos uma economia.';return;}
+  if(!Number.isInteger(startYear)||startYear<1960||startYear>profileMaxYear){profileStatus.textContent='Informe um ano inicial entre 1960 e '+profileMaxYear+'.';return;}
+  latestProfile=null;profileExport.disabled=true;profileRun.disabled=true;
+  profileStatus.textContent='Consultando as séries oficiais do Banco Mundial…';profileResult.replaceChildren();
+  const selected=Object.entries(indicators);
+  const settled=await Promise.allSettled(selected.map(async([indicatorCode,meta])=>{
+   const url='https://api.worldbank.org/v2/country/'+codes.join(';')+'/indicator/'+encodeURIComponent(indicatorCode)+'?format=json&date='+startYear+':'+profileMaxYear+'&per_page=1000';
+   const response=await fetch(url,{headers:{Accept:'application/json'},cache:'no-store'});
+   if(!response.ok)throw new Error(meta.label+' · HTTP '+response.status);
+   const payload=await response.json();
+   if(!Array.isArray(payload)||!Array.isArray(payload[1]))throw new Error(meta.label+' · formato de resposta inválido');
+   const metadata=payload[0]||{};
+   const rows=payload[1].filter(row=>row.value!==null&&Number.isFinite(Number(row.value)));
+   const countryData=codes.map(code=>{
+    const series=rows.filter(row=>row.countryiso3code===code)
+     .map(row=>({year:Number(row.date),value:Number(row.value)}))
+     .sort((a,b)=>b.year-a.year);
+    return {code,name:countryNames(code),series,latest:series[0]||null};
+   });
+   return {indicatorCode,meta,metadata,countryData,rows};
+  }));
+  if(sequence!==profileSequence)return;
+  const successes=settled.filter(item=>item.status==='fulfilled').map(item=>item.value);
+  const failures=settled.filter(item=>item.status==='rejected').map(item=>item.reason?.message||'Falha ao consultar um indicador');
+  const records=[];
+  successes.forEach(result=>{
+   result.countryData.forEach(country=>{
+    country.series.forEach(point=>records.push({
+     country:country.name,code:country.code,indicator:result.meta.label,
+     indicatorCode:result.indicatorCode,year:point.year,value:point.value,
+     unit:result.meta.unit,source:'Banco Mundial · World Development Indicators',
+     lastUpdated:result.metadata.lastupdated||''
+    }));
+   });
+   const card=document.createElement('article');card.className='av-country-profile-metric';
+   const heading=document.createElement('h4');heading.textContent=result.meta.label;card.append(heading);
+   const table=document.createElement('table');table.className='av-studio-table';
+   const thead=document.createElement('thead'),headRow=document.createElement('tr');
+   ['Economia','Ano mais recente','Valor'].forEach(label=>{const th=document.createElement('th');th.textContent=label;headRow.append(th)});
+   thead.append(headRow);table.append(thead);
+   const tbody=document.createElement('tbody');
+   result.countryData.forEach(country=>{
+    const row=document.createElement('tr');
+    const name=document.createElement('td');name.textContent=country.name;
+    const year=document.createElement('td');year.textContent=country.latest?String(country.latest.year):'Sem observação';
+    const value=document.createElement('td');value.textContent=country.latest?formatProfileValue(country.latest.value,result.meta):'—';
+    row.append(name,year,value);tbody.append(row);
+   });
+   table.append(tbody);card.append(table);
+   if(result.metadata.lastupdated){const note=document.createElement('small');note.className='av-country-profile-source';note.textContent='Atualização informada pela fonte: '+result.metadata.lastupdated;card.append(note);}
+   profileResult.append(card);
+  });
+  if(!successes.length){
+   profileStatus.textContent='Não foi possível carregar os indicadores. Verifique a conexão e tente novamente.';
+   profileRun.disabled=false;return;
+  }
+  latestProfile={records,successCount:successes.length,failed:failures};
+  profileExport.disabled=!records.length;
+  profileStatus.textContent=successes.length+'/4 indicadores consultados · '+records.length+' observações oficiais no intervalo '+startYear+'–'+profileMaxYear+'.';
+  const dates=[...new Set(successes.map(x=>x.metadata.lastupdated).filter(Boolean))];
+  profileUpdated.textContent=dates.length?'Atualização informada pela fonte: '+dates.join(' · '):'A fonte não informou a data de atualização.';
+  if(failures.length){const note=document.createElement('p');note.className='av-studio-note-status';note.textContent='Indicadores indisponíveis nesta consulta: '+failures.join(' | ');profileResult.append(note);}
+  profileRun.disabled=false;
+ }
+ profileRun.addEventListener('click',loadCountryProfile);
+ [...profileCountries,profileStart].forEach(control=>control.addEventListener('change',invalidateProfile));
+ profileExport.addEventListener('click',()=>{
+  if(!latestProfile||!latestProfile.records.length){profileStatus.textContent='Consulte uma série antes de exportar.';return;}
+  const rows=[['Economia','Código ISO3','Indicador','Código do indicador','Ano','Valor original','Unidade','Fonte','Última atualização da base']];
+  latestProfile.records.forEach(row=>rows.push([row.country,row.code,row.indicator,row.indicatorCode,row.year,row.value,row.unit,row.source,row.lastUpdated]));
+  const csv=rows.map(row=>row.map(value=>'"'+String(value??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');
+  const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');
+  link.href=url;link.download='avanty-perfis-comparativos-'+new Date().toISOString().slice(0,10)+'.csv';
+  document.body.append(link);link.click();link.remove();URL.revokeObjectURL(url);
+  profileStatus.textContent='Ficha exportada com '+latestProfile.records.length+' observações oficiais.';
+ });
+
  const clock=one('#av-focus-clock'),focusStatus=one('#av-focus-status'),toggle=one('#av-focus-toggle'),reset=one('#av-focus-reset'),presets=all('[data-focus-minutes]');let duration=1500,remaining=duration,interval=0,deadline=0;
  const format=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');function draw(){clock.textContent=format(remaining)}
  function stop(label){if(interval)clearInterval(interval);interval=0;toggle.textContent=remaining===0?'Concluído':'Continuar sessão';if(label)focusStatus.textContent=label}
