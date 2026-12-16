@@ -92,7 +92,10 @@ const additionalPanels = `
 `;
 const focusIndex = html.indexOf(focusPanel);
 if (focusIndex < 0 || html.indexOf(focusPanel, focusIndex + focusPanel.length) !== -1) throw new Error('Expected exactly one focus panel in the canonical Study Studio.');
-html = html.slice(0, focusIndex) + panels + additionalPanels + html.slice(focusIndex);
+const focusEnd = html.indexOf('</section>', focusIndex);
+if (focusEnd < 0) throw new Error('Study Studio focus panel closing tag is missing.');
+const insertionPoint = focusEnd + '</section>'.length;
+html = html.slice(0, insertionPoint) + panels + additionalPanels + html.slice(insertionPoint);
 for (const id of ['briefing','hypothesis','collections','country-profile','report']) {
   if (!html.includes('data-studio-tab="' + id + '"') || !html.includes('data-studio-panel="' + id + '"')) {
     throw new Error('Research instrument failed structural check: ' + id);
