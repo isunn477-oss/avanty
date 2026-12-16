@@ -3127,6 +3127,24 @@ for (const directive of ["default-src 'self'","object-src 'none'","base-uri 'sel
 }
 if (!securityHeaders.some(h => h.key === 'Strict-Transport-Security')) throw new Error('HSTS header missing');
 if (!securityHeaders.some(h => h.key === 'X-Content-Type-Options' && h.value === 'nosniff')) throw new Error('nosniff header missing');
+if (!csp.includes("script-src 'self' https://vercel.live;") || /script-src[^;]*unsafe-inline/.test(csp)) throw new Error('CSP executable scripts must not permit inline execution');
+let auditedPages=0;
+function auditInlineExecution(dir) {
+  for (const ent of fs.readdirSync(dir,{withFileTypes:true})) {
+    const file=path.join(dir,ent.name);
+    if(ent.isDirectory()){auditInlineExecution(file);continue;}
+    if(!ent.name.endsWith('.html'))continue;
+    const html=fs.readFileSync(file,'utf8');
+    const executableInline=[...html.matchAll(/<script\\b(?![^>]*\\bsrc=)[^>]*>([\\s\\S]*?)<\\/script>/gi)]
+      .map(m=>m[1].trim()).filter(code=>code && !/application\\/ld\\+json/i.test(mTagFor(code,html)));
+    if(executableInline.length) throw new Error('Inline executable script requires hash/nonce migration: '+file);
+    if(/\\son[a-z]+\\s*=/.test(html)) throw new Error('Inline event handler is not allowed by the script policy: '+file);
+    auditedPages++;
+  }
+}
+function mTagFor(code,html){const i=html.indexOf(code);const tag=html.lastIndexOf('<script',i);return html.slice(tag,html.indexOf('>',tag)+1);}
+auditInlineExecution(root);
+console.log('AVANTY_CSP_INLINE_SCRIPT_AUDIT=OK pages='+auditedPages);
 console.log('AVANTY_REGRESSION_GUARDS=OK');
 NODE
 
