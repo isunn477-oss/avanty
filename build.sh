@@ -3855,6 +3855,9 @@ button,.btn,.home-topic-card,.academy-course,.portrait-card,.source,.path-card{
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
 
+/* Preserve semantic hidden states even when a page component has an explicit display rule. */
+[hidden]{display:none!important}
+
 AV_EDITORIAL_CSS
 
 # Load the final visual layer on every generated page, including course and reading pages.
