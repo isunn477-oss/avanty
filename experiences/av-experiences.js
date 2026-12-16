@@ -256,14 +256,18 @@ const indicators={
 };
 function initEconomy(){
  const root=$('[data-av-experience="economic-observatory"]');if(!root)return;
- const run=$('#av-economy-run'),indicator=$('#av-economy-indicator'),start=$('#av-economy-start'),end=$('#av-economy-end'),status=$('#av-economy-status'),chart=$('#av-economy-chart'),legend=$('#av-economy-legend'),table=$('#av-economy-latest'),updated=$('#av-economy-updated');
+ const run=$('#av-economy-run'),indicator=$('#av-economy-indicator'),start=$('#av-economy-start'),end=$('#av-economy-end'),status=$('#av-economy-status'),chart=$('#av-economy-chart'),legend=$('#av-economy-legend'),table=$('#av-economy-latest'),updated=$('#av-economy-updated'),exportButton=$('#av-economy-export');
+ const maxYear=new Date().getUTCFullYear();let latestResult=null;
+ [start,end].forEach(input=>{input.max=String(maxYear);});
+ if(Number(end.value)<maxYear)end.value=String(maxYear);
  const fmt=(v,meta)=>meta.unit==='USD'?(v/meta.scale).toLocaleString('pt-BR',{maximumFractionDigits:meta.digits})+meta.suffix:Number(v).toLocaleString('pt-BR',{maximumFractionDigits:meta.digits})+meta.suffix;
  function countryNames(code){return economies[code]||code;}
  async function load(){
   const countries=$$('input[type="checkbox"]:checked',root).map(x=>x.value);
   const metric=indicators[indicator.value];const a=Number(start.value),b=Number(end.value);
   if(!countries.length){status.textContent='Selecione pelo menos uma economia.';return;}
-  if(!Number.isInteger(a)||!Number.isInteger(b)||a<1960||b>2025||a>b){status.textContent='Informe um intervalo válido entre 1960 e 2025.';return;}
+  if(!Number.isInteger(a)||!Number.isInteger(b)||a<1960||b>maxYear||a>b){status.textContent='Informe um intervalo válido entre 1960 e '+maxYear+'.';return;}
+  latestResult=null;if(exportButton)exportButton.disabled=true;
   run.disabled=true;run.textContent='Consultando fonte…';status.textContent='Consultando o Banco Mundial. Os dados podem levar alguns segundos.';chart.innerHTML='<text x="500" y="210" text-anchor="middle" class="av-chart-message">Consultando séries oficiais…</text>';
   try{
    const list=countries.join(';');const url='https://api.worldbank.org/v2/country/'+list+'/indicator/'+encodeURIComponent(indicator.value)+'?format=json&date='+a+':'+b+'&per_page=1000';
@@ -277,8 +281,10 @@ function initEconomy(){
    drawChart(data,metric,a,b);
    legend.innerHTML=data.map(d=>'<span><i style="--country-color:'+countryPalette[d.code]+'"></i>'+esc(d.name)+'</span>').join('');
    table.innerHTML=data.map(d=>{const v=d.values[d.values.length-1];return '<tr><th>'+esc(d.name)+'</th><td>'+v.year+'</td><td>'+esc(fmt(v.value,metric))+'</td></tr>'}).join('');
-   status.textContent=rows.length+' observações disponíveis · '+metric.label+' · '+a+'–'+b+'.';
-   updated.textContent=meta.lastupdated?'Base consultada · atualização informada pela fonte: '+meta.lastupdated:'Base consultada · data de atualização não informada.';
+   const coverage=data.map(d=>d.name+': '+d.values[d.values.length-1].year).join(' · ');
+   status.textContent=rows.length+' observações disponíveis · '+metric.label+' · intervalo consultado '+a+'–'+b+'. Última observação por economia: '+coverage+'.';
+   updated.textContent=meta.lastupdated?'Base consultada · última atualização informada pela fonte: '+meta.lastupdated+'. Os anos efetivamente disponíveis aparecem por país na tabela.':'Base consultada · atualização não informada pela fonte. Os anos efetivamente disponíveis aparecem por país na tabela.';
+   latestResult={data,metric,from:a,to:b,updated:meta.lastupdated||''};if(exportButton)exportButton.disabled=false;
   }catch(e){status.textContent='Não foi possível carregar a série: '+e.message+' Verifique sua conexão e tente novamente.';chart.innerHTML='<text x="500" y="210" text-anchor="middle" class="av-chart-message">Sem dados disponíveis para esta consulta.</text>';table.innerHTML='<tr><td colspan="3">Nenhuma observação carregada.</td></tr>';legend.innerHTML='';}
   finally{run.disabled=false;run.innerHTML='Atualizar análise <span>↗</span>';}
  }
@@ -297,6 +303,15 @@ function initEconomy(){
   chart.innerHTML=out;
  }
  run.addEventListener('click',load);
+ if(exportButton)exportButton.addEventListener('click',()=>{
+  if(!latestResult){status.textContent='Consulte uma série antes de exportar.';return;}
+  const rows=[['Economia','Código ISO3','Ano','Indicador','Código do indicador','Valor original','Unidade','Fonte','Última atualização da base']];
+  latestResult.data.forEach(country=>country.values.forEach(point=>rows.push([country.name,country.code,point.year,latestResult.metric.label,indicator.value,point.value,latestResult.metric.unit,'Banco Mundial · World Development Indicators',latestResult.updated])));
+  const csv=rows.map(row=>row.map(value=>'"'+String(value??'').replace(/"/g,'""')+'"').join(';')).join('\\r\\n');
+  const blob=new Blob(['\\uFEFF'+csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');
+  link.href=url;link.download='avanty-observatorio-'+indicator.value.replace(/[^a-z0-9.-]/gi,'-')+'-'+latestResult.from+'-'+latestResult.to+'.csv';
+  document.body.append(link);link.click();link.remove();URL.revokeObjectURL(url);status.textContent='Arquivo CSV preparado com '+(rows.length-1)+' observações oficiais.';
+ });
  load();
 }
 
