@@ -404,3 +404,69 @@
 .av-system-builder>span{color:#9d9184;font-size:8px;line-height:1.6}
 @media(max-width:900px){.av-system-builder{grid-template-columns:1fr 1fr}.av-system-builder label,.av-system-builder>span{grid-column:1/-1}}
 @media(max-width:520px){.av-system-builder{grid-template-columns:1fr}.av-system-builder label,.av-system-builder>span{grid-column:1}.av-graph-view-controls span{font-size:6px}}
+
+/* AVANTY HOME — monumental entrance / original sculptural illustration */
+body .hero.av-home-monumental{
+ position:relative;isolation:isolate;min-height:clamp(620px,82vh,900px);
+ display:flex;align-items:center;overflow:hidden;
+ background:
+  radial-gradient(ellipse at 78% 48%,rgba(92,54,49,.26),transparent 34%),
+  radial-gradient(ellipse at 18% 90%,rgba(83,51,43,.13),transparent 43%),
+  linear-gradient(110deg,#111314 0%,#171617 56%,#21191a 100%)!important;
+ border-bottom:1px solid rgba(190,169,139,.24);
+}
+body .hero.av-home-monumental:before{
+ content:"";display:block!important;position:absolute;inset:0;z-index:0;pointer-events:none;
+ background:linear-gradient(90deg,rgba(13,15,16,.98) 0%,rgba(13,15,16,.88) 42%,rgba(13,15,16,.08) 100%)!important;
+}
+body .hero.av-home-monumental:after{
+ content:"";display:block!important;position:absolute;inset:22px;z-index:0;pointer-events:none;
+ border:1px solid rgba(190,169,139,.12);opacity:.7;
+}
+.hero.av-home-monumental .hero-content{
+ position:relative;z-index:3;width:min(1240px,90%);max-width:790px;
+ margin-left:max(5vw,calc((100vw - 1240px)/2));padding:110px 0 124px;
+}
+.av-home-edition{display:flex;align-items:center;gap:13px;margin:0 0 26px;color:#c2a47d;font:600 8px/1.5 var(--avx-sans);letter-spacing:.24em}
+.av-home-edition span:first-child{color:#eee7dc;font-family:'Marcellus',Georgia,serif;font-size:12px;letter-spacing:.2em}
+.av-home-edition i{width:34px;height:1px;background:#9c7956}
+.hero.av-home-monumental .hero-content h1{
+ position:relative;max-width:790px;font-size:clamp(56px,7.1vw,96px);
+ line-height:.96;letter-spacing:-.045em;text-wrap:balance;
+ text-shadow:0 5px 34px rgba(0,0,0,.28);
+}
+.hero.av-home-monumental .hero-content h1 em{color:#c7a77e}
+.hero.av-home-monumental .hero-content p{max-width:560px;color:#c4bdb2;font-size:clamp(13px,1.15vw,15px);line-height:1.95}
+.hero.av-home-monumental .actions{position:relative;z-index:4;gap:13px}
+.av-home-monument{
+ position:absolute;z-index:1;right:clamp(1%,5vw,8%);bottom:-3%;width:min(45vw,610px);
+ height:96%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+ pointer-events:none;opacity:.94;
+}
+.av-home-monument:before{
+ content:"";position:absolute;inset:8% 0 0;
+ background:linear-gradient(90deg,rgba(17,19,20,.2),transparent 40%,rgba(17,19,20,.1));
+}
+.av-home-monument svg{position:relative;width:100%;height:100%;max-height:690px;overflow:visible;filter:drop-shadow(0 28px 38px rgba(0,0,0,.42))}
+.av-monument-caption{position:absolute;right:0;bottom:8%;display:flex;align-items:center;gap:9px;color:#b69a79;font:600 7px/1.4 var(--avx-sans);letter-spacing:.17em;writing-mode:vertical-rl;transform:rotate(180deg)}
+.av-monument-caption i{display:block;width:1px;height:38px;background:#a98962}
+@media(max-width:900px){
+ body .hero.av-home-monumental{min-height:720px;align-items:flex-start}
+ .hero.av-home-monumental .hero-content{max-width:680px;margin:0 auto;padding:90px 0 340px}
+ .av-home-monument{right:2%;bottom:-10%;width:min(62vw,480px);height:58%;opacity:.65}
+ .av-monument-caption{right:2%;bottom:17%;font-size:6px}
+ body .hero.av-home-monumental:before{background:linear-gradient(180deg,rgba(13,15,16,.97) 0%,rgba(13,15,16,.82) 48%,rgba(13,15,16,.08) 100%)!important}
+}
+@media(max-width:560px){
+ body .hero.av-home-monumental{min-height:700px}
+ .hero.av-home-monumental .hero-content{width:calc(100% - 42px);padding:78px 0 300px}
+ .hero.av-home-monumental .hero-content h1{font-size:clamp(47px,13vw,66px);max-width:100%}
+ .hero.av-home-monumental .hero-content p{font-size:13px;max-width:94%}
+ .av-home-edition{font-size:7px;letter-spacing:.16em;gap:9px}
+ .av-home-monument{width:min(78vw,390px);height:48%;right:-2%;bottom:-8%;opacity:.56}
+ .av-monument-caption{display:none}
+ body .hero.av-home-monumental:after{inset:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero.av-home-monumental *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}

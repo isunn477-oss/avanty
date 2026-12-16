@@ -447,6 +447,51 @@ function initMethod(){
  $$('[data-method-step="0"]',root)[0]?.click();
 }
 
-function initAll(){initHomeAtlas();initConstellation();initTimeline();initTrilogy();initDilemmas();initAuthorCompare();initEconomy();initSystems();initMethod();}
+
+/* HOME — monumental editorial entrance. The sculpture is original inline vector artwork, not a stock photograph. */
+function initHomeMonument(){
+ const hero=$('.hero'); if(!hero||hero.querySelector('.av-home-monument'))return;
+ const content=$('.hero-content',hero); if(!content)return;
+ const edition=document.createElement('div');
+ edition.className='av-home-edition';
+ edition.innerHTML='<span>AVANTY</span><i></i><span>INSTITUTO DE PENSAMENTO POLÍTICO</span>';
+ content.prepend(edition);
+ const figure=document.createElement('div');
+ figure.className='av-home-monument';
+ figure.setAttribute('aria-hidden','true');
+ figure.innerHTML=`
+ <svg viewBox="0 0 560 690" role="presentation" focusable="false">
+  <defs>
+   <linearGradient id="av-marble" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1e8d8"/><stop offset=".38" stop-color="#b9ad9a"/><stop offset=".72" stop-color="#81796f"/><stop offset="1" stop-color="#d4c8b5"/></linearGradient>
+   <linearGradient id="av-plinth" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#bba98e"/><stop offset=".5" stop-color="#746b60"/><stop offset="1" stop-color="#393637"/></linearGradient>
+   <radialGradient id="av-halo"><stop stop-color="#9b795b" stop-opacity=".25"/><stop offset="1" stop-color="#9b795b" stop-opacity="0"/></radialGradient>
+   <filter id="av-stone-shadow" x="-40%" y="-30%" width="180%" height="180%"><feGaussianBlur stdDeviation="16"/></filter>
+  </defs>
+  <ellipse cx="296" cy="610" rx="180" ry="34" fill="#000" opacity=".48" filter="url(#av-stone-shadow)"/>
+  <circle cx="292" cy="270" r="220" fill="url(#av-halo)"/>
+  <circle cx="292" cy="270" r="202" fill="none" stroke="#b89a70" stroke-opacity=".28" stroke-width="1"/>
+  <circle cx="292" cy="270" r="184" fill="none" stroke="#b89a70" stroke-opacity=".18" stroke-dasharray="2 9"/>
+  <g fill="url(#av-marble)" stroke="#4a403a" stroke-opacity=".25" stroke-width="1.5">
+   <path d="M183 564c9-58 37-91 84-111l13-58h72l14 58c50 18 81 53 91 111l8 44H169z"/>
+   <path d="M222 260c-8-74 26-137 91-151 61-13 118 31 121 105 2 48-12 102-34 137-20 32-52 54-88 52-37-2-68-29-83-65-10-23-13-50-7-78z"/>
+   <path d="M223 230c-11-61 9-115 50-145 28-20 71-26 103-9 33 17 56 52 60 94-18-24-37-38-62-43-35 28-82 42-151 38z"/>
+   <path d="M225 252c-16-13-26-4-24 17 2 22 12 36 27 38M434 251c16-13 26-4 24 17-2 22-12 36-27 38" />
+   <path d="M271 273c11-7 24-8 36-2M357 271c11-6 23-5 34 2" fill="none" stroke="#5d5148" stroke-width="4" stroke-linecap="round"/>
+   <path d="M314 278c-4 24-10 44-19 61 10 8 22 10 35 5" fill="none" stroke="#74675c" stroke-width="3" stroke-linecap="round"/>
+   <path d="M291 374c18 10 39 10 57-1" fill="none" stroke="#665a51" stroke-width="3" stroke-linecap="round"/>
+   <path d="M273 420c22 20 57 22 82 0l-5 39c-21 18-53 18-74 0z"/>
+   <path d="M226 514c42 21 109 22 157-1l25 94H202z" opacity=".72"/>
+  </g>
+  <path d="M179 575h286v25H179zM158 600h328v24H158zM137 624h370v28H137z" fill="url(#av-plinth)" stroke="#c2a47d" stroke-opacity=".55"/>
+  <path d="M176 587h292M156 612h332M137 638h370" stroke="#e0cfb4" stroke-opacity=".25"/>
+  <text x="322" y="671" text-anchor="middle" fill="#c3a37c" font-family="Georgia,serif" font-size="10" letter-spacing="4">SAPIENTIA · VIRTUS · CIVITAS</text>
+ </svg>
+ <span class="av-monument-caption"><i></i> O PENSAMENTO COMO ARTE DE CONSTRUIR O MUNDO</span>
+ </div>`;
+ hero.append(figure);
+ hero.classList.add('av-home-monumental');
+}
+
+function initAll(){initHomeMonument();initHomeAtlas();initConstellation();initTimeline();initTrilogy();initDilemmas();initAuthorCompare();initEconomy();initSystems();initMethod();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initAll,{once:true});else initAll();
 })();
