@@ -3870,9 +3870,9 @@ function walk(dir) {
     if (entry.isDirectory()) walk(file);
     else if (entry.name.endsWith('.html')) {
       let html = fs.readFileSync(file, 'utf8');
-      if (!/<\\/head>/i.test(html)) throw new Error('HTML head closing tag missing: ' + file);
-      html = html.replace(/<link\\b[^>]*href=["']\\/assets\\/av-experiences\\.css(?:\\?[^"']*)?["'][^>]*>/gi, '');
-      html = html.replace(/<\\/head>/i, '<link rel="stylesheet" href="' + href + '"></head>');
+      if (!/<\/head>/i.test(html)) throw new Error('HTML head closing tag missing: ' + file);
+      html = html.replace(/<link\b[^>]*href=["']\/assets\/av-experiences\.css(?:\?[^"']*)?["'][^>]*>/gi, '');
+      html = html.replace(/<\/head>/i, '<link rel="stylesheet" href="' + href + '"></head>');
       fs.writeFileSync(file, html);
       pages++;
     }
