@@ -3135,14 +3135,17 @@ function auditInlineExecution(dir) {
     if(ent.isDirectory()){auditInlineExecution(file);continue;}
     if(!ent.name.endsWith('.html'))continue;
     const html=fs.readFileSync(file,'utf8');
-    const executableInline=[...html.matchAll(/<script\\b(?![^>]*\\bsrc=)[^>]*>([\\s\\S]*?)<\\/script>/gi)]
-      .map(m=>m[1].trim()).filter(code=>code && !/application\\/ld\\+json/i.test(mTagFor(code,html)));
+    const scripts=[...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
+    const executableInline=scripts.filter(match=>{
+      const tag=match[0].slice(0,match[0].indexOf('>'));
+      const type=(tag.match(/\btype=["']([^"']+)["']/i)||[])[1]||'';
+      return !/\bsrc\s*=/.test(tag) && !/^application\/(ld\+json|json)$/i.test(type) && !!match[1].trim();
+    });
     if(executableInline.length) throw new Error('Inline executable script requires hash/nonce migration: '+file);
-    if(/\\son[a-z]+\\s*=/.test(html)) throw new Error('Inline event handler is not allowed by the script policy: '+file);
+    if(/\son[a-z]+\s*=/.test(html)) throw new Error('Inline event handler is not allowed by the script policy: '+file);
     auditedPages++;
   }
 }
-function mTagFor(code,html){const i=html.indexOf(code);const tag=html.lastIndexOf('<script',i);return html.slice(tag,html.indexOf('>',tag)+1);}
 auditInlineExecution(root);
 console.log('AVANTY_CSP_INLINE_SCRIPT_AUDIT=OK pages='+auditedPages);
 console.log('AVANTY_REGRESSION_GUARDS=OK');
