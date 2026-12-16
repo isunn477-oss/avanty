@@ -117,12 +117,12 @@ const asset = name => '/assets/' + name + '?v=' + cache;
 const common = ['av-experiences-core.css', 'editorial-core.css'];
 function routeBundles(relative) {
   const rel = relative.replace(/\\/g, '/');
-  if (rel === 'index.html') return [...common, 'av-experiences-home.css', 'editorial-home.css', 'editorial-atlas.css'];
+  if (rel === 'index.html') return [...common, 'av-experiences-home.css', 'editorial-home.css', 'editorial-atlas.css', 'editorial-library.css'];
   if (rel === 'biblioteca/index.html' || rel.startsWith('biblioteca/')) {
     return [...common, 'av-experiences-library.css', 'editorial-library.css', 'editorial-atlas.css'];
   }
   if (rel === 'laboratorio/index.html' || rel.startsWith('laboratorio/')) {
-    return [...common, 'av-experiences-lab.css', 'editorial-lab.css', 'editorial-atlas.css'];
+    return [...common, 'av-experiences-lab.css', 'editorial-lab.css', 'editorial-atlas.css', 'editorial-library.css'];
   }
   if (rel === 'academia/index.html' || rel.startsWith('academia/') || rel.startsWith('academy/')) {
     return [...common, 'av-experiences-academy.css', 'editorial-academy.css'];
