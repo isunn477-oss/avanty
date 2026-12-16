@@ -74,8 +74,8 @@ const av = {
 const avSizes = {};
 avSizes['av-experiences-core.css'] = writeBundle('av-experiences-core.css', [av.base, av.responsive]);
 avSizes['av-experiences-home.css'] = writeBundle('av-experiences-home.css', [av.home]);
-avSizes['av-experiences-library.css'] = writeBundle('av-experiences-library.css', [av.library]);
-avSizes['av-experiences-lab.css'] = writeBundle('av-experiences-lab.css', [av.timeline, av.authors, av.economy, av.systems, av.controls, av.study]);
+avSizes['av-experiences-library.css'] = writeBundle('av-experiences-library.css', [av.library, av.timeline]);
+avSizes['av-experiences-lab.css'] = writeBundle('av-experiences-lab.css', [av.authors, av.economy, av.systems, av.controls, av.study]);
 avSizes['av-experiences-academy.css'] = writeBundle('av-experiences-academy.css', [av.trilogy, av.simulations]);
 avSizes['av-experiences-institution.css'] = writeBundle('av-experiences-institution.css', [av.institution]);
 
@@ -142,8 +142,8 @@ function writeJsBundle(name, indexes, initCalls) {
 }
 const jsSizes = {};
 jsSizes['av-experiences-home.js'] = writeJsBundle('av-experiences-home.js', [0], ['initHomeAtlas();']);
-jsSizes['av-experiences-library.js'] = writeJsBundle('av-experiences-library.js', [1], ['initConstellation();']);
-jsSizes['av-experiences-lab.js'] = writeJsBundle('av-experiences-lab.js', [2,5,6,7,9], ['initTimeline();','initAuthorCompare();','initEconomy();','initSystems();','initStudyStudio();']);
+jsSizes['av-experiences-library.js'] = writeJsBundle('av-experiences-library.js', [1,2], ['initConstellation();','initTimeline();']);
+jsSizes['av-experiences-lab.js'] = writeJsBundle('av-experiences-lab.js', [5,6,7,9], ['initAuthorCompare();','initEconomy();','initSystems();','initStudyStudio();']);
 jsSizes['av-experiences-academy.js'] = writeJsBundle('av-experiences-academy.js', [3,4], ['initTrilogy();','initDilemmas();']);
 jsSizes['av-experiences-institution.js'] = writeJsBundle('av-experiences-institution.js', [8], ['initMethod();']);
 
