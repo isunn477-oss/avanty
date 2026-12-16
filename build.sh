@@ -3135,14 +3135,12 @@ function auditInlineExecution(dir) {
     if(ent.isDirectory()){auditInlineExecution(file);continue;}
     if(!ent.name.endsWith('.html'))continue;
     const html=fs.readFileSync(file,'utf8');
-    const scripts=[...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
-    const executableInline=scripts.filter(match=>{
-      const tag=match[0].slice(0,match[0].indexOf('>'));
+    const inlineTags=[...html.matchAll(/<script\b[^>]*>/gi)].map(match=>match[0]).filter(tag=>{
       const type=(tag.match(/\btype=["']([^"']+)["']/i)||[])[1]||'';
-      return !/\bsrc\s*=/.test(tag) && !/^application\/(ld\+json|json)$/i.test(type) && !!match[1].trim();
+      return !/\bsrc\s*=/i.test(tag) && !/^application\/(ld\+json|json)$/i.test(type);
     });
-    if(executableInline.length) throw new Error('Inline executable script requires hash/nonce migration: '+file);
-    if(/\son[a-z]+\s*=/.test(html)) throw new Error('Inline event handler is not allowed by the script policy: '+file);
+    if(inlineTags.length) throw new Error('Inline script tag requires hash/nonce migration: '+file+' · '+inlineTags[0]);
+    if(/\son[a-z]+\s*=/i.test(html)) throw new Error('Inline event handler is not allowed by the script policy: '+file);
     auditedPages++;
   }
 }
