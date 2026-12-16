@@ -65,7 +65,7 @@ const additionalPanels = `
    <div class="av-country-profile-countries" id="av-country-profile-countries" role="group" aria-label="Economias para comparar">
     <label><input type="checkbox" value="BRA" checked> Brasil</label><label><input type="checkbox" value="USA" checked> Estados Unidos</label><label><input type="checkbox" value="CHN" checked> China</label><label><input type="checkbox" value="DEU"> Alemanha</label><label><input type="checkbox" value="IND"> Índia</label><label><input type="checkbox" value="JPN"> Japão</label>
    </div>
-   <label for="av-country-profile-start">ANO INICIAL<input id="av-country-profile-start" type="number" min="1960" max="2026" value="2000"></label>
+   <label for="av-country-profile-start">ANO INICIAL<input id="av-country-profile-start" type="number" min="1960" value="2000"></label>
    <button type="button" class="av-studio-button" id="av-country-profile-run">Consultar perfil</button>
   </div>
   <div class="av-studio-actions"><button type="button" class="av-studio-button is-quiet" id="av-country-profile-export" disabled>Exportar ficha (.csv)</button></div>
