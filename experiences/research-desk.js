@@ -21,7 +21,7 @@ html = html.replace(focusTab, focusTab + extraTabs);
 const focusPanel = '<section class="av-studio-panel" data-studio-panel="focus" id="av-studio-panel-focus"';
 const panels = `
  <section class="av-studio-panel" data-studio-panel="briefing" id="av-studio-panel-briefing" aria-labelledby="av-studio-tab-briefing" role="tabpanel" tabindex="0" hidden>
-  <div class="av-studio-intro"><span>06 / SÍNTESE ESTRATÉGICA</span><p>Organize o resultado de uma investigação em um documento claro. O instrumento estrutura apenas as informações que você registrar; não cria fatos nem valida evidências por conta própria.</p></div>
+  <div class="av-studio-intro"><span>06 / SÍNTESE ESTRATÉGICA</span><p>Organize o resultado de uma investigação em um documento claro. O instrumento estrutura apenas as informações que você registrar; não cria fatos nem valida evidências por conta própria. Consulte também a <a class="av-studio-context-link" href="/biblioteca/#av-timeline-title">linha do tempo histórica da Biblioteca</a> para situar acontecimentos no tempo.</p></div>
   <div class="av-studio-brief-grid">
    <label>Título do briefing<input id="av-brief-title" type="text" maxlength="120" placeholder="Ex.: Cenários fiscais e investimento público"></label>
    <label>Pergunta central<input id="av-brief-question" type="text" maxlength="240" placeholder="Qual decisão ou problema está em análise?"></label>
