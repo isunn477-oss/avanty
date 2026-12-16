@@ -3118,12 +3118,19 @@ if (!securityHeaders.some(h => h.key === 'Strict-Transport-Security')) throw new
 if (!securityHeaders.some(h => h.key === 'X-Content-Type-Options' && h.value === 'nosniff')) throw new Error('nosniff header missing');
 console.log('AVANTY_REGRESSION_GUARDS=OK');
 NODE
+
+# Audit generated HTML for missing image descriptions and unsafe external links.
+node experiences/audit-html.js
+
+node <<'NODE'
+NODE
 # Syntax checks for the source scripts and built browser assets.
 bash -n build.sh
 node --check experiences/inject.js
 node --check experiences/av-experiences.js
 node --check experiences/homepage.js
 node --check experiences/build-theme.js
+node --check experiences/audit-html.js
 node --check public/assets/av-experiences-home.js
 node --check public/assets/av-experiences-library.js
 node --check public/assets/av-experiences-lab.js
