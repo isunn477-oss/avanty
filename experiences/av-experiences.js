@@ -453,7 +453,26 @@ function initStudyStudio(){
  const root=$('[data-av-experience="study-studio"]');if(!root)return;
  const one=s=>$(s,root),all=s=>Array.from(root.querySelectorAll(s));
  const tabs=all('[data-studio-tab]'),panels=all('[data-studio-panel]');
- tabs.forEach(btn=>btn.addEventListener('click',()=>{const id=btn.dataset.studioTab;tabs.forEach(b=>b.setAttribute('aria-selected',String(b===btn)));panels.forEach(p=>p.hidden=p.dataset.studioPanel!==id)}));
+ const activate=(button,focus=false)=>{
+  const activeId=button.dataset.studioTab;
+  tabs.forEach(tab=>{const active=tab===button;tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1});
+  panels.forEach(panel=>{panel.hidden=panel.dataset.studioPanel!==activeId});
+  if(focus)button.focus();
+ };
+ tabs.forEach((button,index)=>{
+  button.addEventListener('click',()=>activate(button));
+  button.addEventListener('keydown',event=>{
+   let next=index;
+   if(event.key==='ArrowRight')next=(index+1)%tabs.length;
+   else if(event.key==='ArrowLeft')next=(index-1+tabs.length)%tabs.length;
+   else if(event.key==='Home')next=0;
+   else if(event.key==='End')next=tabs.length-1;
+   else return;
+   event.preventDefault();
+   activate(tabs[next],true);
+  });
+ });
+ if(tabs[0])activate(tabs[0]);
  const data={
  liberalismo:{name:'Liberalismo',rows:['Direitos individuais, liberdade e limitação do poder.','Instituições constitucionais, garantias e limites jurídicos; correntes divergem sobre o alcance da ação estatal.','Liberdade como proteção de direitos e espaço para escolhas individuais.','Em geral, reconhece a propriedade privada; diverge sobre regulação e distribuição.','Pode subestimar desigualdades estruturais ou condições materiais de liberdade.','John Locke, John Stuart Mill; tradições liberais distintas.']},
  conservadorismo:{name:'Conservadorismo',rows:['Continuidade institucional, prudência e valor das tradições.','Preservação da ordem e reforma gradual; posições variam conforme o contexto.','Associada a deveres, costumes, instituições e limites à mudança abrupta.','Frequentemente vinculada à propriedade e à continuidade social, com variações.','Pode proteger hierarquias existentes ou resistir a reformas necessárias.','Edmund Burke, Michael Oakeshott; tradições conservadoras distintas.']},
