@@ -448,7 +448,7 @@ function initMethod(){
 }
 
 
-/* HOME — monumental editorial entrance. The sculpture is original inline vector artwork, not a stock photograph. */
+/* 10 — Research desk tools for structured study and personal notes. */
 function initStudyStudio(){
  const root=$('[data-av-experience="study-studio"]');if(!root)return;
  const one=s=>$(s,root),all=s=>Array.from(root.querySelectorAll(s));
