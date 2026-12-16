@@ -4135,11 +4135,11 @@ function walk(dir) {
     if (!entry.name.endsWith('.html')) continue;
     let html = fs.readFileSync(file, 'utf8');
     const seen = new Set();
-    html = html.replace(/<link\\b[^>]*>|<script\\b[^>]*src=["'][^"']+["'][^>]*>/gi, tag => {
-      const isLink = /^<link\\b/i.test(tag);
-      const target = (tag.match(isLink ? /\\bhref=["']([^"']+)["']/i : /\\bsrc=["']([^"']+)["']/i) || [])[1];
+    html = html.replace(/<link[^>]*>|<script[^>]*src=["'][^"']+["'][^>]*>/gi, tag => {
+      const isLink = tag.toLowerCase().startsWith('<link');
+      const target = (tag.match(isLink ? /href=["']([^"']+)["']/i : /src=["']([^"']+)["']/i) || [])[1];
       if (!target) return tag;
-      const rel = isLink ? ((tag.match(/\\brel=["']([^"']+)["']/i) || [,''])[1]).toLowerCase() : 'script';
+      const rel = isLink ? ((tag.match(/rel=["']([^"']+)["']/i) || [,''])[1]).toLowerCase() : 'script';
       const key = rel + '|' + target;
       if (seen.has(key)) { removed++; return ''; }
       seen.add(key);
@@ -4147,10 +4147,10 @@ function walk(dir) {
     });
     fs.writeFileSync(file, html);
     pages++;
-    const urls = [...html.matchAll(/<link\\b[^>]*>|<script\\b[^>]*src=["'][^"']+["'][^>]*>/gi)].map(m => {
-      const tag = m[0], isLink = /^<link\\b/i.test(tag);
-      const target = (tag.match(isLink ? /\\bhref=["']([^"']+)["']/i : /\\bsrc=["']([^"']+)["']/i) || [])[1];
-      const rel = isLink ? ((tag.match(/\\brel=["']([^"']+)["']/i) || [,''])[1]).toLowerCase() : 'script';
+    const urls = [...html.matchAll(/<link[^>]*>|<script[^>]*src=["'][^"']+["'][^>]*>/gi)].map(m => {
+      const tag = m[0], isLink = tag.toLowerCase().startsWith('<link');
+      const target = (tag.match(isLink ? /href=["']([^"']+)["']/i : /src=["']([^"']+)["']/i) || [])[1];
+      const rel = isLink ? ((tag.match(/rel=["']([^"']+)["']/i) || [,''])[1]).toLowerCase() : 'script';
       return target ? rel + '|' + target : '';
     }).filter(Boolean);
     if (new Set(urls).size !== urls.length) throw new Error('Duplicate asset references remain in ' + file);
