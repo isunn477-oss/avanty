@@ -3,7 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const root = path.resolve('public');
-const report = { pages: 0, images: 0, missingAlt: [], externalBlankWithoutNoopener: [], scriptableLinks: [], duplicateIds: [], unnamedButtons: [], unlabeledControls: [] };
+const report = { pages: 0, images: 0, missingAlt: [], externalBlankWithoutNoopener: [], scriptableLinks: [], duplicateIds: [], unnamedButtons: [], unlabeledControls: [], brokenAriaReferences: [], brokenLocalAnchors: [] };
 
 function walk(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -20,6 +20,22 @@ function walk(dir) {
       ids.set(id, (ids.get(id) || 0) + 1);
     }
     for (const [id, count] of ids) if (count > 1) report.duplicateIds.push({ page: relative, id, count });
+
+    for (const match of html.matchAll(/\b(aria-labelledby|aria-describedby|aria-controls|aria-owns|aria-activedescendant|for)\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)) {
+      const attr = match[1].toLowerCase();
+      const value = match[2] || match[3] || '';
+      for (const ref of value.split(/\s+/).filter(Boolean)) {
+        if (!ids.has(ref)) report.brokenAriaReferences.push({ page: relative, attr, ref });
+      }
+    }
+    for (const match of html.matchAll(/\bhref\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)) {
+      const href = match[1] || match[2] || '';
+      if (href.startsWith('#') && href.length > 1) {
+        const ref = decodeURIComponent(href.slice(1));
+        if (!ids.has(ref)) report.brokenLocalAnchors.push({ page: relative, ref });
+      }
+    }
+
 
     for (const match of html.matchAll(/<img\b[^>]*>/gi)) {
       report.images++;
@@ -73,8 +89,12 @@ if (report.externalBlankWithoutNoopener.length) throw new Error('External target
 if (report.scriptableLinks.length) throw new Error('javascript: links found: ' + JSON.stringify(report.scriptableLinks.slice(0, 20)));
 if (report.unlabeledControls.length) throw new Error('Form controls without accessible labels: ' + JSON.stringify(report.unlabeledControls.slice(0, 20)));
 if (report.unnamedButtons.length) throw new Error('Buttons without accessible names: ' + JSON.stringify(report.unnamedButtons.slice(0, 20)));
+if (report.brokenAriaReferences.length) throw new Error('Broken ARIA/label references: ' + JSON.stringify(report.brokenAriaReferences.slice(0, 20)));
+if (report.brokenLocalAnchors.length) throw new Error('Broken local anchors: ' + JSON.stringify(report.brokenLocalAnchors.slice(0, 20)));
 console.log('AVANTY_HTML_ACCESSIBILITY_AUDIT=OK pages=' + report.pages + ' images=' + report.images);
 console.log('AVANTY_HTML_DUPLICATE_IDS=' + report.duplicateIds.length);
 console.log('AVANTY_HTML_NAMED_CONTROLS=OK');
 console.log('AVANTY_HTML_NAMED_BUTTONS=OK');
+console.log('AVANTY_HTML_ARIA_REFERENCES=OK');
+console.log('AVANTY_HTML_LOCAL_ANCHORS=OK');
 if (report.duplicateIds.length) console.log('AVANTY_HTML_DUPLICATE_ID_SAMPLE=' + JSON.stringify(report.duplicateIds.slice(0, 12)));
