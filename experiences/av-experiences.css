@@ -502,3 +502,50 @@ body .home-hero.av-home-monumental:after{
 @media(max-width:560px){
  .home-hero.av-home-monumental .home-hero-copy h1{font-size:clamp(47px,13vw,66px);line-height:.99}
 }
+
+/* AVANTY — Research desk: unified dark institutional system */
+.av-study-studio{margin:54px auto 64px;padding:clamp(20px,3.2vw,38px);border:1px solid var(--avx-line);background:radial-gradient(ellipse at 88% 0%,rgba(84,37,54,.18),transparent 38%),linear-gradient(145deg,#171819,#111314);color:var(--avx-ink);color-scheme:dark}
+.av-studio-tabs{display:flex;gap:5px;overflow-x:auto;border-bottom:1px solid var(--avx-line);margin:24px 0 0;scrollbar-width:thin}
+.av-studio-tabs button{flex:0 0 auto;min-height:43px;padding:10px 15px;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--avx-muted);font-size:10px;letter-spacing:.08em;cursor:pointer}
+.av-studio-tabs button[aria-selected=true]{border-bottom-color:var(--avx-brass);color:#f0e7da;background:rgba(195,163,124,.06)}
+.av-studio-panel{padding:26px 0 8px;animation:avStudioIn .25s ease both}.av-studio-panel[hidden]{display:none}
+@keyframes avStudioIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.av-studio-intro{display:flex;justify-content:space-between;gap:24px;align-items:start;margin-bottom:22px}
+.av-studio-intro>span{flex:0 0 190px;color:var(--avx-brass);font-size:8px;font-weight:700;letter-spacing:.16em}
+.av-studio-intro p{max-width:590px;margin:0;color:var(--avx-muted);font-size:11px;line-height:1.8}
+.av-studio-fields{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:end}
+.av-studio-fields-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.av-studio-fields label,.av-studio-note-label{display:grid;gap:8px;color:#c9bba9;font-size:9px;letter-spacing:.1em;text-transform:uppercase}
+.av-studio-fields input,.av-studio-fields select,.av-studio-notebook textarea{width:100%;min-width:0;min-height:44px;padding:11px 13px;border:1px solid rgba(195,163,124,.25);border-radius:0;background:#101314;color:#eee8df;font:12px/1.5 var(--avx-sans);color-scheme:dark}
+.av-studio-fields input::placeholder,.av-studio-notebook textarea::placeholder{color:#82796f}
+.av-studio-fields input:focus,.av-studio-fields select:focus,.av-studio-notebook textarea:focus{outline:2px solid rgba(195,163,124,.48);outline-offset:2px;border-color:var(--avx-brass)}
+.av-studio-versus{padding:0 10px 13px;color:var(--avx-brass);font-size:8px;letter-spacing:.14em;white-space:nowrap}
+.av-studio-comparison{margin-top:22px;overflow-x:auto;border:1px solid var(--avx-line)}
+.av-studio-table{width:100%;min-width:650px;border-collapse:collapse;table-layout:fixed}
+.av-studio-table th,.av-studio-table td{width:33.333%;padding:14px 16px;border-bottom:1px solid rgba(195,163,124,.13);text-align:left;vertical-align:top;color:#c9c0b5;font-size:11px;line-height:1.7}
+.av-studio-table thead th{background:rgba(84,37,54,.28);color:#e9d5b8;font-size:9px;letter-spacing:.1em;text-transform:uppercase}
+.av-studio-table th:first-child,.av-studio-table td:first-child{color:var(--avx-brass);font-size:9px;font-weight:700}
+.av-studio-table tbody tr:last-child td{border-bottom:0}
+.av-studio-output{margin-top:20px;min-height:58px;padding:18px 20px;border-left:2px solid var(--avx-brass);background:rgba(195,163,124,.055);color:#e7d9c7;font:italic 20px/1.45 var(--avx-serif);overflow-wrap:anywhere}
+.av-studio-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.av-studio-button{min-height:40px;padding:9px 15px;border:1px solid var(--avx-brass);background:rgba(195,163,124,.12);color:#ead7b9;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.av-studio-button:hover{background:rgba(195,163,124,.22);border-color:#e0c39a;transform:translateY(-2px)}
+.av-studio-button.is-quiet{border-color:var(--avx-line);background:transparent;color:var(--avx-muted)}
+.av-studio-notebook{max-width:900px}.av-studio-note-label{margin:20px 0 8px}
+.av-studio-notebook textarea{display:block;min-height:190px;resize:vertical}
+.av-studio-note-status{margin-top:12px;color:var(--avx-muted);font-size:9px}
+.av-studio-notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.av-studio-note{position:relative;padding:17px;border:1px solid var(--avx-line);background:rgba(255,255,255,.018)}
+.av-studio-note h4{margin:0 0 8px;color:#e8d8c3;font:italic 19px/1.2 var(--avx-serif)}
+.av-studio-note p{margin:0 0 12px;color:#bdb3a7;font-size:11px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.av-studio-note small{color:#8f857a;font-size:8px}.av-studio-delete{float:right;border:0;background:none;color:#c59a9c;font-size:9px;cursor:pointer}
+.av-studio-empty{color:var(--avx-muted);font-size:11px}
+.av-studio-focus{max-width:520px;margin:0 auto;padding:25px;border:1px solid var(--avx-line);background:radial-gradient(ellipse at 50% 0%,rgba(84,37,54,.24),transparent 65%),#131516;text-align:center}
+.av-studio-presets{display:flex;justify-content:center;gap:7px}
+.av-studio-presets button{padding:8px 13px;border:1px solid var(--avx-line);background:transparent;color:var(--avx-muted);font-size:9px;cursor:pointer}
+.av-studio-presets button[aria-pressed=true]{border-color:var(--avx-brass);background:rgba(195,163,124,.12);color:#ead7b9}
+.av-studio-clock{margin:22px 0 8px;color:#eadcc8;font:400 clamp(60px,10vw,94px)/1 var(--avx-serif);font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.av-studio-focus-label{min-height:20px;color:var(--avx-muted);font-size:10px}
+.av-studio-privacy{display:flex;justify-content:space-between;gap:12px;margin-top:24px;padding-top:13px;border-top:1px solid var(--avx-line);color:#8f8579;font-size:7px;letter-spacing:.14em}
+@media(max-width:760px){.av-studio-intro{display:block}.av-studio-intro>span{display:block;margin-bottom:9px}.av-studio-fields,.av-studio-fields-three{grid-template-columns:1fr;gap:12px}.av-studio-versus{padding:0;text-align:center}.av-studio-notes{grid-template-columns:1fr}.av-studio-privacy{flex-direction:column}.av-studio-tabs button{padding-inline:12px}}
+@media(prefers-reduced-motion:reduce){.av-studio-panel{animation:none}}
