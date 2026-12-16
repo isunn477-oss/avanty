@@ -112,9 +112,54 @@ edSizes['editorial-lab.css'] = writeBundle('editorial-lab.css', [ed.lab, ed.time
 edSizes['editorial-academy.css'] = writeBundle('editorial-academy.css', [ed.academy, ed.academyCorrection]);
 edSizes['editorial-institution.css'] = writeBundle('editorial-institution.css', [ed.institution, ed.institutionCorrection]);
 
+// Build interactive JavaScript per route instead of shipping every feature everywhere.
+const avJs = fs.readFileSync(path.join(source, 'av-experiences.js'), 'utf8');
+const jsMarkers = [
+  '/* 01 — Seven-field interactive atlas */',
+  '/* 02 — Curated knowledge constellation.',
+  '/* 03 — Global timeline',
+  '/* 04 — Academy trilogy map */',
+  '/* 05 — Institutional decision simulations.',
+  '/* 06 — Author comparison without arbitrary scores */',
+  '/* 07 — Real economic series from the World Bank Indicators API */',
+  '/* 08 — Systems maps distinguish mechanisms, hypotheses and associations */',
+  '/* 09 — Editorial method flow */',
+  '/* 10 — Research desk tools for structured study and personal notes. */'
+];
+const firstJsSection = avJs.indexOf(jsMarkers[0]);
+if (firstJsSection < 0) throw new Error('First JavaScript module marker missing.');
+const jsPrefix = avJs.slice(0, firstJsSection);
+const jsEndMarker = 'function initAll(){';
+const jsSections = jsMarkers.map((marker, index) =>
+  section(avJs, marker, jsMarkers[index + 1] || jsEndMarker, 'interactive module ' + (index + 1))
+);
+function writeJsBundle(name, indexes, initCalls) {
+  const body = jsPrefix + join(indexes.map(index => jsSections[index])) +
+    '\nfunction initRoute(){' + initCalls.join('') + '}\n' +
+    "if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initRoute,{once:true});else initRoute();\n})();\n";
+  fs.writeFileSync(path.join(root, 'assets', name), body);
+  return body.length;
+}
+const jsSizes = {};
+jsSizes['av-experiences-home.js'] = writeJsBundle('av-experiences-home.js', [0], ['initHomeAtlas();']);
+jsSizes['av-experiences-library.js'] = writeJsBundle('av-experiences-library.js', [1], ['initConstellation();']);
+jsSizes['av-experiences-lab.js'] = writeJsBundle('av-experiences-lab.js', [2,5,6,7,9], ['initTimeline();','initAuthorCompare();','initEconomy();','initSystems();','initStudyStudio();']);
+jsSizes['av-experiences-academy.js'] = writeJsBundle('av-experiences-academy.js', [3,4], ['initTrilogy();','initDilemmas();']);
+jsSizes['av-experiences-institution.js'] = writeJsBundle('av-experiences-institution.js', [8], ['initMethod();']);
+
+
 const cache = 'avanty-route-bundles-20261216-1';
 const asset = name => '/assets/' + name + '?v=' + cache;
 const common = ['av-experiences-core.css', 'editorial-core.css'];
+function routeScript(relative) {
+  const rel = relative.replace(/\\/g, '/');
+  if (rel === 'index.html') return 'av-experiences-home.js';
+  if (rel === 'biblioteca/index.html') return 'av-experiences-library.js';
+  if (rel === 'laboratorio/index.html') return 'av-experiences-lab.js';
+  if (rel === 'academia/index.html') return 'av-experiences-academy.js';
+  if (rel === 'sobre/index.html') return 'av-experiences-institution.js';
+  return null;
+}
 function routeBundles(relative) {
   const rel = relative.replace(/\\/g, '/');
   if (rel === 'index.html') return [...common, 'av-experiences-home.css', 'editorial-home.css', 'editorial-atlas.css', 'editorial-library.css'];
@@ -163,6 +208,25 @@ function walk(dir) {
     if (/\/assets\/(?:av-experiences\.css|editorial-theme\.css)/.test(html)) {
       throw new Error('Legacy global CSS reference remains in ' + relative);
     }
+
+    const script = routeScript(relative);
+    const scriptTag = script ? '<script src="/assets/' + script + '?v=' + cache + '" defer></script>' : '';
+    const legacyScript = /<script\b[^>]*src=["'][^"']*\/assets\/av-experiences\.js(?:\?[^"']*)?["'][^>]*>\s*<\/script>/gi;
+    let scriptReplaced = false;
+    html = html.replace(legacyScript, () => {
+      if (!script || scriptReplaced) return '';
+      scriptReplaced = true;
+      return scriptTag;
+    });
+    if (script && !scriptReplaced) {
+      html = html.replace(/<\/body>/i, scriptTag + '</body>');
+    }
+    if (script && !html.includes('/assets/' + script + '?v=' + cache)) {
+      throw new Error('Route JavaScript bundle missing from ' + relative);
+    }
+    if (!script && /\/assets\/av-experiences\.js/.test(html)) {
+      throw new Error('Legacy global JavaScript reference remains in ' + relative);
+    }
     fs.writeFileSync(file, html);
     pages++;
   }
@@ -177,6 +241,7 @@ for (const name of [...Object.keys(avSizes), ...Object.keys(edSizes)]) {
 }
 fs.rmSync(path.join(root, 'assets', 'av-experiences.css'), { force: true });
 fs.rmSync(path.join(root, 'assets', 'editorial-theme.css'), { force: true });
+fs.rmSync(path.join(root, 'assets', 'av-experiences.js'), { force: true });
 
 const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const library = fs.readFileSync(path.join(root, 'biblioteca/index.html'), 'utf8');
@@ -192,11 +257,23 @@ for (const [label, html, expected] of [
 ]) {
   for (const file of expected) if (!html.includes('/assets/' + file + '?v=' + cache)) throw new Error(label + ' route bundle missing: ' + file);
 }
+for (const [label, html, filename] of [
+  ['homepage', home, 'av-experiences-home.js'],
+  ['library', library, 'av-experiences-library.js'],
+  ['laboratory', lab, 'av-experiences-lab.js'],
+  ['academy', academy, 'av-experiences-academy.js'],
+  ['institution', institution, 'av-experiences-institution.js']
+]) {
+  if (!html.includes('/assets/' + filename + '?v=' + cache)) throw new Error(label + ' JavaScript bundle missing');
+  if (!fs.existsSync(path.join(root, 'assets', filename))) throw new Error(label + ' JavaScript asset missing');
+}
+
 const cover = path.join(root, 'academia/assets/ebook-cover-original.jpg');
 if (!fs.existsSync(cover) || fs.statSync(cover).size !== 10287) throw new Error('Original Academy cover integrity check failed');
 
 const commonBytes = fs.statSync(path.join(root, 'assets/av-experiences-core.css')).size
   + fs.statSync(path.join(root, 'assets/editorial-core.css')).size;
+console.log('AVANTY_ROUTE_JS_BUNDLES=OK ' + JSON.stringify(jsSizes));
 console.log('AVANTY_ROUTE_CSS_BUNDLES=OK pages=' + pages);
 console.log('AVANTY_ROUTE_COMMON_CSS_BYTES=' + commonBytes);
 console.log('AVANTY_ROUTE_BUNDLE_SIZES=' + JSON.stringify({ av: avSizes, editorial: edSizes }));
