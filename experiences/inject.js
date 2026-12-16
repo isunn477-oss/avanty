@@ -38,6 +38,13 @@ insertOnce(home,'<div class="home-topic-grid" id="home-topic-grid">',homeAtlas,'
 home.html=home.html.replace('<div class="home-topic-grid" id="home-topic-grid">','<div class="home-topic-grid" id="home-topic-grid" hidden>');
 addAssets(home);
 
+// Homepage-only art direction assets; never loaded by the other AVANTY routes.
+fs.copyFileSync(path.join(exp,'homepage.css'),path.join(root,'assets','avanty-home.css'));
+fs.copyFileSync(path.join(exp,'homepage.js'),path.join(root,'assets','avanty-home.js'));
+if(!home.html.includes('/assets/avanty-home.css')) home.html=home.html.replace('</head>','<link rel="stylesheet" href="/assets/avanty-home.css?v=avanty-intellectual-house-20261216-1"></head>');
+if(!home.html.includes('/assets/avanty-home.js')) home.html=home.html.replace('</body>','<script src="/assets/avanty-home.js?v=avanty-intellectual-house-20261216-1" defer></script></body>');
+write(home);
+
 const timeline = `
 <section class="av-timeline-section" data-av-experience="global-timeline" aria-labelledby="av-timeline-title">
  <div class="av-timeline-head"><div><span class="av-eyebrow">WORLD THROUGH TIME · HISTÓRIA EM PERSPECTIVA</span><h2 id="av-timeline-title">O mundo em <em>movimento.</em></h2></div><p>Selecione um período para observar acontecimentos em diferentes regiões. A cronologia situa eventos; não presume relações causais.</p></div>
