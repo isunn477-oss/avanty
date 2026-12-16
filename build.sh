@@ -3110,8 +3110,10 @@ if (!homeJs.includes("hero.querySelector('.home-archive-visual')?.remove();")) t
 if (homeHtml.includes('class="home-archive-visual"')) throw new Error('Legacy homepage map image remains in initial HTML');
 if (!homeHtml.includes('rel="preload" as="image"') || !homeHtml.includes('Raphael_School_of_Athens.jpg')) throw new Error('Primary hero artwork is not preloaded');
 if ((homeHtml.match(/rel="preload" as="image"/g) || []).length !== 1) throw new Error('Homepage should preload exactly one hero image');
-if (!homeJs.includes("artwork.className = 'av-home-artwork'")) throw new Error('Primary homepage artwork is missing');
-if ((homeJs.match(/artwork\.className\s*=\s*'av-home-artwork'/g) || []).length !== 1) throw new Error('Homepage should create exactly one primary artwork');
+if (!homeHtml.includes('<figure class="av-home-artwork"')) throw new Error('Static homepage artwork is missing from initial HTML');
+if ((homeHtml.match(/<figure class="av-home-artwork"/g) || []).length !== 1) throw new Error('Homepage should contain exactly one static hero artwork');
+if (!homeHtml.includes('alt="Afresco A Escola de Atenas')) throw new Error('Homepage hero image alt text is missing');
+if (!homeJs.includes("artwork?.querySelector('img')")) throw new Error('Homepage hero image fallback handler is missing');
 const security = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'vercel.json'), 'utf8'));
 const securityHeaders = security.headers[0].headers;
 const csp = securityHeaders.find(h => h.key === 'Content-Security-Policy')?.value || '';
