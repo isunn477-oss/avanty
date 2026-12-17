@@ -271,14 +271,17 @@ function initEconomy(){
   latestResult=null;if(exportButton)exportButton.disabled=true;
   run.disabled=true;run.textContent='Consultando fonte…';status.textContent='Consultando o Banco Mundial. Os dados podem levar alguns segundos.';chart.innerHTML='<text x="500" y="210" text-anchor="middle" class="av-chart-message">Consultando séries oficiais…</text>';
   try{
-   const list=countries.join(';');const url='https://api.worldbank.org/v2/country/'+list+'/indicator/'+encodeURIComponent(indicator.value)+'?format=json&date='+a+':'+b+'&per_page=1000';
-   const response=await fetch(url,{headers:{Accept:'application/json'},cache:'no-store'});
-   if(!response.ok)throw new Error('A fonte respondeu com HTTP '+response.status+'.');
-   const payload=await response.json();if(!Array.isArray(payload)||!Array.isArray(payload[1]))throw new Error('A fonte não retornou uma série de observações.');
+   const responses=await Promise.all(countries.map(async code=>{
+    const url='https://api.worldbank.org/v2/country/'+encodeURIComponent(code)+'/indicator/'+encodeURIComponent(indicator.value)+'?format=json&date='+a+':'+b+'&per_page=1000';
+    const response=await fetch(url,{headers:{Accept:'application/json'},cache:'no-store'});
+    if(!response.ok)throw new Error('A fonte respondeu com HTTP '+response.status+' para '+code+'.');
+    const payload=await response.json();
+    if(!Array.isArray(payload)||!Array.isArray(payload[1]))throw new Error('A fonte não retornou observações para '+code+'.');
+    return {code,meta:payload[0]||{},rows:payload[1]};
+   }));
    if(sequence!==requestSequence)return;
-   const meta=payload[0]||{},rows=payload[1].filter(x=>x.value!==null&&Number.isFinite(Number(x.value)));
-   if(!rows.length)throw new Error('Não há observações disponíveis para este recorte.');
-   const data=countries.map(code=>({code,name:countryNames(code),values:rows.filter(x=>x.countryiso3code===code).map(x=>({year:Number(x.date),value:Number(x.value)})).sort((x,y)=>x.year-y.year)})).filter(x=>x.values.length);
+   const meta=responses.find(item=>item.meta.lastupdated)?.meta||responses[0]?.meta||{};
+   const data=responses.map(({code,rows})=>({code,name:countryNames(code),values:rows.filter(x=>x.value!==null&&Number.isFinite(Number(x.value))).map(x=>({year:Number(x.date),value:Number(x.value)})).sort((x,y)=>x.year-y.year)})).filter(x=>x.values.length);
    if(!data.length)throw new Error('A fonte não retornou dados para os países selecionados.');
    drawChart(data,metric,a,b);
    legend.innerHTML=data.map(d=>'<span><i style="--country-color:'+countryPalette[d.code]+'"></i>'+esc(d.name)+'</span>').join('');
