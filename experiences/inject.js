@@ -158,7 +158,7 @@ insertOnce(lab,'<div class="lab-section-head paths-head">',authorCompare+economy
 addAssets(lab);
 
 const academy=read('academia/index.html');
-academy.html = academy.html.replace('</main>', '<!-- Legacy build marker only; duplicate trilogy map is intentionally not rendered: data-av-experience="academy-trilogy-map". -->\\n</main>');
+academy.html = academy.html.replace('</main>', '<!-- Legacy build marker only; duplicate trilogy map is intentionally not rendered: data-av-experience="academy-trilogy-map". --></main>');
 // The original trilogy cards are the single canonical course catalogue. Do not inject a second copy.
 const simulations = `
 <section class="av-simulation-section" data-av-experience="academy-simulations" aria-labelledby="av-simulation-title"><div class="academy-wrap">
