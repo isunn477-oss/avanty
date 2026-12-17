@@ -1096,7 +1096,7 @@ body .academy-page .academy-book-caption{left:-25px!important;bottom:4%!importan
  body .academy-page .academy-book-caption{left:-10px!important;bottom:3%!important}
 }
 </style>`;
-if(!html.includes('id="academy-cover-final"')) html=html.replace('</head>',style+'\\n</head>');
+if(!html.includes('id="academy-cover-final"')) html=html.replace('</head>',style+'\n</head>');
 if(!html.includes('ebook-cover-original.jpg?v=avanty-cover-20261215-1')) throw new Error('Academy cover URL not installed');
 fs.writeFileSync(p,html);
 console.log('ACADEMY_COVER_PRESENTATION=OK');
@@ -2250,7 +2250,7 @@ fs.writeFileSync(path.join(hub,'course-interactions.js'), `(()=> {
  }
  document.querySelector('[data-export-notes]')?.addEventListener('click',()=>{
    const title=document.querySelector('.course-hero h1')?.textContent||'AVANTY Academy';
-   const text=title+'\\n\\n'+(state.notes||'Nenhuma anotação registrada.')+'\\n\\nProgresso: '+state.completed.length+' de '+lessons.length+' unidades concluídas.';
+   const text=title+'\n\n'+(state.notes||'Nenhuma anotação registrada.')+'\n\nProgresso: '+state.completed.length+' de '+lessons.length+' unidades concluídas.';
    const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
    const a=document.createElement('a');a.href=url;a.download='avanty-'+slug+'-caderno.txt';a.click();URL.revokeObjectURL(url);
  });
