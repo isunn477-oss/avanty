@@ -38,28 +38,28 @@ for (const page of pages) {
   if (!fs.existsSync(file)) fail('Missing page output: ' + page.file);
 
   let html = fs.readFileSync(file, 'utf8');
-  if (!/<html\\b[^>]*\\blang=["']pt-BR["']/i.test(html)) fail('Page language must remain pt-BR: ' + page.file);
-  if (!/<title\\b[^>]*>[\\s\\S]*?<\\/title>/i.test(html)) fail('Page title is missing: ' + page.file);
+  if (!/<html\b[^>]*\blang=["']pt-BR["']/i.test(html)) fail('Page language must remain pt-BR: ' + page.file);
+  if (!/<title\b[^>]*>[\s\S]*?<\/title>/i.test(html)) fail('Page title is missing: ' + page.file);
 
-  if (page.description && !/<meta\\b[^>]*name=["']description["']/i.test(html)) {
-    const titleEnd = html.search(/<\\/title>/i);
+  if (page.description && !/<meta\b[^>]*name=["']description["']/i.test(html)) {
+    const titleEnd = html.search(/<\/title>/i);
     if (titleEnd < 0) fail('Cannot add description without title: ' + page.file);
     const insertionPoint = titleEnd + '</title>'.length;
     const description = page.description.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
     html = html.slice(0, insertionPoint) +
-      '\\n<meta name="description" content="' + description + '">' +
+      '\n<meta name="description" content="' + description + '">' +
       html.slice(insertionPoint);
     descriptionsAdded++;
   }
 
   const canonical = 'https://avanty-chi.vercel.app' + page.route;
   const canonicalTag = '<link rel="canonical" href="' + canonical + '">';
-  if (/<link\\b[^>]*rel=["']canonical["']/i.test(html)) {
-    html = html.replace(/<link\\b[^>]*rel=["']canonical["'][^>]*>/i, canonicalTag);
+  if (/<link\b[^>]*rel=["']canonical["']/i.test(html)) {
+    html = html.replace(/<link\b[^>]*rel=["']canonical["'][^>]*>/i, canonicalTag);
   } else {
-    const headEnd = html.search(/<\\/head>/i);
+    const headEnd = html.search(/<\/head>/i);
     if (headEnd < 0) fail('Cannot add canonical without head: ' + page.file);
-    html = html.slice(0, headEnd) + canonicalTag + '\\n' + html.slice(headEnd);
+    html = html.slice(0, headEnd) + canonicalTag + '\n' + html.slice(headEnd);
   }
   canonicalAdded++;
   fs.writeFileSync(file, html);
@@ -67,7 +67,7 @@ for (const page of pages) {
 
 const libraryPath = path.join(root, 'biblioteca/index.html');
 let library = fs.readFileSync(libraryPath, 'utf8');
-const legacyHeading = /<h1>\\s*Investigar antes<br>\\s*de <em>concluir\\.<\\/em>\\s*<\\/h1>/i;
+const legacyHeading = /<h1>\s*Investigar antes<br>\s*de <em>concluir\.<\/em>\s*<\/h1>/i;
 const semanticHeading = '<h2 class="av-library-archive-title">Investigar antes<br>de <em>concluir.</em></h2>';
 
 if (legacyHeading.test(library)) {
@@ -79,10 +79,10 @@ fs.writeFileSync(libraryPath, library);
 
 for (const page of pages) {
   const html = fs.readFileSync(path.join(root, page.file), 'utf8');
-  const h1Count = (html.match(/<h1\\b/gi) || []).length;
+  const h1Count = (html.match(/<h1\b/gi) || []).length;
   if (h1Count !== 1) fail('Expected one H1 in ' + page.file + '; found ' + h1Count);
-  if (!/<meta\\b[^>]*name=["']description["']/i.test(html)) fail('Missing description: ' + page.file);
-  if (!/<link\\b[^>]*rel=["']canonical["']/i.test(html)) fail('Missing canonical: ' + page.file);
+  if (!/<meta\b[^>]*name=["']description["']/i.test(html)) fail('Missing description: ' + page.file);
+  if (!/<link\b[^>]*rel=["']canonical["']/i.test(html)) fail('Missing canonical: ' + page.file);
 }
 
 console.log('AVANTY_SEO_METADATA=OK pages=' + pages.length + ' descriptionsAdded=' + descriptionsAdded + ' canonical=' + canonicalAdded);
