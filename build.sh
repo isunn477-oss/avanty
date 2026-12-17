@@ -233,69 +233,68 @@ const patches={
 `,
 
  'editorial-institution.css': `
-/* AVANTY_QA: INSTITUTION_METHOD_COLOR_HARMONY_V1 — unify the Institution method section with the site's paper, ink and restrained wine palette. */
+/* AVANTY_QA: INSTITUTION_METHOD_PAGE_HARMONY_V2 — same graphite material as the surrounding Institution page; no isolated paper block. */
 .av-method-section{
- background:#f1ece3!important;
- color:#302b27!important;
- border-top:1px solid rgba(75,61,48,.14)!important;
- border-bottom:1px solid rgba(75,61,48,.14)!important;
+ background:transparent!important;
+ color:#eee8df!important;
+ border-top:1px solid rgba(200,170,129,.16)!important;
+ border-bottom:1px solid rgba(200,170,129,.16)!important;
 }
 .av-method-section .av-feature-head h2,
-.av-method-detail h3{color:#302b27!important}
-.av-method-section .av-feature-head h2 em{color:#684252!important}
+.av-method-detail h3{color:#f0e9df!important}
+.av-method-section .av-feature-head h2 em{color:#d7aeb4!important}
 .av-method-section .av-feature-head>p,
-.av-method-detail p{color:#62594f!important}
-.av-method-rail{background:rgba(86,70,56,.18)!important}
-.av-method-progress{background:#805b66!important}
+.av-method-detail p{color:#c3bbb3!important}
+.av-method-rail{background:rgba(200,170,129,.2)!important}
+.av-method-progress{background:#c3a37c!important}
 .av-method-steps button{
- border:1px solid rgba(75,61,48,.16)!important;
- background:#f8f5ef!important;
- color:#554b42!important;
+ border:1px solid rgba(200,170,129,.2)!important;
+ background:linear-gradient(145deg,#1b1a1c,#141516)!important;
+ color:#c3bbb3!important;
  box-shadow:none!important;
 }
 .av-method-steps button small{
- border:1px solid rgba(75,61,48,.2)!important;
- background:#eee8de!important;
- color:#684252!important;
+ border:1px solid rgba(200,170,129,.28)!important;
+ background:#17191b!important;
+ color:#d5b29a!important;
 }
-.av-method-steps button span{color:#554b42!important}
+.av-method-steps button span{color:#c3bbb3!important}
 .av-method-steps button:hover{
- border-color:rgba(104,66,82,.38)!important;
- background:#f4eee5!important;
+ border-color:rgba(215,174,180,.55)!important;
+ background:linear-gradient(145deg,#211a1f,#171518)!important;
 }
 .av-method-steps button[aria-pressed=true]{
- border-color:rgba(104,66,82,.42)!important;
- background:#ece3e0!important;
- box-shadow:inset 0 0 0 1px rgba(104,66,82,.05)!important;
+ border-color:rgba(215,174,180,.55)!important;
+ background:linear-gradient(145deg,#241a20,#191518)!important;
+ box-shadow:inset 0 0 0 1px rgba(215,174,180,.08)!important;
 }
 .av-method-steps button[aria-pressed=true] small{
- border-color:#805b66!important;
- background:#805b66!important;
- color:#fffaf5!important;
+ border-color:#987653!important;
+ background:#542536!important;
+ color:#f0e8dc!important;
 }
-.av-method-steps button[aria-pressed=true] span{color:#684252!important}
+.av-method-steps button[aria-pressed=true] span{color:#e4c6c9!important}
 .av-method-detail{
- border:1px solid rgba(75,61,48,.17)!important;
- background:#f8f5ef!important;
+ border:1px solid rgba(200,170,129,.22)!important;
+ background:linear-gradient(145deg,#1b1a1c,#141516)!important;
  box-shadow:none!important;
 }
 .av-method-detail>div:first-child>span,
-.av-method-checks small{color:#806a56!important}
+.av-method-checks small{color:#d5b29a!important}
 .av-method-checks{
- border-left:1px solid rgba(75,61,48,.16)!important;
- background:#f3eee6!important;
+ border-left:1px solid rgba(200,170,129,.22)!important;
+ background:rgba(255,255,255,.018)!important;
 }
-.av-method-checks li{color:#554b42!important}
-.av-method-checks li:before{background:#806a56!important}
+.av-method-checks li{color:#c3bbb3!important}
+.av-method-checks li:before{background:#c3a37c!important}
 .av-method-foot{
- color:#71665b!important;
- border-top-color:rgba(75,61,48,.15)!important;
+ color:#a99d91!important;
+ border-top-color:rgba(200,170,129,.16)!important;
 }
 @media(max-width:720px){
- .av-method-checks{border-left:0!important;border-top:1px solid rgba(75,61,48,.16)!important}
+ .av-method-checks{border-left:0!important;border-top:1px solid rgba(200,170,129,.22)!important}
 }
-`,
- 'editorial-lab.css': `
+`, 'editorial-lab.css': `
 /* AVANTY_QA: LAB_FORMS_DARK_V1 — avoid pale form controls inside graphite research panels. */
 .lab-content .compare-selects select,.lab-content .glossary-search input,.lab-content .note-area textarea,.lab-content .custom-reading input,.av-lab-feature input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),.av-lab-feature select,.av-lab-feature textarea{background:#111415!important;color:#eee8df!important;border:1px solid rgba(195,163,124,.26)!important;box-shadow:none!important}
 .av-lab-feature input::placeholder,.av-lab-feature textarea::placeholder,.lab-content input::placeholder,.lab-content textarea::placeholder{color:#91887d!important}
