@@ -94,7 +94,7 @@ A Vercel não registrou clusters de erros de runtime nos últimos sete dias. A c
 
 ## 5. GitHub: inventário de branches
 
-Na revisão havia 15 branches (1 principal e 14 históricas), nenhuma protegida, e nenhum pull request aberto. Nenhuma branch foi apagada, renomeada ou reescrita nesta organização.
+Na revisão havia 16 branches (1 principal, 14 históricas e 1 branch de manutenção em aberto), nenhuma protegida, e nenhum pull request aberto. Nenhuma branch foi apagada, renomeada ou reescrita nesta organização.
 
 | Branch | Estado conhecido | Tratamento |
 |---|---|---|
