@@ -36,7 +36,7 @@ const laboratoryPath=path.join(root,'laboratorio/index.html');
 if(!fs.existsSync(libraryPath)||!fs.existsSync(laboratoryPath))throw new Error('Library or Laboratory route is missing.');
 let library=fs.readFileSync(libraryPath,'utf8');
 let laboratory=fs.readFileSync(laboratoryPath,'utf8');
-const sectionPattern=/<section\\b(?=[^>]*data-av-experience=["']global-timeline["'])[^>]*>[\\s\\S]*?<\\/section>/gi;
+const sectionPattern=/<section\b(?=[^>]*data-av-experience=["']global-timeline["'])[^>]*>[\s\S]*?<\/section>/gi;
 const getFirstTimeline=html=>{
  const match=html.match(sectionPattern);
  return match&&match[0]||null;
