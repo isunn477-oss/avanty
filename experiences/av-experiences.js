@@ -287,7 +287,7 @@ function initEconomy(){
    legend.innerHTML=data.map(d=>'<span><i style="--country-color:'+countryPalette[d.code]+'"></i>'+esc(d.name)+'</span>').join('');
    table.innerHTML=data.map(d=>{const v=d.values[d.values.length-1];return '<tr><th>'+esc(d.name)+'</th><td>'+v.year+'</td><td>'+esc(fmt(v.value,metric))+'</td></tr>'}).join('');
    const coverage=data.map(d=>d.name+': '+d.values[d.values.length-1].year).join(' · ');
-   status.textContent=rows.length+' observações disponíveis · '+metric.label+' · intervalo consultado '+a+'–'+b+'. Última observação por economia: '+coverage+'.';
+   status.textContent=data.reduce((total,d)=>total+d.values.length,0)+' observações disponíveis · '+metric.label+' · intervalo consultado '+a+'–'+b+'. Última observação por economia: '+coverage+'.';
    updated.textContent=meta.lastupdated?'Base consultada · última atualização informada pela fonte: '+meta.lastupdated+'. Os anos efetivamente disponíveis aparecem por país na tabela.':'Base consultada · atualização não informada pela fonte. Os anos efetivamente disponíveis aparecem por país na tabela.';
    latestResult={data,metric,indicatorCode:indicator.value,from:a,to:b,updated:meta.lastupdated||''};if(exportButton)exportButton.disabled=false;
   }catch(e){if(sequence!==requestSequence)return;status.textContent='Não foi possível carregar a série: '+e.message+' Verifique sua conexão e tente novamente.';chart.innerHTML='<text x="500" y="210" text-anchor="middle" class="av-chart-message">Sem dados disponíveis para esta consulta.</text>';table.innerHTML='<tr><td colspan="3">Nenhuma observação carregada.</td></tr>';legend.innerHTML='';}
