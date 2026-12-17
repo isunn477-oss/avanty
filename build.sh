@@ -33,7 +33,7 @@ const fs=require('fs'),path=require('path');
 const file=path.join(process.env.AVANTY_ROOT||process.cwd(),'experiences/av-experiences.js');
 const source=fs.readFileSync(file,'utf8');
 const counts={};
-for(const match of source.matchAll(/function\\s+(init[A-Z]\\w*)\\s*\\(/g))counts[match[1]]=(counts[match[1]]||0)+1;
+for(const match of source.matchAll(/function\s+(init[A-Z]\w*)\s*\(/g))counts[match[1]]=(counts[match[1]]||0)+1;
 const duplicates=Object.entries(counts).filter(([,count])=>count!==1);
 if(duplicates.length)throw new Error('Duplicate Laboratory initializers: '+JSON.stringify(duplicates));
 for(const marker of ['relationLabel','relationSign','profileIndicators','av-country-profile-end'])if(!source.includes(marker))throw new Error('Reviewed Laboratory capability missing: '+marker);
