@@ -306,7 +306,7 @@ function initEconomy(){
  }
  run.addEventListener('click',load);
  const invalidateExport=()=>{requestSequence++;latestResult=null;if(exportButton)exportButton.disabled=true;run.disabled=false;run.innerHTML='Atualizar análise <span>↗</span>';status.textContent='Filtros alterados. Atualize a análise antes de exportar.';};
- [indicator,start,end,...$('input[type="checkbox"]',root)].forEach(control=>control.addEventListener('change',invalidateExport));
+ [indicator,start,end,...$$('input[type="checkbox"]',root)].forEach(control=>control.addEventListener('change',invalidateExport));
  if(exportButton)exportButton.addEventListener('click',()=>{
   if(!latestResult){status.textContent='Consulte uma série antes de exportar.';return;}
   const rows=[['Economia','Código ISO3','Ano','Indicador','Código do indicador','Valor original','Unidade','Fonte','Última atualização da base']];
