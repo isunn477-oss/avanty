@@ -83,7 +83,6 @@ home.html=replaceRequired(home.html, /<meta\s+name=["']description["'][^>]*>/i, 
 home.html=replaceRequired(home.html, /<meta\s+name=["']theme-color["'][^>]*>/i, '<meta name="theme-color" content="#160d12">', 'theme color');
 home.html=replaceRequired(home.html, /<h1\b(?=[^>]*\bid=["']home-title["'])[^>]*>[\s\S]*?<\/h1>/i, '<h1 id="home-title" aria-label="As ideias moldam o mundo. Compreendê-las é compreender a civilização."><span>As ideias moldam o mundo.</span><em>Compreendê-las é compreender a civilização.</em></h1>', 'hero title');
 if(!home.html.includes('property="og:title"')) home.html=home.html.replace('</head>','<meta property="og:type" content="website"><meta property="og:site_name" content="AVANTY"><meta property="og:title" content="AVANTY — As ideias moldam o mundo"><meta property="og:description" content="Uma plataforma editorial independente para investigar as ideias, instituições e disputas que moldam a civilização."><meta property="og:image" content="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Raphael_School_of_Athens.jpg/1280px-Raphael_School_of_Athens.jpg"></head>');
-home.html=home.html.replace(/(<meta\s+property="og:image"\\s+content=")[^"]+(")/i, '$1https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Raphael_School_of_Athens.jpg/1280px-Raphael_School_of_Athens.jpg$2');
 if (!home.html.includes('/thumb/c/c3/Raphael_School_of_Athens.jpg') || home.html.includes('/thumb/4/84/Raphael_School_of_Athens.jpg')) throw new Error('Homepage hero image URL is not the verified Wikimedia Commons file.');
 write(home);
 
