@@ -87,7 +87,7 @@ function bumpBundleReferences(dir){
   ]) html=html.replaceAll(staleVersion,assetVersion);
   // Normalize every local stylesheet URL, not only the shared editorial bundles.
   // This prevents one route from mixing cached course/lab CSS with current global styles.
-  html=html.replace(/(<link\\b[^>]*\\bhref=["'])([^"']+?\\.css)(?:\\?[^"']*)?(["'][^>]*>)/gi,
+  html=html.replace(/(<link\b[^>]*\bhref=["'])([^"']+?\.css)(?:\?[^"']*)?(["'][^>]*>)/gi,
     (_tag,prefix,href,suffix)=>prefix+href+'?v='+assetVersion+suffix);
   if(html!==before){fs.writeFileSync(file,html);cacheBustedPages++;}
  }
@@ -109,7 +109,7 @@ function auditCacheKeys(dir){
      html.includes('20261215-avanty-academy-fix2'))
     throw new Error('Stale CSS/JS cache key remains in '+path.relative(root,file));
   if(html.includes('/assets/site.css?v='+assetVersion))siteCssCachePages++;
-  const cssLinks=[...html.matchAll(/<link\\b[^>]*href=["']([^"']+\\.css(?:\\?[^"']*)?)["'][^>]*>/gi)].map(match=>match[1]);
+  const cssLinks=[...html.matchAll(/<link\b[^>]*href=["']([^"']+\.css(?:\?[^"']*)?)["'][^>]*>/gi)].map(match=>match[1]);
   totalCssLinks+=cssLinks.length;
   const staleCss=cssLinks.filter(href=>!href.endsWith('?v='+assetVersion));
   if(staleCss.length)throw new Error('Stylesheet cache key mismatch in '+path.relative(root,file)+': '+staleCss.join(', '));
