@@ -69,7 +69,7 @@ function walk(dir){
 walk(root);
 // The generated CSS/JS bundles were updated but their URL version was not.
 // Vercel serves /assets with a 7-day cache, so force a new cache key.
-const assetVersion='avanty-stability-20261217-3';
+const assetVersion='avanty-stability-20261217-4';
 let cacheBustedPages=0;
 function bumpBundleReferences(dir){
  for(const ent of fs.readdirSync(dir,{withFileTypes:true})){
@@ -83,6 +83,7 @@ function bumpBundleReferences(dir){
    'avanty-visual-qa-20261217-2',
    'avanty-intellectual-house-20261216-1',
    'avanty-art-direction-20261216-3',
+   'avanty-stability-20261217-3',
    '20261215-avanty-academy-fix2'
   ]) html=html.replaceAll(staleVersion,assetVersion);
   // Normalize every local stylesheet URL, not only the shared editorial bundles.
@@ -106,6 +107,7 @@ function auditCacheKeys(dir){
      html.includes('avanty-visual-qa-20261217-2') ||
      html.includes('avanty-intellectual-house-20261216-1') ||
      html.includes('avanty-art-direction-20261216-3') ||
+     html.includes('avanty-stability-20261217-3') ||
      html.includes('20261215-avanty-academy-fix2'))
     throw new Error('Stale CSS/JS cache key remains in '+path.relative(root,file));
   if(html.includes('/assets/site.css?v='+assetVersion))siteCssCachePages++;
@@ -120,6 +122,17 @@ if(siteCssCachePages<10)throw new Error('Expected global site.css cache refresh 
 console.log('AVANTY_GLOBAL_SITE_CSS_CACHE_BUST=OK PAGES='+siteCssCachePages);
 console.log('AVANTY_ALL_LOCAL_CSS_CACHE_BUST=OK LINKS='+totalCssLinks);
 console.log('AVANTY_STALE_CACHE_AUDIT=OK HTML_PAGES='+checkedHtmlPages);
+const darkSurfaceChecks=[
+ ['editorial-atlas.css','AVANTY_QA: TIMELINE_SURFACE_DARK_V1'],
+ ['editorial-library.css','AVANTY_QA: LIBRARY_SURFACE_DARK_V1'],
+ ['editorial-lab.css','AVANTY_QA: LAB_FORMS_DARK_V1']
+];
+for(const [name,marker] of darkSurfaceChecks){
+ const cssFile=path.join(root,'assets',name);
+ if(!fs.existsSync(cssFile)||!fs.readFileSync(cssFile,'utf8').includes(marker))
+  throw new Error('Dark surface consistency patch missing from '+name);
+}
+console.log('AVANTY_DARK_SURFACE_CONSISTENCY=OK bundles=3');
 const homeHtml=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const academyHtml=fs.readFileSync(path.join(root,'academia/index.html'),'utf8');
 function openingTag(html,tag){const start=html.toLowerCase().indexOf('<'+tag);if(start<0)return '';const end=html.indexOf('>',start);return end<0?'':html.slice(start,end+1);}
