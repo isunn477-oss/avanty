@@ -14,19 +14,21 @@ function insertOnce(doc,marker,fragment,label) { if(doc.html.includes('data-av-e
 function addAssets(doc) { if(!doc.html.includes('/assets/av-experiences.css')) doc.html=doc.html.replace('</head>','<link rel="stylesheet" href="/assets/av-experiences.css?v=av-living-atlas-20261216-1"></head>'); if(!doc.html.includes('/assets/av-experiences.js')) doc.html=doc.html.replace('</body>','<script src="/assets/av-experiences.js?v=av-living-atlas-20261216-1" defer></script></body>'); write(doc); }
 
 function ensureClassOnTag(doc, tagName, className) {
-  const pattern = new RegExp('<' + tagName + '\\b([^>]*)>', 'i');
-  let found = false;
-  doc.html = doc.html.replace(pattern, (_tag, attributes) => {
-    found = true;
-    const classAttribute = /\\bclass=(["'])(.*?)\\1/i;
-    const match = attributes.match(classAttribute);
-    if (!match) return '<' + tagName + attributes + ' class="' + className + '">';
-    const classes = match[2].split(/\\s+/).filter(Boolean);
+  const lower = doc.html.toLowerCase();
+  const start = lower.indexOf('<' + tagName);
+  if (start < 0) throw new Error('Homepage ' + tagName + ' element missing; cannot activate stable layout.');
+  const end = doc.html.indexOf('>', start);
+  if (end < 0) throw new Error('Homepage ' + tagName + ' opening tag is incomplete.');
+  let opening = doc.html.slice(start, end + 1);
+  const match = opening.match(/class=["']([^"']*)["']/i);
+  if (match) {
+    const classes = match[1].split(' ').filter(Boolean);
     if (!classes.includes(className)) classes.push(className);
-    const updated = attributes.replace(classAttribute, 'class=' + match[1] + classes.join(' ') + match[1]);
-    return '<' + tagName + updated + '>';
-  });
-  if (!found) throw new Error('Homepage ' + tagName + ' element missing; cannot activate stable layout.');
+    opening = opening.replace(match[0], 'class="' + classes.join(' ') + '"');
+  } else {
+    opening = opening.slice(0, -1) + ' class="' + className + '">';
+  }
+  doc.html = doc.html.slice(0, start) + opening + doc.html.slice(end + 1);
 }
 
 const home=read('index.html');
@@ -41,7 +43,7 @@ const heroArtwork = `<figure class="av-home-artwork" aria-labelledby="av-home-ar
  <div class="av-home-artwork-frame">
   <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Raphael_School_of_Athens.jpg/1280px-Raphael_School_of_Athens.jpg"
    srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Raphael_School_of_Athens.jpg/960px-Raphael_School_of_Athens.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Raphael_School_of_Athens.jpg/1280px-Raphael_School_of_Athens.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Raphael_School_of_Athens.jpg/1920px-Raphael_School_of_Athens.jpg 1920w"
-   sizes="(max-width: 900px) 94vw, 47vw"
+   sizes="(max-width: 760px) 90vw, (max-width: 1000px) 48vw, 52vw"
    alt="Afresco A Escola de Atenas, de Rafael, com filósofos da Antiguidade reunidos em uma arquitetura monumental."
    width="1280" height="835" loading="eager" fetchpriority="high" decoding="async">
   <span class="av-home-artwork-seal" aria-hidden="true">AV<small>01</small></span>
@@ -57,7 +59,7 @@ home.html = home.html.replace(legacyHeroFigure, heroArtwork);
 const heroPreload = '<link rel="preconnect" href="https://upload.wikimedia.org" crossorigin>' +
   '<link rel="preload" as="image" href="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Raphael_School_of_Athens.jpg/1280px-Raphael_School_of_Athens.jpg" ' +
   'imagesrcset="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Raphael_School_of_Athens.jpg/960px-Raphael_School_of_Athens.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Raphael_School_of_Athens.jpg/1280px-Raphael_School_of_Athens.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Raphael_School_of_Athens.jpg/1920px-Raphael_School_of_Athens.jpg 1920w" ' +
-  'imagesizes="(max-width: 900px) 94vw, 47vw" fetchpriority="high">';
+  'imagesizes="(max-width: 760px) 90vw, (max-width: 1000px) 48vw, 52vw" fetchpriority="high">';
 if (!home.html.includes('rel="preload" as="image"')) home.html = home.html.replace('</head>', heroPreload + '</head>');
 if ((home.html.match(/class="av-home-artwork"/g) || []).length !== 1) throw new Error('Homepage must contain exactly one static hero artwork.');
 
@@ -166,8 +168,8 @@ const simulations = `
 </div></section>`;
 insertOnce(academy,'<section class="academy-section academy-faq" id="faq"',simulations,'academy-simulations');
 if (academy.html.includes('data-av-experience="academy-trilogy-map"')) throw new Error('Duplicate Academy trilogy map was reintroduced.');
-if ((academy.html.match(/<article\\b[^>]*class=["']academy-course["']/g) || []).length !== 3) throw new Error('Academy must render exactly three canonical course cards.');
-if ((academy.html.match(/\\bid=["']trilogia["']/g) || []).length !== 1) throw new Error('Academy trilogy anchor must exist exactly once.');
+if ((academy.html.split('<article class="academy-course"').length - 1) !== 3) throw new Error('Academy must render exactly three canonical course cards.');
+if ((academy.html.split('id="trilogia"').length - 1) !== 1) throw new Error('Academy trilogy anchor must exist exactly once.');
 
 addAssets(academy);
 
