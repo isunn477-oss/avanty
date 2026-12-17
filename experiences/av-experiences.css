@@ -719,3 +719,29 @@
  .av-studio-panel{animation:none}
  .av-context-figure img,.av-studio-tabs button,.av-studio-button,.av-source-desk-links a{transition:none}
 }
+
+ 
+/* AVANTY_LAB_METHOD_OPTIONS_V1 — methodological controls, coherent with the existing palette. */
+.av-studio-panel [data-ref-field][hidden]{display:none!important}
+.av-studio-panel fieldset.av-country-profile-indicators{
+ min-width:0;margin:0;padding:14px 16px;border:1px solid rgba(198,177,148,.22);
+ background:rgba(255,255,255,.025);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px 14px;
+}
+.av-country-profile-indicators legend{padding:0 7px;color:var(--av-muted,#b7ad9e);font-size:9px;letter-spacing:.14em;text-transform:uppercase}
+.av-country-profile-indicators label{display:flex;align-items:center;gap:8px;min-width:0;font-size:11px;line-height:1.45}
+.av-country-profile-indicators input{accent-color:var(--av-accent,#bda27e);flex:0 0 auto}
+.av-author-lens{display:flex;justify-content:flex-end;margin:12px 0}
+.av-author-lens label{display:flex;align-items:center;gap:10px;font-size:10px;color:var(--av-muted,#b7ad9e)}
+.av-author-lens select{min-width:210px}
+.av-system-builder{align-items:end}
+.av-system-builder label{min-width:150px;flex:1}
+.av-system-builder select{width:100%}
+@media(max-width:960px){.av-studio-panel fieldset.av-country-profile-indicators{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){
+ .av-studio-panel fieldset.av-country-profile-indicators{grid-template-columns:1fr}
+ .av-author-lens{justify-content:stretch}
+ .av-author-lens label{display:grid;width:100%}
+ .av-author-lens select{width:100%;min-width:0}
+ .av-system-builder{display:grid}
+ .av-system-builder label{width:100%}
+}
