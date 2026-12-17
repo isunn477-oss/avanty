@@ -7,4 +7,89 @@ mkdir -p "$PARTS"
 cat "$PARTS"/part-* > "$ARCHIVE"
 tar -tzf "$ARCHIVE" >/dev/null
 tar -xzf "$ARCHIVE" --strip-components=1 -C "$ROOT"
-exec bash "$ROOT/build.sh" "$@"
+
+# Inject the reviewed visual corrections into the route-scoped CSS bundles.
+node <<'NODE'
+const fs=require('fs'),path=require('path');
+const file=path.join(process.cwd(),'experiences/build-theme.js');
+const qa=path.join(process.cwd(),'experiences/visual-qa.css');
+if(!fs.existsSync(qa))throw new Error('Missing AVANTY visual QA stylesheet');
+let s=fs.readFileSync(file,'utf8');
+if(!s.includes('const visualQaCss =')){
+ const marker="const editorialCss = fs.readFileSync(editorialPath, 'utf8');";
+ if(!s.includes(marker))throw new Error('Theme builder stylesheet anchor missing');
+ s=s.replace(marker,marker+"\nconst visualQaCss = fs.readFileSync(path.join(source, 'visual-qa.css'), 'utf8');");
+ s=s.replace("writeBundle('av-experiences-library.css', [av.library, av.timeline])","writeBundle('av-experiences-library.css', [av.library, av.timeline, visualQaCss])");
+ s=s.replace("writeBundle('av-experiences-lab.css', [av.authors, av.economy, av.systems, av.controls, av.study])","writeBundle('av-experiences-lab.css', [av.authors, av.economy, av.systems, av.controls, av.study, visualQaCss])");
+}
+fs.writeFileSync(file,s);
+NODE
+
+# Run the original AVANTY build without replacing the original site.
+bash "$ROOT/build.sh" "$@"
+
+# Replace redirect-based Commons image paths with verified direct CDN URLs.
+node <<'NODE'
+const fs=require('fs'),path=require('path');
+const root=path.resolve('public');
+const manifestPath=path.join(root,'assets/avanty-image-credits.json');
+const manifest=JSON.parse(fs.readFileSync(manifestPath,'utf8'));
+const urlMap=JSON.parse(fs.readFileSync(path.resolve('experiences/image-url-map.json'),'utf8'));
+const replacements=[];
+for(const item of manifest.items||[]){
+ const direct=urlMap[item.id];
+ if(!direct||!/^https:\/\/(?:upload|thumb)\.wikimedia\.org\//.test(direct))
+  throw new Error('Missing verified direct image URL: '+item.id);
+ if(item.local_file)replacements.push([item.local_file,direct]);
+ if(item.thumbnail_file)replacements.push([item.thumbnail_file,direct]);
+ item.local_file=direct;item.thumbnail_file=direct;
+ item.format='Wikimedia Commons · CDN direto verificado';
+}
+manifest.updated=new Date().toISOString().slice(0,10);
+fs.writeFileSync(manifestPath,JSON.stringify(manifest,null,2));
+const school=urlMap.school,world=urlMap['world-map'];
+replacements.push(
+ ['https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Raphael_School_of_Athens.jpg/960px-Raphael_School_of_Athens.jpg',school],
+ ['https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Raphael_School_of_Athens.jpg/1280px-Raphael_School_of_Athens.jpg',school],
+ ['https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Raphael_School_of_Athens.jpg/1920px-Raphael_School_of_Athens.jpg',school]
+);
+function walk(dir){
+ for(const ent of fs.readdirSync(dir,{withFileTypes:true})){
+  const file=path.join(dir,ent.name);
+  if(ent.isDirectory()){walk(file);continue;}
+  if(!/\.(html|js|css|json|xml)$/i.test(ent.name))continue;
+  let source=fs.readFileSync(file,'utf8');
+  for(const [from,to] of replacements)source=source.split(from).join(to);
+  source=source.replace(/https:\/\/upload\.wikimedia\.org\/[^"'\s]*Raphael_School_of_Athens\.jpg[^"'\s]*/g,school);
+  source=source.replace(/https:\/\/upload\.wikimedia\.org\/[^"'\s]*Map_of_the_world_as_known_to_the_ancients\.jpg[^"'\s]*/g,world);
+  source=source.replace(/<link\b[^>]*rel=["']preconnect["'][^>]*upload\.wikimedia\.org[^>]*>/gi,'');
+  fs.writeFileSync(file,source);
+ }
+}
+walk(root);
+const jsPath=path.join(root,'assets/av-experiences-library.js');
+if(fs.existsSync(jsPath)){
+ let js=fs.readFileSync(jsPath,'utf8');
+ const old="function applyView(){\n  const w=900/zoom,h=550/zoom,x=(900-w)/2-panX,y=(550-h)/2-panY;\n  svg.setAttribute('viewBox',x+' '+y+' '+w+' '+h);\n }";
+ const fixed="function applyView(){\n  const w=900/zoom,h=550/zoom;\n  const maxPanX=Math.max(0,(900-w)/2),maxPanY=Math.max(0,(550-h)/2);\n  panX=Math.max(-maxPanX,Math.min(maxPanX,panX));\n  panY=Math.max(-maxPanY,Math.min(maxPanY,panY));\n  const x=(900-w)/2-panX,y=(550-h)/2-panY;\n  svg.setAttribute('viewBox',x+' '+y+' '+w+' '+h);\n }";
+ if(js.includes(old))js=js.replace(old,fixed);
+ else if(!js.includes('const maxPanX=Math.max(0,(900-w)/2)'))throw new Error('Could not locate thinker graph pan handler');
+ fs.writeFileSync(jsPath,js);
+}
+const redirects=[];
+function scan(dir){
+ for(const ent of fs.readdirSync(dir,{withFileTypes:true})){
+  const file=path.join(dir,ent.name);
+  if(ent.isDirectory()){scan(file);continue;}
+  if(!/\.(html|js|css|json|xml)$/i.test(ent.name))continue;
+  const source=fs.readFileSync(file,'utf8');
+  if(/Special:FilePath/.test(source))redirects.push(path.relative(root,file));
+ }
+}
+scan(root);
+if(redirects.length)throw new Error('Wikimedia redirect image references remain: '+redirects.join(', '));
+if(Object.keys(urlMap).length!==(manifest.items||[]).length)throw new Error('Direct image URL count does not match manifest');
+console.log('AVANTY_DIRECT_CDN_IMAGES='+Object.keys(urlMap).length+'/'+(manifest.items||[]).length);
+console.log('AVANTY_WIKIMEDIA_REDIRECTS=0');
+console.log('AVANTY_GRAPH_PAN_BOUNDS=OK');
+NODE
