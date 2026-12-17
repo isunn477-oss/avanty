@@ -247,7 +247,7 @@ function initAuthorCompare(){
 }
 
 /* 07 — Real economic series from the World Bank Indicators API */
-const economies={BRA:'Brasil',USA:'Estados Unidos',CHN:'China',DEU:'Alemanha',IND:'Índia',JPN:'Japão'};
+const economies={BRA:'Brasil',USA:'Estados Unidos',CHN:'China',DEU:'Alemanha',IND:'Índia',JPN:'Japão',ARG:'Argentina',MEX:'México',CAN:'Canadá',GBR:'Reino Unido',FRA:'França',ZAF:'África do Sul',IDN:'Indonésia',KOR:'Coreia do Sul',AUS:'Austrália',TUR:'Turquia'};
 const countryPalette={BRA:'#d2b18a',USA:'#a9b9c8',CHN:'#c47b7d',DEU:'#9cae9c',IND:'#c5a36a',JPN:'#b9a3c8'};
 const indicators={
  'NY.GDP.MKTP.CD':{label:'PIB · US$ correntes',unit:'USD',scale:1e12,suffix:' tri US$',digits:2},
@@ -578,11 +578,11 @@ function initStudyStudio(){
  // Comparative country profiles use the same four World Bank indicators as the Observatory.
  const profileRoot=one('[data-studio-panel="country-profile"]');
  const profileRun=one('#av-country-profile-run'),profileStatus=one('#av-country-profile-status');
- const profileStart=one('#av-country-profile-start'),profileResult=one('#av-country-profile-results');
+ const profileStart=one('#av-country-profile-start'),profileEnd=one('#av-country-profile-end'),profileResult=one('#av-country-profile-results');
  const profileExport=one('#av-country-profile-export'),profileUpdated=one('#av-country-profile-updated');
  const profileCountries=all('#av-country-profile-countries input[type="checkbox"]'),profileIndicators=all('#av-country-profile-indicators input[type="checkbox"]');
  const profileMaxYear=new Date().getUTCFullYear();let profileSequence=0,latestProfile=null;
- profileStart.max=String(profileMaxYear);if(Number(profileStart.value)>profileMaxYear)profileStart.value=String(profileMaxYear);
+ profileStart.max=String(profileMaxYear);profileEnd.max=String(profileMaxYear);if(Number(profileStart.value)>profileMaxYear)profileStart.value=String(profileMaxYear);profileEnd.value=String(profileMaxYear);
  const formatProfileValue=(value,meta)=>meta.unit==='USD'
   ?(Number(value)/meta.scale).toLocaleString('pt-BR',{maximumFractionDigits:meta.digits})+meta.suffix
   :Number(value).toLocaleString('pt-BR',{maximumFractionDigits:meta.digits})+meta.suffix;
@@ -592,15 +592,15 @@ function initStudyStudio(){
  }
  async function loadCountryProfile(){
   const sequence=++profileSequence,codes=profileCountries.filter(input=>input.checked).map(input=>input.value);
-  const startYear=Number(profileStart.value);
+  const startYear=Number(profileStart.value),endYear=Number(profileEnd.value);
   if(!codes.length){profileStatus.textContent='Selecione pelo menos uma economia.';return;}
-  if(!Number.isInteger(startYear)||startYear<1960||startYear>profileMaxYear){profileStatus.textContent='Informe um ano inicial entre 1960 e '+profileMaxYear+'.';return;}
+  if(!Number.isInteger(startYear)||!Number.isInteger(endYear)||startYear<1960||endYear>profileMaxYear||startYear>endYear){profileStatus.textContent='Informe um intervalo válido entre 1960 e '+profileMaxYear+', com o ano inicial anterior ao final.';return;}
   latestProfile=null;profileExport.disabled=true;profileRun.disabled=true;
   profileStatus.textContent='Consultando as séries oficiais do Banco Mundial…';profileResult.replaceChildren();
   const selected=Object.entries(indicators).filter(([code])=>profileIndicators.some(input=>input.checked&&input.value===code));
   if(!selected.length){profileStatus.textContent='Selecione pelo menos um indicador para consultar.';profileRun.disabled=false;return;}
   const settled=await Promise.allSettled(selected.map(async([indicatorCode,meta])=>{
-   const url='https://api.worldbank.org/v2/country/'+codes.join(';')+'/indicator/'+encodeURIComponent(indicatorCode)+'?format=json&date='+startYear+':'+profileMaxYear+'&per_page=1000';
+   const url='https://api.worldbank.org/v2/country/'+codes.join(';')+'/indicator/'+encodeURIComponent(indicatorCode)+'?format=json&date='+startYear+':'+endYear+'&per_page=1000';
    const response=await fetch(url,{headers:{Accept:'application/json'},cache:'no-store'});
    if(!response.ok)throw new Error(meta.label+' · HTTP '+response.status);
    const payload=await response.json();
@@ -652,14 +652,14 @@ function initStudyStudio(){
   }
   latestProfile={records,successCount:successes.length,failed:failures};
   profileExport.disabled=!records.length;
-  profileStatus.textContent=successes.length+'/'+selected.length+' indicadores consultados · '+records.length+' observações oficiais no intervalo '+startYear+'–'+profileMaxYear+'.';
+  profileStatus.textContent=successes.length+'/'+selected.length+' indicadores consultados · '+records.length+' observações oficiais no intervalo '+startYear+'–'+endYear+'.';
   const dates=[...new Set(successes.map(x=>x.metadata.lastupdated).filter(Boolean))];
   profileUpdated.textContent=dates.length?'Atualização informada pela fonte: '+dates.join(' · '):'A fonte não informou a data de atualização.';
   if(failures.length){const note=document.createElement('p');note.className='av-studio-note-status';note.textContent='Indicadores indisponíveis nesta consulta: '+failures.join(' | ');profileResult.append(note);}
   profileRun.disabled=false;
  }
  profileRun.addEventListener('click',loadCountryProfile);
- [...profileCountries,...profileIndicators,profileStart].forEach(control=>control.addEventListener('change',invalidateProfile));
+ [...profileCountries,...profileIndicators,profileStart,profileEnd].forEach(control=>control.addEventListener('change',invalidateProfile));
  profileExport.addEventListener('click',()=>{
   if(!latestProfile||!latestProfile.records.length){profileStatus.textContent='Consulte uma série antes de exportar.';return;}
   const rows=[['Economia','Código ISO3','Indicador','Código do indicador','Ano','Valor original','Unidade','Fonte','Última atualização da base']];
