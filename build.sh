@@ -18,6 +18,26 @@ cat "$PARTS"/part-* > "$ARCHIVE"
 tar -tzf "$ARCHIVE" >/dev/null
 tar -xzf "$ARCHIVE" --strip-components=1 -C "$ROOT"
 
+# Reconcile the extracted legacy build with the intentionally retired Observatory.
+# The historical assertion required an export button that no longer exists.
+node <<'NODE'
+const fs=require('fs'),path=require('path');
+const file=path.join(process.cwd(),'build.sh');
+let source=fs.readFileSync(file,'utf8');
+const marker='Economic Observatory export control missing';
+const at=source.indexOf(marker);
+if(at<0)throw new Error('Expected legacy Observatory assertion was not found in the extracted build.');
+const start=source.lastIndexOf('\\n',at)+1;
+const end=source.indexOf('\\n',at);
+const line=source.slice(start,end<0?source.length:end);
+if(!line.includes('av-economy-export'))throw new Error('Legacy Observatory assertion did not match the expected export control.');
+const replacement='if (lab.includes(\'id="av-economy-export"\') || lab.includes(\'av-economy-observatory\') || lab.includes(\'initEconomy\')) throw new Error(\'Retired Economic Observatory must remain absent\');';
+source=source.slice(0,start)+replacement+source.slice(end<0?source.length:end);
+fs.writeFileSync(file,source);
+console.log('AVANTY_LEGACY_OBSERVATORY_GUARD=UPDATED');
+NODE
+node --check "$ROOT/build.sh"
+
 # Reapply the reviewed Laboratory sources after extraction and before the inner build.
 for file in experiences/inject.js experiences/av-experiences.js experiences/av-experiences.css experiences/research-desk.js; do
   mkdir -p "$ROOT/$(dirname "$file")"
