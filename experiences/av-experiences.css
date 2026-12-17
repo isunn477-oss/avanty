@@ -539,3 +539,14 @@
  .av-country-profile-countries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
  .av-country-profile-metric .av-studio-table th,.av-country-profile-metric .av-studio-table td{padding:8px 6px;font-size:9px}
 }
+
+
+/* Mobile header layout: keep the menu and utility actions inside the viewport. */
+@media(max-width:760px){
+ .header-inner{display:flex;flex-wrap:wrap;align-items:center;column-gap:12px;row-gap:10px}
+ .header-inner>.brand{order:1;flex:0 1 auto;min-width:0}
+ .header-inner>.menu{order:2;margin-left:auto;flex:0 0 auto}
+ .header-inner>.utility-actions{order:3;flex:0 0 100%;width:100%;max-width:100%;min-width:0;box-sizing:border-box;margin:4px 0 0}
+ .header-inner>.utility-actions>.utility-btn{flex:1 1 0;min-width:0}
+ .header-inner>.nav{order:4}
+}
