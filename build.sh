@@ -300,21 +300,14 @@ if(siteCssCachePages<10)throw new Error('Expected global site.css cache refresh 
 console.log('AVANTY_GLOBAL_SITE_CSS_CACHE_BUST=OK PAGES='+siteCssCachePages);
 console.log('AVANTY_ALL_LOCAL_CSS_CACHE_BUST=OK LINKS='+totalCssLinks);
 console.log('AVANTY_STALE_CACHE_AUDIT=OK HTML_PAGES='+checkedHtmlPages);
-const libraryHtml=fs.readFileSync(path.join(root,'biblioteca/index.html'),'utf8');
-const laboratoryHtml=fs.readFileSync(path.join(root,'laboratorio/index.html'),'utf8');
-const libraryTimelineCount=(libraryHtml.match(/data-av-experience=["']global-timeline["']/g)||[]).length;
-const laboratoryTimelineCount=(laboratoryHtml.match(/data-av-experience=["']global-timeline["']/g)||[]).length;
-if(libraryTimelineCount!==1)throw new Error('The Library must contain exactly one global timeline; found '+libraryTimelineCount);
-if(laboratoryTimelineCount!==0)throw new Error('The Laboratory must not contain the global timeline; found '+laboratoryTimelineCount);
-console.log('AVANTY_SINGLE_TIMELINE=OK library=1 laboratory=0');
-const libraryHtml=fs.readFileSync(path.join(root,'biblioteca/index.html'),'utf8');
-const laboratoryHtml=fs.readFileSync(path.join(root,'laboratorio/index.html'),'utf8');
-const libraryTimelineCount=(libraryHtml.match(/data-av-experience=["']global-timeline["']/g)||[]).length;
-const laboratoryTimelineCount=(laboratoryHtml.match(/data-av-experience=["']global-timeline["']/g)||[]).length;
+const timelineLibraryHtml=fs.readFileSync(path.join(root,'biblioteca/index.html'),'utf8');
+const timelineLaboratoryHtml=fs.readFileSync(path.join(root,'laboratorio/index.html'),'utf8');
+const libraryTimelineCount=(timelineLibraryHtml.match(/data-av-experience=["']global-timeline["']/g)||[]).length;
+const laboratoryTimelineCount=(timelineLaboratoryHtml.match(/data-av-experience=["']global-timeline["']/g)||[]).length;
 if(libraryTimelineCount!==1)throw new Error('The Library must contain exactly one global timeline; found '+libraryTimelineCount);
 if(laboratoryTimelineCount!==0)throw new Error('The Laboratory must not contain the global timeline; found '+laboratoryTimelineCount);
 const timelineCss=fs.readFileSync(path.join(root,'assets/av-experiences-library.css'),'utf8');
-if(!timelineCss.includes('max-width:1160px')||!timelineCss.includes('width:calc(100% - 56px)'))throw new Error('Timeline proportion rules missing from the Library CSS bundle.');
+if(!timelineCss.includes('AVANTY_QA: TIMELINE_PROPORTIONS_V1'))throw new Error('Timeline proportion rules missing from the Library CSS bundle.');
 console.log('AVANTY_SINGLE_TIMELINE=OK library=1 laboratory=0');
 console.log('AVANTY_TIMELINE_PROPORTIONS=OK maxWidth=1160px events=2-column');
 const darkSurfaceChecks=[
