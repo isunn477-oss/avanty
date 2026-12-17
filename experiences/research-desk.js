@@ -63,7 +63,7 @@ const additionalPanels = `
   <div class="av-studio-intro"><span>09 / PERFIL ECONÔMICO COMPARADO</span><p>Escolha as séries do Banco Mundial que deseja comparar. Cada indicador informa seu próprio ano mais recente disponível; lacunas não são interpoladas nem estimadas.</p></div>
   <div class="av-studio-collection-toolbar av-country-profile-toolbar">
    <div class="av-country-profile-countries" id="av-country-profile-countries" role="group" aria-label="Economias para comparar">
-    <label><input type="checkbox" value="BRA" checked> Brasil</label><label><input type="checkbox" value="USA" checked> Estados Unidos</label><label><input type="checkbox" value="CHN" checked> China</label><label><input type="checkbox" value="DEU"> Alemanha</label><label><input type="checkbox" value="IND"> Índia</label><label><input type="checkbox" value="JPN"> Japão</label>
+    <label><input type="checkbox" value="BRA" checked> Brasil</label><label><input type="checkbox" value="USA" checked> Estados Unidos</label><label><input type="checkbox" value="CHN" checked> China</label><label><input type="checkbox" value="DEU"> Alemanha</label><label><input type="checkbox" value="IND"> Índia</label><label><input type="checkbox" value="JPN"> Japão</label><label><input type="checkbox" value="ARG"> Argentina</label><label><input type="checkbox" value="MEX"> México</label><label><input type="checkbox" value="CAN"> Canadá</label><label><input type="checkbox" value="GBR"> Reino Unido</label><label><input type="checkbox" value="FRA"> França</label><label><input type="checkbox" value="ZAF"> África do Sul</label><label><input type="checkbox" value="IDN"> Indonésia</label><label><input type="checkbox" value="KOR"> Coreia do Sul</label><label><input type="checkbox" value="AUS"> Austrália</label><label><input type="checkbox" value="TUR"> Turquia</label>
    </div>
    <fieldset class="av-country-profile-indicators" id="av-country-profile-indicators"><legend>INDICADORES A CONSULTAR</legend>
     <label><input type="checkbox" value="NY.GDP.MKTP.CD" checked> PIB nominal (US$ correntes)</label>
@@ -75,7 +75,7 @@ const additionalPanels = `
     <label><input type="checkbox" value="BX.KLT.DINV.WD.GD.ZS"> Investimento estrangeiro direto (% do PIB)</label>
     <label><input type="checkbox" value="SI.POV.GINI"> Índice de Gini</label>
    </fieldset>
-   <label for="av-country-profile-start">ANO INICIAL<input id="av-country-profile-start" type="number" min="1960" value="2000"></label>
+   <label for="av-country-profile-start">ANO INICIAL<input id="av-country-profile-start" type="number" min="1960" value="2000"></label><label for="av-country-profile-end">ANO FINAL<input id="av-country-profile-end" type="number" min="1960" value="2026"></label>
    <button type="button" class="av-studio-button" id="av-country-profile-run">Consultar perfil</button>
   </div>
   <div class="av-studio-actions"><button type="button" class="av-studio-button is-quiet" id="av-country-profile-export" disabled>Exportar ficha (.csv)</button></div>
