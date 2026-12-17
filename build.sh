@@ -375,3 +375,61 @@ for(const relation of c.relations){
 }
 console.log('AVANTY_POLITICAL_RELATIONS=OK relations='+c.relations.length);
 NODE
+
+# AVANTY_POLITICAL_FINAL_AUDIT=OK
+
+node <<'NODE'
+const fs=require('fs');
+const catalogPath='public/data/political-catalog.json';
+if(!fs.existsSync(catalogPath))throw new Error('Political archive JSON missing from public build output.');
+const c=JSON.parse(fs.readFileSync(catalogPath,'utf8'));
+if(!c.meta?.version)throw new Error('Political archive metadata/version missing.');
+const sourceIds=new Set((c.sources||[]).map(x=>x.id));
+if(sourceIds.size!==(c.sources||[]).length)throw new Error('Duplicate source identifiers.');
+const entityIds=new Set();
+let world=0,brazil=0;
+for(const side of ['world','brazil']){
+ for(const period of c.timelines?.[side]||[]){
+  if(!period.id||!period.name||!Array.isArray(period.events))throw new Error('Malformed timeline period.');
+  for(const item of period.events){
+   if(!item.id||!item.title)throw new Error('Malformed event record.');
+   if(entityIds.has(item.id))throw new Error('Duplicate event/entity ID: '+item.id);
+   entityIds.add(item.id);
+   for(const source of item.references||[])if(!sourceIds.has(source))throw new Error('Unknown source '+source+' in '+item.id);
+   if(side==='world')world++;else brazil++;
+  }
+ }
+}
+for(const group of ['thinkers','theories','concepts','documents','movements','institutions']){
+ const seen=new Set();
+ for(const item of c[group]||[]){
+  if(!item.id||!item.name&&!item.title)throw new Error('Malformed record in '+group);
+  if(seen.has(item.id)||entityIds.has(item.id))throw new Error('Duplicate entity ID in '+group+': '+item.id);
+  seen.add(item.id);entityIds.add(item.id);
+  for(const source of item.references||[])if(!sourceIds.has(source))throw new Error('Unknown source '+source+' in '+group+'/'+item.id);
+ }
+}
+for(const relation of c.relations||[]){
+ if(!entityIds.has(relation.fromId))throw new Error('Unknown relation origin: '+relation.fromId);
+ if(!entityIds.has(relation.toId))throw new Error('Unknown relation target: '+relation.toId);
+ for(const source of relation.references||[])if(!sourceIds.has(source))throw new Error('Unknown relation source: '+source);
+}
+const read=p=>fs.readFileSync(p,'utf8');
+const library=read('public/biblioteca/index.html');
+const lab=read('public/laboratorio/index.html');
+const academy=read('public/academia/index.html');
+const about=read('public/sobre/index.html');
+const count=(s,needle)=>(s.split(needle).length-1);
+if(count(library,'data-av-experience="political-archive"')!==1)throw new Error('Library must contain exactly one political archive.');
+if(count(lab,'data-av-experience="political-archive"')!==0)throw new Error('Political archive must not be duplicated in Laboratory.');
+if(count(library,'data-av-experience="global-timeline"')!==1)throw new Error('Library must retain exactly one global timeline.');
+if(count(lab,'data-av-experience="global-timeline"')!==0)throw new Error('Timeline duplicate detected in Laboratory.');
+if(!lab.includes('av-source-desk'))throw new Error('Laboratory source-method entry missing.');
+if(!academy.includes('av-academy-archive-link'))throw new Error('Academy archive cross-link missing.');
+if(!about.includes('av-editorial-standard'))throw new Error('Editorial method/provenance section missing.');
+console.log('AVANTY_POLITICAL_CATALOG=OK sources='+sourceIds.size+' world_events='+world+' brazil_events='+brazil);
+console.log('AVANTY_POLITICAL_RELATIONS=OK relations='+(c.relations||[]).length);
+console.log('AVANTY_POLITICAL_ARCHIVE_SINGLETON=OK library=1 laboratory=0');
+console.log('AVANTY_ACADEMY_LAB_EDITORIAL_LINKS=OK academy=1 lab=1 editorial=1');
+NODE
+
