@@ -20,8 +20,8 @@ const legacyHeroFigure = /<figure class="home-archive-visual">[\s\S]*?<\/figure>
 const heroArtwork = `<figure class="av-home-artwork" aria-labelledby="av-home-artwork-caption">
  <div class="av-home-artwork-index"><span>ARQUIVO VISUAL · 01</span><span>RENASCIMENTO ITALIANO</span></div>
  <div class="av-home-artwork-frame">
-  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/84/Raphael_School_of_Athens.jpg/1280px-Raphael_School_of_Athens.jpg"
-   srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/4/84/Raphael_School_of_Athens.jpg/960px-Raphael_School_of_Athens.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/84/Raphael_School_of_Athens.jpg/1280px-Raphael_School_of_Athens.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/84/Raphael_School_of_Athens.jpg/1920px-Raphael_School_of_Athens.jpg 1920w"
+  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Raphael_School_of_Athens.jpg/1280px-Raphael_School_of_Athens.jpg"
+   srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Raphael_School_of_Athens.jpg/960px-Raphael_School_of_Athens.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Raphael_School_of_Athens.jpg/1280px-Raphael_School_of_Athens.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Raphael_School_of_Athens.jpg/1920px-Raphael_School_of_Athens.jpg 1920w"
    sizes="(max-width: 900px) 94vw, 47vw"
    alt="Afresco A Escola de Atenas, de Rafael, com filósofos da Antiguidade reunidos em uma arquitetura monumental."
    width="1280" height="835" loading="eager" fetchpriority="high" decoding="async">
@@ -36,8 +36,8 @@ const heroArtwork = `<figure class="av-home-artwork" aria-labelledby="av-home-ar
 if (!legacyHeroFigure.test(home.html)) throw new Error('Original homepage artwork anchor missing; refusing to ship a duplicate hero image.');
 home.html = home.html.replace(legacyHeroFigure, heroArtwork);
 const heroPreload = '<link rel="preconnect" href="https://upload.wikimedia.org" crossorigin>' +
-  '<link rel="preload" as="image" href="https://upload.wikimedia.org/wikipedia/commons/thumb/4/84/Raphael_School_of_Athens.jpg/1280px-Raphael_School_of_Athens.jpg" ' +
-  'imagesrcset="https://upload.wikimedia.org/wikipedia/commons/thumb/4/84/Raphael_School_of_Athens.jpg/960px-Raphael_School_of_Athens.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/84/Raphael_School_of_Athens.jpg/1280px-Raphael_School_of_Athens.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/84/Raphael_School_of_Athens.jpg/1920px-Raphael_School_of_Athens.jpg 1920w" ' +
+  '<link rel="preload" as="image" href="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Raphael_School_of_Athens.jpg/1280px-Raphael_School_of_Athens.jpg" ' +
+  'imagesrcset="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Raphael_School_of_Athens.jpg/960px-Raphael_School_of_Athens.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Raphael_School_of_Athens.jpg/1280px-Raphael_School_of_Athens.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Raphael_School_of_Athens.jpg/1920px-Raphael_School_of_Athens.jpg 1920w" ' +
   'imagesizes="(max-width: 900px) 94vw, 47vw" fetchpriority="high">';
 if (!home.html.includes('rel="preload" as="image"')) home.html = home.html.replace('</head>', heroPreload + '</head>');
 if ((home.html.match(/class="av-home-artwork"/g) || []).length !== 1) throw new Error('Homepage must contain exactly one static hero artwork.');
@@ -82,7 +82,9 @@ home.html=replaceRequired(home.html, /<title\b[^>]*>[\s\S]*?<\/title>/i, '<title
 home.html=replaceRequired(home.html, /<meta\s+name=["']description["'][^>]*>/i, '<meta name="description" content="AVANTY: uma plataforma editorial independente para investigar política, filosofia, economia, história e as ideias que moldam a civilização.">', 'description');
 home.html=replaceRequired(home.html, /<meta\s+name=["']theme-color["'][^>]*>/i, '<meta name="theme-color" content="#160d12">', 'theme color');
 home.html=replaceRequired(home.html, /<h1\b(?=[^>]*\bid=["']home-title["'])[^>]*>[\s\S]*?<\/h1>/i, '<h1 id="home-title" aria-label="As ideias moldam o mundo. Compreendê-las é compreender a civilização."><span>As ideias moldam o mundo.</span><em>Compreendê-las é compreender a civilização.</em></h1>', 'hero title');
-if(!home.html.includes('property="og:title"')) home.html=home.html.replace('</head>','<meta property="og:type" content="website"><meta property="og:site_name" content="AVANTY"><meta property="og:title" content="AVANTY — As ideias moldam o mundo"><meta property="og:description" content="Uma plataforma editorial independente para investigar as ideias, instituições e disputas que moldam a civilização."><meta property="og:image" content="https://upload.wikimedia.org/wikipedia/commons/thumb/4/84/Raphael_School_of_Athens.jpg/1280px-Raphael_School_of_Athens.jpg"></head>');
+if(!home.html.includes('property="og:title"')) home.html=home.html.replace('</head>','<meta property="og:type" content="website"><meta property="og:site_name" content="AVANTY"><meta property="og:title" content="AVANTY — As ideias moldam o mundo"><meta property="og:description" content="Uma plataforma editorial independente para investigar as ideias, instituições e disputas que moldam a civilização."><meta property="og:image" content="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Raphael_School_of_Athens.jpg/1280px-Raphael_School_of_Athens.jpg"></head>');
+home.html=home.html.replace(/(<meta\\s+property="og:image"\\s+content=")[^"]+(")/i, '$1https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Raphael_School_of_Athens.jpg/1280px-Raphael_School_of_Athens.jpg$2');
+if (!home.html.includes('/thumb/c/c3/Raphael_School_of_Athens.jpg') || home.html.includes('/thumb/4/84/Raphael_School_of_Athens.jpg')) throw new Error('Homepage hero image URL is not the verified Wikimedia Commons file.');
 write(home);
 
 const timeline = `
