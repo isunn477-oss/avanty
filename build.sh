@@ -4,9 +4,25 @@ ROOT="$(cd "$(dirname "$0")" && pwd)"
 PARTS="$ROOT/.avanty-overlay"
 ARCHIVE="$ROOT/.avanty-overlay.tar.gz"
 mkdir -p "$PARTS"
+
+# Preserve the reviewed Laboratory sources before the legacy overlay is extracted.
+# The overlay contains an older site snapshot and may replace these working files.
+OVERRIDE_DIR="$(mktemp -d "${TMPDIR:-/tmp}/avanty-lab-overrides.XXXXXX")"
+for file in experiences/inject.js experiences/av-experiences.js experiences/av-experiences.css experiences/research-desk.js; do
+  mkdir -p "$OVERRIDE_DIR/$(dirname "$file")"
+  cp "$ROOT/$file" "$OVERRIDE_DIR/$file"
+done
+trap 'rm -rf "$OVERRIDE_DIR"' EXIT
+
 cat "$PARTS"/part-* > "$ARCHIVE"
 tar -tzf "$ARCHIVE" >/dev/null
 tar -xzf "$ARCHIVE" --strip-components=1 -C "$ROOT"
+
+# Reapply the reviewed Laboratory sources after extraction and before the inner build.
+for file in experiences/inject.js experiences/av-experiences.js experiences/av-experiences.css experiences/research-desk.js; do
+  mkdir -p "$ROOT/$(dirname "$file")"
+  cp "$OVERRIDE_DIR/$file" "$ROOT/$file"
+done
 
 # Inject the reviewed visual corrections into the route-scoped CSS bundles.
 node <<'NODE'
