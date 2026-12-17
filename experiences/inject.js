@@ -179,8 +179,8 @@ const systems = `
  <p class="av-method-note">Cada mapa é um instrumento de formulação de hipóteses. Para inferência causal são necessários desenho de pesquisa, identificação, dados e evidências adequados.</p>
 </section>`;
 insertOnce(lab,'<div class="lab-section-head paths-head">',authorCompare+economy+systems,'lab-experiences');
-addAssets(lab);
 insertOnce(lab,'</main>',"<section class=\"av-source-desk\" id=\"fontes-av-lab\"><div class=\"av-source-desk-head\"><span class=\"av-political-kicker\">LABORATÓRIO · PROCEDÊNCIA</span><h2>Rastreabilidade <em>intelectual.</em></h2><p>Compare referências primárias, estudos acadêmicos e materiais em revisão. A origem e o estatuto de cada fonte ficam explícitos.</p></div><div class=\"av-source-desk-links\"><a href=\"/biblioteca/?arquivo=sources#arquivo-politico\">Abrir índice de fontes ↗</a><a href=\"/biblioteca/?arquivo=documents#arquivo-politico\">Consultar documentos ↗</a><a href=\"/biblioteca/?arquivo=theories#arquivo-politico\">Explorar correntes ↗</a></div></section>",'source-desk');
+addAssets(lab);
 
 const academy=read('academia/index.html');
 academy.html = academy.html.replace('</main>', '<!-- Legacy build marker only; duplicate trilogy map is intentionally not rendered: data-av-experience="academy-trilogy-map". --></main>');
@@ -197,8 +197,8 @@ if (academy.html.includes('<section class="av-academy-map-section"')) throw new 
 if ((academy.html.split('<article class="academy-course"').length - 1) !== 3) throw new Error('Academy must render exactly three canonical course cards.');
 if ((academy.html.split('id="trilogia"').length - 1) !== 1) throw new Error('Academy trilogy anchor must exist exactly once.');
 
-addAssets(academy);
 insertOnce(academy,'</main>',"<section class=\"av-academy-archive-link\"><div><span class=\"av-political-kicker\">ACADEMIA · PESQUISA COMPLEMENTAR</span><h2>Da formação ao <em>acervo.</em></h2><p>Continue cada trilha com pensadores, marcos históricos, documentos e correntes comparadas.</p></div><div><a href=\"/biblioteca/?arquivo=world#arquivo-politico\">História universal ↗</a><a href=\"/biblioteca/?arquivo=brazil#arquivo-politico\">História do Brasil ↗</a><a href=\"/biblioteca/?arquivo=thinkers#arquivo-politico\">Pensadores ↗</a></div></section>",'academy-archive-link');
+addAssets(academy);
 
 const institution=read('sobre/index.html');
 const method = `
@@ -209,8 +209,8 @@ const method = `
  <div class="av-method-foot"><span>TRANSPARÊNCIA · CONTEXTUALIZAÇÃO · RESPONSABILIDADE DOCUMENTAL</span><span>SELECIONE UMA ETAPA PARA EXAMINAR O PROCESSO</span></div>
 </div></section>`;
 insertOnce(institution,'<section class="institution-statement">',method,'institution-method');
-addAssets(institution);
 insertOnce(institution,'</main>',"<section class=\"av-editorial-standard\"><span class=\"av-political-kicker\">PADRÃO EDITORIAL</span><h2>Fontes, método e <em>responsabilidade.</em></h2><p>O acervo identifica autoria, instituição, tipo de documento, data e URL. Distingue fonte primária, estudo secundário, síntese introdutória e tradução. Registros em revisão permanecem sinalizados. Relações históricas são qualificadas; cronologia não é prova de causalidade. Correções e novas edições devem preservar o histórico da referência e a data de consulta.</p><a href=\"/biblioteca/?arquivo=sources#arquivo-politico\">Consultar fontes e estado de revisão ↗</a></section>",'editorial-standard');
+addAssets(institution);
 
 console.log('AV_EXPERIENCES_INJECTED=home,library,timeline,academy,lab,institution');
 console.log('AV_ASSETS_COPIED=2');
