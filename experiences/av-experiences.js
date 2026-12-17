@@ -608,13 +608,18 @@ function initStudyStudio(){
   const selected=Object.entries(indicators).filter(([code])=>profileIndicators.some(input=>input.checked&&input.value===code));
   if(!selected.length){profileStatus.textContent='Selecione pelo menos um indicador para consultar.';profileRun.disabled=false;return;}
   const settled=await Promise.allSettled(selected.map(async([indicatorCode,meta])=>{
-   const url='https://api.worldbank.org/v2/country/'+codes.join(';')+'/indicator/'+encodeURIComponent(indicatorCode)+'?format=json&date='+startYear+':'+endYear+'&per_page=1000';
-   const response=await fetch(url,{headers:{Accept:'application/json'},cache:'no-store'});
-   if(!response.ok)throw new Error(meta.label+' · HTTP '+response.status);
-   const payload=await response.json();
-   if(!Array.isArray(payload)||!Array.isArray(payload[1]))throw new Error(meta.label+' · formato de resposta inválido');
-   const metadata=payload[0]||{};
-   const rows=payload[1].filter(row=>row.value!==null&&Number.isFinite(Number(row.value)));
+   const baseUrl='https://api.worldbank.org/v2/country/'+codes.join(';')+'/indicator/'+encodeURIComponent(indicatorCode)+'?format=json&date='+startYear+':'+endYear+'&per_page=1000';
+   const fetchPage=async page=>{
+    const response=await fetch(baseUrl+'&page='+page,{headers:{Accept:'application/json'},cache:'no-store'});
+    if(!response.ok)throw new Error(meta.label+' · HTTP '+response.status);
+    const payload=await response.json();
+    if(!Array.isArray(payload)||!payload[0]||!(payload[1]===null||Array.isArray(payload[1])))throw new Error(meta.label+' · formato de resposta inválido');
+    return payload;
+   };
+   const firstPayload=await fetchPage(1),metadata=firstPayload[0]||{};
+   const pageCount=Math.min(100,Math.max(1,Number(metadata.pages)||1));
+   const remaining=await Promise.all(Array.from({length:pageCount-1},(_,index)=>fetchPage(index+2)));
+   const rows=[...(Array.isArray(firstPayload[1])?firstPayload[1]:[]),...remaining.flatMap(payload=>Array.isArray(payload[1])?payload[1]:[])].filter(row=>row.value!==null&&Number.isFinite(Number(row.value)));
    const countryData=codes.map(code=>{
     const series=rows.filter(row=>row.countryiso3code===code)
      .map(row=>({year:Number(row.date),value:Number(row.value)}))
