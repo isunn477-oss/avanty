@@ -303,9 +303,6 @@ const patches={
 .lab-content .compare-selects label,.lab-content .glossary-search label,.lab-content .note-area label,.av-lab-feature label{color:#c3a37c!important}
 .av-author-modes button,.av-system-layers button,.av-reset{border-color:rgba(195,163,124,.24)!important;background:#17191b!important;color:#d0c5b7!important}
 .av-author-modes button[aria-pressed=true],.av-system-layers button[aria-pressed=true]{background:#542536!important;color:#f0e8dc!important;border-color:#987653!important}
-.av-economy-country-list label,.av-economy-status{color:#d0c5b7!important}
-.av-economy-foot{color:#a9a096!important}
-.av-economy-foot a,.av-system-links b{color:#d7b98f!important}
 .av-system-links>span{border-color:rgba(195,163,124,.2)!important;color:#d0c5b7!important}
 .av-author-synthesis{background:rgba(84,37,54,.2)!important;color:#d0c5b7!important}
 .av-author-synthesis b{color:#d7b98f!important}
