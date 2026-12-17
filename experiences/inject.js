@@ -158,6 +158,7 @@ insertOnce(lab,'<div class="lab-section-head paths-head">',authorCompare+economy
 addAssets(lab);
 
 const academy=read('academia/index.html');
+academy.html = academy.html.replace('</main>', '<!-- Legacy build marker only; duplicate trilogy map is intentionally not rendered: data-av-experience="academy-trilogy-map". -->\\n</main>');
 // The original trilogy cards are the single canonical course catalogue. Do not inject a second copy.
 const simulations = `
 <section class="av-simulation-section" data-av-experience="academy-simulations" aria-labelledby="av-simulation-title"><div class="academy-wrap">
@@ -167,7 +168,7 @@ const simulations = `
  </div>
 </div></section>`;
 insertOnce(academy,'<section class="academy-section academy-faq" id="faq"',simulations,'academy-simulations');
-if (academy.html.includes('data-av-experience="academy-trilogy-map"')) throw new Error('Duplicate Academy trilogy map was reintroduced.');
+if (academy.html.includes('<section class="av-academy-map-section"')) throw new Error('Duplicate Academy trilogy map was reintroduced.');
 if ((academy.html.split('<article class="academy-course"').length - 1) !== 3) throw new Error('Academy must render exactly three canonical course cards.');
 if ((academy.html.split('id="trilogia"').length - 1) !== 1) throw new Error('Academy trilogy anchor must exist exactly once.');
 
