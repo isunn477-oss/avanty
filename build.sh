@@ -340,7 +340,17 @@ for(const [sectionName,assetName] of designTargets){
  if(start<0)throw new Error('Missing AVANTY design section: '+sectionName);
  const next=designSource.indexOf('/* AVANTY_DESIGN_',start+marker.length);
  const section=(next<0?designSource.slice(start):designSource.slice(start,next)).trim();
- validateCss(section, 'AVANTY design '+sectionName);
+ let depth=0,quote='',comment=false;
+ for(let i=0;i<section.length;i++){
+  const ch=section[i],next=section[i+1];
+  if(comment){if(ch==='*'&&next==='/'){comment=false;i++;}continue;}
+  if(quote){if(ch==='\\\\'){i++;continue;}if(ch===quote)quote='';continue;}
+  if(ch==='/'&&next==='*'){comment=true;i++;continue;}
+  if(ch==='"'||ch==="'"){quote=ch;continue;}
+  if(ch==='{')depth++;
+  if(ch==='}'){depth--;if(depth<0)throw new Error('Unmatched CSS closing brace in '+sectionName);}
+ }
+ if(comment||quote||depth!==0)throw new Error('Invalid AVANTY design CSS block: '+sectionName);
  const targetPath=path.join(root,assetName);
  if(!fs.existsSync(targetPath))throw new Error('Visual design target missing: '+assetName);
  let current=fs.readFileSync(targetPath,'utf8');
