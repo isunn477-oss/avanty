@@ -86,8 +86,9 @@ Auditorias de build observadas:
 - uma única cronologia na Biblioteca e nenhuma cópia no Laboratório;
 - uma única trilogia e três cursos na Academia;
 - acessibilidade estrutural, IDs duplicados, controles nomeados e referências ARIA;
-- âncoras locais, cache de CSS/JS, imagens diretas e tamanho/escopo dos bundles;
-- normalização de meta descriptions e URLs canônicas, com exatamente um H1 por rota.
+- âncoras locais, cache de CSS/JS, imagens diretas e tamanho/escopo dos bundles.
+
+**Correção de manutenção ainda não liberada:** a branch `maintenance/avanty-integrity-20261217` adiciona o script `seo-normalize.js`, destinado a preencher as seis meta descriptions ausentes, definir canonicals para as 18 rotas e corrigir a hierarquia de H1 da Biblioteca sem mudar o texto ou o estilo. O script passou em `node --check` e em fixture local das 18 rotas, mas a execução completa pelo build da Vercel ainda não foi confirmada. A Vercel bloqueou a implantação do commit final com `build-rate-limit`; portanto, essa normalização não está em produção e não deve ser considerada liberada até um build READY do SHA mais recente.
 
 A Vercel não registrou clusters de erros de runtime nos últimos sete dias. A consulta de logs de runtime recente não retornou erros. O plano Hobby tem retenção curta de logs; ausência de logs não substitui testes reais de navegador.
 
