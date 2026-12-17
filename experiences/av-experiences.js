@@ -254,114 +254,6 @@ const indicators={
  'FP.CPI.TOTL.ZG':{label:'Inflação ao consumidor',unit:'%',scale:1,suffix:'%',digits:2},
  'SL.UEM.TOTL.ZS':{label:'Desemprego total',unit:'%',scale:1,suffix:'%',digits:2}
 };
-function initEconomy(){
- const root=$('[data-av-experience="economic-observatory"]');if(!root)return;
- const run=$('#av-economy-run'),indicator=$('#av-economy-indicator'),start=$('#av-economy-start'),end=$('#av-economy-end'),status=$('#av-economy-status'),chart=$('#av-economy-chart'),legend=$('#av-economy-legend'),table=$('#av-economy-latest'),updated=$('#av-economy-updated'),exportButton=$('#av-economy-export');
- const maxYear=new Date().getUTCFullYear();let latestResult=null,requestSequence=0;
- [start,end].forEach(input=>{input.max=String(maxYear);});
- if(Number(end.value)<maxYear)end.value=String(maxYear);
- const fmt=(v,meta)=>meta.unit==='USD'?(v/meta.scale).toLocaleString('pt-BR',{maximumFractionDigits:meta.digits})+meta.suffix:Number(v).toLocaleString('pt-BR',{maximumFractionDigits:meta.digits})+meta.suffix;
- function countryNames(code){return economies[code]||code;}
- async function load(){
-  const sequence=++requestSequence;
-  const countries=$$('input[type="checkbox"]:checked',root).map(x=>x.value);
-  const metric=indicators[indicator.value];const a=Number(start.value),b=Number(end.value);
-  if(!countries.length){status.textContent='Selecione pelo menos uma economia.';return;}
-  if(!Number.isInteger(a)||!Number.isInteger(b)||a<1960||b>maxYear||a>b){status.textContent='Informe um intervalo válido entre 1960 e '+maxYear+'.';return;}
-  latestResult=null;if(exportButton)exportButton.disabled=true;
-  run.disabled=true;run.textContent='Consultando fonte…';status.textContent='Consultando o Banco Mundial. Os dados podem levar alguns segundos.';chart.innerHTML='<text x="500" y="210" text-anchor="middle" class="av-chart-message">Consultando séries oficiais…</text>';
-  try{
-   const responses=await Promise.all(countries.map(async code=>{
-    const url='https://api.worldbank.org/v2/country/'+encodeURIComponent(code)+'/indicator/'+encodeURIComponent(indicator.value)+'?format=json&date='+a+':'+b+'&per_page=1000';
-    const response=await fetch(url,{headers:{Accept:'application/json'},cache:'no-store'});
-    if(!response.ok)throw new Error('A fonte respondeu com HTTP '+response.status+' para '+code+'.');
-    const payload=await response.json();
-    if(!Array.isArray(payload)||!Array.isArray(payload[1]))throw new Error('A fonte não retornou observações para '+code+'.');
-    return {code,meta:payload[0]||{},rows:payload[1]};
-   }));
-   if(sequence!==requestSequence)return;
-   const meta=responses.find(item=>item.meta.lastupdated)?.meta||responses[0]?.meta||{};
-   const data=responses.map(({code,rows})=>({code,name:countryNames(code),values:rows.filter(x=>x.value!==null&&Number.isFinite(Number(x.value))).map(x=>({year:Number(x.date),value:Number(x.value)})).sort((x,y)=>x.year-y.year)})).filter(x=>x.values.length);
-   if(!data.length)throw new Error('A fonte não retornou dados para os países selecionados.');
-   drawChart(data,metric,a,b);
-   legend.innerHTML=data.map(d=>'<span><i style="--country-color:'+countryPalette[d.code]+'"></i>'+esc(d.name)+'</span>').join('');
-   table.innerHTML=data.map(d=>{const v=d.values[d.values.length-1];return '<tr><th>'+esc(d.name)+'</th><td>'+v.year+'</td><td>'+esc(fmt(v.value,metric))+'</td></tr>'}).join('');
-   const coverage=data.map(d=>d.name+': '+d.values[d.values.length-1].year).join(' · ');
-   status.textContent=data.reduce((total,d)=>total+d.values.length,0)+' observações disponíveis · '+metric.label+' · intervalo consultado '+a+'–'+b+'. Última observação por economia: '+coverage+'.';
-   updated.textContent=meta.lastupdated?'Base consultada · última atualização informada pela fonte: '+meta.lastupdated+'. Os anos efetivamente disponíveis aparecem por país na tabela.':'Base consultada · atualização não informada pela fonte. Os anos efetivamente disponíveis aparecem por país na tabela.';
-   latestResult={data,metric,indicatorCode:indicator.value,from:a,to:b,updated:meta.lastupdated||''};if(exportButton)exportButton.disabled=false;
-  }catch(e){if(sequence!==requestSequence)return;status.textContent='Não foi possível carregar a série: '+e.message+' Verifique sua conexão e tente novamente.';chart.innerHTML='<text x="500" y="210" text-anchor="middle" class="av-chart-message">Sem dados disponíveis para esta consulta.</text>';table.innerHTML='<tr><td colspan="3">Nenhuma observação carregada.</td></tr>';legend.innerHTML='';}
-  finally{if(sequence===requestSequence){run.disabled=false;run.innerHTML='Atualizar análise <span>↗</span>';}}
- }
- function drawChart(data,metric,from,to){
-  const W=1000,H=420,L=86,R=32,T=28,B=54,pw=W-L-R,ph=H-T-B;
-  const vals=data.flatMap(d=>d.values.map(v=>v.value));let min=Math.min(...vals),max=Math.max(...vals);if(min===max){min=min===0?0:min*.9;max=max===0?1:max*1.1;}
-  if(metric.unit==='%'&&min>0)min=0;
-  const pad=(max-min)*.08;min-=pad;max+=pad;
-  const x=year=>L+(year-from)/Math.max(1,to-from)*pw;
-  const y=value=>T+(max-value)/(max-min)*ph;
-  const formatTick=v=>metric.unit==='USD'?(v/metric.scale).toLocaleString('pt-BR',{maximumFractionDigits:1}):v.toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
-  let out='';
-  for(let i=0;i<=4;i++){const v=min+(max-min)*i/4,yy=y(v);out+='<line class="av-chart-grid" x1="'+L+'" y1="'+yy+'" x2="'+(W-R)+'" y2="'+yy+'"/><text class="av-chart-axis" x="'+(L-12)+'" y="'+(yy+4)+'" text-anchor="end">'+esc(formatTick(v))+'</text>';}
-  [from,Math.round((from+to)/2),to].forEach(year=>{const xx=x(year);out+='<line class="av-chart-grid vertical" x1="'+xx+'" y1="'+T+'" x2="'+xx+'" y2="'+(H-B)+'"/><text class="av-chart-axis" x="'+xx+'" y="'+(H-20)+'" text-anchor="middle">'+year+'</text>';});
-  data.forEach(d=>{const points=d.values.map(v=>[x(v.year),y(v.value)]);if(points.length>1){const path=points.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');out+='<path class="av-chart-line" stroke="'+countryPalette[d.code]+'" d="'+path+'"/>';}points.forEach(p=>{out+='<circle class="av-chart-point" cx="'+p[0]+'" cy="'+p[1]+'" r="3.6" fill="'+countryPalette[d.code]+'"/>';});});
-  chart.innerHTML=out;
- }
- run.addEventListener('click',load);
- const invalidateExport=()=>{requestSequence++;latestResult=null;if(exportButton)exportButton.disabled=true;run.disabled=false;run.innerHTML='Atualizar análise <span>↗</span>';status.textContent='Filtros alterados. Atualize a análise antes de exportar.';};
- [indicator,start,end,...$$('input[type="checkbox"]',root)].forEach(control=>control.addEventListener('change',invalidateExport));
- if(exportButton)exportButton.addEventListener('click',()=>{
-  if(!latestResult){status.textContent='Consulte uma série antes de exportar.';return;}
-  const rows=[['Economia','Código ISO3','Ano','Indicador','Código do indicador','Valor original','Unidade','Fonte','Última atualização da base']];
-  latestResult.data.forEach(country=>country.values.forEach(point=>rows.push([country.name,country.code,point.year,latestResult.metric.label,latestResult.indicatorCode,point.value,latestResult.metric.unit,'Banco Mundial · World Development Indicators',latestResult.updated])));
-  const csv=rows.map(row=>row.map(value=>'"'+String(value??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');
-  const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');
-  link.href=url;link.download='avanty-observatorio-'+latestResult.indicatorCode.replace(/[^a-z0-9.-]/gi,'-')+'-'+latestResult.from+'-'+latestResult.to+'.csv';
-  document.body.append(link);link.click();link.remove();URL.revokeObjectURL(url);status.textContent='Arquivo CSV preparado com '+(rows.length-1)+' observações oficiais.';
- });
- load();
-}
-
-/* 08 — Systems maps distinguish mechanisms, hypotheses and associations */
-const systemsData={
- institutions:{
-  title:'Instituições e desenvolvimento',
-  nodes:[
-   ['institutions','Instituições',115,245,'Regras formais e informais estruturam incentivos, previsibilidade e capacidades de coordenação.'],
-   ['rules','Regras previsíveis',310,110,'A estabilidade e a clareza das regras podem reduzir incerteza; seus efeitos dependem de desenho, aplicação e contexto.'],
-   ['investment','Investimento',520,95,'Decisões de investimento respondem a expectativas, riscos, custos e oportunidades.'],
-   ['productivity','Produtividade',735,190,'Produtividade relaciona recursos, tecnologia, organização e capacidades produtivas.'],
-   ['income','Renda e oportunidades',720,380,'Resultados distributivos e oportunidades dependem de múltiplos fatores econômicos e institucionais.'],
-   ['trust','Confiança institucional',420,410,'Percepções de justiça, desempenho, integridade e representação podem influenciar confiança.'],
-   ['capacity','Capacidade estatal',170,410,'Recursos, competência administrativa e coordenação condicionam a implementação de políticas.']
-  ],
-  edges:[['institutions','rules','mechanism','definem incentivos'],['rules','investment','hypothesis','podem reduzir incerteza'],['investment','productivity','hypothesis','podem ampliar capacidade produtiva'],['productivity','income','hypothesis','pode afetar renda'],['income','trust','association','associação contextual'],['trust','capacity','hypothesis','pode apoiar cooperação'],['capacity','institutions','mechanism','reforça implementação'],['trust','institutions','association','legitimidade e desempenho']]
- },
- legitimacy:{
-  title:'Poder e legitimidade',
-  nodes:[
-   ['authority','Autoridade',130,245,'Capacidade de emitir decisões reconhecidas em um contexto político.'],
-   ['law','Regras e limites',340,100,'Normas e controles delimitam competências e procedimentos.'],
-   ['accountability','Responsabilização',600,100,'Mecanismos de transparência, fiscalização e sanção tornam o poder contestável.'],
-   ['participation','Participação',760,270,'Canais de participação conectam pessoas, grupos e instituições.'],
-   ['trust','Confiança',600,430,'Confiança é afetada por desempenho, integridade, inclusão e percepção de justiça.'],
-   ['public','Esfera pública',330,420,'Debates públicos organizam argumentos, conflitos e demandas coletivas.']
-  ],
-  edges:[['authority','law','mechanism','competências e limites'],['law','accountability','mechanism','define controles'],['accountability','participation','hypothesis','pode ampliar responsividade'],['participation','trust','hypothesis','depende da qualidade do processo'],['trust','public','association','associação contextual'],['public','authority','hypothesis','contestação e apoio']]
- },
- world:{
-  title:'Comércio e ordem mundial',
-  nodes:[
-   ['states','Estados',120,250,'Atores com competências territoriais e escolhas de política externa.'],
-   ['rules','Regras multilaterais',330,100,'Tratados e organizações criam quadros de cooperação e resolução de disputas.'],
-   ['trade','Fluxos comerciais',560,100,'Trocas transfronteiriças dependem de custos, logística, demanda e regras.'],
-   ['chains','Cadeias produtivas',770,250,'Produção distribuída conecta empresas, trabalhadores, tecnologia e insumos.'],
-   ['finance','Finanças',560,420,'Fluxos financeiros conectam investimento, crédito, moedas e risco.'],
-   ['distribution','Efeitos distributivos',320,420,'Benefícios e custos do comércio podem distribuir-se de forma desigual.']
-  ],
-  edges:[['states','rules','mechanism','negociação institucional'],['rules','trade','hypothesis','podem reduzir barreiras'],['trade','chains','mechanism','organiza fluxos de insumos'],['chains','distribution','hypothesis','efeitos variam por setor'],['finance','chains','hypothesis','crédito e investimento'],['distribution','states','association','pressões políticas']]
- }
-};
 function initSystems(){
  const root=$('[data-av-experience="systems-causality"]');if(!root)return;
  const svg=$('#av-system-graph'),select=$('#av-system-model'),detail=$('#av-system-detail'),reset=$('#av-system-reset'),shock=$('#av-system-shock'),trace=$('#av-system-trace'),scenario=$('#av-system-scenario-output'),newInput=$('#av-system-new-variable'),addButton=$('#av-system-add'),saveButton=$('#av-system-save'),saveStatus=$('#av-system-save-status');
@@ -860,6 +752,6 @@ async function initPoliticalArchive(){
  }
 }
 
-function initAll(){initHomeAtlas();initConstellation();initTimeline();initPoliticalArchive();initTrilogy();initDilemmas();initAuthorCompare();initEconomy();initSystems();initMethod();initStudyStudio();}
+function initAll(){initHomeAtlas();initConstellation();initTimeline();initPoliticalArchive();initTrilogy();initDilemmas();initAuthorCompare();initSystems();initMethod();initStudyStudio();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initAll,{once:true});else initAll();
 })();
