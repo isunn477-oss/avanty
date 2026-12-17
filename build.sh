@@ -3208,6 +3208,7 @@ filtered.push('Sitemap: '+base+'/sitemap.xml');
 fs.writeFileSync(robots,filtered.join('\n').replace(/\n+$/,'')+'\n');
 console.log('AVANTY_SITEMAP_CANONICAL_PAGES='+pages.length);
 console.log('AVANTY_ROBOTS_SITEMAP_REFERENCE=OK');
+if (!fs.readFileSync(path.join(root,'sitemap.xml'),'utf8').includes('/academia/formacoes/pensamento/')) throw new Error('Sitemap does not include Academy courses');
 NODE
 
 # Audit generated HTML for missing image descriptions and unsafe external links.
