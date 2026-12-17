@@ -81,7 +81,8 @@ function bumpBundleReferences(dir){
   for (const staleVersion of [
    'avanty-route-bundles-20261216-1',
    'avanty-visual-qa-20261217-2',
-   'avanty-intellectual-house-20261216-1'
+   'avanty-intellectual-house-20261216-1',
+   'avanty-art-direction-20261216-3'
   ]) html=html.replaceAll(staleVersion,assetVersion);
   if(html!==before){fs.writeFileSync(file,html);cacheBustedPages++;}
  }
@@ -89,6 +90,25 @@ function bumpBundleReferences(dir){
 bumpBundleReferences(root);
 if(cacheBustedPages<10)throw new Error('Expected route bundle cache bust on site pages; changed '+cacheBustedPages);
 console.log('AVANTY_ASSET_CACHE_BUST='+assetVersion+' PAGES='+cacheBustedPages);
+let checkedHtmlPages=0,siteCssCachePages=0;
+function auditCacheKeys(dir){
+ for(const ent of fs.readdirSync(dir,{withFileTypes:true})){
+  const file=path.join(dir,ent.name);
+  if(ent.isDirectory()){auditCacheKeys(file);continue;}
+  if(!ent.isFile()||!ent.name.endsWith('.html'))continue;
+  const html=fs.readFileSync(file,'utf8');checkedHtmlPages++;
+  if(html.includes('avanty-route-bundles-20261216-1') ||
+     html.includes('avanty-visual-qa-20261217-2') ||
+     html.includes('avanty-intellectual-house-20261216-1') ||
+     html.includes('avanty-art-direction-20261216-3'))
+    throw new Error('Stale CSS/JS cache key remains in '+path.relative(root,file));
+  if(html.includes('/assets/site.css?v='+assetVersion))siteCssCachePages++;
+ }
+}
+auditCacheKeys(root);
+if(siteCssCachePages<10)throw new Error('Expected global site.css cache refresh on all routes; found '+siteCssCachePages);
+console.log('AVANTY_GLOBAL_SITE_CSS_CACHE_BUST=OK PAGES='+siteCssCachePages);
+console.log('AVANTY_STALE_CACHE_AUDIT=OK HTML_PAGES='+checkedHtmlPages);
 const homeHtml=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const academyHtml=fs.readFileSync(path.join(root,'academia/index.html'),'utf8');
 function openingTag(html,tag){const start=html.toLowerCase().indexOf('<'+tag);if(start<0)return '';const end=html.indexOf('>',start);return end<0?'':html.slice(start,end+1);}
