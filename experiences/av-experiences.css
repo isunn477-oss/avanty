@@ -356,10 +356,6 @@
  .av-author-analysis-divider{min-height:35px}
  .av-author-synthesis{grid-column:1}
  .av-author-sources{grid-template-columns:1fr}
- .av-economy-toolbar{grid-template-columns:1fr 1fr}
- .av-economy-toolbar label:first-child{grid-column:1/-1}
- .av-economy-run{grid-column:1/-1}
- #av-economy-chart{min-height:0}
  .av-system-toolbar{align-items:stretch}
  .av-system-toolbar label{min-width:100%;width:100%}
  #av-system-graph{min-height:0}
@@ -395,8 +391,6 @@
  .av-field-node span{font-size:7px}
  .av-field-node-featured{max-width:128px}
  .av-atlas-detail h4{font-size:27px}
- .av-economy-toolbar{grid-template-columns:1fr}
- .av-economy-toolbar label:first-child,.av-economy-run{grid-column:1}
  .av-trilogy-node>span{font-size:11px}
  .av-trilogy-node>i{font-size:5px}
  .av-simulation-stage{padding:17px}
@@ -471,10 +465,6 @@
 @media(prefers-reduced-motion:reduce){.av-studio-panel{animation:none}}
 
 /* Economic Observatory — explicit export state and source-data coverage */
-.av-economy-export{min-height:42px;padding:0 14px;border:1px solid rgba(194,162,122,.38);background:rgba(194,162,122,.06);color:#d9c5a8;font-size:8px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .18s,border-color .18s}
-.av-economy-export:hover:not(:disabled){border-color:#d2b18a;background:rgba(194,162,122,.13)}
-.av-economy-export:disabled{opacity:.42;cursor:not-allowed}
-@media(max-width:720px){.av-economy-toolbar{grid-template-columns:1fr 1fr}.av-economy-run,.av-economy-export{grid-column:1/-1;width:100%}}
 
 
 /* Research Desk — structured briefs, hypothesis matrices and local collections */
