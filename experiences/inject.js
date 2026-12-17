@@ -13,7 +13,26 @@ function write(doc) { fs.writeFileSync(doc.p,doc.html); }
 function insertOnce(doc,marker,fragment,label) { if(doc.html.includes('data-av-experience="'+label+'"')) return; const i=doc.html.indexOf(marker); if(i<0) throw new Error('Insertion anchor missing for '+label); doc.html=doc.html.slice(0,i)+fragment+doc.html.slice(i); }
 function addAssets(doc) { if(!doc.html.includes('/assets/av-experiences.css')) doc.html=doc.html.replace('</head>','<link rel="stylesheet" href="/assets/av-experiences.css?v=av-living-atlas-20261216-1"></head>'); if(!doc.html.includes('/assets/av-experiences.js')) doc.html=doc.html.replace('</body>','<script src="/assets/av-experiences.js?v=av-living-atlas-20261216-1" defer></script></body>'); write(doc); }
 
+function ensureClassOnTag(doc, tagName, className) {
+  const pattern = new RegExp('<' + tagName + '\\b([^>]*)>', 'i');
+  let found = false;
+  doc.html = doc.html.replace(pattern, (_tag, attributes) => {
+    found = true;
+    const classAttribute = /\\bclass=(["'])(.*?)\\1/i;
+    const match = attributes.match(classAttribute);
+    if (!match) return '<' + tagName + attributes + ' class="' + className + '">';
+    const classes = match[2].split(/\\s+/).filter(Boolean);
+    if (!classes.includes(className)) classes.push(className);
+    const updated = attributes.replace(classAttribute, 'class=' + match[1] + classes.join(' ') + match[1]);
+    return '<' + tagName + updated + '>';
+  });
+  if (!found) throw new Error('Homepage ' + tagName + ' element missing; cannot activate stable layout.');
+}
+
 const home=read('index.html');
+// Apply the route's existing editorial layout before first paint; do not depend on JS timing.
+ensureClassOnTag(home, 'html', 'av-home-editorial');
+ensureClassOnTag(home, 'body', 'av-home-editorial');
 // Replace the old map artwork in the generated HTML with the single canonical hero image.
 // This avoids downloading an image that is immediately removed by the browser script.
 const legacyHeroFigure = /<figure class="home-archive-visual">[\s\S]*?<\/figure>/i;
@@ -137,14 +156,7 @@ insertOnce(lab,'<div class="lab-section-head paths-head">',authorCompare+economy
 addAssets(lab);
 
 const academy=read('academia/index.html');
-const trilogyMap = `
-<section class="av-academy-map-section" data-av-experience="academy-trilogy-map" aria-labelledby="av-trilogy-map-title"><div class="academy-wrap">
- <div class="av-academy-feature-head"><div><span class="av-academy-eyebrow">MAPA DE FORMAÇÃO · PENSAMENTO / MUNDO / PODER</span><h2 id="av-trilogy-map-title">Uma trilogia. <em>Três perspectivas conectadas.</em></h2></div><p>Selecione um eixo para ver seu papel na jornada intelectual e abrir a formação correspondente.</p></div>
- <div class="av-trilogy-layout"><div class="av-trilogy-track" role="group" aria-label="Mapa visual das três formações"><svg viewBox="0 0 760 210" aria-hidden="true"><path d="M120 105 H640" /></svg><button type="button" class="av-trilogy-node is-active" data-trilogy="thought" aria-pressed="true"><small>I</small><span>Matrizes do<br>pensamento</span><i>10 UNIDADES</i></button><button type="button" class="av-trilogy-node" data-trilogy="world" aria-pressed="false"><small>II</small><span>Ordem<br>mundial</span><i>10 UNIDADES</i></button><button type="button" class="av-trilogy-node" data-trilogy="power" aria-pressed="false"><small>III</small><span>Estado, poder<br>e estratégia</span><i>10 UNIDADES</i></button></div>
-  <aside class="av-trilogy-detail" aria-live="polite"><span id="av-trilogy-index">FORMAÇÃO I / PENSAMENTO</span><h3 id="av-trilogy-name">Matrizes do Pensamento Humano</h3><p id="av-trilogy-description">Investigue as tradições filosóficas e as ideias que moldaram a civilização, compreendendo suas origens, disputas e transformações.</p><div class="av-trilogy-tags" id="av-trilogy-tags"><span>Filosofia</span><span>História das ideias</span><span>Tradições intelectuais</span></div><a id="av-trilogy-link" href="/academia/formacoes/pensamento/">Abrir formação <span>↗</span></a></aside></div>
- <div class="av-trilogy-note">PERCURSO PROGRESSIVO · OS TRÊS EIXOS SE COMPLEMENTAM, MAS CADA FORMAÇÃO PODE SER EXPLORADA INDIVIDUALMENTE.</div>
-</div></section>`;
-insertOnce(academy,'<section class="academy-section" id="trilogia">',trilogyMap,'academy-trilogy-map');
+// The original trilogy cards are the single canonical course catalogue. Do not inject a second copy.
 const simulations = `
 <section class="av-simulation-section" data-av-experience="academy-simulations" aria-labelledby="av-simulation-title"><div class="academy-wrap">
  <div class="av-academy-feature-head"><div><span class="av-academy-eyebrow">POLITICAL DECISION ROOM · APRENDIZAGEM APLICADA</span><h2 id="av-simulation-title">Decidir é compreender <em>trade-offs.</em></h2></div><p>Experimente dilemas institucionais hipotéticos. Compare alternativas, identifique tensões e compreenda os princípios que orientam cada escolha.</p></div>
@@ -153,6 +165,10 @@ const simulations = `
  </div>
 </div></section>`;
 insertOnce(academy,'<section class="academy-section academy-faq" id="faq"',simulations,'academy-simulations');
+if (academy.html.includes('data-av-experience="academy-trilogy-map"')) throw new Error('Duplicate Academy trilogy map was reintroduced.');
+if ((academy.html.match(/<article\\b[^>]*class=["']academy-course["']/g) || []).length !== 3) throw new Error('Academy must render exactly three canonical course cards.');
+if ((academy.html.match(/\\bid=["']trilogia["']/g) || []).length !== 1) throw new Error('Academy trilogy anchor must exist exactly once.');
+
 addAssets(academy);
 
 const institution=read('sobre/index.html');
