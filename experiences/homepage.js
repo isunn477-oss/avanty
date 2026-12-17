@@ -4,6 +4,7 @@
   const hero = document.querySelector('.home-hero');
   if (!main || !hero || hero.dataset.avantyEdition === 'intellectual-house') return;
   document.documentElement.classList.add('av-home-editorial');
+  document.body.classList.add('av-home-editorial');
   hero.dataset.avantyEdition = 'intellectual-house';
 
   const setText = (selector, value, root = document) => {
