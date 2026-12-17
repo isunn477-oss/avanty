@@ -36,7 +36,7 @@ source=source.slice(0,start)+replacement+source.slice(end<0?source.length:end);
 fs.writeFileSync(file,source);
 console.log('AVANTY_LEGACY_OBSERVATORY_GUARD=UPDATED');
 NODE
-node --check "$ROOT/build.sh"
+bash -n "$ROOT/build.sh"
 
 # Reapply the reviewed Laboratory sources after extraction and before the inner build.
 for file in experiences/inject.js experiences/av-experiences.js experiences/av-experiences.css experiences/research-desk.js; do
