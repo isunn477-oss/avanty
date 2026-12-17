@@ -93,6 +93,14 @@ main{isolation:isolate}
   .header .nav a.active:after{display:none}
 }
 
+/* AVANTY_QA: LIBRARY_ARCHIVE_SECONDARY_HEADING — preserve the legacy archive title's presentation after semantic heading correction. */
+.page-head .av-library-archive-title{
+ color:#f0e8dc!important;
+ font:400 clamp(48px,6.8vw,84px)/.97 var(--atlas-serif,Georgia,'Times New Roman',serif)!important;
+ letter-spacing:-.045em;
+}
+.page-head .av-library-archive-title em{color:#d0aeb3!important}
+
 /* AVANTY_DESIGN_HOME */
 .home-hero{
   min-height:720px;
