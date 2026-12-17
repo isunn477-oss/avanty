@@ -69,7 +69,7 @@ function walk(dir){
 walk(root);
 // The generated CSS/JS bundles were updated but their URL version was not.
 // Vercel serves /assets with a 7-day cache, so force a new cache key.
-const assetVersion='avanty-visual-qa-20261217-2';
+const assetVersion='avanty-stability-20261217-3';
 let cacheBustedPages=0;
 function bumpBundleReferences(dir){
  for(const ent of fs.readdirSync(dir,{withFileTypes:true})){
@@ -78,13 +78,28 @@ function bumpBundleReferences(dir){
   if(!ent.isFile()||!ent.name.endsWith('.html'))continue;
   let html=fs.readFileSync(file,'utf8');
   const before=html;
-  html=html.replaceAll('avanty-route-bundles-20261216-1',assetVersion);
+  for (const staleVersion of [
+   'avanty-route-bundles-20261216-1',
+   'avanty-visual-qa-20261217-2',
+   'avanty-intellectual-house-20261216-1'
+  ]) html=html.replaceAll(staleVersion,assetVersion);
   if(html!==before){fs.writeFileSync(file,html);cacheBustedPages++;}
  }
 }
 bumpBundleReferences(root);
 if(cacheBustedPages<10)throw new Error('Expected route bundle cache bust on site pages; changed '+cacheBustedPages);
 console.log('AVANTY_ASSET_CACHE_BUST='+assetVersion+' PAGES='+cacheBustedPages);
+const homeHtml=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const academyHtml=fs.readFileSync(path.join(root,'academia/index.html'),'utf8');
+if(!/<html\\b[^>]*\\bclass=["'][^"']*\\bav-home-editorial\\b[^"']*["']/i.test(homeHtml)) throw new Error('Homepage editorial class must be present in initial HTML.');
+if(!/<body\\b[^>]*\\bclass=["'][^"']*\\bav-home-editorial\\b[^"']*["']/i.test(homeHtml)) throw new Error('Homepage layout class must be present before JavaScript runs.');
+if((homeHtml.match(/class=["']av-home-artwork["']/g)||[]).length!==1) throw new Error('Homepage must contain exactly one hero image.');
+if(academyHtml.includes('data-av-experience="academy-trilogy-map"')) throw new Error('Duplicate Academy trilogy map remains in generated HTML.');
+if((academyHtml.match(/<article\\b[^>]*class=["']academy-course["']/g)||[]).length!==3) throw new Error('Academy must contain exactly three course cards.');
+if((academyHtml.match(/\\bid=["']trilogia["']/g)||[]).length!==1) throw new Error('Academy trilogy section must exist exactly once.');
+console.log('AVANTY_HOMEPAGE_INITIAL_LAYOUT=OK');
+console.log('AVANTY_HOMEPAGE_SINGLE_HERO_IMAGE=OK');
+console.log('AVANTY_ACADEMY_SINGLE_TRILOGY=OK courses=3');
 const jsPath=path.join(root,'assets/av-experiences-library.js');
 if(fs.existsSync(jsPath)){
  let js=fs.readFileSync(jsPath,'utf8');
