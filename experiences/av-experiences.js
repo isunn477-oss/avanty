@@ -657,7 +657,7 @@ function initStudyStudio(){
   ?(Number(value)/meta.scale).toLocaleString('pt-BR',{maximumFractionDigits:meta.digits})+meta.suffix
   :Number(value).toLocaleString('pt-BR',{maximumFractionDigits:meta.digits})+meta.suffix;
  function invalidateProfile(){
-  profileSequence++;latestProfile=null;profileExport.disabled=true;
+  profileSequence++;latestProfile=null;profileExport.disabled=true;profileRun.disabled=false;
   if(!profileRun.disabled)profileStatus.textContent='Filtros alterados. Consulte novamente para atualizar o perfil.';
  }
  async function loadCountryProfile(){
