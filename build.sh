@@ -27,11 +27,97 @@ NODE
 
 # Run the original AVANTY build without replacing the original site.
 bash "$ROOT/build.sh" "$@"
+# Canonicalize the historical timeline after the base build, regardless of stale injected copies.
+node <<'NODE'
+const fs=require('fs'),path=require('path');
+const root=path.resolve('public');
+const libraryPath=path.join(root,'biblioteca/index.html');
+const laboratoryPath=path.join(root,'laboratorio/index.html');
+if(!fs.existsSync(libraryPath)||!fs.existsSync(laboratoryPath))throw new Error('Library or Laboratory route is missing.');
+let library=fs.readFileSync(libraryPath,'utf8');
+let laboratory=fs.readFileSync(laboratoryPath,'utf8');
+const sectionPattern=/<section\b(?=[^>]*data-av-experience=["']global-timeline["'])[^>]*>[\s\S]*?<\/section>/gi;
+const getFirstTimeline=html=>{
+ const match=html.match(sectionPattern);
+ return match&&match[0]||null;
+};
+const canonicalTimeline=getFirstTimeline(library)||getFirstTimeline(laboratory);
+if(!canonicalTimeline)throw new Error('The source global timeline cannot be found in either route.');
+const countTimelines=html=>(html.match(sectionPattern)||[]).length;
+const removedLibrary=countTimelines(library),removedLaboratory=countTimelines(laboratory);
+library=library.replace(sectionPattern,'');
+laboratory=laboratory.replace(sectionPattern,'');
+const anchor='<section class="section"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Sequência de estudo';
+const insertion=library.indexOf(anchor);
+if(insertion<0)throw new Error('Library chronology insertion anchor missing.');
+library=library.slice(0,insertion)+canonicalTimeline+library.slice(insertion);
+const libraryCount=countTimelines(library),laboratoryCount=countTimelines(laboratory);
+if(libraryCount!==1||laboratoryCount!==0)throw new Error('Timeline singleton invariant failed: library='+libraryCount+', laboratory='+laboratoryCount);
+if(!library.includes('WORLD THROUGH TIME')||!library.includes('id="av-timeline-range"'))throw new Error('Canonical timeline lost its title or interactive period control.');
+fs.writeFileSync(libraryPath,library);
+fs.writeFileSync(laboratoryPath,laboratory);
+console.log('AVANTY_SINGLE_TIMELINE=OK library=1 laboratory=0 removed='+(removedLibrary+removedLaboratory));
+NODE
 # Apply the final visual consistency layer after the legacy overlay has rebuilt route CSS.
 node <<'NODE'
 const fs=require('fs'),path=require('path');
 const root=path.resolve('public/assets');
 const patches={
+ 'av-experiences-library.css': `
+/* AVANTY_QA: TIMELINE_PROPORTIONS_V1 — centred, bounded and responsive chronology. */
+.av-timeline-section{
+ width:min(1160px,calc(100% - 56px))!important;max-width:1160px!important;box-sizing:border-box!important;
+ margin:42px auto 52px!important;padding:clamp(22px,2.6vw,30px)!important;
+}
+.av-timeline-head{
+ display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(280px,.72fr)!important;
+ align-items:end!important;gap:clamp(22px,3vw,40px)!important;margin-bottom:25px!important;
+}
+.av-timeline-head h2{font-size:clamp(34px,3.5vw,44px)!important;line-height:1.02!important}
+.av-timeline-head>p{max-width:390px!important;margin:0 0 2px!important;font-size:12px!important;line-height:1.8!important}
+.av-timeline-controls{padding:18px 20px!important}
+.av-timeline-range-label strong{font-size:19px!important;line-height:1.2!important}
+.av-timeline-range-label span,.av-timeline-range-ends{font-size:8px!important}
+.av-timeline-actions{
+ display:grid!important;grid-template-columns:auto minmax(190px,230px) minmax(0,1fr)!important;
+ align-items:center!important;gap:12px 16px!important;margin-top:18px!important;
+}
+.av-timeline-check{font-size:10px!important;line-height:1.35!important}
+#av-timeline-second{width:100%!important;min-width:0!important;min-height:36px!important;font-size:10px!important}
+.av-timeline-filters{display:flex!important;justify-content:flex-end!important;flex-wrap:wrap!important;gap:6px!important}
+.av-timeline-filters button{min-height:32px!important;padding:0 11px!important;font-size:8px!important}
+.av-timeline-context{grid-template-columns:165px minmax(0,1fr)!important;gap:18px!important;margin:21px 0 23px!important}
+.av-timeline-context p{font-size:12px!important;line-height:1.75!important}
+.av-era-events{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px 16px!important}
+.av-era-events article{grid-template-columns:88px minmax(0,1fr)!important;gap:15px!important;padding:17px!important;min-width:0!important}
+.av-era-block-head small{min-width:145px!important}
+.av-era-events article span{font-size:8px!important}
+.av-era-events h3{font-size:20px!important;line-height:1.18!important}
+.av-era-events p{font-size:11.5px!important;line-height:1.75!important}
+.av-era-events a{font-size:9px!important}
+.av-timeline-note{font-size:10px!important;line-height:1.7!important}
+@media(max-width:1000px){
+ .av-timeline-section{width:calc(100% - 40px)!important}
+ .av-timeline-head{grid-template-columns:1fr!important;gap:12px!important}
+ .av-timeline-head>p{max-width:650px!important}
+ .av-timeline-actions{grid-template-columns:minmax(0,1fr) minmax(180px,230px)!important}
+ .av-timeline-filters{grid-column:1/-1!important;justify-content:flex-start!important}
+}
+@media(max-width:720px){
+ .av-timeline-section{width:calc(100% - 24px)!important;margin:30px auto 40px!important;padding:19px 16px!important}
+ .av-timeline-head{display:block!important;margin-bottom:18px!important}
+ .av-timeline-head>p{margin-top:12px!important}
+ .av-timeline-range-label{align-items:flex-start!important;flex-direction:column!important}
+ .av-timeline-range-label strong{text-align:left!important;font-size:18px!important}
+ .av-timeline-actions{grid-template-columns:1fr!important;gap:10px!important}
+ .av-timeline-filters{grid-column:auto!important;justify-content:flex-start!important}
+ .av-timeline-context{grid-template-columns:1fr!important;gap:6px!important}
+ .av-era-block-head{align-items:flex-start!important;flex-direction:column!important;gap:4px!important}
+ .av-era-events{grid-template-columns:1fr!important}
+ .av-era-events article{grid-template-columns:74px minmax(0,1fr)!important;padding:14px 11px!important;gap:12px!important}
+ .av-timeline-compare-output{grid-template-columns:1fr!important}
+}
+`,
  'editorial-core.css': `
 /* AVANTY_QA: COMPACT_SHARED_HEADER_V1 — reduce only the shared top navigation footprint. */
 .header .header-inner,.header-inner{min-height:66px!important;gap:22px!important}
@@ -106,6 +192,9 @@ for(const [name,css] of Object.entries(patches)){
  console.log('AVANTY_STYLE_PATCH='+name);
 }
 console.log('AVANTY_DARK_SURFACE_CONSISTENCY=OK bundles=3');
+const timelineCss=fs.readFileSync(path.join(root,'av-experiences-library.css'),'utf8');
+if(!timelineCss.includes('AVANTY_QA: TIMELINE_PROPORTIONS_V1'))throw new Error('Timeline proportion patch missing from the Library CSS bundle.');
+console.log('AVANTY_TIMELINE_PROPORTIONS=OK maxWidth=1160px');
 const coreCss=fs.readFileSync(path.join(root,'editorial-core.css'),'utf8');
 if(!coreCss.includes('AVANTY_QA: COMPACT_SHARED_HEADER_V1'))throw new Error('Compact shared header patch missing from editorial-core.css');
 console.log('AVANTY_HEADER_COMPACT=OK desktop=66px mobile=60px');
@@ -152,7 +241,7 @@ function walk(dir){
 walk(root);
 // The generated CSS/JS bundles were updated but their URL version was not.
 // Vercel serves /assets with a 7-day cache, so force a new cache key.
-const assetVersion='avanty-stability-20261217-5';
+const assetVersion='avanty-stability-20261217-7';
 let cacheBustedPages=0;
 function bumpBundleReferences(dir){
  for(const ent of fs.readdirSync(dir,{withFileTypes:true})){
@@ -168,6 +257,8 @@ function bumpBundleReferences(dir){
    'avanty-art-direction-20261216-3',
    'avanty-stability-20261217-3',
    'avanty-stability-20261217-4',
+   'avanty-stability-20261217-5',
+   'avanty-stability-20261217-6',
    '20261215-avanty-academy-fix2'
   ]) html=html.replaceAll(staleVersion,assetVersion);
   // Normalize every local stylesheet URL, not only the shared editorial bundles.
@@ -193,6 +284,8 @@ function auditCacheKeys(dir){
      html.includes('avanty-art-direction-20261216-3') ||
      html.includes('avanty-stability-20261217-3') ||
      html.includes('avanty-stability-20261217-4') ||
+     html.includes('avanty-stability-20261217-5') ||
+     html.includes('avanty-stability-20261217-6') ||
      html.includes('20261215-avanty-academy-fix2'))
     throw new Error('Stale CSS/JS cache key remains in '+path.relative(root,file));
   if(html.includes('/assets/site.css?v='+assetVersion))siteCssCachePages++;
@@ -207,6 +300,16 @@ if(siteCssCachePages<10)throw new Error('Expected global site.css cache refresh 
 console.log('AVANTY_GLOBAL_SITE_CSS_CACHE_BUST=OK PAGES='+siteCssCachePages);
 console.log('AVANTY_ALL_LOCAL_CSS_CACHE_BUST=OK LINKS='+totalCssLinks);
 console.log('AVANTY_STALE_CACHE_AUDIT=OK HTML_PAGES='+checkedHtmlPages);
+const timelineLibraryHtml=fs.readFileSync(path.join(root,'biblioteca/index.html'),'utf8');
+const timelineLaboratoryHtml=fs.readFileSync(path.join(root,'laboratorio/index.html'),'utf8');
+const libraryTimelineCount=(timelineLibraryHtml.match(/data-av-experience=["']global-timeline["']/g)||[]).length;
+const laboratoryTimelineCount=(timelineLaboratoryHtml.match(/data-av-experience=["']global-timeline["']/g)||[]).length;
+if(libraryTimelineCount!==1)throw new Error('The Library must contain exactly one global timeline; found '+libraryTimelineCount);
+if(laboratoryTimelineCount!==0)throw new Error('The Laboratory must not contain the global timeline; found '+laboratoryTimelineCount);
+const timelineCss=fs.readFileSync(path.join(root,'assets/av-experiences-library.css'),'utf8');
+if(!timelineCss.includes('AVANTY_QA: TIMELINE_PROPORTIONS_V1'))throw new Error('Timeline proportion rules missing from the Library CSS bundle.');
+console.log('AVANTY_SINGLE_TIMELINE=OK library=1 laboratory=0');
+console.log('AVANTY_TIMELINE_PROPORTIONS=OK maxWidth=1160px events=2-column');
 const darkSurfaceChecks=[
  ['editorial-atlas.css','AVANTY_QA: TIMELINE_SURFACE_DARK_V1'],
  ['editorial-library.css','AVANTY_QA: LIBRARY_SURFACE_DARK_V1'],
