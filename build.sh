@@ -82,15 +82,20 @@ function bumpBundleReferences(dir){
    'avanty-route-bundles-20261216-1',
    'avanty-visual-qa-20261217-2',
    'avanty-intellectual-house-20261216-1',
-   'avanty-art-direction-20261216-3'
+   'avanty-art-direction-20261216-3',
+   '20261215-avanty-academy-fix2'
   ]) html=html.replaceAll(staleVersion,assetVersion);
+  // Normalize every local stylesheet URL, not only the shared editorial bundles.
+  // This prevents one route from mixing cached course/lab CSS with current global styles.
+  html=html.replace(/(<link\b[^>]*\bhref=["'])([^"']+?\.css)(?:\?[^"']*)?(["'][^>]*>)/gi,
+    (_tag,prefix,href,suffix)=>prefix+href+'?v='+assetVersion+suffix);
   if(html!==before){fs.writeFileSync(file,html);cacheBustedPages++;}
  }
 }
 bumpBundleReferences(root);
 if(cacheBustedPages<10)throw new Error('Expected route bundle cache bust on site pages; changed '+cacheBustedPages);
 console.log('AVANTY_ASSET_CACHE_BUST='+assetVersion+' PAGES='+cacheBustedPages);
-let checkedHtmlPages=0,siteCssCachePages=0;
+let checkedHtmlPages=0,siteCssCachePages=0,totalCssLinks=0;
 function auditCacheKeys(dir){
  for(const ent of fs.readdirSync(dir,{withFileTypes:true})){
   const file=path.join(dir,ent.name);
@@ -100,14 +105,20 @@ function auditCacheKeys(dir){
   if(html.includes('avanty-route-bundles-20261216-1') ||
      html.includes('avanty-visual-qa-20261217-2') ||
      html.includes('avanty-intellectual-house-20261216-1') ||
-     html.includes('avanty-art-direction-20261216-3'))
+     html.includes('avanty-art-direction-20261216-3') ||
+     html.includes('20261215-avanty-academy-fix2'))
     throw new Error('Stale CSS/JS cache key remains in '+path.relative(root,file));
   if(html.includes('/assets/site.css?v='+assetVersion))siteCssCachePages++;
+  const cssLinks=[...html.matchAll(/<link\b[^>]*href=["']([^"']+\.css(?:\?[^"']*)?)["'][^>]*>/gi)].map(match=>match[1]);
+  totalCssLinks+=cssLinks.length;
+  const staleCss=cssLinks.filter(href=>!href.endsWith('?v='+assetVersion));
+  if(staleCss.length)throw new Error('Stylesheet cache key mismatch in '+path.relative(root,file)+': '+staleCss.join(', '));
  }
 }
 auditCacheKeys(root);
 if(siteCssCachePages<10)throw new Error('Expected global site.css cache refresh on all routes; found '+siteCssCachePages);
 console.log('AVANTY_GLOBAL_SITE_CSS_CACHE_BUST=OK PAGES='+siteCssCachePages);
+console.log('AVANTY_ALL_LOCAL_CSS_CACHE_BUST=OK LINKS='+totalCssLinks);
 console.log('AVANTY_STALE_CACHE_AUDIT=OK HTML_PAGES='+checkedHtmlPages);
 const homeHtml=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const academyHtml=fs.readFileSync(path.join(root,'academia/index.html'),'utf8');
