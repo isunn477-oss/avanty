@@ -96,7 +96,7 @@ function hasClass(html,tag,name){const open=openingTag(html,tag);const m=open.ma
 if(!hasClass(homeHtml,'html','av-home-editorial')) throw new Error('Homepage editorial class must be present in initial HTML.');
 if(!hasClass(homeHtml,'body','av-home-editorial')) throw new Error('Homepage layout class must be present before JavaScript runs.');
 if((homeHtml.split('class="av-home-artwork"').length-1)!==1) throw new Error('Homepage must contain exactly one hero image.');
-if(academyHtml.includes('data-av-experience="academy-trilogy-map"')) throw new Error('Duplicate Academy trilogy map remains in generated HTML.');
+if(academyHtml.includes('<section class="av-academy-map-section"')) throw new Error('Duplicate Academy trilogy map remains in generated HTML.');
 if((academyHtml.split('<article class="academy-course"').length-1)!==3) throw new Error('Academy must contain exactly three course cards.');
 if((academyHtml.split('id="trilogia"').length-1)!==1) throw new Error('Academy trilogy section must exist exactly once.');
 console.log('AVANTY_HOMEPAGE_INITIAL_LAYOUT=OK');
