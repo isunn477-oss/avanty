@@ -118,6 +118,73 @@ const patches={
  .av-timeline-compare-output{grid-template-columns:1fr!important}
 }
 `,
+
+ 'av-experiences-institution.css': `
+/* AVANTY_QA: INSTITUTION_METHOD_STEPPER_V2 — clear stages, readable detail and responsive layout. */
+.av-method-flow{margin:30px 0 24px!important}
+.av-method-steps{align-items:stretch!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:clamp(6px,.8vw,12px)!important}
+.av-method-steps button{
+ position:relative!important;z-index:1!important;min-width:0!important;min-height:104px!important;
+ justify-content:flex-start!important;gap:9px!important;padding:11px 7px 12px!important;
+ border:1px solid rgba(92,69,48,.17)!important;border-radius:8px!important;
+ background:rgba(247,242,234,.78)!important;color:#62594f!important;
+}
+.av-method-steps button small{flex:0 0 38px!important;width:38px!important;height:38px!important;font-size:15px!important}
+.av-method-steps button span{
+ display:block!important;width:100%!important;min-height:27px!important;
+ font-size:clamp(9px,.72vw,10px)!important;line-height:1.35!important;letter-spacing:.055em!important;
+ overflow-wrap:normal!important;
+}
+.av-method-steps button:hover{border-color:rgba(84,37,54,.42)!important;background:#f2e9dd!important}
+.av-method-steps button[aria-pressed=true]{
+ border-color:rgba(84,37,54,.48)!important;background:rgba(84,37,54,.055)!important;
+ box-shadow:0 5px 16px rgba(54,40,25,.055)!important;
+}
+.av-method-steps button[aria-pressed=true] span{font-weight:800!important}
+.av-method-rail{top:30px!important;z-index:0!important}
+.av-method-detail{
+ grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr)!important;
+ align-items:stretch!important;gap:clamp(18px,2.2vw,30px)!important;
+ padding:clamp(20px,2.4vw,28px)!important;border-radius:9px!important;
+}
+.av-method-detail>div{min-width:0!important}
+.av-method-detail h3{font-size:clamp(25px,2.35vw,32px)!important;line-height:1.15!important}
+.av-method-detail p{font-size:13px!important;line-height:1.8!important}
+.av-method-checks{border-radius:0 6px 6px 0!important}
+.av-method-checks li{font-size:12px!important;line-height:1.55!important}
+.av-method-foot{
+ display:grid!important;grid-template-columns:minmax(0,1fr) minmax(220px,.8fr)!important;
+ align-items:start!important;gap:12px 24px!important;margin-top:18px!important;
+ padding-top:13px!important;border-top:1px solid rgba(92,69,48,.16)!important;
+ font-size:8px!important;line-height:1.65!important;letter-spacing:.09em!important;
+}
+.av-method-foot span{display:block!important;min-width:0!important}
+.av-method-foot span:last-child{text-align:right!important}
+@media(max-width:1000px){
+ .av-method-steps{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ .av-method-rail{display:none!important}
+}
+@media(max-width:720px){
+ .av-method-steps{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ .av-method-steps button{
+  min-height:83px!important;padding:10px 9px!important;flex-direction:row!important;
+  justify-content:flex-start!important;align-items:center!important;text-align:left!important;gap:11px!important;
+ }
+ .av-method-steps button small{flex-basis:34px!important;width:34px!important;height:34px!important;font-size:14px!important}
+ .av-method-steps button span{min-height:0!important;text-align:left!important;font-size:9px!important;line-height:1.4!important}
+ .av-method-detail{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+ .av-method-checks{
+  border-left:0!important;border-top:1px solid rgba(92,69,48,.23)!important;
+  border-radius:0!important;padding:17px 0 0!important;
+ }
+ .av-method-foot{grid-template-columns:minmax(0,1fr)!important;gap:7px!important}
+ .av-method-foot span:last-child{text-align:left!important}
+}
+@media(max-width:380px){
+ .av-method-steps button{min-height:76px!important;padding:8px!important}
+ .av-method-steps button span{font-size:8.5px!important}
+}
+`,
  'editorial-core.css': `
 /* AVANTY_QA: COMPACT_SHARED_HEADER_V1 — reduce only the shared top navigation footprint. */
 .header .header-inner,.header-inner{min-height:66px!important;gap:22px!important}
