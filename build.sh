@@ -28,9 +28,9 @@ done
 for file in experiences/inject.js experiences/av-experiences.js experiences/research-desk.js; do
   node --check "$ROOT/$file"
 done
-node <<'NODE'
+AVANTY_ROOT="$ROOT" node <<'NODE'
 const fs=require('fs'),path=require('path');
-const file=path.join(process.env.AVANTY_ROOT||process.cwd(),'experiences/av-experiences.js');
+const file=path.join(process.env.AVANTY_ROOT,'experiences/av-experiences.js');
 const source=fs.readFileSync(file,'utf8');
 const counts={};
 for(const match of source.matchAll(/function\s+(init[A-Z]\w*)\s*\(/g))counts[match[1]]=(counts[match[1]]||0)+1;
@@ -59,9 +59,9 @@ NODE
 
 # Run the original AVANTY build without replacing the original site.
 bash "$ROOT/build.sh" "$@"
-node <<'NODE'
+AVANTY_ROOT="$ROOT" node <<'NODE'
 const fs=require('fs'),path=require('path');
-const file=path.join(process.env.AVANTY_ROOT||process.cwd(),'public/laboratorio/index.html');
+const file=path.join(process.env.AVANTY_ROOT,'public/laboratorio/index.html');
 if(!fs.existsSync(file))throw new Error('Generated Laboratory route missing.');
 const html=fs.readFileSync(file,'utf8');
 const tabs=[...html.matchAll(/data-studio-tab="([^"]+)"/g)].map(m=>m[1]);
