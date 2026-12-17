@@ -27,6 +27,7 @@ NODE
 
 # Run the original AVANTY build without replacing the original site.
 bash "$ROOT/build.sh" "$@"
+node "$ROOT/seo-normalize.js"
 # Canonicalize the historical timeline after the base build, regardless of stale injected copies.
 node <<'NODE'
 const fs=require('fs'),path=require('path');
@@ -424,7 +425,7 @@ function walk(dir){
 walk(root);
 // The generated CSS/JS bundles were updated but their URL version was not.
 // Vercel serves /assets with a 7-day cache, so force a new cache key.
-const assetVersion='avanty-visual-evolution-20261217-1';
+const assetVersion='avanty-integrity-20261217-1';
 let cacheBustedPages=0;
 function bumpBundleReferences(dir){
  for(const ent of fs.readdirSync(dir,{withFileTypes:true})){
@@ -443,6 +444,7 @@ function bumpBundleReferences(dir){
    'avanty-stability-20261217-5',
    'avanty-stability-20261217-6',
     'avanty-stability-20261217-7',
+   'avanty-visual-evolution-20261217-1',
    '20261215-avanty-academy-fix2'
   ]) html=html.replaceAll(staleVersion,assetVersion);
   // Normalize every local stylesheet URL, not only the shared editorial bundles.
@@ -471,6 +473,7 @@ function auditCacheKeys(dir){
      html.includes('avanty-stability-20261217-5') ||
      html.includes('avanty-stability-20261217-6') ||
       html.includes('avanty-stability-20261217-7') ||
+      html.includes('avanty-visual-evolution-20261217-1') ||
      html.includes('20261215-avanty-academy-fix2'))
     throw new Error('Stale CSS/JS cache key remains in '+path.relative(root,file));
   if(html.includes('/assets/site.css?v='+assetVersion))siteCssCachePages++;
