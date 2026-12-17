@@ -27,6 +27,66 @@ NODE
 
 # Run the original AVANTY build without replacing the original site.
 bash "$ROOT/build.sh" "$@"
+# Apply the final visual consistency layer after the legacy overlay has rebuilt route CSS.
+node <<'NODE'
+const fs=require('fs'),path=require('path');
+const root=path.resolve('public/assets');
+const patches={
+ 'editorial-atlas.css': `
+/* AVANTY_QA: TIMELINE_SURFACE_DARK_V1 — one graphite surface across the chronology. */
+.av-timeline-section{background:radial-gradient(ellipse at 85% 0%,rgba(84,37,54,.2),transparent 38%),linear-gradient(145deg,#17191b,#111415)!important;color:#eee8df!important;border:1px solid rgba(195,163,124,.22)!important;box-shadow:0 18px 46px rgba(0,0,0,.18)!important}
+.av-timeline-head h2,.av-timeline-head h2 em,.av-timeline-range-label strong,.av-era-block-head strong,.av-era-events h3{color:#eee8df!important}
+.av-timeline-head>p,.av-timeline-context p,.av-era-events p,.av-timeline-note{color:#b9b0a5!important}
+.av-timeline-controls,.av-timeline-context,.av-timeline-compare-output>div{background:#17191b!important;border-color:rgba(195,163,124,.2)!important;color:#e4dbcf!important;box-shadow:none!important}
+.av-timeline-filters button{background:#17191b!important;color:#d0c5b7!important;border-color:rgba(195,163,124,.24)!important}
+.av-timeline-filters button[aria-pressed=true]{background:#542536!important;color:#f0e8dc!important;border-color:#987653!important}
+.av-era-events article{background:#1d1f21!important;border-color:rgba(195,163,124,.22)!important}
+.av-era-events article span,.av-era-block-head small,.av-timeline-context>span,.av-timeline-range-label span{color:#c3a37c!important}
+.av-event-date,.av-era-events a,.av-timeline-note span{color:#d7b98f!important}
+`,
+ 'editorial-library.css': `
+/* AVANTY_QA: LIBRARY_SURFACE_DARK_V1 — remove mixed paper/graphite contrast. */
+.av-library-plate,.av-archive-section{background:radial-gradient(ellipse at 88% 0%,rgba(84,37,54,.18),transparent 38%),linear-gradient(145deg,#17191b,#111415)!important;color:#eee8df!important;border-color:rgba(195,163,124,.22)!important;box-shadow:0 16px 38px rgba(0,0,0,.16)!important}
+.av-archive-head h2,.av-archive-head h2 em{color:#eee8df!important}
+.av-archive-head h2 em{color:#d1abb1!important}
+.av-archive-head p{color:#b9b0a5!important}
+.av-library-figure figcaption,.av-archive-figure figcaption{color:#e4dbcf!important}
+.av-library-figure figcaption small,.av-archive-figure figcaption small{color:#b9b0a5!important}
+.av-archive-figure .av-image-trigger{border-color:rgba(195,163,124,.25)!important;background:#151719!important}
+.av-library-plate .library-tools,.av-library-plate .library-filters,.av-library-plate .library-status,.av-archive-section .library-tools,.av-archive-section .library-filters,.av-archive-section .library-status{background:#151719!important;border-color:rgba(195,163,124,.22)!important;color:#ddd3c6!important}
+.av-library-plate .library-filter,.av-archive-section .library-filter{background:#17191b!important;color:#c9c0b4!important;border-color:rgba(195,163,124,.24)!important}
+.av-library-plate .library-filter[aria-pressed=true],.av-library-plate .library-filter.active,.av-archive-section .library-filter[aria-pressed=true],.av-archive-section .library-filter.active{background:#542536!important;color:#f0e8dc!important;border-color:#987653!important}
+.av-library-plate .library-empty,.av-archive-section .library-empty{color:#b9b0a5!important}
+`,
+ 'editorial-lab.css': `
+/* AVANTY_QA: LAB_FORMS_DARK_V1 — avoid pale form controls inside graphite research panels. */
+.lab-content .compare-selects select,.lab-content .glossary-search input,.lab-content .note-area textarea,.lab-content .custom-reading input,.av-lab-feature input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),.av-lab-feature select,.av-lab-feature textarea{background:#111415!important;color:#eee8df!important;border:1px solid rgba(195,163,124,.26)!important;box-shadow:none!important}
+.av-lab-feature input::placeholder,.av-lab-feature textarea::placeholder,.lab-content input::placeholder,.lab-content textarea::placeholder{color:#91887d!important}
+.av-lab-feature select option{background:#17191b!important;color:#eee8df!important}
+.lab-content .compare-selects label,.lab-content .glossary-search label,.lab-content .note-area label,.av-lab-feature label{color:#c3a37c!important}
+.av-author-modes button,.av-system-layers button,.av-reset{border-color:rgba(195,163,124,.24)!important;background:#17191b!important;color:#d0c5b7!important}
+.av-author-modes button[aria-pressed=true],.av-system-layers button[aria-pressed=true]{background:#542536!important;color:#f0e8dc!important;border-color:#987653!important}
+.av-economy-country-list label,.av-economy-status{color:#d0c5b7!important}
+.av-economy-foot{color:#a9a096!important}
+.av-economy-foot a,.av-system-links b{color:#d7b98f!important}
+.av-system-links>span{border-color:rgba(195,163,124,.2)!important;color:#d0c5b7!important}
+.av-author-synthesis{background:rgba(84,37,54,.2)!important;color:#d0c5b7!important}
+.av-author-synthesis b{color:#d7b98f!important}
+.av-author-sources article p,.av-author-sources article a{color:#d7b98f!important}
+.av-author-sources article small{color:#a9a096!important}
+`
+};
+for(const [name,css] of Object.entries(patches)){
+ const file=path.join(root,name);
+ if(!fs.existsSync(file))throw new Error('Required route stylesheet missing: '+name);
+ const current=fs.readFileSync(file,'utf8');
+ const marker=css.match(/AVANTY_QA: [A-Z0-9_]+/)[0];
+ if(!current.includes(marker))fs.appendFileSync(file,'\n'+css+'\n');
+ if(!fs.readFileSync(file,'utf8').includes(marker))throw new Error('Could not apply final visual patch to '+name);
+ console.log('AVANTY_STYLE_PATCH='+name);
+}
+console.log('AVANTY_DARK_SURFACE_CONSISTENCY=OK bundles=3');
+NODE
 
 # Replace redirect-based Commons image paths with verified direct CDN URLs.
 node <<'NODE'
