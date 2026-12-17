@@ -99,6 +99,7 @@ Na revisão havia 16 branches (1 principal, 14 históricas e 1 branch de manuten
 | Branch | Estado conhecido | Tratamento |
 |---|---|---|
 | `main` | Produção; commit `a7aeb37` | Única origem de produção |
+| `maintenance/avanty-integrity-20261217` | Normalização SEO, ajuste semântico da Biblioteca e documentação; deployment bloqueado por limites do plano | Preservar separada até preview READY; não integrar antes da validação |
 | `audit/avanty-stability-20261216` | PR #1 integrado | Histórica; preservar |
 | `expansion/avanty-archive-phase1-20261217` | PR #11 integrado | Histórica; preservar |
 | `expansion/avanty-intellectual-20261217` | 0 commits exclusivos; 5 atrás de main | Sem trabalho exclusivo identificado; preservar |
