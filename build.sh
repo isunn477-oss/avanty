@@ -67,6 +67,24 @@ function walk(dir){
  }
 }
 walk(root);
+// The generated CSS/JS bundles were updated but their URL version was not.
+// Vercel serves /assets with a 7-day cache, so force a new cache key.
+const assetVersion='avanty-visual-qa-20261217-2';
+let cacheBustedPages=0;
+function bumpBundleReferences(dir){
+ for(const ent of fs.readdirSync(dir,{withFileTypes:true})){
+  const file=path.join(dir,ent.name);
+  if(ent.isDirectory()){bumpBundleReferences(file);continue;}
+  if(!ent.isFile()||!ent.name.endsWith('.html'))continue;
+  let html=fs.readFileSync(file,'utf8');
+  const before=html;
+  html=html.replaceAll('avanty-route-bundles-20261216-1',assetVersion);
+  if(html!==before){fs.writeFileSync(file,html);cacheBustedPages++;}
+ }
+}
+bumpBundleReferences(root);
+if(cacheBustedPages<10)throw new Error('Expected route bundle cache bust on site pages; changed '+cacheBustedPages);
+console.log('AVANTY_ASSET_CACHE_BUST='+assetVersion+' PAGES='+cacheBustedPages);
 const jsPath=path.join(root,'assets/av-experiences-library.js');
 if(fs.existsSync(jsPath)){
  let js=fs.readFileSync(jsPath,'utf8');
