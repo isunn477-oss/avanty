@@ -321,6 +321,59 @@ for(const [name,css] of Object.entries(patches)){
  if(!fs.readFileSync(file,'utf8').includes(marker))throw new Error('Could not apply final visual patch to '+name);
  console.log('AVANTY_STYLE_PATCH='+name);
 }
+
+const designPath=path.join(process.cwd(),'avanty-visual-evolution.css');
+if(!fs.existsSync(designPath))throw new Error('AVANTY visual evolution stylesheet is missing.');
+const designSource=fs.readFileSync(designPath,'utf8');
+const designTargets=[
+ ['CORE','editorial-core.css'],
+ ['HOME','avanty-home.css'],
+ ['LIBRARY','editorial-atlas.css'],
+ ['ATLAS','editorial-atlas.css'],
+ ['ACADEMY','editorial-academy.css'],
+ ['LAB','editorial-library.css'],
+ ['INSTITUTION','editorial-institution.css']
+];
+for(const [sectionName,assetName] of designTargets){
+ const marker='/* AVANTY_DESIGN_'+sectionName+' */';
+ const start=designSource.indexOf(marker);
+ if(start<0)throw new Error('Missing AVANTY design section: '+sectionName);
+ const next=designSource.indexOf('/* AVANTY_DESIGN_',start+marker.length);
+ const section=(next<0?designSource.slice(start):designSource.slice(start,next)).trim();
+ let depth=0,quote='',comment=false;
+ for(let i=0;i<section.length;i++){
+  const ch=section[i],next=section[i+1];
+  if(comment){if(ch==='*'&&next==='/'){comment=false;i++;}continue;}
+  if(quote){if(ch==='\\\\'){i++;continue;}if(ch===quote)quote='';continue;}
+  if(ch==='/'&&next==='*'){comment=true;i++;continue;}
+  if(ch==='"'||ch==="'"){quote=ch;continue;}
+  if(ch==='{')depth++;
+  if(ch==='}'){depth--;if(depth<0)throw new Error('Unmatched CSS closing brace in '+sectionName);}
+ }
+ if(comment||quote||depth!==0)throw new Error('Invalid AVANTY design CSS block: '+sectionName);
+ const targetPath=path.join(root,assetName);
+ if(!fs.existsSync(targetPath))throw new Error('Visual design target missing: '+assetName);
+ let current=fs.readFileSync(targetPath,'utf8');
+ if(!current.includes(marker))fs.appendFileSync(targetPath,'\n'+section+'\n');
+ current=fs.readFileSync(targetPath,'utf8');
+ if(!current.includes(marker))throw new Error('AVANTY design section was not applied: '+sectionName);
+ console.log('AVANTY_DESIGN_SECTION='+sectionName+' asset='+assetName);
+}
+const designAudit=[
+ ['editorial-core.css','AVANTY_DESIGN_CORE'],
+ ['avanty-home.css','AVANTY_DESIGN_HOME'],
+ ['editorial-atlas.css','AVANTY_DESIGN_LIBRARY'],
+ ['editorial-atlas.css','AVANTY_DESIGN_ATLAS'],
+ ['editorial-academy.css','AVANTY_DESIGN_ACADEMY'],
+ ['editorial-library.css','AVANTY_DESIGN_LAB'],
+ ['editorial-institution.css','AVANTY_DESIGN_INSTITUTION']
+];
+for(const [assetName,marker] of designAudit){
+ if(!fs.readFileSync(path.join(root,assetName),'utf8').includes(marker))
+  throw new Error('AVANTY visual evolution audit failed: '+marker);
+}
+console.log('AVANTY_VISUAL_EVOLUTION=OK routes=5 sections=7');
+
 console.log('AVANTY_DARK_SURFACE_CONSISTENCY=OK bundles=3');
 const timelineCss=fs.readFileSync(path.join(root,'av-experiences-library.css'),'utf8');
 if(!timelineCss.includes('AVANTY_QA: TIMELINE_PROPORTIONS_V1'))throw new Error('Timeline proportion patch missing from the Library CSS bundle.');
@@ -371,7 +424,7 @@ function walk(dir){
 walk(root);
 // The generated CSS/JS bundles were updated but their URL version was not.
 // Vercel serves /assets with a 7-day cache, so force a new cache key.
-const assetVersion='avanty-stability-20261217-7';
+const assetVersion='avanty-visual-evolution-20261217-1';
 let cacheBustedPages=0;
 function bumpBundleReferences(dir){
  for(const ent of fs.readdirSync(dir,{withFileTypes:true})){
@@ -389,6 +442,7 @@ function bumpBundleReferences(dir){
    'avanty-stability-20261217-4',
    'avanty-stability-20261217-5',
    'avanty-stability-20261217-6',
+    'avanty-stability-20261217-7',
    '20261215-avanty-academy-fix2'
   ]) html=html.replaceAll(staleVersion,assetVersion);
   // Normalize every local stylesheet URL, not only the shared editorial bundles.
@@ -416,6 +470,7 @@ function auditCacheKeys(dir){
      html.includes('avanty-stability-20261217-4') ||
      html.includes('avanty-stability-20261217-5') ||
      html.includes('avanty-stability-20261217-6') ||
+      html.includes('avanty-stability-20261217-7') ||
      html.includes('20261215-avanty-academy-fix2'))
     throw new Error('Stale CSS/JS cache key remains in '+path.relative(root,file));
   if(html.includes('/assets/site.css?v='+assetVersion))siteCssCachePages++;
