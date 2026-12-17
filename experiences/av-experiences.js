@@ -752,6 +752,114 @@ function initStudyStudio(){
  presets.forEach(btn=>btn.addEventListener('click',()=>{if(interval)clearInterval(interval);interval=0;duration=Number(btn.dataset.focusMinutes)*60;remaining=duration;toggle.textContent='Iniciar sessão';focusStatus.textContent='Duração ajustada';presets.forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));draw()}));draw();
 }
 
-function initAll(){initHomeAtlas();initConstellation();initTimeline();initTrilogy();initDilemmas();initAuthorCompare();initEconomy();initSystems();initMethod();initStudyStudio();}
+
+async function initPoliticalArchive(){
+ const root=document.querySelector('[data-av-experience="political-archive"]');
+ if(!root)return;
+ let catalog=null, creditManifest=null;
+ const results=root.querySelector('#av-political-results');
+ const search=root.querySelector('#av-political-search');
+ const kind=root.querySelector('#av-political-kind');
+ const summary=root.querySelector('#av-political-summary');
+ const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const fold=value=>String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ const safeUrl=value=>{const s=String(value||'').trim();return /^https:\/\/[^\s"'<>]+$/i.test(s)?s:'';};
+ const normalizeImages=manifest=>{
+  if(Array.isArray(manifest))return manifest;
+  if(Array.isArray(manifest?.images))return manifest.images;
+  if(Array.isArray(manifest?.items))return manifest.items;
+  if(manifest?.images&&typeof manifest.images==='object')return Object.entries(manifest.images).map(([id,v])=>({id,...v}));
+  return [];
+ };
+ const imageCard=item=>{
+  if(!item.imageId||!creditManifest)return '';
+  const record=creditManifest.find(x=>x.id===item.imageId||x.key===item.imageId||x.imageId===item.imageId);
+  if(!record)return '';
+  const src=safeUrl(record.url||record.src||record.originalUrl||record.thumbnailUrl);
+  const license=safeUrl(record.licenseUrl||record.license_url||record.license?.url);
+  const creator=record.creator||record.author||record.credit||record.attribution||'Crédito não informado';
+  const licenseName=record.licenseName||record.license?.name||record.license||'Licença conforme manifesto';
+  if(!src||!license)return '';
+  return '<figure class="av-political-image"><img loading="lazy" src="'+esc(src)+'" alt="'+esc(item.title||item.name||'Imagem de referência')+'"><figcaption>'+esc(creator)+' · <a href="'+esc(license)+'" target="_blank" rel="noopener noreferrer">'+esc(licenseName)+'</a></figcaption></figure>';
+ };
+ const sourceMap=()=>Object.fromEntries((catalog?.sources||[]).map(x=>[x.id,x]));
+ const references=(ids,map)=>{
+  const rows=(ids||[]).map(id=>map[id]).filter(Boolean);
+  if(!rows.length)return '<p class="av-political-no-source">Referência específica ainda não catalogada.</p>';
+  return '<ul class="av-political-sources">'+rows.map(source=>{
+   const url=safeUrl(source.url), verified=source.status==='verified';
+   return '<li><span class="av-political-source-status '+(verified?'is-verified':'is-review')+'">'+(verified?'VERIFICADA':'EM REVISÃO')+'</span>'+
+    (url?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(source.title)+'</a>':'<span>'+esc(source.title)+'</span>')+
+    '<small>'+esc(source.institution)+' · '+esc(source.year||source.date||'s.d.')+' · '+esc(source.kind||source.type||'referência')+'</small>'+
+    (source.notes?'<small>'+esc(source.notes)+'</small>':'')+'</li>';
+  }).join('')+'</ul>';
+ };
+ const fieldRows=[
+  ['Contexto','context'],['Causas estruturais','structuralCauses'],['Fatores imediatos','immediateFactors'],['Atores','actors'],
+  ['Desenvolvimento','development'],['Consequências institucionais','institutionalConsequences'],
+  ['Consequências econômico-sociais','economicSocialConsequences'],['Debates e limites interpretativos','interpretiveDebates'],
+  ['Definição','definition'],['Origem e evolução','originEvolution'],['Interpretações','interpretations'],
+  ['Mecanismo','mechanism'],['Pontos fortes','advantages'],['Limites','limits'],['Reivindicações','claims'],
+  ['Organizações','organizations'],['Debates internos','debates'],['Resultados','outcomes'],['Crítica','critique']
+ ];
+ const valueHtml=value=>Array.isArray(value)?'<ul>'+value.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':esc(value);
+ const card=(item,map)=>{
+  const heading=item.title||item.name||'Registro sem título';
+  const meta=[item.date||item.years||item.period,item.region||item.location,item.field||item.jurisdiction].filter(Boolean).join(' · ');
+  const intro=item.context||item.summary||item.definition||item.politicalRelevance||'';
+  const sections=fieldRows.filter(([,key])=>item[key]!==undefined&&item[key]!==null&&item[key]!=='').map(([label,key])=>'<section><h4>'+label+'</h4><div>'+valueHtml(item[key])+'</div></section>').join('');
+  const works=item.works?.length?'<section><h4>Obras de referência</h4>'+valueHtml(item.works)+'</section>':'';
+  const docs=item.documents?.length?'<section><h4>Documentos relacionados</h4>'+valueHtml(item.documents)+'</section>':'';
+  const link=safeUrl(item.fullTextUrl)?'<p class="av-political-primary-link"><a href="'+esc(item.fullTextUrl)+'" target="_blank" rel="noopener noreferrer">Abrir documento ou registro ↗</a></p>':'';
+  return '<article class="av-political-card"><div class="av-political-card-meta">'+esc(meta)+'</div><h3>'+esc(heading)+'</h3>'+
+   (intro?'<p class="av-political-card-summary">'+esc(intro)+'</p>':'')+imageCard(item)+
+   '<details class="av-political-details"><summary>Contexto, conteúdo e referências</summary>'+sections+works+docs+link+
+   '<section><h4>Fontes e procedência</h4>'+references(item.references,map)+'</section></details></article>';
+ };
+ const collections={
+  world:()=>catalog.timelines.world.flatMap(p=>p.events.map(e=>({...e,periodName:p.name,periodRange:p.range,periodSummary:p.summary}))),
+  brazil:()=>catalog.timelines.brazil.flatMap(p=>p.events.map(e=>({...e,periodName:p.name,periodRange:p.range,periodSummary:p.summary}))),
+  thinkers:()=>catalog.thinkers,theories:()=>catalog.theories,concepts:()=>catalog.concepts,documents:()=>catalog.documents,
+  movements:()=>catalog.movements,institutions:()=>catalog.institutions,sources:()=>catalog.sources
+ };
+ const labels={world:'História universal',brazil:'História do Brasil',thinkers:'Pensadores',theories:'Correntes e teorias',concepts:'Conceitos políticos',documents:'Documentos e tratados',movements:'Movimentos sociais',institutions:'Sistemas e instituições',sources:'Fontes e referências'};
+ const render=()=>{
+  if(!catalog)return;
+  const map=sourceMap(), selected=kind.value, q=fold(search.value.trim());
+  const all=collections[selected]||(()=>[]);
+  const rows=all(), filtered=rows.filter(item=>!q||fold(JSON.stringify(item)).includes(q));
+  summary.textContent=filtered.length+' registro(s) · '+labels[selected]+' · '+(rows.length-filtered.length)+' fora do recorte';
+  if(!filtered.length){results.innerHTML='<p class="av-political-empty">Nenhum registro corresponde à pesquisa. Experimente outro termo ou coleção.</p>';return;}
+  if(selected==='world'||selected==='brazil'){
+   const groups=new Map();
+   filtered.forEach(item=>{const k=item.periodName||'Período';if(!groups.has(k))groups.set(k,[]);groups.get(k).push(item);});
+   results.innerHTML=[...groups.entries()].map(([name,items])=>'<section class="av-political-period"><div class="av-political-period-heading"><span>'+esc(items[0].periodRange||'')+'</span><h3>'+esc(name)+'</h3><p>'+esc(items[0].periodSummary||'')+'</p></div><div class="av-political-grid">'+items.map(x=>card(x,map)).join('')+'</div></section>').join('');
+  }else results.innerHTML='<div class="av-political-grid">'+filtered.map(x=>card(x,map)).join('')+'</div>';
+ };
+ const params=new URLSearchParams(window.location.search);
+ const initial=params.get('arquivo');
+ if(initial&&collections[initial])kind.value=initial;
+ search.addEventListener('input',render);
+ kind.addEventListener('change',render);
+ try{
+  const response=await fetch('/data/political-catalog.json',{credentials:'same-origin',cache:'no-cache'});
+  if(!response.ok)throw new Error('Catálogo HTTP '+response.status);
+  const loaded=await response.json();
+  if(!loaded.meta||!Array.isArray(loaded.sources)||!loaded.timelines)throw new Error('Estrutura do catálogo inválida');
+  const sourceIds=new Set(loaded.sources.map(x=>x.id));
+  for(const side of ['world','brazil'])for(const p of loaded.timelines[side]||[])for(const item of p.events||[])for(const ref of item.references||[])if(!sourceIds.has(ref))throw new Error('Referência ausente em '+item.id);
+  catalog=loaded;
+  try{
+   const imgResponse=await fetch('/assets/avanty-image-credits.json',{credentials:'same-origin',cache:'no-cache'});
+   if(imgResponse.ok)creditManifest=normalizeImages(await imgResponse.json());
+  }catch(_){}
+  render();
+ }catch(error){
+  summary.textContent='O catálogo não pôde ser carregado.';
+  results.innerHTML='<p class="av-political-empty">Falha ao carregar o arquivo. O restante da Biblioteca continua disponível. '+esc(error.message)+'</p>';
+ }
+}
+
+function initAll(){initHomeAtlas();initConstellation();initTimeline();initPoliticalArchive();initTrilogy();initDilemmas();initAuthorCompare();initEconomy();initSystems();initMethod();initStudyStudio();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initAll,{once:true});else initAll();
 })();
