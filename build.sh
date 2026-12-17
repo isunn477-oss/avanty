@@ -32,6 +32,26 @@ node <<'NODE'
 const fs=require('fs'),path=require('path');
 const root=path.resolve('public/assets');
 const patches={
+ 'editorial-core.css': `
+/* AVANTY_QA: COMPACT_SHARED_HEADER_V1 — reduce only the shared top navigation footprint. */
+.header .header-inner,.header-inner{min-height:66px!important;gap:22px!important}
+.header .brand{gap:12px!important;min-width:160px!important}
+.header .brand-mark{width:32px!important;height:32px!important;flex:0 0 32px!important}
+.header .brand-mark img{width:32px!important;height:30px!important;object-fit:contain!important}
+.header .brand-copy strong{font-size:17px!important;line-height:1.05!important;letter-spacing:.17em!important}
+.header .brand-copy small{font-size:7px!important;line-height:1.2!important;letter-spacing:.18em!important}
+.header .nav{gap:2px!important}
+.header .nav a{padding:9px 10px!important;font-size:9px!important}
+.header .nav a .nav-icon svg{width:13px!important;height:13px!important}
+.header .menu{padding:7px 10px!important;font-size:9px!important}
+@media(max-width:760px){
+ .header .header-inner,.header-inner{min-height:60px!important}
+ .header .brand-mark{width:29px!important;height:29px!important;flex-basis:29px!important}
+ .header .brand-mark img{width:29px!important;height:27px!important}
+ .header .brand-copy strong{font-size:16px!important}
+ .header .menu{padding:7px 9px!important}
+}
+`,
  'editorial-atlas.css': `
 /* AVANTY_QA: TIMELINE_SURFACE_DARK_V1 — one graphite surface across the chronology. */
 .av-timeline-section{background:radial-gradient(ellipse at 85% 0%,rgba(84,37,54,.2),transparent 38%),linear-gradient(145deg,#17191b,#111415)!important;color:#eee8df!important;border:1px solid rgba(195,163,124,.22)!important;box-shadow:0 18px 46px rgba(0,0,0,.18)!important}
@@ -86,6 +106,9 @@ for(const [name,css] of Object.entries(patches)){
  console.log('AVANTY_STYLE_PATCH='+name);
 }
 console.log('AVANTY_DARK_SURFACE_CONSISTENCY=OK bundles=3');
+const coreCss=fs.readFileSync(path.join(root,'editorial-core.css'),'utf8');
+if(!coreCss.includes('AVANTY_QA: COMPACT_SHARED_HEADER_V1'))throw new Error('Compact shared header patch missing from editorial-core.css');
+console.log('AVANTY_HEADER_COMPACT=OK desktop=66px mobile=60px');
 NODE
 
 # Replace redirect-based Commons image paths with verified direct CDN URLs.
@@ -129,7 +152,7 @@ function walk(dir){
 walk(root);
 // The generated CSS/JS bundles were updated but their URL version was not.
 // Vercel serves /assets with a 7-day cache, so force a new cache key.
-const assetVersion='avanty-stability-20261217-4';
+const assetVersion='avanty-stability-20261217-5';
 let cacheBustedPages=0;
 function bumpBundleReferences(dir){
  for(const ent of fs.readdirSync(dir,{withFileTypes:true})){
@@ -144,6 +167,7 @@ function bumpBundleReferences(dir){
    'avanty-intellectual-house-20261216-1',
    'avanty-art-direction-20261216-3',
    'avanty-stability-20261217-3',
+   'avanty-stability-20261217-4',
    '20261215-avanty-academy-fix2'
   ]) html=html.replaceAll(staleVersion,assetVersion);
   // Normalize every local stylesheet URL, not only the shared editorial bundles.
@@ -168,6 +192,7 @@ function auditCacheKeys(dir){
      html.includes('avanty-intellectual-house-20261216-1') ||
      html.includes('avanty-art-direction-20261216-3') ||
      html.includes('avanty-stability-20261217-3') ||
+     html.includes('avanty-stability-20261217-4') ||
      html.includes('20261215-avanty-academy-fix2'))
     throw new Error('Stale CSS/JS cache key remains in '+path.relative(root,file));
   if(html.includes('/assets/site.css?v='+assetVersion))siteCssCachePages++;
