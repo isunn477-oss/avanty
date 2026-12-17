@@ -585,3 +585,59 @@
  .av-country-profile-countries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
  .av-country-profile-metric .av-studio-table th,.av-country-profile-metric .av-studio-table td{padding:8px 6px;font-size:9px}
 }
+
+
+/* AVANTY political archive: scoped editorial research interface */
+.av-political-archive,.av-source-desk,.av-academy-archive-link,.av-editorial-standard{max-width:1160px;margin:42px auto 64px;padding:clamp(20px,2.7vw,32px);border:1px solid rgba(194,162,122,.2);background:linear-gradient(145deg,#19191b,#121516);color:#e9e1d6;box-sizing:border-box}
+.av-political-archive-head,.av-source-desk-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.75fr);align-items:end;gap:28px;margin-bottom:24px}
+.av-political-kicker{display:block;color:#c2a17b;font-size:8px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.av-political-archive-head h2,.av-source-desk h2,.av-academy-archive-link h2,.av-editorial-standard h2{margin:10px 0 0;color:#e9e1d6;font:500 clamp(28px,3.3vw,40px)/1.08 var(--avx-serif)}
+.av-political-archive-head h2 em,.av-source-desk h2 em,.av-academy-archive-link h2 em,.av-editorial-standard h2 em{color:#d1b18b;font-style:italic}
+.av-political-archive-head p,.av-source-desk p,.av-academy-archive-link p,.av-editorial-standard p{margin:0;color:#bdb4a9;font-size:11px;line-height:1.85}
+.av-political-tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,245px);grid-template-rows:auto auto auto;gap:8px 14px;align-items:center;padding:16px;border:1px solid rgba(194,162,122,.16);background:rgba(255,255,255,.018)}
+.av-political-tools label{color:#c2a17b;font-size:8px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.av-political-tools label:first-child{grid-column:1/-1;grid-row:1}
+#av-political-search{grid-column:1;grid-row:2/4}
+.av-political-tools label[for="av-political-kind"]{grid-column:2;grid-row:2}
+#av-political-kind{grid-column:2;grid-row:3}
+#av-political-search,#av-political-kind{width:100%;min-width:0;min-height:42px;padding:0 12px;border:1px solid rgba(194,162,122,.24);border-radius:0;background:#111415;color:#eee8df;font:inherit;font-size:11px;box-sizing:border-box}
+.av-political-summary{margin:18px 0 12px;color:#c2a17b;font-size:8px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+.av-political-period{margin-top:26px}
+.av-political-period-heading{margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid rgba(194,162,122,.2)}
+.av-political-period-heading>span{color:#c2a17b;font-size:8px;font-weight:700;letter-spacing:.14em}
+.av-political-period-heading h3{margin:7px 0;color:#e9e1d6;font:500 24px/1.15 var(--avx-serif)}
+.av-political-period-heading p{max-width:780px;margin:0;color:#aaa196;font-size:10px;line-height:1.7}
+.av-political-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.av-political-card{min-width:0;padding:17px;border:1px solid rgba(194,162,122,.17);border-left:1px solid rgba(194,162,122,.4);background:rgba(255,255,255,.018)}
+.av-political-card-meta{color:#c2a17b;font-size:8px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.av-political-card h3{margin:7px 0 9px;color:#e9e1d6;font:500 20px/1.2 var(--avx-serif)}
+.av-political-card-summary{margin:0;color:#bdb4a9;font-size:11px;line-height:1.75}
+.av-political-details{margin-top:13px;border-top:1px solid rgba(194,162,122,.16)}
+.av-political-details summary{padding:11px 0 0;color:#d2b38a;font-size:8px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;cursor:pointer}
+.av-political-details section{padding-top:13px}
+.av-political-details h4{margin:0 0 5px;color:#c2a17b;font-size:8px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.av-political-details section>div,.av-political-details section>ul{margin:0;color:#c4bbb0;font-size:10px;line-height:1.75}
+.av-political-details ul{padding-left:17px}
+.av-political-details li{margin:2px 0}
+.av-political-sources{list-style:none!important;padding:0!important}
+.av-political-sources li{margin:8px 0!important}
+.av-political-sources a,.av-political-primary-link a,.av-source-desk-links a,.av-academy-archive-link a,.av-editorial-standard a{color:#d5b68c;text-decoration:underline;text-underline-offset:3px}
+.av-political-sources small{display:block;margin-top:3px;color:#90877d;font-size:8px;line-height:1.5}
+.av-political-source-status{display:inline-block;margin-right:7px;font-size:7px;font-weight:700;letter-spacing:.08em}
+.av-political-source-status.is-review{color:#d2a477}
+.av-political-source-status.is-verified{color:#aeb89d}
+.av-political-no-source,.av-political-empty,.av-political-loading{padding:16px;border:1px solid rgba(194,162,122,.16);color:#bdb4a9;font-size:10px;line-height:1.7}
+.av-political-image{margin:14px 0 0}
+.av-political-image img{display:block;width:100%;max-height:230px;object-fit:cover;filter:saturate(.72)}
+.av-political-image figcaption{margin-top:5px;color:#968d81;font-size:8px}
+.av-political-method{margin:20px 0 0;padding-top:13px;border-top:1px solid rgba(194,162,122,.15);color:#968d81;font-size:8px;line-height:1.7}
+.av-political-method b{margin-right:7px;color:#c2a17b;font-size:7px;letter-spacing:.12em}
+.av-source-desk,.av-academy-archive-link,.av-editorial-standard{padding:24px}
+.av-source-desk-head{grid-template-columns:1fr;gap:10px}
+.av-source-desk-links,.av-academy-archive-link>div:last-child{display:flex;flex-wrap:wrap;gap:18px;margin-top:16px}
+.av-academy-archive-link{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:end}
+.av-academy-archive-link>div:last-child{justify-content:flex-end}
+.av-editorial-standard p{margin-top:14px;max-width:850px}
+.av-editorial-standard>a{display:inline-block;margin-top:12px;font-size:10px}
+@media(max-width:850px){.av-political-archive-head{grid-template-columns:1fr;gap:12px}.av-political-archive-head p{max-width:700px}.av-academy-archive-link{grid-template-columns:1fr}.av-academy-archive-link>div:last-child{justify-content:flex-start}}
+@media(max-width:680px){.av-political-archive,.av-source-desk,.av-academy-archive-link,.av-editorial-standard{margin:28px 12px 42px;padding:18px 14px}.av-political-tools{grid-template-columns:1fr;grid-template-rows:auto}.av-political-tools label:first-child,.av-political-tools label[for="av-political-kind"],#av-political-search,#av-political-kind{grid-column:1;grid-row:auto}.av-political-grid{grid-template-columns:1fr}.av-political-card{padding:15px}.av-political-card h3{font-size:19px}}
