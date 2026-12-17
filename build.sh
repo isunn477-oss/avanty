@@ -152,7 +152,7 @@ function walk(dir){
 walk(root);
 // The generated CSS/JS bundles were updated but their URL version was not.
 // Vercel serves /assets with a 7-day cache, so force a new cache key.
-const assetVersion='avanty-stability-20261217-5';
+const assetVersion='avanty-stability-20261217-6';
 let cacheBustedPages=0;
 function bumpBundleReferences(dir){
  for(const ent of fs.readdirSync(dir,{withFileTypes:true})){
@@ -168,6 +168,7 @@ function bumpBundleReferences(dir){
    'avanty-art-direction-20261216-3',
    'avanty-stability-20261217-3',
    'avanty-stability-20261217-4',
+   'avanty-stability-20261217-5',
    '20261215-avanty-academy-fix2'
   ]) html=html.replaceAll(staleVersion,assetVersion);
   // Normalize every local stylesheet URL, not only the shared editorial bundles.
@@ -193,6 +194,7 @@ function auditCacheKeys(dir){
      html.includes('avanty-art-direction-20261216-3') ||
      html.includes('avanty-stability-20261217-3') ||
      html.includes('avanty-stability-20261217-4') ||
+     html.includes('avanty-stability-20261217-5') ||
      html.includes('20261215-avanty-academy-fix2'))
     throw new Error('Stale CSS/JS cache key remains in '+path.relative(root,file));
   if(html.includes('/assets/site.css?v='+assetVersion))siteCssCachePages++;
@@ -207,6 +209,16 @@ if(siteCssCachePages<10)throw new Error('Expected global site.css cache refresh 
 console.log('AVANTY_GLOBAL_SITE_CSS_CACHE_BUST=OK PAGES='+siteCssCachePages);
 console.log('AVANTY_ALL_LOCAL_CSS_CACHE_BUST=OK LINKS='+totalCssLinks);
 console.log('AVANTY_STALE_CACHE_AUDIT=OK HTML_PAGES='+checkedHtmlPages);
+const libraryHtml=fs.readFileSync(path.join(root,'biblioteca/index.html'),'utf8');
+const laboratoryHtml=fs.readFileSync(path.join(root,'laboratorio/index.html'),'utf8');
+const libraryTimelineCount=(libraryHtml.match(/data-av-experience=["']global-timeline["']/g)||[]).length;
+const laboratoryTimelineCount=(laboratoryHtml.match(/data-av-experience=["']global-timeline["']/g)||[]).length;
+if(libraryTimelineCount!==1)throw new Error('The Library must contain exactly one global timeline; found '+libraryTimelineCount);
+if(laboratoryTimelineCount!==0)throw new Error('The Laboratory must not contain the global timeline; found '+laboratoryTimelineCount);
+const timelineCss=fs.readFileSync(path.join(root,'assets/av-experiences-library.css'),'utf8');
+if(!timelineCss.includes('max-width:1160px')||!timelineCss.includes('width:calc(100% - 56px)'))throw new Error('Timeline proportion rules missing from the Library CSS bundle.');
+console.log('AVANTY_SINGLE_TIMELINE=OK library=1 laboratory=0');
+console.log('AVANTY_TIMELINE_PROPORTIONS=OK maxWidth=1160px events=2-column');
 const darkSurfaceChecks=[
  ['editorial-atlas.css','AVANTY_QA: TIMELINE_SURFACE_DARK_V1'],
  ['editorial-library.css','AVANTY_QA: LIBRARY_SURFACE_DARK_V1'],
