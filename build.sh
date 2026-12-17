@@ -3165,6 +3165,51 @@ console.log('AVANTY_CSP_INLINE_SCRIPT_AUDIT=OK pages='+auditedPages);
 console.log('AVANTY_REGRESSION_GUARDS=OK');
 NODE
 
+# Keep the public XML sitemap aligned with canonical, actually generated pages.
+node <<'NODE'
+const fs=require('fs');
+const path=require('path');
+const root=path.resolve('public');
+const base='https://avanty-chi.vercel.app';
+const pages=[
+ '/',
+ '/biblioteca/',
+ '/biblioteca/teorias-politicas.html',
+ '/biblioteca/economia-politica.html',
+ '/biblioteca/estado-democracia.html',
+ '/pensadores/perfis.html',
+ '/academia/',
+ '/academia/formacoes/pensamento/',
+ '/academia/formacoes/mundo/',
+ '/academia/formacoes/poder/',
+ '/academia/publicacao/',
+ '/academia/materiais/matrizes-do-pensamento-humano/',
+ '/academia/materiais/ordem-mundial/',
+ '/academia/materiais/estado-poder-e-estrategia/',
+ '/laboratorio/',
+ '/sobre/',
+ '/metodo/',
+ '/creditos/'
+];
+const escape=value=>value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+for(const page of pages){
+ const target=page==='/'?'index.html':page.replace(/\/$/,'/index.html').replace(/\/+/g,'/');
+ if(!fs.existsSync(path.join(root,target)))throw new Error('Sitemap route is missing from generated output: '+page);
+}
+const xml='<?xml version="1.0" encoding="UTF-8"?>\n'+
+'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
+pages.map(page=>'  <url><loc>'+escape(base+page)+'</loc></url>').join('\n')+
+'\n</urlset>\n';
+fs.writeFileSync(path.join(root,'sitemap.xml'),xml);
+const robots=path.join(root,'robots.txt');
+const old=fs.existsSync(robots)?fs.readFileSync(robots,'utf8'):'User-agent: *\nAllow: /\n';
+const filtered=old.split(/\r?\n/).filter(line=>!/^Sitemap:/i.test(line));
+filtered.push('Sitemap: '+base+'/sitemap.xml');
+fs.writeFileSync(robots,filtered.join('\n').replace(/\n+$/,'')+'\n');
+console.log('AVANTY_SITEMAP_CANONICAL_PAGES='+pages.length);
+console.log('AVANTY_ROBOTS_SITEMAP_REFERENCE=OK');
+NODE
+
 # Audit generated HTML for missing image descriptions and unsafe external links.
 node experiences/audit-html.js
 
