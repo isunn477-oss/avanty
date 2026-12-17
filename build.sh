@@ -360,3 +360,18 @@ console.log('AVANTY_DIRECT_CDN_IMAGES='+Object.keys(urlMap).length+'/'+(manifest
 console.log('AVANTY_WIKIMEDIA_REDIRECTS=0');
 console.log('AVANTY_GRAPH_PAN_BOUNDS=OK');
 NODE
+
+node <<'NODE'
+const fs=require('fs');
+const c=JSON.parse(fs.readFileSync('public/data/political-catalog.json','utf8'));
+const ids=new Set();
+for(const side of ['world','brazil'])for(const period of c.timelines[side])for(const item of period.events)ids.add(item.id);
+for(const group of ['concepts','theories','thinkers','documents','movements','institutions'])for(const item of c[group])ids.add(item.id);
+const sourceIds=new Set(c.sources.map(source=>source.id));
+for(const relation of c.relations){
+ if(!ids.has(relation.fromId))throw new Error('Unknown relation source entity: '+relation.fromId);
+ if(!ids.has(relation.toId))throw new Error('Unknown relation target entity: '+relation.toId);
+ for(const source of relation.references||[])if(!sourceIds.has(source))throw new Error('Unknown relation citation: '+source);
+}
+console.log('AVANTY_POLITICAL_RELATIONS=OK relations='+c.relations.length);
+NODE
