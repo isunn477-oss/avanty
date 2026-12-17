@@ -184,8 +184,8 @@
 .av-lab-feature{margin:54px auto 62px;padding:clamp(22px,3vw,34px);border:1px solid rgba(194,162,122,.2);background:linear-gradient(145deg,#19191b,#121516)}
 .av-lab-feature .av-feature-head{margin-bottom:25px}
 .av-author-controls{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:end;padding:17px;border:1px solid rgba(194,162,122,.14);background:rgba(255,255,255,.015)}
-.av-author-controls label,.av-economy-toolbar label,.av-system-toolbar label{display:grid;gap:7px;color:#b49a77;font-size:7px;font-weight:700;letter-spacing:.14em}
-.av-author-controls select,.av-economy-toolbar select,.av-economy-toolbar input,.av-system-toolbar select{width:100%;min-height:42px;padding:0 12px;border:1px solid rgba(194,162,122,.25);background:#101314;color:#eee5d7;font:12px var(--avx-sans)}
+.av-author-controls label,.av-system-toolbar label{display:grid;gap:7px;color:#b49a77;font-size:7px;font-weight:700;letter-spacing:.14em}
+.av-author-controls select,.av-system-toolbar select{width:100%;min-height:42px;padding:0 12px;border:1px solid rgba(194,162,122,.25);background:#101314;color:#eee5d7;font:12px var(--avx-sans)}
 .av-versus{padding-bottom:12px;color:#cfb18a;font:italic 20px var(--avx-serif)}
 .av-author-modes{margin:15px 0}
 .av-author-comparison{min-height:245px}
