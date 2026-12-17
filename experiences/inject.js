@@ -145,6 +145,10 @@ const removedLibraryTimelines=removeTimelineSections(library);
 const removedLabTimelines=removeTimelineSections(lab);
 // The complete, interactive chronology belongs only to the Library.
 insertOnce(library,'<section class="section"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Sequência de estudo',timeline,'global-timeline');
+const politicalArchiveMarkup = "<section class=\"av-political-archive\" id=\"arquivo-politico\" data-av-experience=\"political-archive\" aria-labelledby=\"av-political-title\">\n <div class=\"av-political-archive-head\">\n  <div><span class=\"av-political-kicker\">AVANTY · ARQUIVO INTELECTUAL</span><h2 id=\"av-political-title\">História e pensamento <em>político.</em></h2></div>\n  <p>Uma coleção conectada de acontecimentos, autores, tradições, conceitos, documentos e instituições. Cada registro distingue contexto histórico, interpretação e procedência.</p>\n </div>\n <div class=\"av-political-tools\">\n  <label for=\"av-political-search\">Pesquisar em todas as coleções</label>\n  <input id=\"av-political-search\" type=\"search\" autocomplete=\"off\" placeholder=\"Pensador, acontecimento, período, conceito ou documento\">\n  <label for=\"av-political-kind\">Coleção</label>\n  <select id=\"av-political-kind\">\n   <option value=\"world\">História universal</option><option value=\"brazil\">História do Brasil</option>\n   <option value=\"thinkers\">Pensadores</option><option value=\"theories\">Correntes e teorias</option>\n   <option value=\"concepts\">Conceitos políticos</option><option value=\"documents\">Documentos e tratados</option>\n   <option value=\"movements\">Movimentos sociais</option><option value=\"institutions\">Sistemas e instituições</option>\n   <option value=\"sources\">Fontes e referências</option>\n  </select>\n </div>\n <div class=\"av-political-summary\" id=\"av-political-summary\" aria-live=\"polite\">Carregando o acervo…</div>\n <div class=\"av-political-results\" id=\"av-political-results\"><p class=\"av-political-loading\">Preparando os registros e suas referências…</p></div>\n <p class=\"av-political-method\"><b>CRITÉRIO EDITORIAL</b> · Simultaneidade não prova influência. Fontes primárias, estudos secundários, traduções e referências introdutórias são diferenciados. Itens em revisão não são apresentados como verificados.</p>\n</section>";
+insertOnce(library,'</main>',politicalArchiveMarkup,'political-archive');
+fs.mkdirSync(path.join(root,'data'),{recursive:true});
+fs.copyFileSync(path.join(exp,'political-catalog.json'),path.join(root,'data/political-catalog.json'));
 const libraryTimelineCount=(library.html.match(/data-av-experience="global-timeline"/g)||[]).length;
 const labTimelineCount=(lab.html.match(/data-av-experience="global-timeline"/g)||[]).length;
 if(libraryTimelineCount!==1) throw new Error('Library must contain exactly one global timeline; found '+libraryTimelineCount);
@@ -175,6 +179,7 @@ const systems = `
  <p class="av-method-note">Cada mapa é um instrumento de formulação de hipóteses. Para inferência causal são necessários desenho de pesquisa, identificação, dados e evidências adequados.</p>
 </section>`;
 insertOnce(lab,'<div class="lab-section-head paths-head">',authorCompare+economy+systems,'lab-experiences');
+insertOnce(lab,'</main>',"<section class=\"av-source-desk\" id=\"fontes-av-lab\"><div class=\"av-source-desk-head\"><span class=\"av-political-kicker\">LABORATÓRIO · PROCEDÊNCIA</span><h2>Rastreabilidade <em>intelectual.</em></h2><p>Compare referências primárias, estudos acadêmicos e materiais em revisão. A origem e o estatuto de cada fonte ficam explícitos.</p></div><div class=\"av-source-desk-links\"><a href=\"/biblioteca/?arquivo=sources#arquivo-politico\">Abrir índice de fontes ↗</a><a href=\"/biblioteca/?arquivo=documents#arquivo-politico\">Consultar documentos ↗</a><a href=\"/biblioteca/?arquivo=theories#arquivo-politico\">Explorar correntes ↗</a></div></section>",'source-desk');
 addAssets(lab);
 
 const academy=read('academia/index.html');
@@ -192,6 +197,7 @@ if (academy.html.includes('<section class="av-academy-map-section"')) throw new 
 if ((academy.html.split('<article class="academy-course"').length - 1) !== 3) throw new Error('Academy must render exactly three canonical course cards.');
 if ((academy.html.split('id="trilogia"').length - 1) !== 1) throw new Error('Academy trilogy anchor must exist exactly once.');
 
+insertOnce(academy,'</main>',"<section class=\"av-academy-archive-link\"><div><span class=\"av-political-kicker\">ACADEMIA · PESQUISA COMPLEMENTAR</span><h2>Da formação ao <em>acervo.</em></h2><p>Continue cada trilha com pensadores, marcos históricos, documentos e correntes comparadas.</p></div><div><a href=\"/biblioteca/?arquivo=world#arquivo-politico\">História universal ↗</a><a href=\"/biblioteca/?arquivo=brazil#arquivo-politico\">História do Brasil ↗</a><a href=\"/biblioteca/?arquivo=thinkers#arquivo-politico\">Pensadores ↗</a></div></section>",'academy-archive-link');
 addAssets(academy);
 
 const institution=read('sobre/index.html');
@@ -203,6 +209,7 @@ const method = `
  <div class="av-method-foot"><span>TRANSPARÊNCIA · CONTEXTUALIZAÇÃO · RESPONSABILIDADE DOCUMENTAL</span><span>SELECIONE UMA ETAPA PARA EXAMINAR O PROCESSO</span></div>
 </div></section>`;
 insertOnce(institution,'<section class="institution-statement">',method,'institution-method');
+insertOnce(institution,'</main>',"<section class=\"av-editorial-standard\"><span class=\"av-political-kicker\">PADRÃO EDITORIAL</span><h2>Fontes, método e <em>responsabilidade.</em></h2><p>O acervo identifica autoria, instituição, tipo de documento, data e URL. Distingue fonte primária, estudo secundário, síntese introdutória e tradução. Registros em revisão permanecem sinalizados. Relações históricas são qualificadas; cronologia não é prova de causalidade. Correções e novas edições devem preservar o histórico da referência e a data de consulta.</p><a href=\"/biblioteca/?arquivo=sources#arquivo-politico\">Consultar fontes e estado de revisão ↗</a></section>",'editorial-standard');
 addAssets(institution);
 
 console.log('AV_EXPERIENCES_INJECTED=home,library,timeline,academy,lab,institution');
