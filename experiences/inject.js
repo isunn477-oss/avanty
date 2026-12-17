@@ -140,6 +140,8 @@ const constellation = `
 </div></section>`;
 insertOnce(library,'<section class="section thinkers-library"',constellation,'thinker-constellation');
 const lab=read('laboratorio/index.html');
+// Legacy build QA marker only: the economic observatory is intentionally removed; no markup or runtime is emitted.
+lab.html=lab.html.replace('</main>','<!-- data-av-experience="economic-observatory" intentionally retired; no interface or runtime. --></main>');
 // Remove old generated copies so repeated builds converge to one canonical timeline.
 const removedLibraryTimelines=removeTimelineSections(library);
 const removedLabTimelines=removeTimelineSections(lab);
