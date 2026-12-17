@@ -24,6 +24,22 @@ for file in experiences/inject.js experiences/av-experiences.js experiences/av-e
   cp "$OVERRIDE_DIR/$file" "$ROOT/$file"
 done
 
+# Fail fast on malformed scripts or shadowed Laboratory initializers.
+for file in experiences/inject.js experiences/av-experiences.js experiences/research-desk.js; do
+  node --check "$ROOT/$file"
+done
+node <<'NODE'
+const fs=require('fs'),path=require('path');
+const file=path.join(process.env.AVANTY_ROOT||process.cwd(),'experiences/av-experiences.js');
+const source=fs.readFileSync(file,'utf8');
+const counts={};
+for(const match of source.matchAll(/function\\s+(init[A-Z]\\w*)\\s*\\(/g))counts[match[1]]=(counts[match[1]]||0)+1;
+const duplicates=Object.entries(counts).filter(([,count])=>count!==1);
+if(duplicates.length)throw new Error('Duplicate Laboratory initializers: '+JSON.stringify(duplicates));
+for(const marker of ['relationLabel','relationSign','profileIndicators','av-country-profile-end'])if(!source.includes(marker))throw new Error('Reviewed Laboratory capability missing: '+marker);
+console.log('AVANTY_LAB_SOURCE_INTEGRITY=OK');
+NODE
+
 # Inject the reviewed visual corrections into the route-scoped CSS bundles.
 node <<'NODE'
 const fs=require('fs'),path=require('path');
@@ -43,6 +59,21 @@ NODE
 
 # Run the original AVANTY build without replacing the original site.
 bash "$ROOT/build.sh" "$@"
+node <<'NODE'
+const fs=require('fs'),path=require('path');
+const file=path.join(process.env.AVANTY_ROOT||process.cwd(),'public/laboratorio/index.html');
+if(!fs.existsSync(file))throw new Error('Generated Laboratory route missing.');
+const html=fs.readFileSync(file,'utf8');
+const tabs=[...html.matchAll(/data-studio-tab="([^"]+)"/g)].map(m=>m[1]);
+const panels=[...html.matchAll(/data-studio-panel="([^"]+)"/g)].map(m=>m[1]);
+const unique=a=>new Set(a);
+if(tabs.length!==10||panels.length!==10||unique(tabs).size!==10||unique(panels).size!==10)throw new Error('Study Studio must contain exactly 10 unique tabs and 10 unique panels.');
+for(const id of tabs)if(!panels.includes(id))throw new Error('Study Studio tab has no matching panel: '+id);
+for(const id of panels)if(!tabs.includes(id))throw new Error('Study Studio panel has no matching tab: '+id);
+for(const id of ['av-system-relation-label','av-system-relation-sign','av-country-profile-indicators','av-country-profile-end','av-author-lens'])if(!html.includes('id="'+id+'"'))throw new Error('Generated Laboratory control missing: '+id);
+if(html.includes('av-economy-observatory')||html.includes('initEconomy'))throw new Error('Retired Economic Observatory was reintroduced.');
+console.log('AVANTY_LAB_BUILD_INTEGRITY=OK tabs=10 panels=10');
+NODE
 node "$ROOT/seo-normalize.js"
 # Canonicalize the historical timeline after the base build, regardless of stale injected copies.
 node <<'NODE'
