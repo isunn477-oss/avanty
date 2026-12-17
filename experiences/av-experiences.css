@@ -649,7 +649,7 @@
  background:radial-gradient(ellipse at 100% 0,rgba(194,162,122,.075),transparent 38%)}
 .av-lab-feature .av-feature-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.75fr);align-items:end;gap:24px}
 .av-lab-feature .av-feature-head h2{text-wrap:balance;letter-spacing:-.025em}
-.av-studio-tabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;
+ .av-studio-tabs{position:sticky;top:66px;z-index:5;display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;
  padding:9px;border:1px solid rgba(194,162,122,.16);background:rgba(15,18,19,.94);backdrop-filter:blur(14px);
  scrollbar-width:thin;scrollbar-color:rgba(194,162,122,.45) transparent}
 .av-studio-tabs button{flex:0 0 auto;min-height:39px;padding:0 13px;border:1px solid transparent;background:transparent;
@@ -710,7 +710,7 @@
  .lab-content{padding-top:30px}
  .lab-section-head{gap:8px;margin-bottom:18px}
  .av-lab-feature{margin:34px auto 40px;padding:18px 14px}
- .av-studio-tabs{margin-inline:-2px;padding:7px}
+  .av-studio-tabs{top:60px;margin-inline:-2px;padding:7px}
  .av-studio-tabs button{min-height:42px;padding-inline:11px}
  .av-studio-panel{padding:17px 13px}
  .av-studio-fields,.av-studio-fields-three,.av-studio-brief-grid{grid-template-columns:1fr!important}
