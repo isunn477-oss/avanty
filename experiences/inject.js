@@ -216,7 +216,7 @@ if(!academy.html.includes('academy-course-art-thought')){
  if(academyArtCount!==3)throw new Error('Academy must receive exactly three visual course covers; found '+academyArtCount+'.');
 }
 if((academy.html.match(/class="academy-course-art academy-course-art-/g)||[]).length!==3)throw new Error('Academy visual cover count must remain exactly three.');
-const ribbonStart=academy.html.indexOf('<div class="academy-ribbon-inner">');
+const ribbonStart=academy.html.indexOf('<div class="academy-wrap academy-ribbon-inner">');
 if(ribbonStart<0)throw new Error('Academy learning ribbon is missing.');
 let ribbonDepth=0,ribbonEnd=-1,scanAt=ribbonStart;
 while(scanAt<academy.html.length){
@@ -238,7 +238,7 @@ if(ribbonEnd<0)throw new Error('Academy learning ribbon has unbalanced div eleme
 const ribbonHtml=academy.html.slice(ribbonStart,ribbonEnd);
 const ribbonItems=(ribbonHtml.match(/<div class="academy-ribbon-item">/g)||[]).length;
 if(ribbonItems!==4)throw new Error('Academy ribbon expected four items; found '+ribbonItems+'.');
-const newRibbon=`<div class="academy-ribbon-inner">
+const newRibbon=`<div class="academy-wrap academy-ribbon-inner">
  <div class="academy-ribbon-item"><b>I</b> pensamento</div>
  <div class="academy-ribbon-item"><b>II</b> mundo</div>
  <div class="academy-ribbon-item"><b>III</b> poder</div>
