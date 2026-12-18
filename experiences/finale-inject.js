@@ -1,0 +1,22 @@
+// AVANTY — FINALE: injeta a camada final de direção de arte em todas as rotas após o build.
+const fs=require('fs'),path=require('path');
+const root=path.resolve('public');
+const ver='avanty-finale-20261217-1';
+fs.copyFileSync(path.resolve('experiences/finale.css'),path.join(root,'assets/avanty-finale.css'));
+fs.copyFileSync(path.resolve('experiences/finale.js'),path.join(root,'assets/avanty-finale.js'));
+const font='<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">';
+const css='<link rel="stylesheet" href="/assets/avanty-finale.css?v='+ver+'">';
+const js='<script src="/assets/avanty-finale.js?v='+ver+'" defer></script>';
+let n=0;
+(function walk(dir){
+ for(const ent of fs.readdirSync(dir,{withFileTypes:true})){
+  const f=path.join(dir,ent.name);
+  if(ent.isDirectory()){walk(f);continue;}
+  if(!ent.name.endsWith('.html'))continue;
+  let h=fs.readFileSync(f,'utf8');
+  if(h.includes('avanty-finale.css')||!h.includes('</head>')||!h.includes('</body>'))continue;
+  fs.writeFileSync(f,h.replace('</head>',font+css+'</head>').replace('</body>',js+'</body>'));n++;
+ }
+})(root);
+if(n<10)throw new Error('AVANTY finale layer injected in only '+n+' pages');
+console.log('AVANTY_FINALE_LAYER_PAGES='+n);

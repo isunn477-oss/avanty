@@ -43,7 +43,7 @@
       ]
     }
   ],
-  "buildCommand": "bash build.sh",
+  "buildCommand": "bash build.sh && node experiences/finale-inject.js",
   "outputDirectory": "public",
   "cleanUrls": false,
   "trailingSlash": true
