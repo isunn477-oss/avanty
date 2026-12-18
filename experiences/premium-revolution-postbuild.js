@@ -5,11 +5,18 @@ const cssSource=path.resolve('experiences/premium-revolution.css');
 const jsSource=path.resolve('experiences/premium-revolution.js');
 if(!fs.existsSync(cssSource)||!fs.existsSync(jsSource))throw new Error('AVANTY premium design sources are missing.');
 fs.mkdirSync(assets,{recursive:true});
-const version='avanty-premium-20261218-4';
+const version='avanty-premium-20261218-5';
 fs.copyFileSync(cssSource,path.join(assets,'avanty-premium.css'));
 fs.copyFileSync(jsSource,path.join(assets,'avanty-premium.js'));
 execFileSync(process.execPath,['--check',jsSource],{stdio:'inherit'});
 console.log('AVANTY_PREMIUM_JS_SYNTAX=OK');
+const experienceJsSource=path.resolve('experiences/av-experiences.js');
+if(!fs.existsSync(experienceJsSource))throw new Error('AVANTY interactive graph source is missing.');
+execFileSync(process.execPath,['--check',experienceJsSource],{stdio:'inherit'});
+const experienceJs=fs.readFileSync(experienceJsSource,'utf8');
+for(const marker of ['av-graph-spectrum','av-graph-node-orbit','av-system-spectrum','av-system-node-orbit'])
+  if(!experienceJs.includes(marker))throw new Error('AVANTY spectral graph source check missing '+marker);
+console.log('AVANTY_SPECTRAL_GRAPH_JS=OK constellation=orbital systems=orbital');
 const finaleJsPath=path.resolve('experiences/finale.js');
 if(!fs.existsSync(finaleJsPath))throw new Error('AVANTY finale source file is missing.');
 execFileSync(process.execPath,['--check',finaleJsPath],{stdio:'inherit'});
@@ -50,6 +57,7 @@ function walk(dir){
   html=html.replaceAll('avanty-premium-20261218-1',version);
   html=html.replaceAll('avanty-premium-20261218-2',version);
   html=html.replaceAll('avanty-premium-20261218-3',version);
+  html=html.replaceAll('avanty-premium-20261218-4',version);
   if(!html.includes('<html'))continue;
   const rel=path.relative(root,file).split(path.sep).join('/');
   const route=rel==='index.html'?'/':('/'+rel.replace(/index\.html$/,''));
@@ -79,6 +87,6 @@ if(pages<18)throw new Error('AVANTY premium layer expected on at least 18 HTML r
 if(missing.length)throw new Error('AVANTY premium assets missing from: '+missing.join(', '));
 const css=fs.readFileSync(path.join(assets,'avanty-premium.css'),'utf8');
 const js=fs.readFileSync(path.join(assets,'avanty-premium.js'),'utf8');
-for(const marker of ['data-av-theme="light"','fn-hero-plate','@media(max-width:390px)','prefers-reduced-motion','--fn-ink:#28221f','.av-era-events article','AVANTY_EDITORIAL_COMPOSITION_V1','.av-era-block','.av-constellation-section>.wrap','AVANTY_PANEL_CRAFT_V2_END','--av-editorial-wine:#71364c'])if(!css.includes(marker))throw new Error('Premium CSS check missing '+marker);
+for(const marker of ['data-av-theme="light"','fn-hero-plate','@media(max-width:390px)','prefers-reduced-motion','--fn-ink:#28221f','.av-era-events article','AVANTY_EDITORIAL_COMPOSITION_V1','.av-era-block','.av-constellation-section>.wrap','AVANTY_PANEL_CRAFT_V2_END','--av-editorial-wine:#71364c','AVANTY_SPECTRAL_ORBIT_V1_END','--av-spectral-wine:#71364c','.av-graph-node-orbit','.av-system-node-orbit'])if(!css.includes(marker))throw new Error('Premium CSS check missing '+marker);
 for(const marker of ['avanty-visual-theme','fn-theme-toggle','data-av-page','AVANTY'])if(!js.includes(marker))throw new Error('Premium JS check missing '+marker);
 console.log('AVANTY_PREMIUM_LAYER=OK pages='+pages+' theme=dark/light responsive=390/680/820/1100');
