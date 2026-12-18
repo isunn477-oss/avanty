@@ -284,6 +284,7 @@ const indicators={
  'BX.KLT.DINV.WD.GD.ZS':{label:'Investimento estrangeiro direto (% do PIB)',unit:'%',scale:1,suffix:'%',digits:2},
  'SI.POV.GINI':{label:'Índice de Gini',unit:'pontos',scale:1,suffix:' pontos',digits:2}
 };
+/* 08 — Systems maps distinguish mechanisms, hypotheses and associations */
 function initSystems(){
  const root=$('[data-av-experience="systems-causality"]');if(!root)return;
  const svg=$('#av-system-graph'),select=$('#av-system-model'),detail=$('#av-system-detail'),reset=$('#av-system-reset'),shock=$('#av-system-shock'),trace=$('#av-system-trace'),scenario=$('#av-system-scenario-output'),newInput=$('#av-system-new-variable'),relationLabel=$('#av-system-relation-label'),relationSign=$('#av-system-relation-sign'),addButton=$('#av-system-add'),saveButton=$('#av-system-save'),saveStatus=$('#av-system-save-status');
