@@ -1,0 +1,327 @@
+/* AVANTY — art direction: less interface theatre, more editorial culture. */
+
+/* Quiet the global effects that made every hero look like a synthetic dashboard. */
+.fn-grain,
+.fn-progress,
+.fn-spot,
+.fn-hero-diagram,
+.fn-hero-plate {
+  display: none !important;
+}
+html body .header {
+  backdrop-filter: none !important;
+  background: #110d11 !important;
+  box-shadow: none !important;
+}
+html body :is(.home-hero,.lab-hero,.academy-hero,.institution-hero,.currents-hero,.page-head)::before,
+html body :is(.home-hero,.lab-hero,.academy-hero,.institution-hero,.currents-hero,.page-head)::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+/* One image, one caption, one title. No nested frames or duplicate section labels. */
+html body .av-editorial-hero {
+  min-height: 0 !important;
+  padding: clamp(48px, 6.4vw, 78px) 0 clamp(46px, 5.5vw, 64px) !important;
+  overflow: visible !important;
+  background: #181418 !important;
+  border-bottom: 1px solid rgba(208,175,134,.14) !important;
+  box-shadow: none !important;
+}
+html body .av-editorial-hero-shell {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, .92fr) !important;
+  align-items: center !important;
+  gap: clamp(30px, 5.2vw, 76px) !important;
+  width: min(1160px, calc(100% - 56px)) !important;
+  max-width: 1160px !important;
+  min-width: 0 !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+}
+html body .av-editorial-hero-copy {
+  min-width: 0 !important;
+  max-width: 680px !important;
+  padding: 0 !important;
+}
+html body .av-editorial-hero-copy h1 {
+  max-width: 760px !important;
+  margin: 0 0 20px !important;
+  color: #f2ece3 !important;
+  font-family: 'Instrument Serif','Newsreader',Georgia,serif !important;
+  font-size: clamp(42px, 5.2vw, 68px) !important;
+  font-weight: 400 !important;
+  line-height: .99 !important;
+  letter-spacing: -.035em !important;
+  text-wrap: balance !important;
+}
+html body .av-editorial-hero-copy h1 em {
+  color: #d7b0b8 !important;
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html body .av-editorial-hero-copy p {
+  max-width: 550px !important;
+  margin: 0 0 14px !important;
+  color: #c8bfb6 !important;
+  font-size: 13px !important;
+  line-height: 1.85 !important;
+}
+html body .av-editorial-hero-art {
+  display: block !important;
+  width: 100% !important;
+  max-width: 540px !important;
+  min-width: 0 !important;
+  justify-self: end !important;
+  align-self: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html body .av-editorial-hero-art img {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  max-height: 390px !important;
+  aspect-ratio: 1.48 !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  filter: none !important;
+  transform: none !important;
+}
+html body .av-editorial-hero-art[data-fit="wide"] img {
+  aspect-ratio: 2.05 !important;
+  object-fit: contain !important;
+  background: #e9e2d8 !important;
+}
+html body .av-editorial-hero-art[data-fit="contain"] img {
+  aspect-ratio: 1.45 !important;
+  object-fit: contain !important;
+  background: #e9e2d8 !important;
+}
+html body .av-editorial-hero-art figcaption {
+  display: flex !important;
+  align-items: baseline !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  margin: 10px 0 0 !important;
+  padding: 0 0 8px !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(208,175,134,.16) !important;
+  color: #b8ada2 !important;
+  font: 500 10px/1.5 'DM Sans',Arial,sans-serif !important;
+  letter-spacing: .025em !important;
+  text-transform: none !important;
+}
+html body .av-editorial-hero-art figcaption a {
+  flex: 0 0 auto !important;
+  color: #c8aa86 !important;
+  font-size: 9px !important;
+  text-decoration: none !important;
+}
+html body .av-editorial-hero-art figcaption a:hover {
+  color: #f0dfc6 !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px !important;
+}
+html body .av-editorial-hero-art.is-image-unavailable {
+  display: none !important;
+}
+
+/* Homepage: preserve the existing Raphael artwork, but remove the oversized picture frame. */
+html body.av-home-editorial .home-hero {
+  min-height: 0 !important;
+  overflow: visible !important;
+  background: linear-gradient(112deg,#160d12 0%,#1d1419 58%,#171216 100%) !important;
+  border-bottom: 1px solid rgba(208,175,134,.14) !important;
+}
+html body.av-home-editorial .home-hero-shell {
+  grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr) !important;
+  min-height: min(650px, calc(100svh - 78px)) !important;
+  gap: clamp(28px, 4.5vw, 64px) !important;
+  padding: clamp(42px, 5.5vw, 72px) 0 42px !important;
+}
+html body.av-home-editorial .home-hero-copy {
+  max-width: 690px !important;
+  padding: 0 !important;
+}
+html body.av-home-editorial .home-kicker {
+  margin-top: 20px !important;
+}
+html body.av-home-editorial .home-hero h1 {
+  font-size: clamp(48px, 5.25vw, 74px) !important;
+  line-height: 1.01 !important;
+}
+html body.av-home-editorial .av-home-artwork {
+  max-width: 620px !important;
+  margin: 0 0 0 auto !important;
+  transform: none !important;
+  will-change: auto !important;
+}
+html body.av-home-editorial .av-home-artwork-index,
+html body.av-home-editorial .av-home-artwork-foot,
+html body.av-home-editorial .av-home-artwork-seal,
+html body.av-home-editorial .home-hero-bottomline {
+  display: none !important;
+}
+html body.av-home-editorial .av-home-artwork-frame {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html body.av-home-editorial .av-home-artwork-frame::before,
+html body.av-home-editorial .av-home-artwork-frame::after {
+  content: none !important;
+  display: none !important;
+}
+html body.av-home-editorial .av-home-artwork-frame img {
+  position: relative !important;
+  inset: auto !important;
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  max-height: 520px !important;
+  aspect-ratio: 1.38 !important;
+  object-fit: cover !important;
+  object-position: center 42% !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  filter: saturate(.96) contrast(1.02) !important;
+  transform: none !important;
+}
+html body.av-home-editorial .av-home-artwork figcaption {
+  display: flex !important;
+  align-items: baseline !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 6px 14px !important;
+  margin: 11px 0 0 !important;
+  padding: 0 0 8px 1px !important;
+  border-bottom: 1px solid rgba(208,175,134,.16) !important;
+}
+html body.av-home-editorial .av-home-artwork figcaption strong {
+  font-size: 15px !important;
+}
+html body.av-home-editorial .av-home-artwork figcaption span {
+  color: #a99d91 !important;
+  font-size: 9px !important;
+  letter-spacing: .015em !important;
+}
+html body.av-home-editorial .home-hero-note {
+  margin-top: 20px !important;
+}
+
+/* Responsive art direction: keep title and art together without squeezing either. */
+@media (max-width: 900px) {
+  html body .av-editorial-hero-shell {
+    grid-template-columns: minmax(0, 1fr) minmax(250px, .88fr) !important;
+    gap: 28px !important;
+    width: calc(100% - 40px) !important; max-width: 1160px !important;
+  }
+  html body.av-home-editorial .home-hero-shell {
+    grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr) !important;
+    min-height: 0 !important;
+  }
+}
+@media (max-width: 680px) {
+  html body .av-editorial-hero {
+    padding: 38px 0 34px !important;
+  }
+  html body .av-editorial-hero-shell {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 25px !important;
+    width: calc(100% - 36px) !important;
+  }
+  html body .av-editorial-hero-copy h1 {
+    margin-bottom: 14px !important;
+    font-size: clamp(39px, 11vw, 52px) !important;
+  }
+  html body .av-editorial-hero-art {
+    max-width: 100% !important;
+    justify-self: stretch !important;
+  }
+  html body .av-editorial-hero-art img {
+    max-height: 280px !important;
+  }
+  html body .av-editorial-hero-art[data-fit="wide"] img {
+    aspect-ratio: 1.8 !important;
+  }
+  html body.av-home-editorial .home-hero-shell {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: calc(100% - 36px) !important;
+    gap: 26px !important;
+    padding: 42px 0 32px !important;
+  }
+  html body.av-home-editorial .home-hero h1 {
+    font-size: clamp(42px, 11vw, 56px) !important;
+  }
+  html body.av-home-editorial .av-home-artwork {
+    max-width: none !important;
+    margin: 0 !important;
+  }
+  html body.av-home-editorial .av-home-artwork-frame img {
+    max-height: 330px !important;
+    aspect-ratio: 1.35 !important;
+  }
+}
+
+
+/* Keep the restrained editorial treatment in the optional light theme as well. */
+html[data-av-theme="light"] body .av-editorial-hero {
+  background: #eee8df !important;
+  border-bottom-color: rgba(84,56,39,.18) !important;
+}
+html[data-av-theme="light"] body .av-editorial-hero-copy h1 {
+  color: #28221f !important;
+}
+html[data-av-theme="light"] body .av-editorial-hero-copy h1 em {
+  color: #783d51 !important;
+}
+html[data-av-theme="light"] body .av-editorial-hero-copy p {
+  color: #514840 !important;
+}
+html[data-av-theme="light"] body .av-editorial-hero-art figcaption {
+  color: #5e554b !important;
+  border-bottom-color: rgba(84,56,39,.18) !important;
+}
+html[data-av-theme="light"] body .av-editorial-hero-art figcaption a {
+  color: #765c3d !important;
+}
+html[data-av-theme="light"] body.av-home-editorial .home-hero {
+  background: linear-gradient(112deg,#eee7dd 0%,#e8ddd2 58%,#f1ece4 100%) !important;
+  border-bottom-color: rgba(84,56,39,.18) !important;
+}
+html[data-av-theme="light"] body.av-home-editorial .home-hero h1 {
+  color: #28221f !important;
+}
+html[data-av-theme="light"] body.av-home-editorial .home-hero h1 em {
+  color: #783d51 !important;
+  -webkit-text-fill-color: currentColor !important;
+  background: none !important;
+}
+html[data-av-theme="light"] body.av-home-editorial .home-lead,
+html[data-av-theme="light"] body.av-home-editorial .home-kicker {
+  color: #514840 !important;
+}
+html[data-av-theme="light"] body.av-home-editorial .av-home-artwork figcaption strong {
+  color: #28221f !important;
+}
+html[data-av-theme="light"] body.av-home-editorial .av-home-artwork figcaption span {
+  color: #665c52 !important;
+}
