@@ -325,3 +325,76 @@ html[data-av-theme="light"] body.av-home-editorial .av-home-artwork figcaption s
 html[data-av-theme="light"] body.av-home-editorial .av-home-artwork figcaption span {
   color: #665c52 !important;
 }
+
+
+/* AVANTY — palette refinement: deep wine layered over charcoal, champagne only as punctuation. */
+:root {
+  --pr-bg: #100e11; --pr-bg-soft: #191216; --pr-surface: #21171d; --pr-surface-2: #2a1b23;
+  --pr-ink: #f1eae3; --pr-copy: #d0c4bb; --pr-muted: #a99a95;
+  --pr-accent: #c9a77e; --pr-accent-strong: #a9825d; --pr-wine: #762b48; --pr-rose: #d7aab8;
+  --pr-line: rgba(157,83,111,.28);
+  --fn-bg: #100e11; --fn-wine: #762b48; --fn-rose: #d7aab8; --fn-line: rgba(157,83,111,.25);
+  --avx-wine: #762b48; --avx-panel: #21171d; --avx-deep: #100e11; --avx-line: rgba(157,83,111,.26);
+  color-scheme: dark;
+}
+html[data-av-theme="light"] {
+  --pr-bg: #f0eae4; --pr-bg-soft: #e8ded9; --pr-surface: #f7f1eb; --pr-surface-2: #e7d9d8;
+  --pr-ink: #282126; --pr-copy: #51464a; --pr-muted: #706269;
+  --pr-accent: #80613f; --pr-accent-strong: #684b35; --pr-wine: #762b48; --pr-rose: #783d51;
+  --pr-line: rgba(118,43,72,.2);
+  --fn-bg: #f0eae4; --fn-wine: #762b48; --fn-rose: #783d51; --fn-line: rgba(118,43,72,.2);
+  --avx-wine: #762b48; --avx-panel: #f7f1eb; --avx-deep: #e8ded9; --avx-line: rgba(118,43,72,.2);
+  color-scheme: light;
+}
+
+/* A quiet wine undertone across the site; charcoal remains the reading ground. */
+html body, html body main { background-color: #100e11 !important; }
+html body .header {
+  background: linear-gradient(90deg,#100e11 0%,#1b1118 52%,#100e11 100%) !important;
+  border-bottom-color: rgba(157,83,111,.28) !important;
+}
+html body .nav a:hover, html body .nav a.active {
+  background: rgba(118,43,72,.19) !important; border-color: rgba(157,83,111,.22) !important;
+}
+html body :is(.home-explorer,.home-pillars,.home-trust-ribbon,.home-pathways,.academy-section,
+  .academy-faq,.academy-close,.lab-content,.source-section,.av-archive-section,
+  .av-constellation-section,.av-timeline-section,.institution-grid,.section) {
+  background-color: #151116 !important;
+}
+html body :is(.home-explorer,.home-pillars,.home-pathways,.academy-section,.lab-content,.source-section,
+  .av-archive-section,.av-constellation-section,.av-timeline-section,.institution-grid,.section) {
+  border-color: rgba(157,83,111,.22) !important;
+}
+html body :is(button,.button,.btn,.utility-btn,.fn-theme-toggle,[role="button"]) { accent-color: #8a3856; }
+html body :is(.button,.btn,.utility-btn):hover { border-color: rgba(190,119,145,.65) !important; }
+html body :is(.av-editorial-hero,.home-hero) {
+  background: linear-gradient(112deg,#1b1118 0%,#171116 54%,#100e11 100%) !important;
+  border-bottom-color: rgba(157,83,111,.24) !important;
+}
+html body .av-editorial-hero-copy h1 em, html body.av-home-editorial .home-hero h1 em {
+  color: #d7aab8 !important; background: none !important; -webkit-text-fill-color: currentColor !important;
+}
+html body :is(.av-method-note,.av-detail-question) {
+  border-left-color: #8a3856 !important; background: rgba(118,43,72,.12) !important;
+}
+html body :is(.av-field-node.is-active,.av-field-node:hover) {
+  border-color: rgba(190,119,145,.72) !important; background: linear-gradient(125deg,#713049,#2a1b23) !important;
+}
+html body ::selection { background: #762b48 !important; color: #fff7f1 !important; }
+
+/* Light mode stays warm and readable, with the same wine identity. */
+html[data-av-theme="light"] body, html[data-av-theme="light"] body main { background-color: #f0eae4 !important; }
+html[data-av-theme="light"] body .header {
+  background: linear-gradient(90deg,#f0eae4 0%,#e8dfe0 52%,#f0eae4 100%) !important;
+}
+html[data-av-theme="light"] body :is(.home-explorer,.home-pillars,.home-pathways,.academy-section,
+  .lab-content,.source-section,.av-archive-section,.av-constellation-section,
+  .av-timeline-section,.institution-grid,.section) { background-color: #f7f1eb !important; }
+html[data-av-theme="light"] body :is(.av-editorial-hero,.home-hero) {
+  background: linear-gradient(112deg,#eadfe0 0%,#f0eae4 58%,#e8ded9 100%) !important;
+}
+html[data-av-theme="light"] body .av-editorial-hero-copy h1 em,
+html[data-av-theme="light"] body.av-home-editorial .home-hero h1 em {
+  color: #783d51 !important; -webkit-text-fill-color: currentColor !important;
+}
+html[data-av-theme="light"] body ::selection { background: #762b48 !important; color: #fff7f1 !important; }
