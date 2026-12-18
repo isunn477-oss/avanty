@@ -477,118 +477,158 @@ const indicators={
 const systemsData = {"institutions":{"title":"Instituições e desenvolvimento","question":"Como instituições moldam incentivos e capacidades de desenvolvimento?","summary":"Regras previsíveis, capacidade de implementação, investimento e distribuição interagem no tempo. O modelo separa mecanismos discutidos na literatura de hipóteses contextuais e associações que ainda exigem investigação.","image":"https://upload.wikimedia.org/wikipedia/commons/5/5c/1911_Britannica-Architecture-Palace-of-Westminster.png","imageAlt":"Gravura histórica do Palácio de Westminster.","imageCaption":"Palácio de Westminster · Encyclopaedia Britannica · 1911","imageSource":"https://commons.wikimedia.org/wiki/File:1911_Britannica-Architecture-Palace-of-Westminster.png","source":"https://www.worldbank.org/en/publication/wdr2017","sourceLabel":"World Development Report 2017 · Governance and the Law","nodes":[["institutions","Instituições",130,310,"Regras formais e informais que estruturam autoridade, incentivos e coordenação.","ESTRUTURA INSTITUCIONAL"],["rules","Previsibilidade das regras",350,125,"Estabilidade, aplicação e credibilidade das regras que organizam decisões.","INCENTIVOS E COMPROMISSO"],["capacity","Capacidade estatal",350,495,"Recursos, competência administrativa e capacidade de formular e executar políticas.","IMPLEMENTAÇÃO"],["investment","Investimento",590,125,"Formação de capital público e privado, condicionada por risco, retorno e horizonte temporal.","DECISÃO ECONÔMICA"],["infrastructure","Infraestrutura",590,495,"Redes físicas e serviços que conectam pessoas, empresas, mercados e territórios.","CAPACIDADE PRODUTIVA"],["productivity","Produtividade",840,125,"Eficiência com que trabalho, capital, conhecimento e tecnologia geram bens e serviços.","RESULTADO ECONÔMICO"],["distribution","Distribuição de ganhos",840,495,"Forma como renda, oportunidades, custos e benefícios se distribuem entre grupos e regiões.","RESULTADO DISTRIBUTIVO"],["trust","Confiança e cooperação",1080,310,"Expectativas sobre reciprocidade, cumprimento de regras e capacidade de ação coletiva.","RETROALIMENTAÇÃO SOCIAL"]],"edges":[["institutions","rules","mechanism","regras críveis estruturam expectativas","+","O WDR 2017 destaca compromisso crível, coordenação e cooperação como funções das instituições.","O desenho e a aplicação das regras podem reduzir incerteza; seus efeitos dependem de poder, implementação e contexto.","https://www.worldbank.org/en/publication/wdr2017","World Bank · WDR 2017"],["capacity","rules","mechanism","capacidade sustenta implementação","+","Regras formais produzem efeitos distintos conforme a capacidade de aplicação e execução institucional.","A capacidade estatal influencia a distância entre norma, implementação e resultado observado.","https://www.worldbank.org/en/publication/wdr2017","World Bank · WDR 2017"],["rules","investment","hypothesis","previsibilidade pode reduzir incerteza","+","A literatura institucional formula a hipótese de que regras previsíveis alteram horizontes de investimento e percepção de risco.","O efeito precisa ser testado considerando estabilidade macroeconômica, acesso a crédito, demanda e estrutura de mercado.","https://www.worldbank.org/en/publication/wdr2017","World Bank · WDR 2017"],["investment","infrastructure","hypothesis","capital pode financiar infraestrutura","+","Investimento público e privado pode ampliar infraestrutura; composição, financiamento e seleção de projetos alteram o resultado.","A conexão é hipótese contextual: não presume que todo investimento se converta em infraestrutura produtiva.","https://www.worldbank.org/en/publication/wdr2020","World Bank · WDR 2020"],["infrastructure","productivity","mechanism","conectividade pode reduzir custos","+","Infraestrutura e conectividade podem diminuir custos de transporte, comunicação e coordenação.","O mecanismo depende de qualidade, manutenção, acesso e complementaridade com capital humano e instituições.","https://www.worldbank.org/en/publication/wdr2020","World Bank · WDR 2020"],["productivity","distribution","association","produtividade e distribuição observadas","±","Ganhos de produtividade e distribuição de renda são fenômenos relacionados, mas não equivalentes.","A direção e a intensidade dependem de salários, propriedade, tributação, tecnologia e mercado de trabalho.","https://www.worldbank.org/en/publication/wdr2017","World Bank · WDR 2017"],["distribution","trust","hypothesis","desigualdade percebida pode afetar confiança","−","A literatura sobre cooperação e assimetria de poder permite formular hipóteses sobre distribuição, confiança e ação coletiva.","Não é lei universal: confiança também depende de identidade, participação, história e qualidade institucional.","https://www.worldbank.org/en/publication/wdr2017","World Bank · WDR 2017"],["trust","institutions","association","confiança e desempenho institucional","±","Confiança e instituições podem apresentar relações de mão dupla em diferentes contextos.","A seta organiza uma trilha de investigação e não estabelece causalidade unidirecional.","https://www.worldbank.org/en/publication/wdr2017","World Bank · WDR 2017"],["capacity","infrastructure","mechanism","capacidade coordena execução","+","Planejamento, compras, regulação e manutenção condicionam a execução de projetos e a prestação de serviços.","A capacidade de implementação liga desenho institucional à entrega de infraestrutura.","https://www.worldbank.org/en/publication/wdr2017","World Bank · WDR 2017"]],"scenarios":{"investment":{"nodes":["rules","investment","infrastructure","productivity","distribution"],"text":"Investigue como previsibilidade, decisão de investimento e infraestrutura podem se relacionar a produtividade e distribuição. Cada elo exige indicadores e explicações alternativas."},"trust":{"nodes":["distribution","trust","institutions","capacity","rules"],"text":"O percurso começa por uma hipótese sobre distribuição e confiança e acompanha possíveis retroalimentações sobre instituições, capacidade e previsibilidade. Não representa uma sequência causal já demonstrada."},"rules":{"nodes":["institutions","rules","investment","infrastructure","productivity"],"text":"O percurso destaca como instituições e regras podem estruturar incentivos, investimento e condições de produtividade. O caminho é teórico e precisa de teste empírico."}}},"legitimacy":{"title":"Poder e legitimidade","question":"Por que uma autoridade é reconhecida como legítima — e quando deixa de sê-lo?","summary":"O modelo distingue autoridade, regras, prestação de contas, confiança, consentimento e obediência. Reúne conceitos normativos e sociológicos sem reduzir legitimidade a popularidade ou capacidade coercitiva.","image":"https://upload.wikimedia.org/wikipedia/commons/d/d8/Thomas_Hobbes_%28portrait%29.jpg","imageAlt":"Retrato histórico de Thomas Hobbes, autor do Leviatã.","imageCaption":"Thomas Hobbes · retrato histórico","imageSource":"https://commons.wikimedia.org/wiki/File:Thomas_Hobbes_(portrait).jpg","source":"https://plato.stanford.edu/entries/legitimacy/","sourceLabel":"Stanford Encyclopedia of Philosophy · Political Legitimacy","nodes":[["authority","Autoridade",130,310,"Capacidade reconhecida de emitir decisões e orientar condutas.","PODER POLÍTICO"],["law","Legalidade e regras",350,125,"Normas que delimitam competências, procedimentos e limites ao exercício do poder.","QUADRO JURÍDICO"],["coercion","Coerção",350,495,"Uso ou ameaça de sanção para obter conformidade; não é sinônimo de legitimidade.","RECURSO DE PODER"],["accountability","Prestação de contas",590,125,"Mecanismos de explicação, fiscalização, contestação e responsabilização.","CONTROLE INSTITUCIONAL"],["participation","Participação",590,495,"Canais pelos quais cidadãos e grupos podem influenciar decisões e contestar autoridades.","INCLUSÃO POLÍTICA"],["legitimacy","Legitimidade",840,125,"Justificação normativa e/ou crença social que sustenta a aceitação da autoridade.","RECONHECIMENTO"],["trust","Confiança pública",840,495,"Expectativa de que autoridades e instituições agirão de modo confiável ou justificável.","RELAÇÃO SOCIAL"],["compliance","Conformidade",1080,310,"Adesão às decisões e regras, que pode decorrer de consentimento, hábito, cálculo ou coerção.","COMPORTAMENTO POLÍTICO"]],"edges":[["authority","law","mechanism","competências delimitadas por regras","+","Concepções legais de autoridade relacionam poderes a competências e procedimentos instituídos.","A legalidade ordena a autoridade, mas não resolve sozinha a questão normativa da legitimidade.","https://plato.stanford.edu/entries/legitimacy/","SEP · Political Legitimacy"],["law","accountability","mechanism","regras habilitam controles","+","Constituições e leis podem criar mecanismos de fiscalização, revisão e responsabilização.","A existência formal de controles não garante sua independência ou eficácia.","https://www.worldbank.org/en/publication/wdr2017","World Bank · WDR 2017"],["participation","legitimacy","hypothesis","participação pode reforçar reconhecimento","+","Participação e inclusão podem contribuir para o reconhecimento de decisões como justificáveis.","O efeito depende de representatividade, informação, igualdade de acesso e resposta institucional.","https://www.worldbank.org/en/publication/wdr2017","World Bank · WDR 2017"],["accountability","legitimacy","hypothesis","controle pode elevar justificabilidade","+","Mecanismos de responsabilização podem tornar o poder mais contestável e justificável.","A hipótese exige avaliar independência, transparência e capacidade real de correção.","https://plato.stanford.edu/entries/legitimacy/","SEP · Political Legitimacy"],["legitimacy","compliance","mechanism","reconhecimento favorece adesão voluntária","+","A aceitação da autoridade pode contribuir para conformidade sem uso contínuo de coerção.","É um mecanismo sociopolítico proposto; motivos individuais e institucionais variam.","https://plato.stanford.edu/entries/legitimacy/","SEP · Political Legitimacy"],["coercion","compliance","association","sanção e conformidade observadas","±","Coerção pode produzir conformidade observável, mas não equivale a consentimento ou legitimidade.","A associação pode esconder resistência, adaptação estratégica ou custos de repressão.","https://plato.stanford.edu/entries/legitimacy/","SEP · Political Legitimacy"],["trust","legitimacy","association","confiança e reconhecimento","±","Confiança pública e legitimidade podem reforçar-se ou divergir conforme o contexto.","A relação não é unidirecional nem pode ser inferida apenas por medidas de confiança.","https://www.worldbank.org/en/publication/wdr2017","World Bank · WDR 2017"],["compliance","authority","association","adesão e estabilidade da autoridade","±","A conformidade pode sustentar a operação da autoridade, mas também ocorrer sob coerção ou falta de alternativas.","A linha não presume que obediência prove legitimidade.","https://plato.stanford.edu/entries/legitimacy/","SEP · Political Legitimacy"],["accountability","trust","hypothesis","controle percebido pode afetar confiança","+","Transparência e possibilidade de contestar decisões podem alterar a confiança pública.","A hipótese depende de desempenho, imparcialidade e expectativas sociais.","https://www.worldbank.org/en/publication/wdr2017","World Bank · WDR 2017"]],"scenarios":{"investment":{"nodes":["authority","law","accountability","legitimacy","compliance"],"text":"Investigue como autoridade, regras e controles podem estruturar reconhecimento e conformidade; obediência não deve ser tratada como prova de legitimidade."},"trust":{"nodes":["accountability","trust","legitimacy","compliance"],"text":"O percurso destaca hipóteses sobre prestação de contas, confiança, reconhecimento e conformidade. A associação pode ser recíproca e contextual."},"rules":{"nodes":["authority","law","accountability","legitimacy","compliance"],"text":"O percurso parte da autoridade e das regras e segue até o reconhecimento e a adesão. Para testá-lo, é necessário distinguir legalidade, legitimidade normativa e crença social."}}},"world":{"title":"Comércio e ordem mundial","question":"Como regras, redes produtivas e assimetrias distribuem ganhos e vulnerabilidades no comércio mundial?","summary":"O modelo acompanha regras comerciais, acesso a mercados, cadeias globais de valor, investimento, aprendizado produtivo e distribuição. As conexões indicam canais possíveis e não presumem ganhos automáticos ou equivalentes entre países.","image":"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Map_of_the_world_as_known_to_the_ancients.jpg/1280px-Map_of_the_world_as_known_to_the_ancients.jpg","imageAlt":"Mapa histórico do mundo conhecido na Antiguidade.","imageCaption":"Cartografia histórica · representação do mundo antigo","imageSource":"https://commons.wikimedia.org/wiki/File:Map_of_the_world_as_known_to_the_ancients.jpg","source":"https://www.worldbank.org/en/publication/wdr2020","sourceLabel":"World Development Report 2020 · Global Value Chains","nodes":[["rules","Regras comerciais",130,310,"Acordos, padrões, tarifas e instituições que organizam acesso e previsibilidade no comércio.","GOVERNANÇA COMERCIAL"],["connectivity","Conectividade",350,125,"Infraestrutura logística, digital e institucional que conecta empresas e territórios.","INTEGRAÇÃO"],["policy","Política industrial e comercial",350,495,"Políticas públicas que influenciam capacidades, concorrência, aprendizagem e inserção produtiva.","ESCOLHAS DE POLÍTICA"],["market-access","Acesso a mercados",590,125,"Condições para vender bens e serviços em mercados externos.","OPORTUNIDADE COMERCIAL"],["supply-chains","Cadeias produtivas",590,495,"Etapas de produção, serviços, logística e fornecedores distribuídos entre empresas e países.","ORGANIZAÇÃO PRODUTIVA"],["investment","Investimento",840,125,"Capital que pode ampliar capacidade produtiva, tecnologia e infraestrutura.","FORMAÇÃO DE CAPITAL"],["upgrading","Aprendizado e upgrading",840,495,"Aumento de capacidade, produtividade ou valor agregado dentro das redes produtivas.","CAPACIDADE DINÂMICA"],["distribution","Distribuição e vulnerabilidade",1080,310,"Distribuição de ganhos, empregos, riscos e dependências entre empresas, grupos e países.","EFEITOS DISTRIBUTIVOS"]],"edges":[["rules","market-access","mechanism","regras estruturam acesso","+","Regras e padrões influenciam condições de entrada, comércio e previsibilidade.","O efeito varia conforme capacidade regulatória, poder de barganha e desenho dos acordos.","https://www.worldbank.org/en/publication/wdr2020","World Bank · WDR 2020"],["connectivity","supply-chains","mechanism","conectividade permite coordenação","+","Logística, transporte e infraestrutura digital permitem coordenar etapas de produção distantes.","Custos, confiabilidade e capacidade local condicionam o alcance do mecanismo.","https://www.worldbank.org/en/publication/wdr2020","World Bank · WDR 2020"],["market-access","investment","hypothesis","acesso pode atrair investimento","+","A possibilidade de alcançar mercados maiores pode influenciar localização e escala de investimento.","É necessário considerar estabilidade, custos, tecnologia, demanda e políticas nacionais.","https://www.worldbank.org/en/publication/wdr2020","World Bank · WDR 2020"],["investment","supply-chains","hypothesis","capital pode integrar fornecedores","+","Investimento pode ampliar capacidade e integrar empresas a redes produtivas.","A integração depende de qualificação, escala, infraestrutura, padrões e relações entre empresas líderes e fornecedores.","https://www.worldbank.org/en/publication/wdr2020","World Bank · WDR 2020"],["supply-chains","upgrading","hypothesis","participação pode facilitar aprendizagem","+","A participação em cadeias pode abrir canais de aprendizagem, tecnologia e padrões de qualidade.","Upgrading não é automático: depende de capacidades locais, governança da cadeia e estratégia empresarial.","https://www.worldbank.org/en/publication/wdr2020","World Bank · WDR 2020"],["upgrading","distribution","association","upgrading e ganhos observados","±","A melhora de capacidades pode relacionar-se à distribuição de valor e oportunidades.","O resultado distributivo varia conforme salários, poder de negociação, propriedade, tributação e posição na cadeia.","https://www.worldbank.org/en/publication/wdr2020","World Bank · WDR 2020"],["policy","upgrading","mechanism","políticas moldam capacidades","+","Educação, infraestrutura, regulação e políticas de competição influenciam as condições de aprendizagem produtiva.","Não existe uma receita única; instrumentos e resultados variam por setor e contexto.","https://www.worldbank.org/en/publication/wdr2020","World Bank · WDR 2020"],["distribution","policy","hypothesis","ganhos e custos influenciam respostas políticas","±","A distribuição de benefícios e vulnerabilidades pode alterar coalizões e prioridades de política.","A seta é uma hipótese político-econômica, não uma regularidade universal.","https://www.worldbank.org/en/publication/wdr2017","World Bank · WDR 2017"],["rules","policy","association","regras e espaço de política","±","Regras internacionais e políticas domésticas interagem na definição do espaço de decisão.","A associação exige leitura específica do acordo, do setor e das capacidades estatais.","https://www.worldbank.org/en/publication/wdr2020","World Bank · WDR 2020"]],"scenarios":{"investment":{"nodes":["rules","market-access","investment","supply-chains","upgrading","distribution"],"text":"O caminho destaca uma hipótese entre acesso a mercados, investimento, integração produtiva, aprendizagem e distribuição. Cada etapa deve ser observada com evidências e desagregação por setor."},"trust":{"nodes":["distribution","policy","rules","market-access","supply-chains"],"text":"O percurso propõe investigar como a distribuição de ganhos e custos pode repercutir em escolhas de política e na governança comercial, que por sua vez molda condições de integração."},"rules":{"nodes":["rules","market-access","investment","supply-chains","upgrading"],"text":"O trajeto segue de regras e acesso a mercados para investimento e participação em cadeias, terminando em aprendizagem produtiva. Não implica que abertura, por si só, gere upgrading."}}}};
 function initSystems(){
  const root=$('[data-av-experience="systems-causality"]');if(!root)return;
- const svg=$('#av-system-graph'),select=$('#av-system-model'),detail=$('#av-system-detail'),reset=$('#av-system-reset'),shock=$('#av-system-shock'),trace=$('#av-system-trace'),scenario=$('#av-system-scenario-output'),newInput=$('#av-system-new-variable'),relationLabel=$('#av-system-relation-label'),relationSign=$('#av-system-relation-sign'),addButton=$('#av-system-add'),saveButton=$('#av-system-save'),saveStatus=$('#av-system-save-status');
- const storeKey='avanty.systems.custom.v1';
- let activeNode='institutions',visibleTypes=new Set(['mechanism','hypothesis','association']),highlight=[];
+ const one=id=>$('#'+id,root),svg=one('av-system-graph'),select=one('av-system-model'),detail=one('av-system-detail'),reset=one('av-system-reset'),shock=one('av-system-shock'),trace=one('av-system-trace'),scenario=one('av-system-scenario-output'),newInput=one('av-system-new-variable'),relationLabel=one('av-system-relation-label'),relationSign=one('av-system-relation-sign'),addButton=one('av-system-add'),saveButton=one('av-system-save'),saveStatus=one('av-system-save-status'),links=one('av-system-links');
+ const storeKey='avanty.systems.custom.v2',width=1200,height=650;
+ if(!svg||!select||!detail||!reset||!shock||!trace||!scenario||!newInput||!relationLabel||!relationSign||!addButton||!saveButton||!saveStatus||!links)return;
+ const baseData=JSON.parse(JSON.stringify(systemsData));
+ let activeNode='institutions',activeEdge=-1,visibleTypes=new Set(['mechanism','hypothesis','association']),highlight=[],zoom=1,panX=0,panY=0,drag=null;
  const ns=(tag,attrs={})=>{const el=document.createElementNS(svgNS,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,String(v)));return el;};
- function current(){return systemsData[select.value]||systemsData.institutions;}
+ const current=()=>systemsData[select.value]||systemsData.institutions;
+ const nodeBy=(data,id)=>data.nodes.find(n=>n[0]===id);
+ const typeName=type=>({mechanism:'MECANISMO TEÓRICO',hypothesis:'HIPÓTESE A TESTAR',association:'ASSOCIAÇÃO · SEM INFERÊNCIA CAUSAL'})[type]||'RELAÇÃO';
+ const signName=sign=>({'+':'favorece / tende a ampliar','−':'reduz / tende a inibir','±':'sinal condicional / variável','?':'sinal ainda não definido'})[sign]||'sinal não especificado';
+ function resetModelData(model){systemsData[model]=JSON.parse(JSON.stringify(baseData[model]));}
  function loadCustom(model){
-  const data=systemsData[model];if(!data)return;
-  data.nodes=data.nodes.filter(n=>!String(n[0]).startsWith('custom-'));
-  data.edges=data.edges.filter(e=>!String(e[0]).startsWith('custom-')&&!String(e[1]).startsWith('custom-'));
+  resetModelData(model);
   try{
-   const all=JSON.parse(localStorage.getItem(storeKey)||'{}'),saved=all[model]||{};
-   (saved.nodes||[]).forEach(n=>{if(Array.isArray(n)&&n[0]&&String(n[0]).startsWith('custom-'))data.nodes.push(n)});
-   (saved.edges||[]).forEach(e=>{if(Array.isArray(e)&&data.nodes.some(n=>n[0]===e[0])&&data.nodes.some(n=>n[0]===e[1]))data.edges.push(e)});
-  }catch(e){}
+   const all=JSON.parse(localStorage.getItem(storeKey)||'{}'),saved=all[model]||{},data=systemsData[model];
+   (saved.nodes||[]).forEach(n=>{if(Array.isArray(n)&&String(n[0]).startsWith('custom-')&&!data.nodes.some(x=>x[0]===n[0]))data.nodes.push(n)});
+   (saved.edges||[]).forEach(e=>{if(Array.isArray(e)&&data.nodes.some(x=>x[0]===e[0])&&data.nodes.some(x=>x[0]===e[1]))data.edges.push(e)});
+  }catch(e){saveStatus.textContent='Não foi possível ler a configuração local anterior.';}
+ }
+ function updateContext(){
+  const data=current(),img=one('av-system-art-image'),caption=one('av-system-art-caption'),source=one('av-system-art-source'),question=one('av-system-question'),overview=one('av-system-overview'),overviewSource=one('av-system-overview-source');
+  if(img){img.src=data.image;img.alt=data.imageAlt;img.classList.remove('is-unavailable');img.onerror=()=>img.closest('figure')?.classList.add('is-image-unavailable');}
+  if(caption)caption.textContent=data.imageCaption;
+  if(source){source.href=data.imageSource;source.textContent='Procedência da imagem ↗';}
+  if(question)question.textContent=data.question;
+  if(overview)overview.textContent=data.summary;
+  if(overviewSource){overviewSource.href=data.source;overviewSource.textContent=data.sourceLabel+' ↗';}
+ }
+ function applyView(){
+  const w=width/zoom,h=height/zoom,maxX=Math.max(0,(width-w)/2),maxY=Math.max(0,(height-h)/2);
+  panX=Math.max(-maxX,Math.min(maxX,panX));panY=Math.max(-maxY,Math.min(maxY,panY));
+  svg.setAttribute('viewBox',((width-w)/2-panX)+' '+((height-h)/2-panY)+' '+w+' '+h);
+ }
+ function relationPath(a,b,index){
+  const dx=b[2]-a[2],dy=b[3]-a[3],len=Math.max(1,Math.hypot(dx,dy)),bend=(index%2===0?1:-1)*Math.min(48,len*.13);
+  const cx=(a[2]+b[2])/2-(dy/len)*bend,cy=(a[3]+b[3])/2+(dx/len)*bend;
+  return {d:'M '+a[2]+' '+a[3]+' Q '+cx+' '+cy+' '+b[2]+' '+b[3],cx,cy};
+ }
+ function sourceLink(url,label){
+  return url&&label?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>':'';
+ }
+ function edgeCard(edge,index,fromId){
+  const other=nodeBy(current(),edge[0]===fromId?edge[1]:edge[0]);
+  const direction=edge[0]===fromId?'PARTE DESTA VARIÁVEL →':'← CHEGA A ESTA VARIÁVEL';
+  return '<article class="av-system-relation-card '+esc(edge[2])+'"><button type="button" data-system-edge-select="'+index+'"><span>'+esc(typeName(edge[2]))+' · '+esc(edge[4]||'?')+'</span><b>'+esc(other?other[1]:edge[1])+'</b><i>'+esc(edge[3])+'</i></button><p>'+esc(edge[6]||edge[5]||'Relação proposta para investigação.')+'</p><small>'+direction+' · '+esc(signName(edge[4]||'?'))+'</small>'+sourceLink(edge[7],edge[8])+'</article>';
+ }
+ function selectNode(id){
+  const data=current(),node=nodeBy(data,id)||data.nodes[0];if(!node)return;
+  activeNode=node[0];activeEdge=-1;
+  $$('[data-system-node]',svg).forEach(g=>g.classList.toggle('is-active',g.dataset.systemNode===activeNode));
+  $$('[data-system-edge-group]',svg).forEach(g=>g.classList.remove('is-selected'));
+  const incident=data.edges.map((e,i)=>({e,i})).filter(x=>x.e[0]===activeNode||x.e[1]===activeNode);
+  detail.querySelector('small').textContent='VARIÁVEL · '+data.title.toUpperCase()+' · '+String(node[5]||'').toUpperCase();
+  detail.querySelector('h3').textContent=node[1];
+  detail.querySelector('p').textContent=node[4];
+  links.innerHTML='<small>RELAÇÕES QUE ENTRAM E SAEM · '+incident.length+'</small>'+incident.map(x=>edgeCard(x.e,x.i,activeNode)).join('');
+ }
+ function selectEdge(index){
+  const data=current(),edge=data.edges[index];if(!edge)return;
+  activeEdge=index;
+  $$('[data-system-edge-group]',svg).forEach(g=>g.classList.toggle('is-selected',+g.dataset.systemEdgeGroup===index));
+  const a=nodeBy(data,edge[0]),b=nodeBy(data,edge[1]);
+  detail.querySelector('small').textContent=typeName(edge[2])+' · CONEXÃO '+String(index+1).padStart(2,'0');
+  detail.querySelector('h3').textContent=(a?a[1]:edge[0])+' → '+(b?b[1]:edge[1]);
+  detail.querySelector('p').textContent=edge[3]+'. Sinal interpretativo: '+signName(edge[4]||'?')+'.';
+  links.innerHTML='<article class="av-system-edge-explanation"><span>BASE / EVIDÊNCIA</span><p>'+esc(edge[5]||'Proposição a investigar; requer validação empírica.')+'</p><span>INTERPRETAÇÃO E LIMITE</span><p>'+esc(edge[6]||'Não interpretar a direção visual como causalidade estabelecida.')+'</p>'+sourceLink(edge[7],edge[8])+'</article>';
  }
  function render(){
   const data=current();svg.replaceChildren();
-  const defs=ns('defs'),marker=ns('marker',{id:'av-system-arrow',viewBox:'0 0 10 10',refX:'8',refY:'5',markerWidth:'5',markerHeight:'5',orient:'auto-start-reverse'});
-  marker.append(ns('path',{d:'M 0 0 L 10 5 L 0 10 z',fill:'#d2b184'}));defs.append(marker);
-  const systemSpectrum=ns('linearGradient',{id:'av-system-spectrum',x1:'0%',y1:'100%',x2:'100%',y2:'0%'});
-  [['0%','#82aea3'],['38%','#542536'],['70%','#c27e99'],['100%','#e2c59a']].forEach(stop=>systemSpectrum.append(ns('stop',{offset:stop[0],'stop-color':stop[1]})));
-  defs.append(systemSpectrum);
-  const systemFill=ns('radialGradient',{id:'av-system-node-fill',cx:'28%',cy:'18%',r:'95%'});
-  [['0%','#553346'],['58%','#262129'],['100%','#14191c']].forEach(stop=>systemFill.append(ns('stop',{offset:stop[0],'stop-color':stop[1]})));
-  defs.append(systemFill);
-  const systemHalo=ns('radialGradient',{id:'av-system-node-halo'});
-  [['0%','rgba(166,103,137,.25)'],['100%','rgba(166,103,137,0)']].forEach(stop=>systemHalo.append(ns('stop',{offset:stop[0],'stop-color':stop[1]})));
-  defs.append(systemHalo);
-  const systemGlow=ns('filter',{id:'av-system-glow',x:'-80%',y:'-80%',width:'260%',height:'260%'});
-  systemGlow.append(ns('feGaussianBlur',{stdDeviation:'2.8',result:'blur'}));
-  const systemMerge=ns('feMerge');systemMerge.append(ns('feMergeNode',{in:'blur'}));systemMerge.append(ns('feMergeNode',{in:'SourceGraphic'}));systemGlow.append(systemMerge);defs.append(systemGlow);
-  svg.append(defs);
-  const systemSpectralPaths=ns('g',{class:'av-system-spectral-lines','aria-hidden':'true'});
-  systemSpectralPaths.append(ns('ellipse',{cx:450,cy:255,rx:370,ry:155,transform:'rotate(-15 450 255)',class:'av-system-spectrum-orbit orbit-a'}));
-  systemSpectralPaths.append(ns('ellipse',{cx:450,cy:255,rx:285,ry:220,transform:'rotate(29 450 255)',class:'av-system-spectrum-orbit orbit-b'}));
-  systemSpectralPaths.append(ns('path',{d:'M 28 394 C 202 24 680 28 872 264',class:'av-system-spectrum-curve curve-a'}));
-  systemSpectralPaths.append(ns('path',{d:'M 70 118 C 265 472 642 490 848 102',class:'av-system-spectrum-curve curve-b'}));
-  svg.append(systemSpectralPaths);
-  data.edges.forEach((e,i)=>{
-   const a=data.nodes.find(n=>n[0]===e[0]),b=data.nodes.find(n=>n[0]===e[1]);if(!a||!b)return;
-   const l=ns('line',{x1:a[2],y1:a[3],x2:b[2],y2:b[3],class:'av-system-edge '+e[2]+(highlight.includes(i)?' is-traced':'')+' '+(!visibleTypes.has(e[2])?' is-hidden':''),'data-system-edge':i,'marker-end':'url(#av-system-arrow)'});
-   svg.append(l);const mx=(a[2]+b[2])/2,my=(a[3]+b[3])/2-9;const t=ns('text',{x:mx,y:my,class:'av-system-edge-label'});t.textContent=e[3];svg.append(t);
+  const defs=ns('defs'),marker=ns('marker',{id:'av-system-arrow',viewBox:'0 0 10 10',refX:'8',refY:'5',markerWidth:'6',markerHeight:'6',orient:'auto'});
+  marker.append(ns('path',{d:'M 0 0 L 10 5 L 0 10 z',fill:'#c8a77e'}));defs.append(marker);
+  const grid=ns('pattern',{id:'av-system-grid',width:'38',height:'38',patternUnits:'userSpaceOnUse'});
+  grid.append(ns('path',{d:'M 38 0 L 0 0 0 38',fill:'none',stroke:'rgba(191,160,126,.075)','stroke-width':'1'}));defs.append(grid);
+  svg.append(defs,ns('rect',{x:0,y:0,width:width,height:height,fill:'url(#av-system-grid)'}));
+  const clusters=[
+   {x:22,y:32,w:252,h:586,title:'REGRAS / CAPACIDADE'},
+   {x:300,y:32,w:300,h:586,title:'INCENTIVOS / RECURSOS'},
+   {x:626,y:32,w:260,h:586,title:'RESULTADOS'},
+   {x:912,y:32,w:266,h:586,title:'RETROALIMENTAÇÃO'}
+  ];
+  clusters.forEach(c=>{svg.append(ns('rect',{x:c.x,y:c.y,width:c.w,height:c.h,rx:8,class:'av-system-cluster'}));const t=ns('text',{x:c.x+14,y:c.y+22,class:'av-system-cluster-label'});t.textContent=c.title;svg.append(t);});
+  data.edges.forEach((edge,index)=>{
+   const a=nodeBy(data,edge[0]),b=nodeBy(data,edge[1]);if(!a||!b)return;
+   const curve=relationPath(a,b,index),visible=visibleTypes.has(edge[2]),traced=highlight.includes(index);
+   const group=ns('g',{class:'av-system-edge-group '+edge[2]+(traced?' is-traced':'')+(visible?'':' is-hidden')+(activeEdge===index?' is-selected':''),'data-system-edge-group':index,role:'button',tabindex:visible?'0':'-1','aria-label':a[1]+' '+edge[3]+' '+b[1]});
+   const path=ns('path',{d:curve.d,class:'av-system-edge '+edge[2]+(traced?' is-traced':'')+(visible?'':' is-hidden'),'marker-end':'url(#av-system-arrow)'});
+   group.append(path);
+   const title=ns('title');title.textContent=a[1]+' → '+b[1]+' · '+edge[3]+' · '+typeName(edge[2]);group.append(title);
+   const label=ns('text',{x:curve.cx,y:curve.cy-8,class:'av-system-edge-label'});label.textContent=edge[3];group.append(label);
+   group.addEventListener('click',()=>selectEdge(index));group.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectEdge(index)}});
+   svg.append(group);
   });
-  data.nodes.forEach(n=>{
-   const g=ns('g',{class:'av-system-node'+(n[0]===activeNode?' is-active':''),'data-system-node':n[0],role:'button',tabindex:'0','aria-label':n[1]});
-   g.append(ns('ellipse',{cx:n[2],cy:n[3],rx:82,ry:34,transform:'rotate(-18 '+n[2]+' '+n[3]+')',class:'av-system-node-orbit'}));
-   g.append(ns('rect',{x:n[2]-73,y:n[3]-31,width:146,height:62,rx:8,class:'av-system-node-halo'}));
-   g.append(ns('rect',{x:n[2]-67,y:n[3]-25,width:134,height:50,rx:5,class:'av-system-node-core'}));
-   g.append(ns('circle',{cx:n[2]-53,cy:n[3],r:3,class:'av-system-node-beacon'}));
-   const t=ns('text',{x:n[2]+4,y:n[3]+5,'text-anchor':'middle'});t.textContent=n[1];g.append(t);
-   g.addEventListener('click',()=>selectNode(n[0]));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectNode(n[0])}});
+  data.nodes.forEach(node=>{
+   const g=ns('g',{class:'av-system-node'+(node[0]===activeNode?' is-active':''),'data-system-node':node[0],role:'button',tabindex:'0','aria-label':node[1]+', '+(node[5]||'variável')});
+   g.append(ns('rect',{x:node[2]-83,y:node[3]-31,width:166,height:62,rx:7,class:'av-system-node-core'}));
+   g.append(ns('circle',{cx:node[2]-67,cy:node[3],r:4,class:'av-system-node-beacon'}));
+   const label=ns('text',{x:node[2]+5,y:node[3]-1,'text-anchor':'middle',class:'av-system-node-label'});label.textContent=node[1];g.append(label);
+   const role=ns('text',{x:node[2]+5,y:node[3]+16,'text-anchor':'middle',class:'av-system-node-role'});role.textContent=node[5]||'VARIÁVEL';g.append(role);
+   g.addEventListener('click',()=>selectNode(node[0]));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectNode(node[0])}});
    svg.append(g);
   });
-  selectNode(activeNode);
- }
- function selectNode(id){
-  const data=current(),n=data.nodes.find(x=>x[0]===id)||data.nodes[0];activeNode=n[0];
-  $$('[data-system-node]',svg).forEach(g=>g.classList.toggle('is-active',g.dataset.systemNode===activeNode));
-  const rel=data.edges.filter(e=>e[0]===activeNode||e[1]===activeNode);
-  detail.querySelector('small').textContent='VARIÁVEL · '+data.title.toUpperCase();detail.querySelector('h3').textContent=n[1];detail.querySelector('p').textContent=n[4];
-  $('#av-system-links').innerHTML='<small>RELAÇÕES ASSOCIADAS</small>'+rel.map(e=>'<span>'+esc(e[3])+' <b>('+({mechanism:'mecanismo teórico',hypothesis:'hipótese',association:'associação'}[e[2]])+')</b></span>').join('');
- }
- function setLayer(){
-  $$('[data-system-edge]',svg).forEach(l=>{const e=current().edges[+l.dataset.systemEdge];l.classList.toggle('is-hidden',!visibleTypes.has(e[2]));});
+  applyView();
+  if(activeEdge>=0)selectEdge(activeEdge);else selectNode(activeNode);
  }
  function saveCustom(){
   const data=current(),nodes=data.nodes.filter(n=>String(n[0]).startsWith('custom-')),edges=data.edges.filter(e=>String(e[0]).startsWith('custom-')||String(e[1]).startsWith('custom-'));
   try{const all=JSON.parse(localStorage.getItem(storeKey)||'{}');all[select.value]={nodes,edges};localStorage.setItem(storeKey,JSON.stringify(all));saveStatus.textContent='Configuração salva neste dispositivo.';}
   catch(e){saveStatus.textContent='Não foi possível salvar neste navegador.';}
  }
+ links.addEventListener('click',event=>{const btn=event.target.closest('[data-system-edge-select]');if(btn)selectEdge(+btn.dataset.systemEdgeSelect)});
  addButton.addEventListener('click',()=>{
   const label=(newInput.value||'').trim().replace(/\s+/g,' ');
   if(label.length<2){saveStatus.textContent='Digite um nome com pelo menos dois caracteres.';newInput.focus();return;}
   const data=current(),existing=data.nodes.filter(n=>String(n[0]).startsWith('custom-'));
   if(existing.length>=5){saveStatus.textContent='Limite de cinco variáveis personalizadas neste mapa.';return;}
-  const slots=[[450,255],[450,35],[850,255],[450,480],[50,245]];
-  const pos=slots[existing.length],id='custom-'+Date.now().toString(36);
-  const relation=(relationLabel.value||'relação proposta pelo pesquisador').trim().replace(/\s+/g,' ').slice(0,48);
-  const sign=relationSign.value||'indeterminado';
-  data.nodes.push([id,label,pos[0],pos[1],'Variável adicionada pelo visitante. A conexão e seu sinal são hipóteses de investigação, não causalidade demonstrada.']);
-  data.edges.push([activeNode,id,'hypothesis',sign+': '+relation]);
-  newInput.value='';relationLabel.value='';highlight=[];render();selectNode(id);saveStatus.textContent='Hipótese adicionada ('+sign+'). A relação permanece marcada como hipótese; salve para mantê-la neste dispositivo.';
+  const active=nodeBy(data,activeNode)||data.nodes[0],offsets=[[155,-92],[155,92],[-155,-92],[-155,92],[0,145]],offset=offsets[existing.length];
+  let x=active[2]+offset[0],y=active[3]+offset[1];
+  if(x<95)x=active[2]+145;if(x>1105)x=active[2]-145;if(y<82)y=active[3]+115;if(y>570)y=active[3]-115;
+  x=Math.max(95,Math.min(1105,x));y=Math.max(82,Math.min(570,y));
+  const id='custom-'+Date.now().toString(36),relation=(relationLabel.value||'relação proposta pelo pesquisador').trim().replace(/\s+/g,' ').slice(0,48),sign=relationSign.value||'?';
+  data.nodes.push([id,label,x,y,'Variável adicionada pelo visitante. A conexão é uma hipótese de investigação, não causalidade demonstrada.','VARIÁVEL DO PESQUISADOR','','']);
+  data.edges.push([active[0],id,'hypothesis',relation,({positivo:'+',negativo:'−',condicional:'±',indeterminado:'?'}[sign]||'?'),'Conexão proposta pelo pesquisador; ainda não possui evidência externa associada.','Hipótese criada localmente para orientar uma investigação. Deve receber fonte, operacionalização e teste antes de qualquer conclusão.','','']);
+  newInput.value='';relationLabel.value='';highlight=[];activeEdge=-1;activeNode=id;render();
+  saveStatus.textContent='Hipótese adicionada. Salve para mantê-la neste dispositivo.';
  });
  saveButton.addEventListener('click',saveCustom);
  newInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addButton.click()}});
  select.addEventListener('change',()=>{
-  loadCustom(select.value);activeNode=current().nodes[0][0];highlight=[];
-  scenario.textContent='Modelo selecionado: '+current().title+'. Explore as variáveis e suas relações.';
-  render();
+  loadCustom(select.value);activeNode=current().nodes[0][0];activeEdge=-1;highlight=[];zoom=1;panX=0;panY=0;updateContext();render();
+  scenario.textContent='Modelo selecionado: '+current().title+'. Selecione variáveis e examine as ligações.';
  });
- $$('[data-system-layer]').forEach(b=>b.addEventListener('click',()=>{
-  const type=b.dataset.systemLayer;if(visibleTypes.has(type))visibleTypes.delete(type);else visibleTypes.add(type);
-  b.setAttribute('aria-pressed',String(visibleTypes.has(type)));setLayer();
+ $$('[data-system-layer]').forEach(button=>button.addEventListener('click',()=>{
+  const type=button.dataset.systemLayer;if(visibleTypes.has(type))visibleTypes.delete(type);else visibleTypes.add(type);
+  button.setAttribute('aria-pressed',String(visibleTypes.has(type)));render();
  }));
  reset.addEventListener('click',()=>{
   visibleTypes=new Set(['mechanism','hypothesis','association']);$$('[data-system-layer]').forEach(b=>b.setAttribute('aria-pressed','true'));
-  highlight=[];render();scenario.textContent='Mapa restaurado. Suas variáveis personalizadas permanecem disponíveis.';
+  highlight=[];activeEdge=-1;zoom=1;panX=0;panY=0;render();scenario.textContent='Mapa restaurado. Suas variáveis personalizadas permanecem disponíveis.';
  });
  trace.addEventListener('click',()=>{
-  const key=shock.value,model=select.value;
-  const sets={
-   investment:model==='institutions'?['rules','investment','productivity','income']:model==='world'?['rules','trade','chains','distribution']:['law','accountability','participation','trust'],
-   trust:model==='institutions'?['income','trust','capacity','institutions']:model==='world'?['distribution','states','rules']:['participation','trust','public','authority'],
-   rules:model==='institutions'?['institutions','rules','investment','productivity']:model==='world'?['states','rules','trade','chains']:['authority','law','accountability','participation']
-  };
-  const ids=sets[key]||sets.investment,d=current();
-  highlight=d.edges.map((e,i)=>ids.includes(e[0])&&ids.includes(e[1])?i:-1).filter(i=>i>=0);
-  render();scenario.textContent='Caminho hipotético destacado: '+ids.map(id=>d.nodes.find(n=>n[0]===id)?.[1]).filter(Boolean).join(' → ')+'. O destaque organiza uma hipótese para investigação; não calcula efeitos nem comprova causalidade.';
+  const route=current().scenarios[shock.value]||current().scenarios.investment,data=current();
+  highlight=[];
+  for(let i=0;i<route.nodes.length-1;i++){const index=data.edges.findIndex(e=>e[0]===route.nodes[i]&&e[1]===route.nodes[i+1]);if(index>=0)highlight.push(index);}
+  activeEdge=-1;activeNode=route.nodes[0]||data.nodes[0][0];render();
+  scenario.textContent=route.nodes.map(id=>nodeBy(data,id)?.[1]).filter(Boolean).join('  →  ')+'. '+route.text+' O percurso é uma hipótese interpretativa, não uma previsão quantitativa nem uma prova causal.';
  });
- loadCustom(select.value);render();
+ svg.addEventListener('wheel',event=>{event.preventDefault();zoom=Math.max(.85,Math.min(1.8,zoom*(event.deltaY<0?1.08:.92)));applyView()},{passive:false});
+ svg.addEventListener('pointerdown',event=>{if(event.target.closest('[data-system-node],[data-system-edge-group]'))return;if(event.button!==0)return;drag={x:event.clientX,y:event.clientY,panX,panY};svg.classList.add('is-panning');svg.setPointerCapture(event.pointerId)});
+ svg.addEventListener('pointermove',event=>{if(!drag)return;const rect=svg.getBoundingClientRect(),w=width/zoom,h=height/zoom;panX=drag.panX-(event.clientX-drag.x)*w/rect.width;panY=drag.panY-(event.clientY-drag.y)*h/rect.height;applyView()});
+ const stopDrag=()=>{drag=null;svg.classList.remove('is-panning')};svg.addEventListener('pointerup',stopDrag);svg.addEventListener('pointercancel',stopDrag);svg.addEventListener('lostpointercapture',stopDrag);
+ loadCustom(select.value);updateContext();render();
 }
-
 /* 09 — Editorial method flow */
 const methodSteps=[
  {name:'Identificação do tema',desc:'Uma investigação começa com uma pergunta delimitada: qual problema merece atenção, por que ele importa e qual é o objeto que será observado?',checks:['Questão de investigação formulada.','Objeto e relevância identificados.','Escopo inicial registrado.']},
