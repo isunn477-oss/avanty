@@ -86,44 +86,9 @@
     applyTheme(root.getAttribute('data-av-theme'));
   }
 
-  /* A imagem editorial acompanha o assunto e reaproveita o acervo já creditado. */
-  function addPlate(){
-    if(!h1)return;
-    var hero=h1.closest('.page-head,.home-hero,.academy-hero,.lab-hero,.institution-hero,.currents-hero,.course-hero')||h1.parentElement;
-    if(!hero||hero.querySelector('.fn-hero-plate,.av-home-artwork,.academy-visual')||(hero.querySelector('img')&&page.id!=='institution'&&page.id!=='lab'))return;
-    var host=hero.querySelector('.wrap,.lab-wrap,.academy-wrap,.home-hero-shell')||h1.parentElement;
-    if(!host)return;
-    var figure=null;
-    if(page.id==='lab'||page.id==='institution'){
-      figure=document.querySelector('.av-context-figure');
-      if(figure){var contextual=figure.closest('.av-contextual');figure.classList.add('fn-hero-plate');host.appendChild(figure);if(contextual)contextual.classList.add('fn-figure-relocated');}
-    }
-    if(!figure){
-      var imgs=Array.prototype.slice.call(document.querySelectorAll('main img'));
-      var img=imgs.find(function(node){
-        var src=node.getAttribute('src')||'';
-        return src&&!src.includes('avanty-emblem.svg')&&!src.startsWith('data:');
-      });
-      if(img){
-        figure=document.createElement('figure');figure.className='fn-hero-plate';
-        var clone=img.cloneNode(false);clone.removeAttribute('width');clone.removeAttribute('height');
-        clone.loading='lazy';clone.decoding='async';
-        figure.appendChild(clone);
-        var caption=document.createElement('figcaption');
-        caption.textContent=img.alt||'Acervo visual AVANTY';
-        figure.appendChild(caption);host.appendChild(figure);
-      }
-    }
-    if(!figure&&(page.id==='method'||page.id==='credits')){
-      figure=document.createElement('figure');figure.className='fn-hero-plate fn-hero-diagram';
-      figure.setAttribute('aria-label',page.id==='method'?'Princípios do método editorial':'Procedência e atribuição documental');
-      figure.innerHTML=page.id==='method'
-        ?'<span>PROTOCOLO EDITORIAL · 01—04</span><strong>Fonte.<br>Contexto.<br>Interpretação.</strong><i></i><small>Rigor documental · pluralidade · revisão</small>'
-        :'<span>ARQUIVO VISUAL · AVANTY</span><strong>Autoria.<br>Origem.<br>Licença.</strong><i></i><small>Procedência rastreável · atribuição · responsabilidade</small>';
-      host.appendChild(figure);
-    }
-    if(figure){host.classList.add('fn-hero-has-art');hero.classList.add('fn-hero-has-art');}
-  }
-  addPlate();
+  /* AVANTY_IMAGE_OVERLAP_FIX: preserva as imagens em suas posições nativas.
+     Não clona imagens do conteúdo nem move figuras para cima de ilustrações existentes. */
+  document.querySelectorAll('.fn-hero-plate').forEach(function(node){node.remove();});
+  document.querySelectorAll('.fn-hero-has-art').forEach(function(node){node.classList.remove('fn-hero-has-art');});
 
 })();
