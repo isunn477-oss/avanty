@@ -17,6 +17,7 @@ function initHomeAtlas(){
   {id:'brazil',n:'07',k:'PERSPECTIVAS REGIONAIS',name:'Brasil e América Latina',desc:'Formação do Estado, dependência, desenvolvimento, raça, classe e democracia na experiência regional.',question:'Como a história moldou nossas instituições?',tags:['Formação estatal','Dependência','Democracia'],url:'/biblioteca/#pensadores-na-biblioteca',cat:'brazil'}
  ];
 
+ const nodes=$$('[data-atlas-field]',root),name=$('#av-atlas-name'),desc=$('#av-atlas-description'),question=$('#av-atlas-question'),index=$('#av-atlas-index'),tags=$('#av-atlas-tags'),link=$('#av-atlas-link');
  const atlasVisuals={
   philosophy:{src:'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Raphael_School_of_Athens.jpg/1280px-Raphael_School_of_Athens.jpg',alt:'A Escola de Atenas, afresco de Rafael que reúne filósofos da Antiguidade.',title:'Rafael · A Escola de Atenas',credit:'1509–1511 · afresco · domínio público',page:'https://commons.wikimedia.org/wiki/File:Raphael_School_of_Athens.jpg'},
   theories:{src:'https://upload.wikimedia.org/wikipedia/commons/2/21/Eug%C3%A8ne_Delacroix_-_Liberty_Leading_the_People_%2828th_July_1830%29_-_WGA6177.jpg',alt:'A Liberdade guiando o povo, de Eugène Delacroix, pintura sobre a Revolução de Julho de 1830.',title:'Eugène Delacroix · A Liberdade guiando o povo',credit:'1830 · pintura · domínio público',page:'https://commons.wikimedia.org/wiki/File:Eug%C3%A8ne_Delacroix_-_Liberty_Leading_the_People_(28th_July_1830)_-_WGA6177.jpg'},
@@ -28,7 +29,7 @@ function initHomeAtlas(){
  };
  nodes.forEach(node=>{const art=atlasVisuals[node.dataset.atlasField];if(art){node.style.setProperty('--atlas-field-image','url("'+art.src+'")');node.setAttribute('aria-label',node.querySelector('span')?.textContent+' · '+art.title);}});
  const artImage=$('#av-atlas-artwork-image',root),artTitle=$('#av-atlas-artwork-title',root),artCredit=$('#av-atlas-artwork-credit',root),artSource=$('#av-atlas-artwork-source',root),artFrame=$('#av-atlas-artwork',root);
- const nodes=$$('[data-atlas-field]',root),name=$('#av-atlas-name'),desc=$('#av-atlas-description'),question=$('#av-atlas-question'),index=$('#av-atlas-index'),tags=$('#av-atlas-tags'),link=$('#av-atlas-link');
+
  let selected='philosophy',active='all',query='';
  function update(){
   const item=fields.find(x=>x.id===selected)||fields[0];
