@@ -22,8 +22,8 @@ let n=0;
   if(!ent.name.endsWith('.html'))continue;
   let h=fs.readFileSync(f,'utf8');
   if(h.includes('avanty-finale.css')||!h.includes('</head>')||!h.includes('</body>'))continue;
-  h=h.replace(/<link[^>]*avanty-premium\\.css[^>]*>/gi,'');
-  h=h.replace(/<script[^>]*avanty-premium\\.js[^>]*><\\/script>/gi,'');
+  h=h.replace(/<link[^>]*avanty-premium\.css[^>]*>/gi,'');
+  h=h.replace(/<script[^>]*avanty-premium\.js[^>]*><\/script>/gi,'');
   fs.writeFileSync(f,h.replace('</head>',font+css+premiumCss+editorialCss+'</head>').replace('</body>',js+premiumJs+editorialJs+'</body>'));n++;
  }
 })(root);
