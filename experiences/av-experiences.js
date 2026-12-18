@@ -16,7 +16,20 @@ function initHomeAtlas(){
   {id:'world',n:'06',k:'SISTEMA INTERNACIONAL',name:'Relações internacionais',desc:'Ordem global, diplomacia, guerra, segurança, cooperação e dependência.',question:'Quem define as regras da ordem mundial?',tags:['Geopolítica','Diplomacia','Segurança'],url:'/biblioteca/#ri',cat:'world'},
   {id:'brazil',n:'07',k:'PERSPECTIVAS REGIONAIS',name:'Brasil e América Latina',desc:'Formação do Estado, dependência, desenvolvimento, raça, classe e democracia na experiência regional.',question:'Como a história moldou nossas instituições?',tags:['Formação estatal','Dependência','Democracia'],url:'/biblioteca/#pensadores-na-biblioteca',cat:'brazil'}
  ];
+
  const nodes=$$('[data-atlas-field]',root),name=$('#av-atlas-name'),desc=$('#av-atlas-description'),question=$('#av-atlas-question'),index=$('#av-atlas-index'),tags=$('#av-atlas-tags'),link=$('#av-atlas-link');
+ const atlasVisuals={
+  philosophy:{src:'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Raphael_School_of_Athens.jpg/1280px-Raphael_School_of_Athens.jpg',alt:'A Escola de Atenas, afresco de Rafael que reúne filósofos da Antiguidade.',title:'Rafael · A Escola de Atenas',credit:'1509–1511 · afresco · domínio público',page:'https://commons.wikimedia.org/wiki/File:Raphael_School_of_Athens.jpg'},
+  theories:{src:'https://upload.wikimedia.org/wikipedia/commons/2/21/Eug%C3%A8ne_Delacroix_-_Liberty_Leading_the_People_%2828th_July_1830%29_-_WGA6177.jpg',alt:'A Liberdade guiando o povo, de Eugène Delacroix, pintura sobre a Revolução de Julho de 1830.',title:'Eugène Delacroix · A Liberdade guiando o povo',credit:'1830 · pintura · domínio público',page:'https://commons.wikimedia.org/wiki/File:Eug%C3%A8ne_Delacroix_-_Liberty_Leading_the_People_(28th_July_1830)_-_WGA6177.jpg'},
+  economy:{src:'https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Eisenwalzwerk_%28Moderne_Cyklopen%29_-_Adolf_Friedrich_Erdmann_von_Menzel_%28Alte_Nationalgalerie%29.jpg/1280px-Eisenwalzwerk_%28Moderne_Cyklopen%29_-_Adolf_Friedrich_Erdmann_von_Menzel_%28Alte_Nationalgalerie%29.jpg',alt:'Trabalhadores em uma siderúrgica, na pintura de Adolf von Menzel.',title:'Adolf von Menzel · A usina de laminagem de ferro',credit:'1872–1875 · pintura · domínio público',page:'https://commons.wikimedia.org/wiki/File:Eisenwalzwerk_(Moderne_Cyklopen)_-_Adolf_Friedrich_Erdmann_von_Menzel_(Alte_Nationalgalerie).jpg'},
+  institutions:{src:'https://upload.wikimedia.org/wikipedia/commons/5/5c/1911_Britannica-Architecture-Palace_of_Westminster.png',alt:'Gravura arquitetônica do Palácio de Westminster, sede do Parlamento britânico.',title:'Palácio de Westminster · arquitetura parlamentar',credit:'Gravura publicada em 1911 · domínio público',page:'https://commons.wikimedia.org/wiki/File:1911_Britannica-Architecture-Palace_of_Westminster.png'},
+  democracy:{src:'https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Assembleia_Constituinte_%2837023751884%29.jpg/1280px-Assembleia_Constituinte_%2837023751884%29.jpg',alt:'Plenário da Assembleia Nacional Constituinte brasileira na votação do texto constitucional, em 22 de setembro de 1988.',title:'Arquivo do Senado Federal · Assembleia Constituinte',credit:'22 set. 1988 · Foto: Arquivo/Senado Federal · CC BY 2.0',page:'https://commons.wikimedia.org/wiki/File:Assembleia_Constituinte_(37023751884).jpg'},
+  world:{src:'https://commons.wikimedia.org/wiki/Special:FilePath/16th%20century%20Portuguese%20Spanish%20trade%20routes.png?width=1280',alt:'Mapa das rotas oceânicas portuguesas e espanholas no século XVI, mostrando circulação comercial e projeção de poder.',title:'Cartografia histórica · rotas oceânicas do século XVI',credit:'Uxbona · mapa derivado de dados topográficos NASA · domínio público',page:'https://commons.wikimedia.org/wiki/File:16th_century_Portuguese_Spanish_trade_routes.png'},
+  brazil:{src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/A_Gl%C3%B3ria_vista_de_Santa_Teresa_%28001AMF015002%29.jpg/1280px-A_Gl%C3%B3ria_vista_de_Santa_Teresa_%28001AMF015002%29.jpg',alt:'Vista histórica do bairro da Glória, no Rio de Janeiro, a partir de Santa Teresa.',title:'Arquivo visual do Rio · A Glória vista de Santa Teresa',credit:'Fotografia histórica · Wikimedia Commons',page:'https://commons.wikimedia.org/wiki/File:A_Gl%C3%B3ria_vista_de_Santa_Teresa_(001AMF015002).jpg'}
+ };
+ nodes.forEach(node=>{const art=atlasVisuals[node.dataset.atlasField];if(art){node.style.setProperty('--atlas-field-image','url("'+art.src+'")');node.setAttribute('aria-label',node.querySelector('span')?.textContent+' · '+art.title);}});
+ const artImage=$('#av-atlas-artwork-image',root),artTitle=$('#av-atlas-artwork-title',root),artCredit=$('#av-atlas-artwork-credit',root),artSource=$('#av-atlas-artwork-source',root),artFrame=$('#av-atlas-artwork',root);
+
  let selected='philosophy',active='all',query='';
  function update(){
   const item=fields.find(x=>x.id===selected)||fields[0];
@@ -27,6 +40,7 @@ function initHomeAtlas(){
    node.setAttribute('aria-pressed',String(node.dataset.atlasField===selected));
   });
   if(name)name.textContent=item.name;if(desc)desc.textContent=item.desc;if(question)question.textContent=item.question;
+  const art=atlasVisuals[item.id]||atlasVisuals.philosophy;if(artImage){artImage.src=art.src;artImage.alt=art.alt;}if(artTitle)artTitle.textContent=art.title;if(artCredit)artCredit.textContent=art.credit;if(artSource)artSource.href=art.page;if(artFrame)artFrame.classList.remove('is-unavailable');
   if(index)index.textContent='CAMPO '+item.n+' / '+item.k;
   if(tags)tags.innerHTML=item.tags.map(t=>'<span>'+esc(t)+'</span>').join('');
   if(link){link.href=item.url;link.innerHTML='Abrir percurso de estudo <span>↗</span>';}
@@ -38,6 +52,7 @@ function initHomeAtlas(){
  $$('[data-home-filter]').forEach(b=>b.addEventListener('click',()=>{active=b.dataset.homeFilter||'all';update()}));
  const toggle=$('[data-atlas-catalog-toggle]'),catalog=$('#home-topic-grid');
  if(toggle&&catalog){toggle.addEventListener('click',()=>{catalog.hidden=!catalog.hidden;toggle.setAttribute('aria-expanded',String(!catalog.hidden));toggle.innerHTML=(catalog.hidden?'Abrir':'Fechar')+' índice detalhado dos sete campos <span>'+(catalog.hidden?'＋':'−')+'</span>';});}
+ artImage?.addEventListener('error',()=>artFrame?.classList.add('is-unavailable'),{once:true});
  update();
 }
 
@@ -191,22 +206,84 @@ const timelinePeriods=[
   {date:'2020',title:'Pandemia de COVID-19',region:'Global',text:'Crise sanitária global com impactos sobre saúde pública, mobilidade, produção e coordenação institucional.',source:'https://www.who.int/emergencies/diseases/novel-coronavirus-2019',label:'Saúde global'}
  ]}
 ];
+
+const commonsVisual=(file,alt,credit,license='Licença conforme ficha de origem')=>({
+ src:'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(file)+'?width=1280',
+ alt,caption:file.replace(/\\.(jpg|jpeg|png)$/i,'').replace(/_/g,' '),credit,license,
+ page:'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file.replace(/ /g,'_'))
+});
+const timelinePeriodVisuals=[
+ commonsVisual('Raphael School of Athens.jpg','A Escola de Atenas, afresco de Rafael, evoca o pensamento clássico e a formação da filosofia política.','Rafael · c. 1509–1511'),
+ commonsVisual('Magna Carta (1215) - BL Cotton MS Augustus II 106.jpg','Manuscrito da Magna Carta, documento inglês de 1215.','British Library · manuscrito de 1215'),
+ commonsVisual('Westfaelischer Friede in Muenster (Gerard Terborch 1648).jpg','Pintura histórica da ratificação do Tratado de Münster, parte da Paz de Vestfália.','Gerard ter Borch · 1648'),
+ commonsVisual('Jacques-Louis David - Serment du Jeu de paume, le 20 juin 1789 - P67 - musée Carnavalet - 3.jpg','Jacques-Louis David representa o Juramento do Jogo da Péla, episódio político da Revolução Francesa.','Jacques-Louis David · 1789'),
+ commonsVisual('Eisenwalzwerk (Moderne Cyklopen) - Adolf Friedrich Erdmann von Menzel (Alte Nationalgalerie).jpg','A usina de laminagem de ferro, pintura de Adolf von Menzel sobre trabalho industrial.','Adolf von Menzel · 1872–1875'),
+ commonsVisual('Aerial Photography on the Western Front, 1916. HU100394.jpg','Fotografia aérea de trincheiras na Frente Ocidental durante a Primeira Guerra Mundial.','No. 10 Squadron RFC · 9 jun. 1916'),
+ commonsVisual('Frank Forde signing the UN Charter.jpg','Frank Forde assina a Carta das Nações Unidas em nome da Austrália.','Department of Information, Australian Government · 26 jun. 1945'),
+ commonsVisual('Assembleia Constituinte (37023751884).jpg','Plenário da Assembleia Nacional Constituinte brasileira durante a aprovação do projeto de Constituição.','Arquivo/Senado Federal · 22 set. 1988','CC BY 2.0'),
+ commonsVisual('Soviet Union change 1991-08-25.png','Mapa da transformação territorial da União Soviética em 1991.','Golbez · 2016 · CC BY-SA 4.0','CC BY-SA 4.0'),
+ commonsVisual('Tahrir Square on April 1 2011.jpg','Manifestantes ocupam a Praça Tahrir, no Cairo, durante a Primavera Árabe.','Lilian Wagdy · 1 abr. 2011 · CC BY 2.0','CC BY 2.0')
+];
+const timelineEventVisuals={
+ 'Reformas de Clístenes em Atenas':commonsVisual('Raphael School of Athens.jpg','A Escola de Atenas, representação renascentista da tradição filosófica grega — não retrato de Clístenes.','Rafael · c. 1509–1511'),
+ 'Pensamento político chinês clássico':commonsVisual('Confucius3.jpg','Confúcio e seus estudantes em uma representação pictórica da dinastia Qing, posterior ao período clássico.','Autor não identificado · dinastia Qing'),
+ 'República romana e transformação imperial':commonsVisual('Ancient ruins of The Roman Forum.jpg','Ruínas do Fórum Romano, centro cívico e político da Roma antiga.','RonFost · CC BY-SA 4.0','CC BY-SA 4.0'),
+ 'Magna Carta':commonsVisual('Magna Carta (1215) - BL Cotton MS Augustus II 106.jpg','Manuscrito da Magna Carta preservado pela British Library.','British Library · 1215'),
+ 'Expansão imperial e colonialismo atlântico':commonsVisual('16th century Portuguese Spanish trade routes.png','Mapa das rotas oceânicas portuguesas e espanholas no século XVI.','Uxbona · mapa derivado de dados topográficos NASA · domínio público'),
+ 'Revoluções inglesas e rearranjo constitucional':commonsVisual('The Execution of Charles I of England.jpg','Pintura do século XVII que representa a execução de Carlos I e a crise constitucional inglesa.','Autor não identificado · c. 1649'),
+ 'Paz de Vestfália':commonsVisual('Westfaelischer Friede in Muenster (Gerard Terborch 1648).jpg','Ratificação do Tratado de Münster em 1648, parte da Paz de Vestfália.','Gerard ter Borch · 1648'),
+ 'Declaração de Independência dos Estados Unidos':commonsVisual('Declaration of Independence (1819), by John Trumbull.jpg','John Trumbull representa a apresentação da Declaração de Independência ao Congresso Continental.','John Trumbull · 1819'),
+ 'Revolução Francesa':commonsVisual('Storming the bastille.jpg','Gravura colorida do assalto à Bastilha, em 14 de julho de 1789.','Gravura histórica · 1789'),
+ 'Revolução Haitiana e independência':commonsVisual('Toussaint Louverture par Pierre-Charles Baquoy.jpg','Gravura de Toussaint Louverture produzida em 1802 por Pierre-Charles Baquoy.','Pierre-Charles Baquoy · 1802'),
+ 'Abolicionismos e emancipações':commonsVisual('EndOfSlaveTrade.jpg','Gravura que registra a abolição britânica do tráfico transatlântico de escravizados em 1807.','Gravura histórica · 1807'),
+ 'Congresso de Viena e equilíbrio europeu':commonsVisual('CongressVienna.jpg','Jean-Baptiste Isabey retrata o Congresso de Viena, reunião diplomática de 1814–1815.','Jean-Baptiste Isabey · 1814–1815'),
+ 'Publicação do Manifesto Comunista':commonsVisual('Communist-manifesto--first-page.jpg','Primeira página de uma edição do Manifesto Comunista publicada em fevereiro de 1848.','Karl Marx e Friedrich Engels · 1848'),
+ 'Revoluções europeias':commonsVisual('Paris-Feb-1848.jpg','Pintura histórica das barricadas e da revolução de fevereiro de 1848 em Paris.','Imagem histórica · 1848'),
+ 'Imperialismo e partilha colonial da África':commonsVisual('Africa after the Berlin Conference.jpg','Mapa político da África após a Conferência de Berlim, com reivindicações coloniais em 1885.','Justus Perthes · 1885'),
+ 'Primeira Guerra Mundial':commonsVisual('Aerial Photography on the Western Front, 1916. HU100394.jpg','Fotografia aérea das trincheiras britânicas e alemãs na Frente Ocidental.','No. 10 Squadron RFC · 1916'),
+ 'Revoluções russas e formação do Estado soviético':commonsVisual('The Attack on the Winter Palace, Petrograd, 1917 Art.IWMART992.jpg','Representação artística do ataque ao Palácio de Inverno em Petrogrado, em 1917.','E. Barnard Lintott · 1917'),
+ 'Fascismo, nazismo e Holocausto':commonsVisual('Birkenau gate.JPG','Portão de Auschwitz II-Birkenau, fotografado como registro memorial do local histórico.','Michel Zacharz · 2006 · CC BY-SA 2.5','CC BY-SA 2.5'),
+ 'Segunda Guerra Mundial':commonsVisual('Normandy landings.jpg','Desembarque aliado na Normandia durante a Segunda Guerra Mundial.','U.S. Army · 6 jun. 1944 · domínio público'),
+ 'Conferência de Bretton Woods':commonsVisual('Coe Bretton Woods 1944.jpg','Participantes reunidos após a abertura da Conferência de Bretton Woods.','National Archives and Records Administration · 1944 · domínio público'),
+ 'Carta das Nações Unidas':commonsVisual('Frank Forde signing the UN Charter.jpg','Frank Forde assina a Carta da ONU em nome da Austrália.','Australian Government, Department of Information · 1945 · domínio público'),
+ 'Descolonização afro-asiática e novos Estados':commonsVisual("Ghana's Independence Arch.jpg",'Arco da Independência em Acra, memorial da independência de Gana em 1957; fotografia de 2017.','Fkoku · 2017 · CC BY-SA 4.0','CC BY-SA 4.0'),
+ 'Revolução Chinesa e fundação da República Popular':commonsVisual('Mao Proclaiming New China.JPG','Registro fotográfico da proclamação da República Popular da China em 1 de outubro de 1949.','Registro histórico · 1949'),
+ 'Ditaduras latino-americanas e Operação Condor':commonsVisual('Operation Condor Foundation Act, “Minutes of the Conclusion of the First Interamerican Meeting on National Intelligence,” Secret, November 28, 1975.png','Ata desclassificada que documenta a fundação da Operação Condor em 28 de novembro de 1975.','LAR1984 · 2020 · CC BY-SA 4.0','CC BY-SA 4.0'),
+ 'Constituição da República Federativa do Brasil':commonsVisual('Assembleia Constituinte (37023751884).jpg','Plenário da Assembleia Nacional Constituinte em 22 de setembro de 1988.','Arquivo/Senado Federal · 1988 · CC BY 2.0','CC BY 2.0'),
+ 'Queda do Muro de Berlim':commonsVisual('0618 1989 Berlin Mauer (28 dec) (14122161677).jpg','Registro da abertura e transformação do Muro de Berlim em dezembro de 1989.','Aad van der Drift · 28 dez. 1989 · CC BY 2.0','CC BY 2.0'),
+ 'Dissolução da União Soviética':commonsVisual('Soviet Union change 1991-08-25.png','Mapa da transformação territorial da União Soviética durante sua dissolução em 1991.','Golbez · CC BY-SA 4.0','CC BY-SA 4.0'),
+ '11 de setembro e as guerras no Afeganistão e no Iraque':commonsVisual('2001afghan.jpg','Mapa da situação no Afeganistão antes de outubro de 2001; visual de contexto geopolítico, não dos atentados.','Mapa histórico · CC BY-SA 3.0','CC BY-SA 3.0'),
+ 'Crise financeira global':{kind:'financial',alt:'Ilustração editorial original da AVANTY sobre instabilidade financeira, mercados e transmissão sistêmica.'},
+ 'Primavera Árabe: protestos e trajetórias divergentes':commonsVisual('Tahrir Square on April 1 2011.jpg','Manifestação popular na Praça Tahrir, Cairo, em 1 de abril de 2011.','Lilian Wagdy · 2011 · CC BY 2.0','CC BY 2.0'),
+ 'Acordo de Paris e governança climática global':commonsVisual('Adoption of the Paris Agreement (26122982356).jpg','Delegados celebram a adoção do Acordo de Paris na COP21, em 12 de dezembro de 2015.','UNclimatechange · 2015 · CC BY 2.0','CC BY 2.0'),
+ 'Pandemia de COVID-19':commonsVisual('Regent Street Central London UK COVID 19 Empty Street.jpg','Regent Street, em Londres, durante o lockdown de maio de 2020.','Kwh1050 · 23 mai. 2020 · CC BY-SA 4.0','CC BY-SA 4.0')
+};
+
 function initTimeline(){
  const root=$('[data-av-experience="global-timeline"]');if(!root)return;
  const range=$('#av-timeline-range'),title=$('#av-timeline-period'),context=$('#av-timeline-context'),eventsBox=$('#av-timeline-events'),compare=$('#av-timeline-compare'),second=$('#av-timeline-second'),compareOut=$('#av-timeline-compare-output');
  let region='all';
  second.innerHTML=timelinePeriods.map((p,i)=>'<option value="'+i+'">'+esc(p.name)+'</option>').join('');
  second.value='3';
- function renderEvents(index,target){
-  const p=timelinePeriods[index];const list=p.events.filter(e=>region==='all'||e.region===region);
-  return '<div class="av-era-block"><div class="av-era-block-head"><small>'+esc(p.range)+'</small><strong>'+esc(p.name)+'</strong></div><div class="av-era-events">'+(list.length?list.map(e=>'<article><div class="av-event-date">'+esc(e.date)+'</div><div><span>'+esc(e.region)+' · '+esc(e.label)+'</span><h3>'+esc(e.title)+'</h3><p>'+esc(e.text)+'</p><a href="'+esc(e.source)+'" target="_blank" rel="noopener">Consultar fonte ↗</a></div></article>').join(''):'<p class="av-timeline-empty">Não há eventos deste recorte para o filtro regional selecionado.</p>')+'</div></div>';
+ function imageURL(art){return art?.src||(art?.file?'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(art.file)+'?width=1280':'');}
+ function imageCredit(art){return '<figcaption><span>'+esc(art.credit||art.license||'Wikimedia Commons')+'</span><a href="'+esc(art.page||'https://commons.wikimedia.org/')+'" target="_blank" rel="noopener noreferrer">ORIGEM ↗</a></figcaption>';}
+ function renderTimelineArt(art,kind){
+  if(art?.kind==='financial')return '<figure class="'+kind+' av-financial-art" aria-label="'+esc(art.alt)+'"><svg viewBox="0 0 720 360" role="img" aria-label="'+esc(art.alt)+'"><defs><linearGradient id="av-market-wine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bd8d73"/><stop offset=".48" stop-color="#71364c"/><stop offset="1" stop-color="#21171d"/></linearGradient></defs><rect width="720" height="360" fill="url(#av-market-wine)"/><g fill="none" stroke="#e5d1b5" opacity=".55"><path d="M0 70H720M0 145H720M0 220H720M0 295H720M90 0V360M210 0V360M330 0V360M450 0V360M570 0V360" stroke-width="1"/><path d="M34 92L118 70 180 95 246 82 302 130 360 112 423 167 482 151 536 246 610 230 684 291" stroke="#f0c9b8" stroke-width="5"/><path d="M34 310L118 275 180 290 246 225 302 243 360 178 423 210 482 152 536 180 610 94 684 68" stroke="#c7c0aa" stroke-width="2" stroke-dasharray="6 8"/></g><g fill="#f4e7d6" font-family="Georgia,serif"><text x="38" y="42" font-size="19" letter-spacing="5">SYSTEMIC SHOCK</text><text x="38" y="337" font-size="13" letter-spacing="3">CREDIT · LIQUIDITY · CONTAGION</text></g></svg><figcaption><span>Ilustração editorial original AVANTY · 2008</span><span>Mercados e transmissão sistêmica</span></figcaption></figure>';
+  const src=imageURL(art);if(!src)return '<figure class="'+kind+' av-art-unavailable" aria-hidden="true"></figure>';
+  return '<figure class="'+kind+'"><img src="'+esc(src)+'" alt="'+esc(art.alt||'Imagem histórica de referência')+'" loading="lazy" decoding="async"><div class="av-art-image-shade" aria-hidden="true"></div>'+imageCredit(art)+'</figure>';
+ }
+ function renderEvents(index){
+  const p=timelinePeriods[index],list=p.events.filter(e=>region==='all'||e.region===region);
+  return '<div class="av-era-block"><div class="av-era-block-head"><small>'+esc(p.range)+'</small><strong>'+esc(p.name)+'</strong></div><div class="av-era-events">'+(list.length?list.map(e=>{const art=timelineEventVisuals[e.title]||timelinePeriodVisuals[index];return '<article class="av-era-event"><div class="av-event-date">'+esc(e.date)+'</div><div class="av-event-main">'+renderTimelineArt(art,'av-event-art')+'<span>'+esc(e.region)+' · '+esc(e.label)+'</span><h3>'+esc(e.title)+'</h3><p>'+esc(e.text)+'</p><a class="av-event-source" href="'+esc(e.source)+'" target="_blank" rel="noopener noreferrer">CONSULTAR FONTE HISTÓRICA ↗</a></div></article>';}).join(''):'<p class="av-timeline-empty">Não há eventos deste recorte para o filtro regional selecionado.</p>')+'</div></div>';
  }
  function render(){
   const i=+range.value,p=timelinePeriods[i];title.textContent=p.name;
-  context.innerHTML='<span>'+esc(p.range)+'</span><p>'+esc(p.context)+'</p>';
+  const eraArt=timelinePeriodVisuals[i]||timelinePeriodVisuals[0];
+  context.innerHTML=renderTimelineArt(eraArt,'av-timeline-era-art')+'<div class="av-timeline-context-copy"><span>'+esc(p.range)+'</span><p>'+esc(p.context)+'</p></div>';
   eventsBox.innerHTML=renderEvents(i);
+  $$('.av-timeline-era-art img,.av-event-art img',root).forEach(img=>img.addEventListener('error',()=>img.closest('figure')?.classList.add('is-unavailable'),{once:true}));
   second.disabled=!compare.checked;compareOut.hidden=!compare.checked;
-  if(compare.checked){const j=+second.value;compareOut.innerHTML='<div><small>PERÍODO A</small>'+renderEvents(i)+'</div><div><small>PERÍODO B</small>'+renderEvents(j)+'</div>';}
+  if(compare.checked){const j=+second.value;compareOut.innerHTML='<div><small>PERÍODO A</small>'+renderEvents(i)+'</div><div><small>PERÍODO B</small>'+renderEvents(j)+'</div>';$$('.av-event-art img',compareOut).forEach(img=>img.addEventListener('error',()=>img.closest('figure')?.classList.add('is-unavailable'),{once:true}));}
  }
  range.addEventListener('input',render);compare.addEventListener('change',render);second.addEventListener('change',render);
  $$('[data-timeline-region]').forEach(b=>b.addEventListener('click',()=>{region=b.dataset.timelineRegion;$$('[data-timeline-region]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()}));

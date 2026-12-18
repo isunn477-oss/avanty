@@ -24,7 +24,12 @@ function removeTimelineSections(doc) {
  doc.html=doc.html.replace(pattern,'');
  return count;
 }
-function addAssets(doc) { if(!doc.html.includes('/assets/av-experiences.css')) doc.html=doc.html.replace('</head>','<link rel="stylesheet" href="/assets/av-experiences.css?v=av-living-atlas-20261216-1"></head>'); if(!doc.html.includes('/assets/av-experiences.js')) doc.html=doc.html.replace('</body>','<script src="/assets/av-experiences.js?v=av-living-atlas-20261216-1" defer></script></body>'); write(doc); }
+function addAssets(doc) {
+ if(!doc.html.includes('/assets/av-experiences.css'))doc.html=doc.html.replace('</head>','<link rel="stylesheet" href="/assets/av-experiences.css?v=avanty-visual-atlas-20261218-1"></head>');
+ if(!doc.html.includes('/assets/av-experiences.js'))doc.html=doc.html.replace('</body>','<script src="/assets/av-experiences.js?v=avanty-visual-atlas-20261218-1" defer></script></body>');
+ doc.html=doc.html.replaceAll('av-living-atlas-20261216-1','avanty-visual-atlas-20261218-1');
+ write(doc);
+}
 
 function ensureClassOnTag(doc, tagName, className) {
   const lower = doc.html.toLowerCase();
@@ -91,7 +96,7 @@ const homeAtlas = `
    <button type="button" class="av-field-node av-field-node-featured" data-atlas-field="brazil" style="--x:50%;--y:49%" aria-pressed="false"><small>07</small><span>Brasil e América Latina</span></button>
    <div class="av-atlas-coordinate">AV / KNOWLEDGE MAP · 01—07</div>
   </div>
-  <aside class="av-atlas-detail" aria-live="polite"><span class="av-detail-index" id="av-atlas-index">CAMPO 01 / FUNDAMENTOS</span><h4 id="av-atlas-name">Filosofia política</h4><p id="av-atlas-description">Justiça, liberdade, autoridade, legitimidade e bem comum: as perguntas que atravessam a vida coletiva.</p><div class="av-detail-question"><small>PERGUNTA DE PARTIDA</small><strong id="av-atlas-question">O que torna o poder legítimo?</strong></div><div class="av-detail-tags" id="av-atlas-tags"><span>Justiça</span><span>Liberdade</span><span>Legitimidade</span></div><a id="av-atlas-link" href="/biblioteca/#filosofia">Abrir percurso de estudo <span>↗</span></a></aside>
+  <aside class="av-atlas-detail" aria-live="polite"><span class="av-detail-index" id="av-atlas-index">CAMPO 01 / FUNDAMENTOS</span><h4 id="av-atlas-name">Filosofia política</h4><figure class="av-atlas-artwork" id="av-atlas-artwork"><div class="av-atlas-artwork-frame"><img id="av-atlas-artwork-image" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Raphael_School_of_Athens.jpg/1280px-Raphael_School_of_Athens.jpg" alt="A Escola de Atenas, de Rafael." loading="eager" decoding="async"><span>OBRA / REFERÊNCIA VISUAL</span></div><figcaption><strong id="av-atlas-artwork-title">Rafael · A Escola de Atenas</strong><small id="av-atlas-artwork-credit">1509–1511 · Domínio público</small><a id="av-atlas-artwork-source" href="https://commons.wikimedia.org/wiki/File:Raphael_School_of_Athens.jpg" target="_blank" rel="noopener noreferrer">VER OBRA E CRÉDITO ↗</a></figcaption></figure><p id="av-atlas-description">Justiça, liberdade, autoridade, legitimidade e bem comum: as perguntas que atravessam a vida coletiva.</p><div class="av-detail-question"><small>PERGUNTA DE PARTIDA</small><strong id="av-atlas-question">O que torna o poder legítimo?</strong></div><div class="av-detail-tags" id="av-atlas-tags"><span>Justiça</span><span>Liberdade</span><span>Legitimidade</span></div><a id="av-atlas-link" href="/biblioteca/#filosofia">Abrir percurso de estudo <span>↗</span></a></aside>
  </div>
  <div class="av-atlas-footer"><span>SELECIONE UM NÓ PARA EXPLORAR</span><span>AS CONEXÕES INDICAM PROXIMIDADE TEMÁTICA, NÃO CAUSALIDADE</span></div>
 </div>
@@ -103,8 +108,10 @@ addAssets(home);
 // Homepage-only art direction assets; never loaded by the other AVANTY routes.
 fs.copyFileSync(path.join(exp,'homepage.css'),path.join(root,'assets','avanty-home.css'));
 fs.copyFileSync(path.join(exp,'homepage.js'),path.join(root,'assets','avanty-home.js'));
-if(!home.html.includes('/assets/avanty-home.css')) home.html=home.html.replace('</head>','<link rel="stylesheet" href="/assets/avanty-home.css?v=avanty-intellectual-house-20261216-1"></head>');
-if(!home.html.includes('/assets/avanty-home.js')) home.html=home.html.replace('</body>','<script src="/assets/avanty-home.js?v=avanty-intellectual-house-20261216-1" defer></script></body>');
+if(!home.html.includes('/assets/avanty-home.css'))home.html=home.html.replace('</head>','<link rel="stylesheet" href="/assets/avanty-home.css?v=avanty-intellectual-house-20261216-1"></head>');
+if(!home.html.includes('/assets/avanty-home.js'))home.html=home.html.replace('</body>','<script src="/assets/avanty-home.js?v=avanty-reading-map-20261218-1" defer></script></body>');
+home.html=home.html.replaceAll('avanty-intellectual-house-20261216-1','avanty-reading-map-20261218-1');
+
 
 // Publish the homepage's editorial identity in the initial HTML as well as at runtime.
 function replaceRequired(html, pattern, replacement, label) {
