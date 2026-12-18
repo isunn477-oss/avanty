@@ -101,6 +101,12 @@ function initConstellation(){
   glow.append(ns('feGaussianBlur',{stdDeviation:'2.4',result:'blur'}));
   const merge=ns('feMerge');merge.append(ns('feMergeNode',{in:'blur'}));merge.append(ns('feMergeNode',{in:'SourceGraphic'}));glow.append(merge);defs.append(glow);
   svg.append(defs);
+  const spectralPaths=ns('g',{class:'av-graph-spectral-lines','aria-hidden':'true'});
+  spectralPaths.append(ns('ellipse',{cx:450,cy:275,rx:372,ry:148,transform:'rotate(-17 450 275)',class:'av-graph-spectrum-orbit orbit-a'}));
+  spectralPaths.append(ns('ellipse',{cx:450,cy:275,rx:292,ry:216,transform:'rotate(31 450 275)',class:'av-graph-spectrum-orbit orbit-b'}));
+  spectralPaths.append(ns('path',{d:'M 34 420 C 190 48 690 45 866 292',class:'av-graph-spectrum-curve curve-a'}));
+  spectralPaths.append(ns('path',{d:'M 82 130 C 300 480 610 495 830 118',class:'av-graph-spectrum-curve curve-b'}));
+  svg.append(spectralPaths);
   graphEdges.forEach((edge,i)=>{const a=nodeBy(edge[0]),b=nodeBy(edge[1]);if(!a||!b)return;const line=ns('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,class:'av-graph-edge','data-edge':i});svg.append(line);});
   graphNodes.forEach(n=>{
    const visible=(mode==='all'||n.type===mode)&&(!query||(n.name+' '+n.summary+' '+n.area).toLocaleLowerCase('pt-BR').includes(query));
@@ -336,6 +342,12 @@ function initSystems(){
   systemGlow.append(ns('feGaussianBlur',{stdDeviation:'2.8',result:'blur'}));
   const systemMerge=ns('feMerge');systemMerge.append(ns('feMergeNode',{in:'blur'}));systemMerge.append(ns('feMergeNode',{in:'SourceGraphic'}));systemGlow.append(systemMerge);defs.append(systemGlow);
   svg.append(defs);
+  const systemSpectralPaths=ns('g',{class:'av-system-spectral-lines','aria-hidden':'true'});
+  systemSpectralPaths.append(ns('ellipse',{cx:450,cy:255,rx:370,ry:155,transform:'rotate(-15 450 255)',class:'av-system-spectrum-orbit orbit-a'}));
+  systemSpectralPaths.append(ns('ellipse',{cx:450,cy:255,rx:285,ry:220,transform:'rotate(29 450 255)',class:'av-system-spectrum-orbit orbit-b'}));
+  systemSpectralPaths.append(ns('path',{d:'M 28 394 C 202 24 680 28 872 264',class:'av-system-spectrum-curve curve-a'}));
+  systemSpectralPaths.append(ns('path',{d:'M 70 118 C 265 472 642 490 848 102',class:'av-system-spectrum-curve curve-b'}));
+  svg.append(systemSpectralPaths);
   data.edges.forEach((e,i)=>{
    const a=data.nodes.find(n=>n[0]===e[0]),b=data.nodes.find(n=>n[0]===e[1]);if(!a||!b)return;
    const l=ns('line',{x1:a[2],y1:a[3],x2:b[2],y2:b[3],class:'av-system-edge '+e[2]+(highlight.includes(i)?' is-traced':'')+' '+(!visibleTypes.has(e[2])?' is-hidden':''),'data-system-edge':i,'marker-end':'url(#av-system-arrow)'});
@@ -491,6 +503,15 @@ function initStudyStudio(){
  [op,unit,design,evidenceType].forEach(x=>x.addEventListener('change',question));
  const storageKey='avanty-research-notes-v1',status=one('#av-note-status'),list=one('#av-note-list'),noteTitle=one('#av-note-title'),noteBody=one('#av-note-body');let notes=[];
  try{const v=JSON.parse(localStorage.getItem(storageKey)||'[]');if(Array.isArray(v))notes=v.filter(n=>n&&typeof n.title==='string'&&typeof n.body==='string').slice(0,100)}catch(e){}
+ try{
+  const legacy=JSON.parse(localStorage.getItem('avanty.study.v1')||'{}');
+  const legacyNote=legacy&&typeof legacy.note==='string'?legacy.note.trim():'';
+  if(legacyNote&&!notes.some(note=>note.id==='legacy-caderno-migration-v1')){
+   notes.unshift({id:'legacy-caderno-migration-v1',title:'Anotações do caderno anterior',body:legacyNote.slice(0,12000),date:'Migrado do caderno anterior'});
+   notes=notes.slice(0,100);
+   localStorage.setItem(storageKey,JSON.stringify(notes));
+  }
+ }catch(e){}
  function persist(){try{localStorage.setItem(storageKey,JSON.stringify(notes));status.textContent=notes.length+' nota(s) armazenada(s) neste navegador.'}catch(e){status.textContent='Armazenamento local indisponível ou cheio.'}}
  function renderNotes(){list.replaceChildren();if(!notes.length){const p=document.createElement('p');p.className='av-studio-empty';p.textContent='Seu caderno ainda está vazio.';list.append(p);return}notes.forEach((n,i)=>{const art=document.createElement('article');art.className='av-studio-note';const h=document.createElement('h4');h.textContent=n.title;const p=document.createElement('p');p.textContent=n.body;const sm=document.createElement('small');sm.textContent=n.date||'Nota local';const del=document.createElement('button');del.type='button';del.className='av-studio-delete';del.textContent='Excluir';del.setAttribute('aria-label','Excluir nota '+n.title);del.addEventListener('click',()=>{notes.splice(i,1);persist();renderNotes()});art.append(h,p,sm,del);list.append(art)})}
  function makeLocalId(prefix){return prefix+'-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8)}
