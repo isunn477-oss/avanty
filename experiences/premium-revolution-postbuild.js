@@ -62,7 +62,7 @@ const systemsData=JSON.parse(experienceJs.slice(systemsStart,systemsEnd));
 const thinkerIds=new Set(graphNodes.map(node=>node.id));
 if(graphNodes.length!==27||graphNodes.filter(node=>node.type==='thinker').length!==20||graphNodes.filter(node=>node.type==='concept').length!==7)
  throw new Error('Thinker map catalog count mismatch.');
-if(graphEdges.length!==24||graphEdges.some(edge=>!thinkerIds.has(edge.from)||!thinkerIds.has(edge.to)||!edge.basis||!edge.source||!edge.sourceLabel))
+if(graphEdges.length!==25||graphEdges.some(edge=>!thinkerIds.has(edge.from)||!thinkerIds.has(edge.to)||!edge.basis||!edge.source||!edge.sourceLabel))
  throw new Error('Thinker relationship references are incomplete.');
 for(const node of graphNodes.filter(node=>node.type==='thinker'))if(!node.portrait||!node.creditUrl)throw new Error('Thinker portrait provenance missing: '+node.id);
 for(const [model,data] of Object.entries(systemsData)){
@@ -76,7 +76,7 @@ for(const [model,data] of Object.entries(systemsData)){
  }
 }
 if(Object.keys(systemsData).length!==3)throw new Error('Three canonical system models are required.');
-console.log('AVANTY_RESEARCH_RELATION_INTEGRITY=OK thinkers=20 concepts=7 links=24 systems=3x8/9');
+console.log('AVANTY_RESEARCH_RELATION_INTEGRITY=OK thinkers=20 concepts=7 links=25 systems=3x8/9');
 console.log('AVANTY_RESEARCH_GRAPH_RENDERERS=OK portraits=enabled typed_edges=enabled systems=directional');
 const finaleJsPath=path.resolve('experiences/finale.js');
 if(!fs.existsSync(finaleJsPath))throw new Error('AVANTY finale source file is missing.');
