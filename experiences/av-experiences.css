@@ -745,3 +745,39 @@
  .av-system-builder{display:grid}
  .av-system-builder label{width:100%}
 }
+
+
+/* AVANTY · AUTORES EM PERSPECTIVA — retrato ligado à seleção de cada autor. */
+html body main [data-av-experience="author-comparison"] .av-author-portrait{
+ position:relative!important;isolation:isolate!important;display:block!important;width:100%!important;
+ aspect-ratio:1.72/1!important;min-height:148px!important;max-height:220px!important;
+ margin:12px 0 15px!important;overflow:hidden!important;border:1px solid rgba(177,119,145,.48)!important;
+ background:radial-gradient(ellipse at 18% 12%,rgba(113,54,76,.38),transparent 56%),linear-gradient(145deg,#2b1a23,#101416 76%)!important;
+ box-shadow:0 12px 30px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.06)!important;
+}
+html body main [data-av-experience="author-comparison"] .av-author-portrait img{
+ position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;
+ object-fit:cover!important;object-position:center 28%!important;filter:grayscale(.16) saturate(.78) contrast(1.14) brightness(.91)!important;
+ transition:transform .65s cubic-bezier(.2,.72,.18,1),filter .4s ease!important;
+}
+html body main [data-av-experience="author-comparison"] .av-author-portrait-shade{
+ position:absolute!important;inset:0!important;z-index:1!important;pointer-events:none!important;
+ background:linear-gradient(0deg,rgba(14,10,13,.95) 0%,rgba(28,13,21,.72) 19%,rgba(42,18,30,.08) 66%,rgba(15,13,16,.14) 100%),linear-gradient(112deg,rgba(113,54,76,.46),transparent 62%),linear-gradient(90deg,rgba(16,16,19,.32),transparent 42%,rgba(17,16,18,.14))!important;
+}
+html body main [data-av-experience="author-comparison"] .av-author-portrait figcaption{
+ position:absolute!important;z-index:2!important;right:12px!important;bottom:10px!important;left:12px!important;
+ display:flex!important;align-items:end!important;justify-content:space-between!important;gap:8px!important;
+ color:#f1e7e0!important;font:500 8px/1.4 var(--avx-sans)!important;
+}
+html body main [data-av-experience="author-comparison"] .av-author-portrait figcaption span{max-width:66%!important;color:rgba(244,232,225,.78)!important;font-size:8px!important;letter-spacing:.025em!important}
+html body main [data-av-experience="author-comparison"] .av-author-portrait figcaption a{flex:0 0 auto!important;color:#e3bcc8!important;font-size:7px!important;font-weight:700!important;letter-spacing:.1em!important;text-decoration:none!important}
+html body main [data-av-experience="author-comparison"] .av-author-portrait figcaption a:hover{color:#fff!important;text-decoration:underline!important}
+html body main [data-av-experience="author-comparison"] .av-author-pair>article:hover .av-author-portrait img,
+html body main [data-av-experience="author-comparison"] .av-author-analysis>article:hover .av-author-portrait img,
+html body main [data-av-experience="author-comparison"] .av-author-sources>article:hover .av-author-portrait img{transform:scale(1.035)!important;filter:grayscale(.04) saturate(.95) contrast(1.16) brightness(.98)!important}
+html[data-av-theme="light"] body main [data-av-experience="author-comparison"] .av-author-portrait{border-color:rgba(113,54,76,.42)!important;box-shadow:0 10px 26px rgba(66,40,48,.14)!important}
+@media(max-width:640px){
+ html body main [data-av-experience="author-comparison"] .av-author-portrait{aspect-ratio:1.8/1!important;min-height:138px!important;max-height:190px!important}
+ html body main [data-av-experience="author-comparison"] .av-author-portrait figcaption{right:9px!important;bottom:8px!important;left:9px!important}
+ html body main [data-av-experience="author-comparison"] .av-author-portrait figcaption span{font-size:7px!important}
+}
