@@ -148,7 +148,7 @@ jsSizes['av-experiences-academy.js'] = writeJsBundle('av-experiences-academy.js'
 jsSizes['av-experiences-institution.js'] = writeJsBundle('av-experiences-institution.js', [8], ['initMethod();']);
 
 
-const cache = 'avanty-route-bundles-20261216-1';
+const cache = 'avanty-research-maps-20261218-1';
 const asset = name => '/assets/' + name + '?v=' + cache;
 const common = ['av-experiences-core.css', 'editorial-core.css'];
 function routeScript(relative) {
