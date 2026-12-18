@@ -398,3 +398,54 @@ html[data-av-theme="light"] body.av-home-editorial .home-hero h1 em {
   color: #783d51 !important; -webkit-text-fill-color: currentColor !important;
 }
 html[data-av-theme="light"] body ::selection { background: #762b48 !important; color: #fff7f1 !important; }
+
+
+/* AVANTY — reduce blush/pink to near zero; use ivory and restrained champagne instead. */
+:root {
+  --pr-rose: #cbbda9;
+  --fn-rose: #cbbda9;
+  --av-spectral-rose: #895064;
+}
+html[data-av-theme="light"] {
+  --pr-rose: #80613f;
+  --fn-rose: #80613f;
+  --av-spectral-rose: #762b48;
+}
+
+/* Emphasis is now warm ivory, never pink; wine remains the chromatic highlight. */
+html body h1 em,
+html body h2 em,
+html body h3 em,
+html body #home-title em,
+html body .av-editorial-hero-copy h1 em,
+html body.av-home-editorial .home-hero h1 em {
+  color: #cbbda9 !important;
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html body .av-editorial-hero-copy h1 em,
+html body.av-home-editorial .home-hero h1 em {
+  color: #d2c2ad !important;
+}
+html body :is(.av-method-note,.av-detail-question) {
+  border-left-color: #762b48 !important;
+  background: rgba(118,43,72,.10) !important;
+}
+html body :is(.button,.btn,.utility-btn):hover {
+  border-color: rgba(157,83,111,.62) !important;
+}
+html body :is(.av-field-node.is-active,.av-field-node:hover) {
+  border-color: rgba(157,83,111,.72) !important;
+}
+
+/* Light theme emphasis uses dark wine, not mauve. */
+html[data-av-theme="light"] body h1 em,
+html[data-av-theme="light"] body h2 em,
+html[data-av-theme="light"] body h3 em,
+html[data-av-theme="light"] body #home-title em,
+html[data-av-theme="light"] body .av-editorial-hero-copy h1 em,
+html[data-av-theme="light"] body.av-home-editorial .home-hero h1 em {
+  color: #762b48 !important;
+  -webkit-text-fill-color: currentColor !important;
+  background: none !important;
+}
