@@ -1,5 +1,5 @@
 'use strict';
-const fs=require('fs'),path=require('path');
+const fs=require('fs'),path=require('path'),{execFileSync}=require('child_process');
 const root=path.resolve('public'),assets=path.join(root,'assets');
 const cssSource=path.resolve('experiences/premium-revolution.css');
 const jsSource=path.resolve('experiences/premium-revolution.js');
@@ -8,6 +8,8 @@ fs.mkdirSync(assets,{recursive:true});
 const version='avanty-premium-20261218-1';
 fs.copyFileSync(cssSource,path.join(assets,'avanty-premium.css'));
 fs.copyFileSync(jsSource,path.join(assets,'avanty-premium.js'));
+execFileSync(process.execPath,['--check',jsSource],{stdio:'inherit'});
+console.log('AVANTY_PREMIUM_JS_SYNTAX=OK');
 let pages=0,headers=0,missing=[];
 const routeMeta={
 '/':{id:'home',title:'AVANTY — Ideias para compreender o mundo',h1:'Compreender o mundo começa pelas ideias.',desc:'Uma instituição intelectual independente para investigar política, filosofia, economia, história e as ideias que moldam a vida coletiva.'},
