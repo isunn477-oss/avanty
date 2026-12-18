@@ -156,7 +156,20 @@ function initConstellation(){
   svg.setAttribute('viewBox',((baseWidth-w)/2-panX)+' '+((baseHeight-h)/2-panY)+' '+w+' '+h);
  }
  function selectNode(id){
-  const item=nodeBy(id);if(!item)return;selected=id;
+  const item=nodeBy(id);if(!item)return;
+  if(!nodeVisible(item)||!queryMatches(item)){
+   selected=id;
+   if(!nodeVisible(item)){
+    mode='all';
+    $(filter).forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.graphFilter==='all')));
+   }
+   if(!queryMatches(item)){
+    query='';
+    if(search)search.value='';
+   }
+   render();return;
+  }
+  selected=id;
   $$('[data-graph-node]',svg).forEach(g=>g.classList.toggle('is-active',g.dataset.graphNode===id));
   $$('[data-graph-edge-group]',svg).forEach(g=>{const edge=graphEdges[+g.dataset.graphEdgeGroup];g.classList.toggle('is-related',edge.from===id||edge.to===id)});
   const links=graphEdges.map((edge,index)=>({edge,index})).filter(x=>x.edge.from===id||x.edge.to===id);
