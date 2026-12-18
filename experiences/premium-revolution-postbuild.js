@@ -40,17 +40,14 @@ function walk(dir){
   let html=fs.readFileSync(file,'utf8');
   if(!html.includes('<html'))continue;
   const rel=path.relative(root,file).split(path.sep).join('/');
-  const route=rel==='index.html'?'/':('/'+rel.replace(/index\\.html$/,''));
+  const route=rel==='index.html'?'/':('/'+rel.replace(/index\.html$/,''));
   const meta=routeMeta[route];
   if(meta){
-    html=html.replace(/<title[^>]*>[\\s\\S]*?<\\/title>/i,'<title>'+esc(meta.title)+'</title>');
-    html=html.replace(/<meta\\s+name=["']description["'][^>]*>/i,'<meta name="description" content="'+esc(meta.desc||meta.title)+'">');
-    html=html.replace(/<html\\b([^>]*)>/i,(_m,attrs)=>'<html'+attrs.replace(/\\sdata-av-page=["'][^"']*["']/,'')+' data-av-page="'+meta.id+'">');
-    html=html.replace(/<h1\\b([^>]*)>[\\s\\S]*?<\\/h1>/i,(_m,attrs)=>'<h1'+attrs+'>'+esc(meta.h1)+'</h1>');
-    for(const key of Object.keys(navLabels)){
-      const re=new RegExp('(<a\\\\b[^>]*data-nav=["\\\\']'+key+'["\\\\'][^>]*>[\\\\s\\\\S]*?<span class=["\\\\']nav-icon["\\\\'][^>]*>[\\\\s\\\\S]*?<\\\\/span>)<span>[\\\\s\\\\S]*?<\\\\/span>','i');
-      html=html.replace(re,'$1<span>'+navLabels[key]+'</span>');
-    }
+    html=html.replace(/<title[^>]*>[\s\S]*?<\/title>/i,'<title>'+esc(meta.title)+'</title>');
+    html=html.replace(/<meta\s+name=["']description["'][^>]*>/i,'<meta name="description" content="'+esc(meta.desc||meta.title)+'">');
+    html=html.replace(/<html\b([^>]*)>/i,(_m,attrs)=>'<html'+attrs.replace(/\sdata-av-page=["'][^"']*["']/,'')+' data-av-page="'+meta.id+'">');
+    html=html.replace(/<h1\b([^>]*)>[\s\S]*?<\/h1>/i,(_m,attrs)=>'<h1'+attrs+'>'+esc(meta.h1)+'</h1>');
+
   }
   if(!html.includes('avanty-premium.css')){
    html=html.replace('</head>','<link rel="stylesheet" href="/assets/avanty-premium.css?v='+version+'"></head>');
