@@ -184,9 +184,12 @@ function initConstellation(){
   });
   graphEdges.forEach((edge,i)=>{
    const a=nodeBy(edge.from),b=nodeBy(edge.to);if(!a||!b)return;
-   const dx=b.x-a.x,dy=b.y-a.y,len=Math.max(1,Math.hypot(dx,dy)),bend=(i%2===0?1:-1)*Math.min(34,len*.12);
+   const dx=b.x-a.x,dy=b.y-a.y,len=Math.max(1,Math.hypot(dx,dy)),ux=dx/len,uy=dy/len,bend=(i%2===0?1:-1)*Math.min(34,len*.12);
+   const inset=(node)=>node.type==='thinker'?22:Math.min(45/(Math.abs(ux)||1e-6),18/(Math.abs(uy)||1e-6));
+   const startInset=inset(a),endInset=inset(b);
+   const sx=a.x+ux*startInset,sy=a.y+uy*startInset,ex=b.x-ux*endInset,ey=b.y-uy*endInset;
    const cx=(a.x+b.x)/2-(dy/len)*bend,cy=(a.y+b.y)/2+(dx/len)*bend;
-   const d='M '+a.x+' '+a.y+' Q '+cx+' '+cy+' '+b.x+' '+b.y;
+   const d='M '+sx+' '+sy+' Q '+cx+' '+cy+' '+ex+' '+ey;
    const group=ns('g',{class:'av-graph-edge-group '+edge.kind+(edgeVisible(edge)?'':' is-muted'),'data-graph-edge-group':i});
    const path=ns('path',{d,class:'av-graph-edge'+(edge.kind==='documented'?' is-directed':'')+(edgeVisible(edge)?'':' is-muted'),'marker-end':edge.kind==='documented'?'url(#av-graph-arrow)':'none'});
    group.append(path);
@@ -522,9 +525,11 @@ function initSystems(){
   svg.setAttribute('viewBox',((width-w)/2-panX)+' '+((height-h)/2-panY)+' '+w+' '+h);
  }
  function relationPath(a,b,index){
-  const dx=b[2]-a[2],dy=b[3]-a[3],len=Math.max(1,Math.hypot(dx,dy)),bend=(index%2===0?1:-1)*Math.min(48,len*.13);
+  const dx=b[2]-a[2],dy=b[3]-a[3],len=Math.max(1,Math.hypot(dx,dy)),ux=dx/len,uy=dy/len,bend=(index%2===0?1:-1)*Math.min(48,len*.13);
+  const inset=Math.min(83/(Math.abs(ux)||1e-6),31/(Math.abs(uy)||1e-6));
+  const sx=a[2]+ux*inset,sy=a[3]+uy*inset,ex=b[2]-ux*inset,ey=b[3]-uy*inset;
   const cx=(a[2]+b[2])/2-(dy/len)*bend,cy=(a[3]+b[3])/2+(dx/len)*bend;
-  return {d:'M '+a[2]+' '+a[3]+' Q '+cx+' '+cy+' '+b[2]+' '+b[3],cx,cy};
+  return {d:'M '+sx+' '+sy+' Q '+cx+' '+cy+' '+ex+' '+ey,cx,cy};
  }
  function sourceLink(url,label){
   return url&&label?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>':'';
