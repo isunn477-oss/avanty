@@ -89,7 +89,7 @@ function initConstellation(){
   svg.replaceChildren();
   const defs=ns('defs');
   const spectrum=ns('linearGradient',{id:'av-graph-spectrum',x1:'0%',y1:'100%',x2:'100%',y2:'0%'});
-  [['0%','#668f89'],['46%','#a36c87'],['100%','#d2b184']].forEach(stop=>spectrum.append(ns('stop',{offset:stop[0],'stop-color':stop[1]})));
+  [['0%','#86b7aa'],['38%','#71364c'],['68%','#c47b98'],['100%','#ead0a1']].forEach(stop=>spectrum.append(ns('stop',{offset:stop[0],'stop-color':stop[1]})));
   defs.append(spectrum);
   const nodeFill=ns('radialGradient',{id:'av-graph-node-fill',cx:'32%',cy:'24%',r:'82%'});
   [['0%','#604052'],['62%','#2b2029'],['100%','#15191c']].forEach(stop=>nodeFill.append(ns('stop',{offset:stop[0],'stop-color':stop[1]})));
@@ -330,7 +330,7 @@ function initSystems(){
   const defs=ns('defs'),marker=ns('marker',{id:'av-system-arrow',viewBox:'0 0 10 10',refX:'8',refY:'5',markerWidth:'5',markerHeight:'5',orient:'auto-start-reverse'});
   marker.append(ns('path',{d:'M 0 0 L 10 5 L 0 10 z',fill:'#d2b184'}));defs.append(marker);
   const systemSpectrum=ns('linearGradient',{id:'av-system-spectrum',x1:'0%',y1:'100%',x2:'100%',y2:'0%'});
-  [['0%','#6c9992'],['48%','#ae708f'],['100%','#d4b17f']].forEach(stop=>systemSpectrum.append(ns('stop',{offset:stop[0],'stop-color':stop[1]})));
+  [['0%','#82aea3'],['38%','#542536'],['70%','#c27e99'],['100%','#e2c59a']].forEach(stop=>systemSpectrum.append(ns('stop',{offset:stop[0],'stop-color':stop[1]})));
   defs.append(systemSpectrum);
   const systemFill=ns('radialGradient',{id:'av-system-node-fill',cx:'28%',cy:'18%',r:'95%'});
   [['0%','#553346'],['58%','#262129'],['100%','#14191c']].forEach(stop=>systemFill.append(ns('stop',{offset:stop[0],'stop-color':stop[1]})));
