@@ -875,3 +875,45 @@ html[data-av-theme="light"] body main [data-av-experience="author-comparison"] .
  .av-event-art figcaption{font-size:6.5px}
 }
 @media(prefers-reduced-motion:reduce){.av-field-node:before,.av-atlas-artwork img,.av-event-art img{transition:none}}
+
+/* AVANTY / 2026-12-18 — laboratory alignment and zoom containment */
+.lab-content .lab-wrap > .lab-section-head,
+.lab-content .lab-wrap > .compare-panel,
+.lab-content .lab-wrap > .av-lab-feature,
+.lab-content .lab-wrap > .lab-legacy-note-area{
+  width:100%;
+  max-width:1120px;
+  min-width:0;
+  margin-inline:auto;
+  box-sizing:border-box;
+}
+.lab-content .lab-wrap > .av-lab-feature,
+.lab-content .lab-wrap > .compare-panel{
+  overflow-wrap:anywhere;
+}
+.lab-content .lab-wrap > .av-lab-feature *,
+.lab-content .lab-wrap > .compare-panel *,
+.lab-content .lab-wrap > .lab-section-head *{
+  min-width:0;
+  box-sizing:border-box;
+}
+.lab-content .lab-wrap > .av-lab-feature img,
+.lab-content .lab-wrap > .compare-panel img,
+.lab-content .lab-wrap > .av-lab-feature svg,
+.lab-content .lab-wrap > .compare-panel svg{
+  max-width:100%;
+}
+@media(max-width:900px){
+  .lab-content .lab-wrap > .lab-section-head,
+  .lab-content .lab-wrap > .av-lab-feature .av-feature-head{
+    grid-template-columns:minmax(0,1fr);
+  }
+}
+@media(max-width:720px){
+  .lab-content .lab-wrap > .av-lab-feature,
+  .lab-content .lab-wrap > .compare-panel{
+    width:100%;
+    margin-inline:auto;
+  }
+}
+
