@@ -2080,3 +2080,453 @@ html[data-av-theme="light"] body main .av-studio-brief-grid label,
 html[data-av-theme="light"] body main .av-studio-note-label,
 html[data-av-theme="light"] body main .av-studio-collection-toolbar label,
 html[data-av-theme="light"] body main .av-studio-collection-create label{color:#783d51!important}
+
+
+
+/* AVANTY SPECTRAL ORBIT V2 — visible data trajectories, burgundy identity,
+   unified Lab notebook, and a real three-volume Academy course catalogue. */
+:root{
+  --av-wine:#71364c;
+  --av-wine-deep:#482033;
+  --av-wine-bright:#ad718d;
+  --av-wine-line:rgba(173,113,141,.54);
+  --av-mineral:#82aea3;
+  --av-champagne:#e1c49a;
+}
+
+/* Wine is a site identity color, not a rare decorative afterthought. */
+html body .nav a.active,
+html body .nav a[aria-current="page"]{
+  background:linear-gradient(110deg,rgba(113,54,76,.34),rgba(84,37,54,.12))!important;
+  border-color:rgba(173,113,141,.38)!important;
+  box-shadow:inset 2px 0 0 #965a73!important;
+}
+html body main :is(.section-head h2 em,.lab-section-head h2 em,.section-heading h2 em,.page-head h1 em){
+  color:#b97891!important;
+}
+html[data-av-theme="light"] body main :is(.section-head h2 em,.lab-section-head h2 em,.section-heading h2 em,.page-head h1 em){
+  color:#71364c!important;
+}
+html body main :is(.btn.primary,.button-gold,.academy-primary-cta,.home-primary-link){
+  background:linear-gradient(125deg,#783d54,#542536 72%,#3b202c)!important;
+  border-color:#9f667d!important;color:#fff2ee!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 9px 24px rgba(84,37,54,.24)!important;
+}
+html body main :is(.btn.primary,.button-gold,.academy-primary-cta,.home-primary-link):hover{
+  background:linear-gradient(125deg,#8a4a63,#653047 72%,#482536)!important;
+  border-color:#c18a9d!important;transform:translateY(-1px);
+}
+html body main :is(.eyebrow,.academy-overline,.academy-kicker,.academy-course-label,.av-eyebrow,.av-academy-eyebrow){
+  text-decoration-color:rgba(173,113,141,.55);
+}
+html body main :is(.academy-section,.av-lab-feature,.av-timeline-section,.av-home-atlas,.av-constellation-section){
+  border-top-color:rgba(113,54,76,.72)!important;
+}
+html body main :is(.academy-section-head,.av-feature-head,.av-timeline-head,.av-atlas-heading){
+  position:relative;
+}
+html body main :is(.academy-section-head,.av-feature-head,.av-timeline-head,.av-atlas-heading)::after{
+  content:"";display:block;position:absolute;left:0;bottom:-14px;width:72px;height:2px;
+  background:linear-gradient(90deg,#71364c,#ad718d 65%,transparent);
+  pointer-events:none;
+}
+html[data-av-theme="light"] body main :is(.academy-section-head,.av-feature-head,.av-timeline-head,.av-atlas-heading)::after{
+  background:linear-gradient(90deg,#71364c,#a36a80 65%,transparent);
+}
+
+/* Laboratory: the old current-comparator is kept only for legacy JS bindings.
+   A single visible ideology comparator now lives in the Research Desk. */
+html body main .lab-content>.lab-legacy-compare-head,
+html body main .lab-content>.lab-legacy-compare-panel{
+  display:none!important;
+}
+html body main .lab-legacy-note-area{display:none!important}
+html body main .lab-section-head.paths-head{margin-top:clamp(42px,5vw,62px)!important}
+html body main .lab-section-head.paths-head h2,
+html body main .lab-section-head.glossary-head h2,
+html body main .lab-section-head.shelf-head h2{
+  color:var(--pr-ink)!important;
+}
+html body main .lab-section-head.paths-head h2 em,
+html body main .lab-section-head.glossary-head h2 em,
+html body main .lab-section-head.shelf-head h2 em{color:#c2839b!important}
+html[data-av-theme="light"] body main .lab-section-head.paths-head h2 em,
+html[data-av-theme="light"] body main .lab-section-head.glossary-head h2 em,
+html[data-av-theme="light"] body main .lab-section-head.shelf-head h2 em{color:#71364c!important}
+
+/* The canonical reading queue is distinct from the one research notebook. */
+html body main .shelf-panel{
+  position:relative!important;overflow:hidden!important;
+  padding:clamp(22px,3vw,34px)!important;
+  border:1px solid rgba(195,163,124,.2)!important;border-top:2px solid #71364c!important;
+  border-radius:4px!important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(113,54,76,.2),transparent 46%),
+    linear-gradient(145deg,#1c191e,#121619 74%)!important;
+  box-shadow:0 16px 34px rgba(0,0,0,.14)!important;
+}
+html body main .shelf-symbol{
+  display:grid!important;place-items:center!important;
+  background:linear-gradient(145deg,#783d54,#482033)!important;
+  border:1px solid rgba(193,129,153,.48)!important;color:#f0dce0!important;
+}
+html body main .custom-reading input{
+  min-height:44px!important;border:1px solid rgba(195,163,124,.24)!important;
+  border-bottom-color:rgba(173,113,141,.6)!important;border-radius:3px!important;
+  background:#111518!important;color:#f0e8df!important;
+}
+html body main .shelf-actions .lab-button{
+  border:1px solid rgba(173,113,141,.48)!important;border-radius:3px!important;
+  background:linear-gradient(120deg,#71364c,#542536)!important;color:#fff1ee!important;
+}
+html body main .shelf-actions .lab-button.secondary,
+html body main .shelf-actions .text-button{
+  background:rgba(113,54,76,.12)!important;border-color:rgba(173,113,141,.28)!important;color:#e2cad2!important;
+}
+html body main .shelf-entry{
+  border:1px solid rgba(195,163,124,.13)!important;border-left:2px solid rgba(113,54,76,.74)!important;
+  background:rgba(255,255,255,.018)!important;border-radius:2px!important;
+}
+html[data-av-theme="light"] body main .shelf-panel{
+  background:radial-gradient(ellipse at 100% 0%,rgba(120,61,81,.08),transparent 46%),linear-gradient(145deg,#f8f3eb,#ece5dc)!important;
+  border-color:rgba(84,56,39,.2)!important;border-top-color:#783d51!important;
+  box-shadow:0 12px 28px rgba(56,39,26,.07)!important;
+}
+html[data-av-theme="light"] body main .shelf-panel :is(h3,p,.shelf-entry strong,.shelf-entry small){color:#28221f!important}
+html[data-av-theme="light"] body main .custom-reading input{
+  background:#fffdf8!important;color:#28221f!important;border-color:rgba(84,56,39,.22)!important;
+}
+html[data-av-theme="light"] body main .shelf-actions .lab-button{
+  background:linear-gradient(120deg,#783d51,#542536)!important;color:#fff2ef!important;
+}
+html[data-av-theme="light"] body main .shelf-actions .lab-button.secondary,
+html[data-av-theme="light"] body main .shelf-actions .text-button{
+  background:rgba(120,61,81,.06)!important;color:#542536!important;
+}
+html[data-av-theme="light"] body main .shelf-entry{
+  background:rgba(255,255,255,.55)!important;border-color:rgba(84,56,39,.16)!important;color:#28221f!important;
+}
+
+/* Research Desk navigation and all 10 panels: richer burgundy, sharper states. */
+html body main .av-study-studio{
+  border-top:3px solid #71364c!important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(113,54,76,.22),transparent 44%),
+    linear-gradient(145deg,#1c191f,#121619 76%)!important;
+}
+html body main .av-studio-tabs{
+  border:1px solid rgba(173,113,141,.24)!important;
+  border-bottom:2px solid #71364c!important;
+  background:linear-gradient(90deg,rgba(113,54,76,.19),rgba(255,255,255,.012) 75%)!important;
+}
+html body main .av-studio-tabs button[aria-selected="true"],
+html body main .av-studio-tabs button.active{
+  background:linear-gradient(125deg,#783d54,#542536 72%)!important;
+  border-color:rgba(192,132,154,.62)!important;color:#fff1ed!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 5px 16px rgba(84,37,54,.23)!important;
+}
+html body main .av-studio-panel{
+  border-color:rgba(195,163,124,.18)!important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(113,54,76,.1),transparent 45%),
+    linear-gradient(145deg,rgba(255,255,255,.026),rgba(255,255,255,.008))!important;
+}
+html body main .av-studio-intro>span{color:#d49aae!important}
+html body main .av-studio-fields label,
+html body main .av-studio-brief-grid label,
+html body main .av-studio-note-label,
+html body main .av-studio-collection-toolbar label,
+html body main .av-studio-collection-create label{color:#d49aae!important}
+html body main .av-studio-fields :is(input,select),
+html body main .av-studio-brief-grid :is(input,textarea),
+html body main .av-studio-notebook textarea,
+html body main .av-studio-collection-create input,
+html body main .av-studio-collection-toolbar select{
+  border:1px solid rgba(195,163,124,.22)!important;border-bottom-color:rgba(173,113,141,.66)!important;
+  border-radius:3px!important;
+  background:linear-gradient(145deg,rgba(113,54,76,.12),transparent 60%),#111518!important;
+}
+html body main .av-studio-button{
+  border:1px solid rgba(186,119,145,.62)!important;border-radius:3px!important;
+  background:linear-gradient(125deg,#783d54,#542536 72%,#3d202d)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 6px 15px rgba(84,37,54,.2)!important;
+}
+html body main .av-studio-button.is-quiet{
+  background:rgba(113,54,76,.14)!important;border-color:rgba(173,113,141,.3)!important;
+}
+html body main .av-studio-table thead th{
+  background:linear-gradient(100deg,#71364c,#542536 68%,#39212c)!important;
+}
+html body main .av-studio-output,
+html body main .av-studio-report{
+  border-left:3px solid #965a73!important;border-color:rgba(173,113,141,.34)!important;
+  background:linear-gradient(100deg,rgba(113,54,76,.23),rgba(120,164,154,.04) 82%),#151619!important;
+}
+html[data-av-theme="light"] body main .av-study-studio{
+  background:radial-gradient(ellipse at 100% 0%,rgba(120,61,81,.11),transparent 45%),linear-gradient(145deg,#f8f3eb,#eee7df)!important;
+  border-color:rgba(84,56,39,.19)!important;border-top-color:#783d51!important;
+}
+html[data-av-theme="light"] body main .av-studio-tabs{
+  background:linear-gradient(90deg,rgba(120,61,81,.075),rgba(255,255,255,.3))!important;
+  border-color:rgba(84,56,39,.19)!important;border-bottom-color:#783d51!important;
+}
+html[data-av-theme="light"] body main .av-studio-tabs button[aria-selected="true"],
+html[data-av-theme="light"] body main .av-studio-tabs button.active{
+  background:linear-gradient(125deg,#783d51,#542536)!important;color:#fff2ee!important;
+}
+html[data-av-theme="light"] body main .av-studio-panel{
+  background:radial-gradient(ellipse at 100% 0%,rgba(120,61,81,.065),transparent 45%),rgba(255,255,255,.46)!important;
+}
+html[data-av-theme="light"] body main .av-studio-intro>span,
+html[data-av-theme="light"] body main .av-studio-fields label,
+html[data-av-theme="light"] body main .av-studio-brief-grid label,
+html[data-av-theme="light"] body main .av-studio-note-label,
+html[data-av-theme="light"] body main .av-studio-collection-toolbar label,
+html[data-av-theme="light"] body main .av-studio-collection-create label{color:#71364c!important}
+html[data-av-theme="light"] body main .av-studio-button{
+  background:linear-gradient(125deg,#783d51,#542536)!important;color:#fff2ee!important;
+}
+html[data-av-theme="light"] body main .av-studio-button.is-quiet{
+  background:rgba(120,61,81,.07)!important;color:#542536!important;
+}
+
+/* Spectral trajectories are drawn inside the SVG plot area—not just around the panel. */
+html body main .av-graph-spectral-lines,
+html body main .av-system-spectral-lines{pointer-events:none!important}
+html body main .av-graph-spectrum-orbit,
+html body main .av-system-spectrum-orbit{
+  fill:none!important;stroke:url(#av-graph-spectrum)!important;stroke-width:2.25!important;
+  stroke-dasharray:11 13!important;opacity:.78!important;
+  filter:drop-shadow(0 0 4px rgba(173,113,141,.34))!important;
+  animation:av-spectral-flow 28s linear infinite;
+}
+html body main .av-graph-spectrum-curve,
+html body main .av-system-spectrum-curve{
+  fill:none!important;stroke:url(#av-graph-spectrum)!important;stroke-width:2.65!important;
+  stroke-dasharray:7 10!important;opacity:.82!important;
+  filter:drop-shadow(0 0 5px rgba(173,113,141,.32))!important;
+  animation:av-spectral-flow 23s linear infinite;
+}
+html body main .av-graph-spectrum-orbit.orbit-b,
+html body main .av-system-spectrum-orbit.orbit-b{
+  stroke-dasharray:3 11!important;opacity:.62!important;animation-duration:34s!important;
+}
+html body main .av-graph-spectrum-curve.curve-b,
+html body main .av-system-spectrum-curve.curve-b{
+  stroke-width:1.85!important;opacity:.62!important;animation-duration:37s!important;
+}
+html body main .av-graph-edge{
+  stroke:url(#av-graph-spectrum)!important;stroke-width:1.5!important;
+  stroke-dasharray:3 6!important;opacity:.8!important;
+}
+html body main .av-graph-edge.is-muted{opacity:.06!important}
+html body main .av-system-edge{stroke:url(#av-system-spectrum)!important;stroke-width:1.75!important;opacity:.86!important}
+html body main .av-system-edge.hypothesis{stroke:#c78ba2!important;stroke-dasharray:7 5!important}
+html body main .av-system-edge.association{stroke:#83aaa1!important;stroke-dasharray:2 6!important}
+html body main .av-system-edge.is-traced{
+  stroke:#e1c49a!important;stroke-width:2.8!important;
+  filter:drop-shadow(0 0 5px rgba(225,196,154,.62))!important;
+}
+html[data-av-theme="light"] body main .av-graph-spectrum-orbit,
+html[data-av-theme="light"] body main .av-system-spectrum-orbit{
+  stroke:#783d51!important;opacity:.62!important;filter:drop-shadow(0 0 3px rgba(120,61,81,.18))!important;
+}
+html[data-av-theme="light"] body main .av-graph-spectrum-curve,
+html[data-av-theme="light"] body main .av-system-spectrum-curve{
+  stroke:#783d51!important;opacity:.72!important;filter:drop-shadow(0 0 4px rgba(120,61,81,.19))!important;
+}
+html[data-av-theme="light"] body main .av-graph-edge{stroke:#89516a!important;opacity:.76!important}
+html[data-av-theme="light"] body main .av-system-edge{stroke:#80613f!important;opacity:.78!important}
+@media(prefers-reduced-motion:reduce){
+  html body main .av-graph-spectrum-orbit,
+  html body main .av-system-spectrum-orbit,
+  html body main .av-graph-spectrum-curve,
+  html body main .av-system-spectrum-curve{animation:none!important}
+}
+
+/* Academy: three individual visual volumes with editorial titles and a stronger
+   wine-first hierarchy. The course text, price, routes and offer stay unchanged. */
+html body main .academy-hero{
+  background:
+    radial-gradient(ellipse at 83% 42%,rgba(113,54,76,.48),transparent 42%),
+    radial-gradient(ellipse at 18% 0%,rgba(84,37,54,.24),transparent 46%),
+    linear-gradient(112deg,#101315,#26161e 63%,#101416)!important;
+  border-bottom:1px solid rgba(173,113,141,.3)!important;
+}
+html body main .academy-hero h1{max-width:760px!important;font-size:clamp(54px,6.4vw,84px)!important;line-height:.96!important}
+html body main .academy-hero h1 em{color:#d8a7b6!important}
+html body main .academy-kicker,
+html body main .academy-edition{color:#e0b7c4!important}
+html body main .academy-price-panel{
+  border:1px solid rgba(173,113,141,.42)!important;
+  background:linear-gradient(120deg,rgba(113,54,76,.9),rgba(48,24,35,.96) 76%)!important;
+  box-shadow:0 20px 48px rgba(0,0,0,.24)!important;
+}
+html body main .academy-ribbon{
+  background:linear-gradient(90deg,#301a27,#512536 52%,#2b1922)!important;
+  border-block:1px solid rgba(210,160,180,.34)!important;
+}
+html body main .academy-ribbon-item{color:#f1e1e6!important;border-color:rgba(225,196,154,.25)!important}
+html body main .academy-ribbon-item b{color:#e2c59a!important;font-size:22px!important}
+html body main .academy-section#trilogia{
+  background:
+    radial-gradient(ellipse at 3% 4%,rgba(113,54,76,.12),transparent 40%),
+    linear-gradient(145deg,#f0e8dc,#e4d9ca)!important;
+  border-top:1px solid rgba(113,54,76,.25)!important;
+}
+html body main #trilogia .academy-section-head h2 em{color:#71364c!important}
+html body main #trilogia .academy-course-grid{gap:18px!important}
+html body main #trilogia .academy-course{
+  position:relative!important;overflow:hidden!important;
+  display:flex!important;flex-direction:column!important;
+  min-height:430px!important;padding:0 0 24px!important;
+  border:1px solid rgba(84,37,54,.3)!important;border-top:3px solid #71364c!important;
+  border-radius:3px!important;
+  background:linear-gradient(145deg,#201820,#141719 74%)!important;
+  box-shadow:0 18px 40px rgba(43,24,31,.18)!important;
+}
+html body main #trilogia .academy-course::before{
+  content:"";position:absolute;top:0;left:0;right:0;bottom:auto;width:auto;height:3px;z-index:3;
+  background:linear-gradient(90deg,#71364c,#c17b97,#e1c49a 78%,transparent)!important;
+}
+html body main .academy-course-art{
+  position:relative!important;display:block!important;overflow:hidden!important;
+  width:100%!important;aspect-ratio:2/1!important;min-height:150px!important;max-height:205px!important;
+  margin:0 0 18px!important;border-bottom:1px solid rgba(173,113,141,.35)!important;
+  background:#1b151b!important;
+}
+html body main .academy-course-art svg{display:block!important;width:100%!important;height:100%!important}
+html body main .academy-course-art::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(0deg,rgba(15,14,18,.48),transparent 62%),linear-gradient(110deg,rgba(113,54,76,.1),transparent 70%);
+}
+html body main .academy-course-art-index{
+  position:absolute;right:17px;bottom:13px;z-index:2;
+  color:#f0dce1!important;font:600 8px/1 var(--pr-sans)!important;letter-spacing:.18em!important;
+  text-shadow:0 1px 10px rgba(0,0,0,.7);
+}
+html body main #trilogia .academy-course-top,
+html body main #trilogia .academy-course-label,
+html body main #trilogia .academy-course h3,
+html body main #trilogia .academy-course>p,
+html body main #trilogia .academy-course-foot,
+html body main #trilogia .academy-course-link{
+  margin-left:24px!important;margin-right:24px!important;
+}
+html body main #trilogia .academy-course-top{padding:0!important;margin-bottom:6px!important}
+html body main #trilogia .academy-course-num{color:#d8a7b6!important}
+html body main #trilogia .academy-course-label{
+  color:#d39aaf!important;font-size:8px!important;letter-spacing:.17em!important;
+}
+html body main #trilogia .academy-course h3{
+  color:#f1e8df!important;font-size:clamp(25px,2.15vw,32px)!important;line-height:1.05!important;
+}
+html body main #trilogia .academy-course>p{color:#c8bdba!important;line-height:1.8!important}
+html body main #trilogia .academy-course-foot{
+  display:flex!important;justify-content:space-between!important;gap:12px!important;
+  margin-top:auto!important;padding:15px 0 12px!important;
+  border-top:1px solid rgba(195,163,124,.18)!important;color:#c6b4b0!important;
+}
+html body main #trilogia .academy-course-foot span{color:#d6a0b2!important}
+html body main #trilogia .academy-course-link{
+  display:flex!important;justify-content:space-between!important;align-items:center!important;
+  min-height:42px!important;margin-top:4px!important;padding:0 13px!important;
+  border:1px solid rgba(173,113,141,.4)!important;border-radius:2px!important;
+  background:linear-gradient(110deg,rgba(113,54,76,.56),rgba(84,37,54,.18))!important;
+  color:#f1dfe4!important;font:700 8px/1 var(--pr-sans)!important;letter-spacing:.14em!important;
+}
+html body main #trilogia .academy-course:hover{
+  border-color:#b77a91!important;box-shadow:0 22px 46px rgba(43,24,31,.24)!important;
+  transform:translateY(-3px)!important;
+}
+html body main #trilogia .academy-course-note{
+  border-left:3px solid #71364c!important;background:rgba(113,54,76,.09)!important;
+}
+html body main .academy-faq{background:linear-gradient(145deg,#1b171d,#121618)!important;border-top:2px solid rgba(113,54,76,.65)!important}
+html body main .academy-faq .academy-section-head h2 em{color:#d09bae!important}
+html body main .academy-close{
+  background:radial-gradient(ellipse at 88% 20%,rgba(173,113,141,.24),transparent 42%),linear-gradient(125deg,#2b1722,#71364c 55%,#21131b)!important;
+  border-block-color:rgba(173,113,141,.4)!important;
+}
+html body main .academy-close .academy-primary-cta{background:linear-gradient(120deg,#d4b28b,#e5c9a1)!important;color:#231a18!important}
+
+/* The individual course pages keep their original archival images but receive
+   a matching cover-stage, title hierarchy and burgundy frame. */
+html body main .course-hero{
+  position:relative!important;isolation:isolate!important;
+  background:
+    radial-gradient(ellipse at 12% 100%,rgba(113,54,76,.22),transparent 44%),
+    radial-gradient(ellipse at 88% 0%,rgba(113,54,76,.24),transparent 44%),
+    linear-gradient(115deg,#111517,#261720 58%,#111517)!important;
+  border-bottom:1px solid rgba(173,113,141,.34)!important;
+}
+html body main .course-visual-art{
+  border:1px solid rgba(173,113,141,.42)!important;padding:8px!important;
+  background:linear-gradient(145deg,rgba(113,54,76,.22),rgba(255,255,255,.02))!important;
+  box-shadow:0 20px 48px rgba(0,0,0,.22)!important;filter:saturate(.9)!important;
+}
+html body main .course-visual-art img{display:block!important;width:100%!important;filter:contrast(1.04) saturate(.88)!important}
+html body main .course-visual-art figcaption{color:#d8a9b8!important;letter-spacing:.17em!important}
+html body main .course-hero-copy .eyebrow{color:#d8a9b8!important}
+html body main .course-hero-copy h1{color:#f2e9e1!important;font-size:clamp(46px,5.6vw,72px)!important;line-height:.97!important}
+html body main .course-hero-copy h1 em{color:#d5a1b3!important}
+html body main .course-hero-copy .course-lead{color:#e2c7cf!important;font-size:clamp(17px,1.6vw,21px)!important}
+html body main .course-hero-copy .button-gold{
+  background:linear-gradient(120deg,#783d54,#542536)!important;color:#fff1ed!important;border-color:#a16b81!important;
+}
+html[data-av-theme="light"] body main #trilogia .academy-course{
+  background:linear-gradient(145deg,#faf5ee,#eee5dc)!important;border-color:rgba(84,56,39,.22)!important;
+  border-top-color:#783d51!important;box-shadow:0 12px 28px rgba(56,39,26,.09)!important;
+}
+html[data-av-theme="light"] body main #trilogia .academy-course h3{color:#28221f!important}
+html[data-av-theme="light"] body main #trilogia .academy-course>p{color:#514840!important}
+html[data-av-theme="light"] body main #trilogia .academy-course-foot{color:#62584f!important;border-top-color:rgba(84,56,39,.16)!important}
+html[data-av-theme="light"] body main #trilogia .academy-course-link{
+  background:linear-gradient(110deg,rgba(120,61,81,.13),rgba(120,61,81,.035))!important;
+  border-color:rgba(120,61,81,.34)!important;color:#542536!important;
+}
+html[data-av-theme="light"] body main .academy-ribbon{
+  background:linear-gradient(90deg,#eee5dc,#eadde0 52%,#eee5dc)!important;
+  border-color:rgba(84,56,39,.22)!important;
+}
+html[data-av-theme="light"] body main .academy-ribbon-item{color:#514840!important}
+html[data-av-theme="light"] body main .academy-ribbon-item b{color:#71364c!important}
+html[data-av-theme="light"] body main .course-hero{
+  background:radial-gradient(ellipse at 12% 100%,rgba(120,61,81,.1),transparent 44%),linear-gradient(115deg,#f4eee6,#ede2e3 58%,#f4eee6)!important;
+  border-bottom-color:rgba(84,56,39,.22)!important;
+}
+html[data-av-theme="light"] body main .course-hero-copy h1{color:#28221f!important}
+html[data-av-theme="light"] body main .course-hero-copy .course-lead{color:#542536!important}
+
+/* Responsive course plates remain visible and readable on compact screens. */
+@media(max-width:900px){
+  html body main #trilogia .academy-course{min-height:0!important}
+  html body main .academy-course-art{aspect-ratio:2.3/1!important;min-height:130px!important}
+}
+@media(max-width:640px){
+  html body main #trilogia .academy-course{padding-bottom:20px!important}
+  html body main .academy-course-art{aspect-ratio:1.9/1!important;min-height:125px!important}
+  html body main #trilogia .academy-course :is(h3,p,.academy-course-label,.academy-course-foot,.academy-course-link,.academy-course-top){margin-left:17px!important;margin-right:17px!important}
+}
+
+/* AVANTY_SPECTRAL_ORBIT_V2_END */
+
+
+
+/* SVG gradient IDs are local to each diagram: keep Library and Laboratory lines independent. */
+html body main .av-graph-spectrum-orbit,
+html body main .av-graph-spectrum-curve{stroke:url(#av-graph-spectrum)!important}
+html body main .av-system-spectrum-orbit,
+html body main .av-system-spectrum-curve{stroke:url(#av-system-spectrum)!important}
+html[data-av-theme="light"] body main .av-graph-spectrum-orbit,
+html[data-av-theme="light"] body main .av-graph-spectrum-curve{stroke:url(#av-graph-spectrum)!important}
+html[data-av-theme="light"] body main .av-system-spectrum-orbit,
+html[data-av-theme="light"] body main .av-system-spectrum-curve{stroke:url(#av-system-spectrum)!important}
+html[data-av-theme="light"] #av-graph-spectrum stop:nth-child(1){stop-color:#3f776d!important}
+html[data-av-theme="light"] #av-graph-spectrum stop:nth-child(2){stop-color:#71364c!important}
+html[data-av-theme="light"] #av-graph-spectrum stop:nth-child(3){stop-color:#9d526e!important}
+html[data-av-theme="light"] #av-graph-spectrum stop:nth-child(4){stop-color:#80613f!important}
+html[data-av-theme="light"] #av-system-spectrum stop:nth-child(1){stop-color:#3e756b!important}
+html[data-av-theme="light"] #av-system-spectrum stop:nth-child(2){stop-color:#542536!important}
+html[data-av-theme="light"] #av-system-spectrum stop:nth-child(3){stop-color:#9a4e6b!important}
+html[data-av-theme="light"] #av-system-spectrum stop:nth-child(4){stop-color:#80613f!important}

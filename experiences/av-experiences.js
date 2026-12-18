@@ -89,7 +89,7 @@ function initConstellation(){
   svg.replaceChildren();
   const defs=ns('defs');
   const spectrum=ns('linearGradient',{id:'av-graph-spectrum',x1:'0%',y1:'100%',x2:'100%',y2:'0%'});
-  [['0%','#668f89'],['46%','#a36c87'],['100%','#d2b184']].forEach(stop=>spectrum.append(ns('stop',{offset:stop[0],'stop-color':stop[1]})));
+  [['0%','#86b7aa'],['38%','#71364c'],['68%','#c47b98'],['100%','#ead0a1']].forEach(stop=>spectrum.append(ns('stop',{offset:stop[0],'stop-color':stop[1]})));
   defs.append(spectrum);
   const nodeFill=ns('radialGradient',{id:'av-graph-node-fill',cx:'32%',cy:'24%',r:'82%'});
   [['0%','#604052'],['62%','#2b2029'],['100%','#15191c']].forEach(stop=>nodeFill.append(ns('stop',{offset:stop[0],'stop-color':stop[1]})));
@@ -101,6 +101,12 @@ function initConstellation(){
   glow.append(ns('feGaussianBlur',{stdDeviation:'2.4',result:'blur'}));
   const merge=ns('feMerge');merge.append(ns('feMergeNode',{in:'blur'}));merge.append(ns('feMergeNode',{in:'SourceGraphic'}));glow.append(merge);defs.append(glow);
   svg.append(defs);
+  const spectralPaths=ns('g',{class:'av-graph-spectral-lines','aria-hidden':'true'});
+  spectralPaths.append(ns('ellipse',{cx:450,cy:275,rx:372,ry:148,transform:'rotate(-17 450 275)',class:'av-graph-spectrum-orbit orbit-a'}));
+  spectralPaths.append(ns('ellipse',{cx:450,cy:275,rx:292,ry:216,transform:'rotate(31 450 275)',class:'av-graph-spectrum-orbit orbit-b'}));
+  spectralPaths.append(ns('path',{d:'M 34 420 C 190 48 690 45 866 292',class:'av-graph-spectrum-curve curve-a'}));
+  spectralPaths.append(ns('path',{d:'M 82 130 C 300 480 610 495 830 118',class:'av-graph-spectrum-curve curve-b'}));
+  svg.append(spectralPaths);
   graphEdges.forEach((edge,i)=>{const a=nodeBy(edge[0]),b=nodeBy(edge[1]);if(!a||!b)return;const line=ns('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,class:'av-graph-edge','data-edge':i});svg.append(line);});
   graphNodes.forEach(n=>{
    const visible=(mode==='all'||n.type===mode)&&(!query||(n.name+' '+n.summary+' '+n.area).toLocaleLowerCase('pt-BR').includes(query));
@@ -324,7 +330,7 @@ function initSystems(){
   const defs=ns('defs'),marker=ns('marker',{id:'av-system-arrow',viewBox:'0 0 10 10',refX:'8',refY:'5',markerWidth:'5',markerHeight:'5',orient:'auto-start-reverse'});
   marker.append(ns('path',{d:'M 0 0 L 10 5 L 0 10 z',fill:'#d2b184'}));defs.append(marker);
   const systemSpectrum=ns('linearGradient',{id:'av-system-spectrum',x1:'0%',y1:'100%',x2:'100%',y2:'0%'});
-  [['0%','#6c9992'],['48%','#ae708f'],['100%','#d4b17f']].forEach(stop=>systemSpectrum.append(ns('stop',{offset:stop[0],'stop-color':stop[1]})));
+  [['0%','#82aea3'],['38%','#542536'],['70%','#c27e99'],['100%','#e2c59a']].forEach(stop=>systemSpectrum.append(ns('stop',{offset:stop[0],'stop-color':stop[1]})));
   defs.append(systemSpectrum);
   const systemFill=ns('radialGradient',{id:'av-system-node-fill',cx:'28%',cy:'18%',r:'95%'});
   [['0%','#553346'],['58%','#262129'],['100%','#14191c']].forEach(stop=>systemFill.append(ns('stop',{offset:stop[0],'stop-color':stop[1]})));
@@ -336,6 +342,12 @@ function initSystems(){
   systemGlow.append(ns('feGaussianBlur',{stdDeviation:'2.8',result:'blur'}));
   const systemMerge=ns('feMerge');systemMerge.append(ns('feMergeNode',{in:'blur'}));systemMerge.append(ns('feMergeNode',{in:'SourceGraphic'}));systemGlow.append(systemMerge);defs.append(systemGlow);
   svg.append(defs);
+  const systemSpectralPaths=ns('g',{class:'av-system-spectral-lines','aria-hidden':'true'});
+  systemSpectralPaths.append(ns('ellipse',{cx:450,cy:255,rx:370,ry:155,transform:'rotate(-15 450 255)',class:'av-system-spectrum-orbit orbit-a'}));
+  systemSpectralPaths.append(ns('ellipse',{cx:450,cy:255,rx:285,ry:220,transform:'rotate(29 450 255)',class:'av-system-spectrum-orbit orbit-b'}));
+  systemSpectralPaths.append(ns('path',{d:'M 28 394 C 202 24 680 28 872 264',class:'av-system-spectrum-curve curve-a'}));
+  systemSpectralPaths.append(ns('path',{d:'M 70 118 C 265 472 642 490 848 102',class:'av-system-spectrum-curve curve-b'}));
+  svg.append(systemSpectralPaths);
   data.edges.forEach((e,i)=>{
    const a=data.nodes.find(n=>n[0]===e[0]),b=data.nodes.find(n=>n[0]===e[1]);if(!a||!b)return;
    const l=ns('line',{x1:a[2],y1:a[3],x2:b[2],y2:b[3],class:'av-system-edge '+e[2]+(highlight.includes(i)?' is-traced':'')+' '+(!visibleTypes.has(e[2])?' is-hidden':''),'data-system-edge':i,'marker-end':'url(#av-system-arrow)'});
@@ -431,6 +443,23 @@ function initMethod(){
 /* 10 — Research desk tools for structured study and personal notes. */
 function initStudyStudio(){
  const root=$('[data-av-experience="study-studio"]');if(!root)return;
+ // Export the legacy reading queue only; research notes live in the canonical Research Desk notebook.
+ if(!document.documentElement.dataset.avReadingQueueExportBound){
+  document.documentElement.dataset.avReadingQueueExportBound='true';
+  document.addEventListener('click',function(event){
+   const button=event.target&&event.target.closest?event.target.closest('#export-notes'):null;
+   if(!button)return;
+   event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();
+   let saved={items:[]};
+   try{saved=JSON.parse(localStorage.getItem('avanty.study.v1')||'{}')}catch(error){}
+   const items=Array.isArray(saved.items)?saved.items:[];
+   const body='AVANTY — LISTA DE LEITURAS\n\n'+(items.length?items.map(item=>'- '+String(item.title||'Leitura')+' ('+String(item.kind||'Referência')+')').join('\n'):'Nenhuma leitura guardada.');
+   const blob=new Blob(['\uFEFF'+body],{type:'text/plain;charset=utf-8'});
+   const url=URL.createObjectURL(blob),link=document.createElement('a');
+   link.href=url;link.download='avanty-lista-de-leituras.txt';
+   document.body.append(link);link.click();link.remove();URL.revokeObjectURL(url);
+  },true);
+ }
  const one=s=>$(s,root),all=s=>Array.from(root.querySelectorAll(s));
  const tabs=all('[data-studio-tab]'),panels=all('[data-studio-panel]');
  const activate=(button,focus=false)=>{
@@ -491,6 +520,15 @@ function initStudyStudio(){
  [op,unit,design,evidenceType].forEach(x=>x.addEventListener('change',question));
  const storageKey='avanty-research-notes-v1',status=one('#av-note-status'),list=one('#av-note-list'),noteTitle=one('#av-note-title'),noteBody=one('#av-note-body');let notes=[];
  try{const v=JSON.parse(localStorage.getItem(storageKey)||'[]');if(Array.isArray(v))notes=v.filter(n=>n&&typeof n.title==='string'&&typeof n.body==='string').slice(0,100)}catch(e){}
+ try{
+  const legacy=JSON.parse(localStorage.getItem('avanty.study.v1')||'{}');
+  const legacyNote=legacy&&typeof legacy.note==='string'?legacy.note.trim():'';
+  if(legacyNote&&!notes.some(note=>note.id==='legacy-caderno-migration-v1')){
+   notes.unshift({id:'legacy-caderno-migration-v1',title:'Anotações do caderno anterior',body:legacyNote.slice(0,12000),date:'Migrado do caderno anterior'});
+   notes=notes.slice(0,100);
+   localStorage.setItem(storageKey,JSON.stringify(notes));
+  }
+ }catch(e){}
  function persist(){try{localStorage.setItem(storageKey,JSON.stringify(notes));status.textContent=notes.length+' nota(s) armazenada(s) neste navegador.'}catch(e){status.textContent='Armazenamento local indisponível ou cheio.'}}
  function renderNotes(){list.replaceChildren();if(!notes.length){const p=document.createElement('p');p.className='av-studio-empty';p.textContent='Seu caderno ainda está vazio.';list.append(p);return}notes.forEach((n,i)=>{const art=document.createElement('article');art.className='av-studio-note';const h=document.createElement('h4');h.textContent=n.title;const p=document.createElement('p');p.textContent=n.body;const sm=document.createElement('small');sm.textContent=n.date||'Nota local';const del=document.createElement('button');del.type='button';del.className='av-studio-delete';del.textContent='Excluir';del.setAttribute('aria-label','Excluir nota '+n.title);del.addEventListener('click',()=>{notes.splice(i,1);persist();renderNotes()});art.append(h,p,sm,del);list.append(art)})}
  function makeLocalId(prefix){return prefix+'-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8)}
