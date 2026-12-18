@@ -156,6 +156,8 @@ function initConstellation(){
  function render(){
   svg.replaceChildren();
   const defs=ns('defs');
+  const arrow=ns('marker',{id:'av-graph-arrow',viewBox:'0 0 10 10',refX:'8',refY:'5',markerWidth:'6',markerHeight:'6',orient:'auto'});
+  arrow.append(ns('path',{d:'M 0 0 L 10 5 L 0 10 z',fill:'#c9a77e'}));defs.append(arrow);
   const flow=ns('linearGradient',{id:'av-graph-flow',x1:'0%',y1:'0%',x2:'100%',y2:'0%'});
   [['0%','#762b48'],['52%','#b38b68'],['100%','#e1cfad']].forEach(stop=>flow.append(ns('stop',{offset:stop[0],'stop-color':stop[1]})));
   defs.append(flow);
