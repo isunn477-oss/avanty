@@ -10,8 +10,8 @@ fs.copyFileSync(cssSource,path.join(assets,'avanty-premium.css'));
 fs.copyFileSync(jsSource,path.join(assets,'avanty-premium.js'));
 execFileSync(process.execPath,['--check',jsSource],{stdio:'inherit'});
 console.log('AVANTY_PREMIUM_JS_SYNTAX=OK');
-const finaleJsPath=path.join(assets,'avanty-finale.js');
-if(!fs.existsSync(finaleJsPath))throw new Error('AVANTY finale runtime bundle is missing.');
+const finaleJsPath=path.resolve('experiences/finale.js');
+if(!fs.existsSync(finaleJsPath))throw new Error('AVANTY finale source file is missing.');
 execFileSync(process.execPath,['--check',finaleJsPath],{stdio:'inherit'});
 const finaleJs=fs.readFileSync(finaleJsPath,'utf8');
 for(const marker of ['AVANTY_CURSOR_SPOTLIGHT_DISABLED','AVANTY_THEME_NO_INLINE_COLOR_LOCK'])
