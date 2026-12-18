@@ -390,3 +390,590 @@ html[data-av-theme="light"] ::-webkit-scrollbar-thumb{
 }
 html[data-av-theme="light"] body .fn-spot{display:none!important;background:none!important;opacity:0!important}
 html body .fn-hero-plate{display:none!important}
+
+
+
+/* AVANTY_EDITORIAL_COMPOSITION_V1
+   Composição das experiências: hierarquia aberta, largura editorial e menos molduras.
+   Mantém controles, dados e comportamento; remove apenas decoração redundante. */
+:root{
+  --av-editorial-width:1280px;
+  --av-editorial-gutter:clamp(22px,4.8vw,72px);
+  --av-editorial-rule:rgba(211,179,139,.19);
+  --av-editorial-soft:rgba(211,179,139,.08);
+}
+html body main :is(.av-contextual,.av-lab-feature,.av-timeline-section,.av-home-atlas){
+  box-sizing:border-box!important;
+  width:min(var(--av-editorial-width),calc(100vw - (var(--av-editorial-gutter) * 2)))!important;
+  max-width:var(--av-editorial-width)!important;
+  margin-inline:auto!important;
+}
+html body main :is(.av-constellation-section,.av-archive-section,#pensadores-na-biblioteca,#obras-e-documentos,.source-section)>.wrap,
+html body main .av-library-head + .section>.wrap,
+html body main .lab-content>.wrap{
+  width:min(var(--av-editorial-width),calc(100vw - (var(--av-editorial-gutter) * 2)))!important;
+  max-width:none!important;
+  margin-inline:auto!important;
+}
+html body main .lab-content{
+  width:100%!important;max-width:none!important;
+  padding-inline:0!important;
+}
+html body main .lab-content>.lab-section-head{
+  width:min(var(--av-editorial-width),calc(100vw - (var(--av-editorial-gutter) * 2)))!important;
+  max-width:none!important;margin:0 auto 32px!important;
+}
+
+/* Laboratory: one continuous editorial field, not a stack of framed widgets. */
+html body main .av-contextual{
+  display:grid!important;grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr)!important;
+  gap:clamp(28px,5vw,72px)!important;align-items:center!important;
+  padding:clamp(32px,4.5vw,58px) 0!important;
+  border:0!important;border-block:1px solid var(--av-editorial-rule)!important;
+  border-radius:0!important;background:transparent!important;box-shadow:none!important;
+  overflow:visible!important;
+}
+html body main .av-contextual::before{display:none!important}
+html body main .av-context-copy{max-width:760px!important}
+html body main .av-context-copy h2{max-width:720px!important}
+html body main .av-context-figure{width:100%!important;max-width:none!important}
+html body main .av-context-figure .av-image-trigger{
+  padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;
+}
+html body main .av-context-figure img{
+  display:block!important;width:100%!important;max-height:390px!important;
+  aspect-ratio:1.58!important;object-fit:cover!important;
+}
+html body main .av-context-figure figcaption{
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-top:10px;color:var(--pr-muted)!important;
+}
+html body main .av-lab-feature{
+  isolation:auto!important;overflow:visible!important;
+  margin:0 auto!important;padding:clamp(42px,5.2vw,70px) 0!important;
+  border:0!important;border-bottom:1px solid var(--av-editorial-rule)!important;
+  border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;color:var(--pr-ink)!important;
+}
+html body main .av-lab-feature::before{display:none!important}
+html body main .av-lab-feature .av-feature-head{
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(260px,.7fr)!important;
+  gap:clamp(24px,4vw,60px)!important;align-items:end!important;margin-bottom:28px!important;
+}
+html body main .av-lab-feature .av-feature-head h2{
+  max-width:780px!important;font-size:clamp(36px,4.8vw,60px)!important;line-height:1.01!important;
+}
+html body main .av-lab-feature .av-feature-head>p{
+  max-width:560px!important;margin:0 0 3px!important;color:var(--pr-copy)!important;
+}
+html body main .compare-panel{
+  border:0!important;border-block:1px solid var(--av-editorial-rule)!important;
+  border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+html body main .compare-selects{
+  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
+  gap:20px!important;padding:18px 0!important;
+}
+html body main .compare-result{padding:14px 0 0!important}
+html body main .compare-result>*{background:transparent!important;box-shadow:none!important}
+html body main .av-author-controls,
+html body main .av-system-toolbar,
+html body main .av-system-builder,
+html body main .av-system-scenario{
+  padding:18px 0!important;margin:0!important;
+  border:0!important;border-block:1px solid var(--av-editorial-rule)!important;
+  border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+html body main .av-system-layout,
+html body main .av-constellation-layout{gap:clamp(26px,4vw,54px)!important;margin-top:26px!important}
+html body main .av-system-stage,
+html body main .av-graph-stage{
+  min-width:0!important;padding:0!important;overflow:hidden!important;
+  border:0!important;border-radius:0!important;
+  background:radial-gradient(ellipse at 50% 46%,rgba(113,54,76,.085),transparent 68%)!important;
+  box-shadow:none!important;contain:layout paint;
+}
+html body main .av-system-stage svg,
+html body main .av-graph-stage svg{max-width:100%!important}
+html body main .av-graph-detail,
+html body main .av-system-detail{
+  min-width:0!important;padding:10px 0 10px clamp(22px,3vw,38px)!important;
+  border:0!important;border-left:1px solid var(--av-editorial-rule)!important;
+  border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+html body main .av-graph-work,
+html body main .av-author-synthesis,
+html body main .av-system-links>span{
+  border:0!important;border-bottom:1px solid var(--av-editorial-rule)!important;
+  border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+html body main .av-author-pair>article,
+html body main .av-author-analysis>article,
+html body main .av-author-sources>article{
+  padding:18px 0!important;border:0!important;border-top:1px solid var(--av-editorial-rule)!important;
+  border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+html body main .av-author-axis>div{
+  padding:12px 0!important;border:0!important;border-bottom:1px solid var(--av-editorial-rule)!important;
+  background:transparent!important;
+}
+html body main .av-studio-tabs{
+  position:relative!important;top:auto!important;z-index:1!important;
+  gap:clamp(12px,2vw,26px)!important;padding:0 0 10px!important;margin:22px 0 0!important;
+  border:0!important;border-bottom:1px solid var(--av-editorial-rule)!important;
+  border-radius:0!important;background:transparent!important;backdrop-filter:none!important;
+  box-shadow:none!important;
+}
+html body main .av-studio-tabs button{
+  min-height:42px!important;padding:8px 0!important;
+  border:0!important;border-bottom:2px solid transparent!important;
+  background:transparent!important;color:var(--pr-muted)!important;
+  font:600 10px/1.25 var(--pr-sans)!important;letter-spacing:.07em!important;
+}
+html body main .av-studio-tabs button[aria-selected="true"],
+html body main .av-studio-tabs button.active{
+  border-bottom-color:var(--pr-accent)!important;
+  background:transparent!important;color:var(--pr-ink)!important;
+}
+html body main .av-studio-panel{
+  padding:clamp(24px,3vw,38px) 0 12px!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;animation:none!important;
+}
+html body main .av-studio-intro{
+  display:grid!important;grid-template-columns:minmax(160px,.42fr) minmax(0,1fr)!important;
+  gap:22px!important;max-width:none!important;margin-bottom:26px!important;
+}
+html body main .av-studio-intro>span{
+  flex:initial!important;color:var(--pr-accent)!important;
+}
+html body main .av-studio-intro p{max-width:720px!important;margin:0!important;color:var(--pr-copy)!important}
+html body main .av-studio-fields input,
+html body main .av-studio-fields select,
+html body main .av-studio-brief-grid input,
+html body main .av-studio-brief-grid textarea,
+html body main .av-studio-notebook textarea,
+html body main .av-studio-collection-create input,
+html body main .av-studio-collection-toolbar select{
+  min-height:42px!important;padding:10px 2px!important;
+  border:0!important;border-bottom:1px solid var(--av-editorial-rule)!important;
+  border-radius:0!important;background:transparent!important;color:var(--pr-ink)!important;
+  box-shadow:none!important;
+}
+html body main .av-studio-fields input:focus,
+html body main .av-studio-fields select:focus,
+html body main .av-studio-brief-grid input:focus,
+html body main .av-studio-brief-grid textarea:focus,
+html body main .av-studio-notebook textarea:focus{
+  outline:none!important;border-bottom-color:var(--pr-accent)!important;
+  box-shadow:0 1px 0 var(--pr-accent)!important;
+}
+html body main .av-studio-comparison,
+html body main .av-studio-output,
+html body main .av-studio-notebook,
+html body main .av-studio-report,
+html body main .av-studio-focus,
+html body main .av-studio-collection-list,
+html body main .av-studio-collection-toolbar,
+html body main .av-studio-collection-create{
+  border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+html body main .av-studio-comparison{overflow-x:auto}
+html body main .av-studio-table{border-collapse:collapse!important}
+html body main .av-studio-table th,
+html body main .av-studio-table td{
+  border:0!important;border-bottom:1px solid var(--av-editorial-rule)!important;
+  background:transparent!important;
+}
+html body main .av-studio-output,
+html body main .av-studio-report{padding:18px 0!important;border-block:1px solid var(--av-editorial-rule)!important}
+html body main .av-studio-focus{max-width:720px!important;margin:30px 0!important;padding:28px 0!important;border-block:1px solid var(--av-editorial-rule)!important}
+html body main .av-studio-privacy{border:0!important;border-top:1px solid var(--av-editorial-rule)!important;background:transparent!important}
+
+/* Thematic network: the diagram and its reading column share one surface. */
+html body main .av-constellation-section{
+  padding-block:clamp(54px,7vw,92px)!important;
+  border:0!important;border-block:1px solid var(--av-editorial-rule)!important;
+  background:transparent!important;box-shadow:none!important;
+}
+html body main .av-constellation-section>.wrap{
+  width:min(var(--av-editorial-width),calc(100vw - (var(--av-editorial-gutter) * 2)))!important;
+  max-width:none!important;margin-inline:auto!important;
+}
+html body main .av-constellation-toolbar{margin:22px 0 18px!important}
+html body main .av-constellation-filters button{
+  min-height:34px!important;padding:7px 2px!important;margin-right:14px!important;
+  border:0!important;border-bottom:1px solid transparent!important;border-radius:0!important;
+  background:transparent!important;color:var(--pr-muted)!important;box-shadow:none!important;
+}
+html body main .av-constellation-filters button[aria-pressed="true"]{
+  border-bottom-color:var(--pr-accent)!important;background:transparent!important;color:var(--pr-ink)!important;
+}
+html body main .av-graph-search{
+  width:min(360px,100%)!important;min-height:38px!important;padding:0 2px!important;
+  border:0!important;border-bottom:1px solid var(--av-editorial-rule)!important;
+  border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+html body main .av-graph-search input{background:transparent!important;box-shadow:none!important}
+html body main .av-graph-view-controls{gap:10px!important;margin-top:12px!important}
+html body main .av-graph-view-controls button{
+  min-width:32px!important;height:30px!important;padding:0 8px!important;
+  border:0!important;border-bottom:1px solid var(--av-editorial-rule)!important;
+  border-radius:0!important;background:transparent!important;color:var(--pr-copy)!important;
+  box-shadow:none!important;
+}
+html body main .av-graph-legend{padding:12px 0 0!important}
+
+/* Chronology: an open timeline with rules and typographic hierarchy, not nested cards. */
+html body main .av-timeline-section{
+  padding:clamp(44px,5.5vw,72px) 0!important;
+  border:0!important;border-top:1px solid var(--av-editorial-rule)!important;
+  border-bottom:1px solid var(--av-editorial-rule)!important;
+  border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+html body main .av-timeline-head{
+  grid-template-columns:minmax(0,1fr) minmax(260px,.68fr)!important;
+  gap:clamp(30px,5vw,76px)!important;margin-bottom:30px!important;
+}
+html body main .av-timeline-controls{
+  display:grid!important;gap:14px!important;margin:20px 0 24px!important;
+  padding:0 0 20px!important;border:0!important;border-bottom:1px solid var(--av-editorial-rule)!important;
+  border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+html body main .av-timeline-actions{
+  padding-top:14px!important;border-top:1px solid var(--av-editorial-soft)!important;
+}
+html body main .av-timeline-context{
+  margin:0 0 22px!important;padding:0!important;
+  border:0!important;background:transparent!important;
+}
+html body main .av-timeline-events{gap:clamp(20px,3vw,38px)!important}
+html body main .av-era-block{
+  min-width:0!important;padding:0!important;border:0!important;border-radius:0!important;
+  border-top:1px solid var(--av-editorial-rule)!important;
+  background:transparent!important;box-shadow:none!important;
+}
+html body main .av-era-block-head{
+  padding:16px 0 12px!important;border-bottom:1px solid var(--av-editorial-rule)!important;
+}
+html body main .av-era-events article{
+  grid-template-columns:88px minmax(0,1fr)!important;gap:16px!important;
+  padding:17px 0!important;border:0!important;border-bottom:1px solid var(--av-editorial-soft)!important;
+  border-radius:0!important;background:transparent!important;box-shadow:none!important;
+  transform:none!important;
+}
+html body main .av-era-events article:hover{
+  border-color:var(--av-editorial-rule)!important;background:transparent!important;
+  box-shadow:none!important;transform:none!important;
+}
+html body main .av-timeline-compare-output{gap:28px!important}
+html body main .av-timeline-compare-output>div{
+  padding:18px 0!important;border:0!important;border-top:1px solid var(--av-editorial-rule)!important;
+  border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+
+/* Seven-field atlas: keep the map, remove the card-on-card treatment. */
+html body main .av-home-atlas{
+  padding:0!important;margin:clamp(44px,6vw,80px) auto!important;
+  border:0!important;border-block:1px solid var(--av-editorial-rule)!important;
+  border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+html body main .av-atlas-heading{padding:32px 0 24px!important;margin:0!important}
+html body main .av-atlas-layout{grid-template-columns:minmax(0,1.5fr) minmax(260px,.72fr)!important;gap:clamp(24px,4vw,56px)!important}
+html body main .av-atlas-map{
+  min-width:0!important;min-height:420px!important;
+  border:0!important;border-block:1px solid var(--av-editorial-rule)!important;
+  border-radius:0!important;
+  background:radial-gradient(ellipse at 50% 48%,rgba(113,54,76,.09),transparent 68%)!important;
+  box-shadow:none!important;
+}
+html body main .av-atlas-lines{stroke:rgba(211,179,139,.16)!important;stroke-dasharray:2 8!important}
+html body main .av-atlas-lines circle{stroke:rgba(211,179,139,.08)!important}
+html body main .av-field-node{
+  min-height:0!important;max-width:200px!important;padding:6px 2px!important;gap:8px!important;
+  border:0!important;border-bottom:1px solid transparent!important;border-radius:0!important;
+  background:transparent!important;color:var(--pr-copy)!important;text-align:left!important;
+  box-shadow:none!important;
+}
+html body main .av-field-node:hover,
+html body main .av-field-node:focus-visible,
+html body main .av-field-node.is-active{
+  border-color:var(--av-editorial-rule)!important;background:rgba(113,54,76,.12)!important;
+  color:var(--pr-ink)!important;box-shadow:none!important;transform:translate(-50%,-50%)!important;
+}
+html body main .av-field-node small{color:var(--pr-accent)!important}
+html body main .av-field-node span{font-size:12px!important}
+html body main .av-atlas-detail{
+  min-height:0!important;padding:22px 0 22px clamp(20px,3vw,38px)!important;
+  border:0!important;border-left:1px solid var(--av-editorial-rule)!important;
+  border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+html body main .av-detail-question{
+  padding:12px 0!important;border:0!important;border-left:1px solid var(--pr-accent)!important;
+  border-radius:0!important;background:transparent!important;
+}
+html body main .av-detail-tags span{
+  padding:4px 0!important;margin-right:10px!important;
+  border:0!important;border-bottom:1px solid var(--av-editorial-soft)!important;
+  background:transparent!important;
+}
+
+/* Library: retain the catalogue grid, but let typography and rules define it. */
+html body main .av-library-head + .section{
+  background:var(--pr-bg-soft)!important;color:var(--pr-ink)!important;
+}
+html body main .av-library-head + .section>.wrap{
+  width:min(var(--av-editorial-width),calc(100vw - (var(--av-editorial-gutter) * 2)))!important;
+  max-width:none!important;margin-inline:auto!important;
+}
+html body main .av-library-head + .section .grid{gap:0 30px!important}
+html body main .av-library-head + .section .card{
+  min-height:210px!important;padding:22px 8px!important;
+  border:0!important;border-top:1px solid var(--pr-line)!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+}
+html body main .av-library-head + .section .card:nth-child(3n+2){background:transparent!important}
+html body main .av-library-head + .section .card:hover{
+  transform:none!important;border-color:var(--pr-accent)!important;
+  background:rgba(113,54,76,.055)!important;box-shadow:none!important;
+}
+html body main #obras-e-documentos{
+  padding-block:clamp(48px,6vw,76px)!important;
+  background:var(--pr-bg-soft)!important;color:var(--pr-ink)!important;
+  border:0!important;border-top:1px solid var(--av-editorial-rule)!important;
+}
+html body main #obras-e-documentos>.wrap{
+  width:min(var(--av-editorial-width),calc(100vw - (var(--av-editorial-gutter) * 2)))!important;
+  max-width:none!important;margin-inline:auto!important;
+}
+html body main #obras-e-documentos :is(.card,.source,.article){
+  border:0!important;border-top:1px solid var(--pr-line)!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+}
+html body main #pensadores-na-biblioteca{
+  border:0!important;border-block:1px solid var(--av-editorial-rule)!important;
+  background:transparent!important;box-shadow:none!important;
+}
+html body main #pensadores-na-biblioteca>.wrap{
+  width:min(var(--av-editorial-width),calc(100vw - (var(--av-editorial-gutter) * 2)))!important;
+  max-width:none!important;margin-inline:auto!important;
+}
+html body main #pensadores-na-biblioteca .portrait-card{
+  min-height:0!important;padding:16px 0!important;
+  border:0!important;border-top:1px solid var(--av-editorial-rule)!important;
+  border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+html body main .av-archive-section{
+  padding-block:clamp(48px,6vw,78px)!important;
+  border:0!important;border-top:1px solid var(--av-editorial-rule)!important;
+  background:transparent!important;box-shadow:none!important;
+}
+html body main .av-archive-section>.wrap{
+  width:min(var(--av-editorial-width),calc(100vw - (var(--av-editorial-gutter) * 2)))!important;
+  max-width:none!important;margin-inline:auto!important;
+}
+html body main .av-archive-figure .av-image-trigger{
+  padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+}
+html body main .av-archive-figure img{width:100%!important;border:0!important;box-shadow:none!important}
+html body main .av-political-archive,
+html body main .av-source-desk{
+  width:min(var(--av-editorial-width),calc(100vw - (var(--av-editorial-gutter) * 2)))!important;
+  max-width:var(--av-editorial-width)!important;margin:clamp(42px,6vw,76px) auto!important;
+  padding:clamp(24px,3vw,38px) 0!important;
+  border:0!important;border-block:1px solid var(--av-editorial-rule)!important;
+  border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+html body main .av-political-tools{
+  padding:18px 0!important;border:0!important;border-block:1px solid var(--av-editorial-rule)!important;
+  border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+
+/* Responsive compositions remain spacious without causing horizontal overflow. */
+@media(max-width:900px){
+  :root{--av-editorial-gutter:28px}
+  html body main .av-contextual{grid-template-columns:1fr!important}
+  html body main .av-lab-feature .av-feature-head{grid-template-columns:1fr!important}
+  html body main .av-studio-intro{grid-template-columns:1fr!important;gap:8px!important}
+  html body main .av-system-layout,
+  html body main .av-constellation-layout{grid-template-columns:minmax(0,1fr)!important}
+  html body main .av-graph-detail,
+  html body main .av-system-detail{padding:22px 0 0!important;border-left:0!important;border-top:1px solid var(--av-editorial-rule)!important}
+  html body main .av-timeline-head{grid-template-columns:1fr!important;gap:14px!important}
+  html body main .av-atlas-layout{grid-template-columns:minmax(0,1fr)!important}
+  html body main .av-atlas-detail{padding:24px 0 0!important;border-left:0!important;border-top:1px solid var(--av-editorial-rule)!important}
+}
+@media(max-width:640px){
+  :root{--av-editorial-gutter:16px}
+  html body main :is(.av-contextual,.av-lab-feature,.av-timeline-section,.av-home-atlas,.av-political-archive,.av-source-desk){
+    width:calc(100vw - 32px)!important;
+  }
+  html body main .av-lab-feature{padding:34px 0!important}
+  html body main .av-timeline-section{padding:34px 0!important}
+  html body main .av-timeline-events{grid-template-columns:minmax(0,1fr)!important}
+  html body main .av-era-events article{grid-template-columns:64px minmax(0,1fr)!important;gap:10px!important}
+  html body main .av-studio-tabs{gap:16px!important}
+  html body main .av-studio-tabs button{font-size:9px!important}
+  html body main .compare-selects{grid-template-columns:minmax(0,1fr)!important}
+  html body main .compare-selects .av-versus{padding:0!important;text-align:left!important}
+  html body main .av-constellation-toolbar{align-items:stretch!important;flex-direction:column!important}
+  html body main .av-atlas-map{min-height:340px!important}
+  html body main .av-field-node{max-width:135px!important}
+  html body main .av-field-node span{font-size:9px!important}
+}
+@media(max-width:420px){
+  html body main .av-era-events article{grid-template-columns:58px minmax(0,1fr)!important}
+  html body main .av-atlas-map{min-height:310px!important}
+}
+
+/* Light theme: the exact same open composition, on paper instead of graphite. */
+html[data-av-theme="light"]{
+  --av-editorial-rule:rgba(84,56,39,.19);
+  --av-editorial-soft:rgba(84,56,39,.09);
+}
+html[data-av-theme="light"] body main .av-constellation-section,
+html[data-av-theme="light"] body main .av-timeline-section,
+html[data-av-theme="light"] body main .av-home-atlas,
+html[data-av-theme="light"] body main .av-lab-feature,
+html[data-av-theme="light"] body main .av-contextual,
+html[data-av-theme="light"] body main .av-political-archive,
+html[data-av-theme="light"] body main .av-source-desk,
+html[data-av-theme="light"] body main .av-archive-section{
+  background:transparent!important;color:#28221f!important;
+}
+html[data-av-theme="light"] body main .av-context-copy h2,
+html[data-av-theme="light"] body main .av-feature-head h2,
+html[data-av-theme="light"] body main .av-timeline-head h2,
+html[data-av-theme="light"] body main .av-atlas-heading h3,
+html[data-av-theme="light"] body main .av-library-head + .section .section-head h2,
+html[data-av-theme="light"] body main .lab-section-head h2{
+  color:#28221f!important;
+}
+html[data-av-theme="light"] body main :is(.av-context-copy p,.av-feature-head>p,.av-timeline-head>p,.av-atlas-heading>p,.lab-section-head>p){
+  color:#514840!important;
+}
+html[data-av-theme="light"] body main .av-graph-stage,
+html[data-av-theme="light"] body main .av-system-stage{
+  background:radial-gradient(ellipse at 50% 46%,rgba(108,48,70,.06),transparent 68%)!important;
+}
+html[data-av-theme="light"] body main .av-graph-node text,
+html[data-av-theme="light"] body main .av-system-node text{fill:#403832!important}
+html[data-av-theme="light"] body main .av-graph-node circle{
+  fill:#e8ded2!important;stroke:#80613f!important;
+}
+html[data-av-theme="light"] body main .av-graph-node.concept circle{
+  fill:#e0e8e3!important;stroke:#55756d!important;
+}
+html[data-av-theme="light"] body main .av-graph-node:hover circle,
+html[data-av-theme="light"] body main .av-graph-node.is-active circle{
+  fill:#e3cfd3!important;stroke:#783d51!important;
+}
+html[data-av-theme="light"] body main .av-graph-edge,
+html[data-av-theme="light"] body main .av-system-edge{stroke:rgba(84,56,39,.32)!important}
+html[data-av-theme="light"] body main .av-graph-detail,
+html[data-av-theme="light"] body main .av-system-detail{
+  color:#28221f!important;background:transparent!important;
+}
+html[data-av-theme="light"] body main :is(.av-graph-detail h3,.av-system-detail h3,.av-graph-rel-list b,.av-author-pair h3,.av-author-analysis h3,.av-author-sources h3){
+  color:#28221f!important;
+}
+html[data-av-theme="light"] body main :is(.av-graph-detail p,.av-system-detail p,.av-graph-rel-list i,.av-author-pair p,.av-author-analysis p,.av-author-sources small){
+  color:#514840!important;
+}
+html[data-av-theme="light"] body main .av-timeline-controls,
+html[data-av-theme="light"] body main .av-era-block,
+html[data-av-theme="light"] body main .av-era-events article,
+html[data-av-theme="light"] body main .av-timeline-compare-output>div{
+  background:transparent!important;color:#28221f!important;border-color:var(--av-editorial-rule)!important;
+}
+html[data-av-theme="light"] body main :is(.av-era-events h3,.av-era-block-head strong,.av-timeline-range-label strong){
+  color:#28221f!important;
+}
+html[data-av-theme="light"] body main :is(.av-era-events p,.av-timeline-context p,.av-timeline-note){
+  color:#514840!important;
+}
+html[data-av-theme="light"] body main :is(.av-era-events article span,.av-event-date,.av-era-block-head small,.av-timeline-note span){
+  color:#80613f!important;
+}
+html[data-av-theme="light"] body main .av-timeline-filters button,
+html[data-av-theme="light"] body main .av-constellation-filters button,
+html[data-av-theme="light"] body main .av-graph-view-controls button{
+  background:transparent!important;color:#514840!important;border-color:var(--av-editorial-rule)!important;
+}
+html[data-av-theme="light"] body main .av-timeline-filters button[aria-pressed="true"],
+html[data-av-theme="light"] body main .av-constellation-filters button[aria-pressed="true"]{
+  color:#542536!important;border-bottom-color:#80613f!important;
+}
+html[data-av-theme="light"] body main .av-graph-search{
+  color:#514840!important;border-color:var(--av-editorial-rule)!important;
+}
+html[data-av-theme="light"] body main .av-graph-search input{color:#28221f!important}
+html[data-av-theme="light"] body main .av-field-node{
+  background:transparent!important;color:#514840!important;box-shadow:none!important;
+}
+html[data-av-theme="light"] body main .av-field-node small{color:#80613f!important}
+html[data-av-theme="light"] body main .av-field-node:hover,
+html[data-av-theme="light"] body main .av-field-node.is-active{
+  background:rgba(108,48,70,.07)!important;color:#28221f!important;
+}
+html[data-av-theme="light"] body main .av-atlas-detail,
+html[data-av-theme="light"] body main .av-detail-question{
+  background:transparent!important;color:#28221f!important;
+}
+html[data-av-theme="light"] body main .av-atlas-detail h4,
+html[data-av-theme="light"] body main .av-detail-question strong{color:#542536!important}
+html[data-av-theme="light"] body main .av-atlas-detail>p,
+html[data-av-theme="light"] body main .av-studio-intro p{color:#514840!important}
+html[data-av-theme="light"] body main .av-studio-tabs{
+  background:transparent!important;border-bottom-color:var(--av-editorial-rule)!important;
+}
+html[data-av-theme="light"] body main .av-studio-tabs button{color:#6d6258!important}
+html[data-av-theme="light"] body main .av-studio-tabs button[aria-selected="true"]{
+  color:#542536!important;border-bottom-color:#80613f!important;
+}
+html[data-av-theme="light"] body main .av-studio-panel,
+html[data-av-theme="light"] body main .av-studio-output,
+html[data-av-theme="light"] body main .av-studio-report,
+html[data-av-theme="light"] body main .av-studio-focus,
+html[data-av-theme="light"] body main .av-studio-comparison,
+html[data-av-theme="light"] body main .av-studio-notebook{
+  background:transparent!important;color:#28221f!important;border-color:var(--av-editorial-rule)!important;
+}
+html[data-av-theme="light"] body main .av-studio-fields label,
+html[data-av-theme="light"] body main .av-studio-note-label{color:#62594f!important}
+html[data-av-theme="light"] body main .av-studio-fields input,
+html[data-av-theme="light"] body main .av-studio-fields select,
+html[data-av-theme="light"] body main .av-studio-brief-grid input,
+html[data-av-theme="light"] body main .av-studio-brief-grid textarea,
+html[data-av-theme="light"] body main .av-studio-notebook textarea{
+  color:#28221f!important;border-bottom-color:var(--av-editorial-rule)!important;background:transparent!important;
+}
+html[data-av-theme="light"] body main .av-studio-table th,
+html[data-av-theme="light"] body main .av-studio-table td{color:#514840!important;border-bottom-color:var(--av-editorial-rule)!important}
+html[data-av-theme="light"] body main .av-author-pair>article,
+html[data-av-theme="light"] body main .av-author-analysis>article,
+html[data-av-theme="light"] body main .av-author-sources>article,
+html[data-av-theme="light"] body main .av-author-axis>div,
+html[data-av-theme="light"] body main .av-author-synthesis{
+  background:transparent!important;color:#28221f!important;border-color:var(--av-editorial-rule)!important;
+}
+html[data-av-theme="light"] body main .av-library-head + .section,
+html[data-av-theme="light"] body main #obras-e-documentos{
+  background:#ebe5dc!important;color:#28221f!important;
+}
+html[data-av-theme="light"] body main .av-library-head + .section .card,
+html[data-av-theme="light"] body main #obras-e-documentos :is(.card,.source,.article),
+html[data-av-theme="light"] body main #pensadores-na-biblioteca .portrait-card{
+  background:transparent!important;color:#28221f!important;border-color:var(--av-editorial-rule)!important;box-shadow:none!important;
+}
+html[data-av-theme="light"] body main .av-archive-figure .av-image-trigger{
+  background:transparent!important;border:0!important;box-shadow:none!important;
+}
+html[data-av-theme="light"] body main .av-political-tools{
+  background:transparent!important;border-color:var(--av-editorial-rule)!important;
+}
+html[data-av-theme="light"] body main .av-political-tools :is(input,select){
+  background:transparent!important;color:#28221f!important;border-color:var(--av-editorial-rule)!important;
+}
+/* AVANTY_EDITORIAL_COMPOSITION_V1_END */
