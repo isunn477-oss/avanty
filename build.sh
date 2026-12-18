@@ -515,7 +515,7 @@ const commonsSource=fs.readFileSync(path.resolve('experiences/av-experiences.js'
 const commonsFiles=[...commonsSource.matchAll(/commonsVisual\((["'])(.*?)\1/g)].map(match=>match[2]);
 if(commonsFiles.length<25)throw new Error('Expected timeline Commons filename inventory is incomplete: '+commonsFiles.length);
 function commonsDirectUrl(filename){
- const normalized=String(filename).replace(/ /g,'_');
+ const normalized=String(filename).normalize('NFC').replace(/ /g,'_');
  const digest=crypto.createHash('md5').update(normalized,'utf8').digest('hex');
  const encode=value=>encodeURIComponent(value).replace(/[!'()*]/g,char=>'%'+char.charCodeAt(0).toString(16).toUpperCase());
  return 'https://upload.wikimedia.org/wikipedia/commons/thumb/'+digest[0]+'/'+digest.slice(0,2)+'/'+encode(normalized)+'/1280px-'+encode(normalized);
