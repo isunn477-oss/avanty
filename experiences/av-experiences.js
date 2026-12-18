@@ -434,6 +434,14 @@ function initStudyStudio(){
  };
  const dims=['Ênfase central','Papel do Estado','Concepção de liberdade','Propriedade e economia','Crítica recorrente','Referências de entrada'];
  const a=one('#av-studio-ideology-a'),b=one('#av-studio-ideology-b'),out=one('#av-studio-comparison');
+ const ideologyOptions=Object.entries(data).map(([id,item])=>{
+  const option=document.createElement('option');option.value=id;option.textContent=item.name;return option;
+ });
+ [a,b].forEach(select=>{
+  const previous=select.value;
+  select.replaceChildren(...ideologyOptions.map(option=>option.cloneNode(true)));
+  if(data[previous])select.value=previous;
+ });
  function compare(){const A=data[a.value],B=data[b.value];out.replaceChildren();const table=document.createElement('table');table.className='av-studio-table';const head=document.createElement('thead'),hr=document.createElement('tr');[ 'Dimensão',A.name,B.name ].forEach(v=>{const th=document.createElement('th');th.textContent=v;hr.append(th)});head.append(hr);table.append(head);const body=document.createElement('tbody');dims.forEach((d,i)=>{const tr=document.createElement('tr');[d,A.rows[i],B.rows[i]].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td)});body.append(tr)});table.append(body);out.append(table)}
  a.addEventListener('change',compare);b.addEventListener('change',compare);compare();
  const topic=one('#av-studio-topic'),scope=one('#av-studio-scope'),op=one('#av-studio-operation'),unit=one('#av-studio-unit'),design=one('#av-studio-design'),evidenceType=one('#av-studio-evidence-type'),qout=one('#av-studio-question-output');
