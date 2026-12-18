@@ -58,98 +58,179 @@ function initHomeAtlas(){
 
 /* 02 — Curated knowledge constellation. Edges describe thematic dialogue, not automatic causation. */
 const graphNodes=[
- {id:'plato',type:'thinker',name:'Platão',x:100,y:90,area:'Antiguidade',summary:'A justiça, a organização da pólis e a relação entre conhecimento e governo atravessam a investigação política platônica.',url:'/biblioteca/#pensadores-na-biblioteca',work:'A República'},
- {id:'aristotle',type:'thinker',name:'Aristóteles',x:112,y:260,area:'Antiguidade',summary:'Examina constituições, regimes, cidadania e a finalidade da comunidade política a partir da observação comparativa.',url:'/biblioteca/#pensadores-na-biblioteca',work:'Política'},
- {id:'machiavelli',type:'thinker',name:'Maquiavel',x:300,y:82,area:'Renascimento',summary:'Analisa conflito, fundação, manutenção do poder e a autonomia relativa da ação política.',url:'/biblioteca/#pensadores-na-biblioteca',work:'O Príncipe'},
- {id:'hobbes',type:'thinker',name:'Hobbes',x:390,y:205,area:'Século XVII',summary:'Investiga como autoridade soberana e pacto podem produzir ordem diante da insegurança.',url:'/biblioteca/#pensadores-na-biblioteca',work:'Leviatã'},
- {id:'locke',type:'thinker',name:'Locke',x:575,y:115,area:'Século XVII',summary:'Relaciona governo limitado, direitos, consentimento e proteção da propriedade.',url:'/biblioteca/#pensadores-na-biblioteca',work:'Segundo tratado sobre o governo'},
- {id:'rousseau',type:'thinker',name:'Rousseau',x:575,y:300,area:'Século XVIII',summary:'Interroga soberania popular, vontade geral, liberdade civil e os fundamentos da associação política.',url:'/biblioteca/#pensadores-na-biblioteca',work:'Do contrato social'},
- {id:'smith',type:'thinker',name:'Adam Smith',x:785,y:82,area:'Século XVIII',summary:'Investiga divisão do trabalho, mercados, comércio, riqueza e instituições morais.',url:'/biblioteca/#pensadores-na-biblioteca',work:'A riqueza das nações'},
- {id:'marx',type:'thinker',name:'Karl Marx',x:785,y:225,area:'Século XIX',summary:'Analisa capital, trabalho, classes sociais, produção e transformação histórica.',url:'/biblioteca/#pensadores-na-biblioteca',work:'O capital'},
- {id:'weber',type:'thinker',name:'Max Weber',x:310,y:425,area:'Séculos XIX–XX',summary:'Estuda dominação, legitimidade, burocracia, Estado e formas de organização social.',url:'/biblioteca/#pensadores-na-biblioteca',work:'Economia e sociedade'},
- {id:'arendt',type:'thinker',name:'Hannah Arendt',x:555,y:445,area:'Século XX',summary:'Investiga poder, ação, pluralidade, autoridade e as condições da vida política.',url:'/biblioteca/#pensadores-na-biblioteca',work:'A condição humana'},
- {id:'dahl',type:'thinker',name:'Robert Dahl',x:785,y:410,area:'Século XX',summary:'Examina pluralismo, competição, participação e instituições democráticas.',url:'/biblioteca/#pensadores-na-biblioteca',work:'Poliarquia'},
- {id:'state',type:'concept',name:'Estado',x:220,y:185,area:'Instituições',summary:'Forma histórica de organização do poder político, da autoridade e da administração territorial.',url:'/biblioteca/#estado',work:'Conceito transversal'},
- {id:'sovereignty',type:'concept',name:'Soberania',x:470,y:340,area:'Autoridade',summary:'Problema da autoridade política suprema, de seus limites e de seu reconhecimento.',url:'/biblioteca/#estado',work:'Conceito transversal'},
- {id:'economy',type:'concept',name:'Economia política',x:705,y:160,area:'Produção e distribuição',summary:'Campo que investiga relações entre produção, riqueza, trabalho, mercados e poder.',url:'/biblioteca/economia-politica.html',work:'Campo de estudo'},
- {id:'democracy',type:'concept',name:'Democracia',x:690,y:390,area:'Regimes',summary:'Regime e prática política que envolvem participação, competição, direitos e responsabilização.',url:'/biblioteca/#democracia',work:'Conceito transversal'}
+ {id:'plato',type:'thinker',name:'Platão',x:105,y:115,area:'Antiguidade clássica',life:'c. 427–347 a.C.',work:'A República',summary:'Investiga justiça, educação, constituição da cidade e a relação entre conhecimento e governo. A cidade justa é organizada por uma concepção normativa da vida comum.',url:'/biblioteca/#pensadores-na-biblioteca',portrait:'https://upload.wikimedia.org/wikipedia/commons/d/db/Plato_bust.png',credit:'Busto clássico de Platão',creditUrl:'https://commons.wikimedia.org/wiki/File:Plato_bust.png'},
+ {id:'aristotle',type:'thinker',name:'Aristóteles',x:105,y:285,area:'Antiguidade clássica',life:'384–322 a.C.',work:'Política',summary:'Compara constituições, regimes e formas de cidadania; examina a pólis como comunidade voltada à vida boa. Sua relação com Platão é de formação e interlocução crítica.',url:'/biblioteca/#pensadores-na-biblioteca',portrait:'https://upload.wikimedia.org/wikipedia/commons/6/65/Aristotle.jpg',credit:'Retrato histórico de Aristóteles',creditUrl:'https://commons.wikimedia.org/wiki/File:Aristotle.jpg'},
+ {id:'confucius',type:'thinker',name:'Confúcio',x:105,y:455,area:'China antiga',life:'c. 551–479 a.C.',work:'Analectos',summary:'Relaciona governo, exemplo moral, educação e ritos. A aproximação com a filosofia grega neste mapa é comparativa: não sugere contato ou influência entre as tradições.',url:'/biblioteca/#pensadores-na-biblioteca',portrait:'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Portrait_of_Konfucius%2C_18th_century.jpg/960px-Portrait_of_Konfucius%2C_18th_century.jpg',credit:'Pintura chinesa do século XVIII; representação posterior',creditUrl:'https://commons.wikimedia.org/wiki/File:Portrait_of_Konfucius,_18th_century.jpg'},
+ {id:'machiavelli',type:'thinker',name:'Maquiavel',x:325,y:115,area:'Renascimento',life:'1469–1527',work:'O Príncipe; Discursos',summary:'Analisa fundação, manutenção do poder, conflito social e liberdade republicana. A política é examinada a partir de suas circunstâncias, instituições e relações de força.',url:'/biblioteca/#pensadores-na-biblioteca',portrait:'https://upload.wikimedia.org/wikipedia/commons/d/dd/Niccolo_Machiavelli.jpg',credit:'Retrato histórico de Nicolau Maquiavel',creditUrl:'https://commons.wikimedia.org/wiki/File:Niccolo_Machiavelli.jpg'},
+ {id:'hobbes',type:'thinker',name:'Thomas Hobbes',x:325,y:285,area:'Século XVII',life:'1588–1679',work:'Leviatã',summary:'Investiga como o pacto e a autoridade soberana podem interromper a insegurança. A unidade da decisão política ocupa lugar central em sua teoria da ordem.',url:'/biblioteca/#pensadores-na-biblioteca',portrait:'https://upload.wikimedia.org/wikipedia/commons/d/d8/Thomas_Hobbes_%28portrait%29.jpg',credit:'Retrato histórico de Thomas Hobbes',creditUrl:'https://commons.wikimedia.org/wiki/File:Thomas_Hobbes_(portrait).jpg'},
+ {id:'ibn-khaldun',type:'thinker',name:'Ibn Khaldun',x:325,y:615,area:'Norte da África · século XIV',life:'1332–1406',work:'Muqaddimah',summary:'Relaciona solidariedade de grupo, autoridade, tributação, trabalho e ciclos dinásticos. Sua aproximação com a sociologia histórica moderna é comparativa, não uma genealogia de influência presumida.',url:'/biblioteca/#pensadores-na-biblioteca',portrait:'https://upload.wikimedia.org/wikipedia/commons/0/03/Ibn_Khald%C5%ABn.jpg',credit:'Representação posterior; não é retrato contemporâneo',creditUrl:'https://commons.wikimedia.org/wiki/File:Ibn_Khald%C5%ABn.jpg'},
+ {id:'locke',type:'thinker',name:'John Locke',x:535,y:115,area:'Século XVII',life:'1632–1704',work:'Segundo tratado sobre o governo',summary:'Defende governo limitado, consentimento, direitos e autoridade fiduciária. Sua teoria ajuda a estruturar debates posteriores sobre legitimidade e limites do poder.',url:'/biblioteca/#pensadores-na-biblioteca',portrait:'https://upload.wikimedia.org/wikipedia/commons/8/8a/JohnLocke.jpg',credit:'Retrato histórico de John Locke',creditUrl:'https://commons.wikimedia.org/wiki/File:JohnLocke.jpg'},
+ {id:'rousseau',type:'thinker',name:'Rousseau',x:535,y:285,area:'Século XVIII',life:'1712–1778',work:'Do contrato social',summary:'Investiga soberania popular, vontade geral e liberdade civil. O problema central é como a associação política pode produzir obediência sem abolir a liberdade.',url:'/biblioteca/#pensadores-na-biblioteca',portrait:'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Allan_Ramsay_-_Jean-Jacques_Rousseau_%281712_-_1778%29_-_Google_Art_Project.jpg/1280px-Allan_Ramsay_-_Jean-Jacques_Rousseau_%281712_-_1778%29_-_Google_Art_Project.jpg',credit:'Retrato de Allan Ramsay',creditUrl:'https://commons.wikimedia.org/wiki/File:Allan_Ramsay_-_Jean-Jacques_Rousseau_(1712_-_1778)_-_Google_Art_Project.jpg'},
+ {id:'montesquieu',type:'thinker',name:'Montesquieu',x:535,y:455,area:'Século XVIII',life:'1689–1755',work:'O espírito das leis',summary:'Compara leis, costumes e formas de governo; associa liberdade política a limites institucionais e à distribuição do poder.',url:'/biblioteca/#pensadores-na-biblioteca',portrait:'https://upload.wikimedia.org/wikipedia/commons/e/e4/Charles_Montesquieu.jpg',credit:'Retrato histórico de Montesquieu',creditUrl:'https://commons.wikimedia.org/wiki/File:Charles_Montesquieu.jpg'},
+ {id:'burke',type:'thinker',name:'Edmund Burke',x:535,y:615,area:'Século XVIII',life:'1729–1797',work:'Reflexões sobre a Revolução na França',summary:'Defende prudência política, continuidade institucional e reforma gradual. Sua crítica à abstração revolucionária torna-se referência para debates conservadores.',url:'/biblioteca/#pensadores-na-biblioteca',portrait:'https://upload.wikimedia.org/wikipedia/commons/5/50/Burke.jpg',credit:'Retrato histórico de Edmund Burke',creditUrl:'https://commons.wikimedia.org/wiki/File:Burke.jpg'},
+ {id:'smith',type:'thinker',name:'Adam Smith',x:755,y:115,area:'Século XVIII',life:'1723–1790',work:'A riqueza das nações',summary:'Investiga divisão do trabalho, produtividade, mercados e comércio, sem separar a economia das condições morais, jurídicas e institucionais.',url:'/biblioteca/#pensadores-na-biblioteca',portrait:'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/AdamSmith.jpg/1280px-AdamSmith.jpg',credit:'Retrato histórico de Adam Smith',creditUrl:'https://commons.wikimedia.org/wiki/File:AdamSmith.jpg'},
+ {id:'marx',type:'thinker',name:'Karl Marx',x:755,y:285,area:'Século XIX',life:'1818–1883',work:'O capital',summary:'Analisa capital, trabalho assalariado, classes, acumulação e crise. Sua crítica dialoga diretamente com a economia política clássica e suas categorias.',url:'/biblioteca/#pensadores-na-biblioteca',portrait:'https://upload.wikimedia.org/wikipedia/commons/f/fc/Karl_Marx.jpg',credit:'Retrato histórico de Karl Marx',creditUrl:'https://commons.wikimedia.org/wiki/File:Karl_Marx.jpg'},
+ {id:'tocqueville',type:'thinker',name:'Tocqueville',x:755,y:455,area:'Século XIX',life:'1805–1859',work:'A democracia na América',summary:'Examina igualdade de condições, associações, costumes, centralização e riscos democráticos. Interessa-se pelas condições sociais que sustentam a liberdade.',url:'/biblioteca/#pensadores-na-biblioteca',portrait:'https://upload.wikimedia.org/wikipedia/commons/5/5b/Portrait_of_Alexis_de_Tocqueville.jpg',credit:'Retrato histórico de Alexis de Tocqueville',creditUrl:'https://commons.wikimedia.org/wiki/File:Portrait_of_Alexis_de_Tocqueville.jpg'},
+ {id:'luxemburg',type:'thinker',name:'Rosa Luxemburg',x:755,y:615,area:'Séculos XIX–XX',life:'1871–1919',work:'A acumulação do capital; Reforma ou revolução',summary:'Debate acumulação capitalista, imperialismo, organização popular e democracia. Desenvolve e critica problemas internos da tradição marxista.',url:'/biblioteca/#pensadores-na-biblioteca',portrait:'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Rosa_Luxemburg.jpg/1280px-Rosa_Luxemburg.jpg',credit:'Fotografia histórica de Rosa Luxemburg',creditUrl:'https://commons.wikimedia.org/wiki/File:Rosa_Luxemburg.jpg'},
+ {id:'weber',type:'thinker',name:'Max Weber',x:975,y:115,area:'Séculos XIX–XX',life:'1864–1920',work:'Economia e sociedade; A política como vocação',summary:'Investiga dominação, legitimidade, burocracia e racionalização. Distingue formas de autoridade e analisa a organização do Estado moderno.',url:'/biblioteca/#pensadores-na-biblioteca',portrait:'https://upload.wikimedia.org/wikipedia/commons/4/40/Max_Weber_1878.jpg',credit:'Fotografia histórica de Max Weber',creditUrl:'https://commons.wikimedia.org/wiki/File:Max_Weber_1878.jpg'},
+ {id:'mill',type:'thinker',name:'John Stuart Mill',x:975,y:285,area:'Século XIX',life:'1806–1873',work:'Sobre a liberdade; Governo representativo',summary:'Defende liberdade de pensamento e limites ao poder social; discute representação, participação e diversidade de opiniões.',url:'/biblioteca/#pensadores-na-biblioteca',portrait:'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/JohnStuartMill.jpg/960px-JohnStuartMill.jpg',credit:'Retrato histórico de John Stuart Mill',creditUrl:'https://commons.wikimedia.org/wiki/File:JohnStuartMill.jpg'},
+ {id:'arendt',type:'thinker',name:'Hannah Arendt',x:975,y:455,area:'Século XX',life:'1906–1975',work:'A condição humana; As origens do totalitarismo',summary:'Distingue poder e violência e investiga ação, pluralidade e espaço público. A liberdade política depende da possibilidade de agir em comum.',url:'/biblioteca/#pensadores-na-biblioteca',portrait:'https://upload.wikimedia.org/wikipedia/commons/8/81/Hannah_Arendt_1924.jpg',credit:'Fotografia de Hannah Arendt, 1924',creditUrl:'https://commons.wikimedia.org/wiki/File:Hannah_Arendt_1924.jpg'},
+ {id:'gramsci',type:'thinker',name:'Antonio Gramsci',x:975,y:615,area:'Século XX',life:'1891–1937',work:'Cadernos do cárcere',summary:'Analisa hegemonia, sociedade civil, consentimento e direção intelectual e moral. Amplia a análise das relações entre Estado e sociedade.',url:'/biblioteca/#pensadores-na-biblioteca',portrait:'https://upload.wikimedia.org/wikipedia/commons/e/e6/Gramsci.png',credit:'Retrato histórico de Antonio Gramsci',creditUrl:'https://commons.wikimedia.org/wiki/File:Gramsci.png'},
+ {id:'rawls',type:'thinker',name:'John Rawls',x:1120,y:285,area:'Século XX',life:'1921–2002',work:'Uma teoria da justiça',summary:'Formula princípios de justiça para a estrutura básica da sociedade, articulando liberdades iguais, oportunidades e distribuição.',url:'/biblioteca/#pensadores-na-biblioteca',portrait:'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/John_Rawls_%281971_photo_portrait%29.jpg/960px-John_Rawls_%281971_photo_portrait%29.jpg',credit:'Fotografia de John Rawls, 1971',creditUrl:'https://commons.wikimedia.org/wiki/File:John_Rawls_(1971_photo_portrait).jpg'},
+ {id:'dahl',type:'thinker',name:'Robert Dahl',x:1120,y:455,area:'Século XX',life:'1915–2014',work:'Poliarquia; Sobre a democracia',summary:'Examina pluralismo, competição, participação e as instituições que tornam regimes democráticos mais inclusivos e responsivos.',url:'/biblioteca/#pensadores-na-biblioteca',portrait:'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Robert_A._Dahl_in_the_Classroom_%28cropped%29.jpg/960px-Robert_A._Dahl_in_the_Classroom_%28cropped%29.jpg',credit:'Fotografia de arquivo de Robert A. Dahl',creditUrl:'https://commons.wikimedia.org/wiki/File:Robert_A._Dahl_in_the_Classroom_(cropped).jpg'},
+ {id:'state',type:'concept',name:'Estado',x:215,y:190,area:'Instituições',summary:'Forma histórica de organização do poder, da administração e da autoridade territorial.',url:'/biblioteca/#estado',work:'Conceito transversal'},
+ {id:'sovereignty',type:'concept',name:'Soberania',x:430,y:365,area:'Autoridade',summary:'Problema da autoridade política suprema, de seus limites, titularidade e reconhecimento.',url:'/biblioteca/#estado',work:'Conceito transversal'},
+ {id:'legitimacy',type:'concept',name:'Legitimidade',x:1120,y:115,area:'Autoridade política',summary:'Critério normativo ou crença social que sustenta a autoridade e diferencia poder efetivo de poder justificável.',url:'/biblioteca/#estado',work:'Conceito transversal'},
+ {id:'economy',type:'concept',name:'Economia política',x:860,y:190,area:'Produção e distribuição',summary:'Campo que investiga as relações entre produção, riqueza, trabalho, mercados, instituições e poder.',url:'/biblioteca/economia-politica.html',work:'Campo de estudo'},
+ {id:'class',type:'concept',name:'Classe social',x:860,y:365,area:'Estratificação',summary:'Posições sociais relacionadas às condições de produção, propriedade, trabalho e distribuição de recursos.',url:'/biblioteca/#pensadores-na-biblioteca',work:'Conceito transversal'},
+ {id:'democracy',type:'concept',name:'Democracia',x:1120,y:615,area:'Regimes',summary:'Regime e prática política que envolvem participação, competição, pluralismo, direitos e responsabilização.',url:'/biblioteca/#democracia',work:'Conceito transversal'},
+ {id:'hegemony',type:'concept',name:'Hegemonia',x:860,y:615,area:'Poder e cultura',summary:'Forma de direção que combina consentimento, organização, cultura e relações de força na sociedade civil.',url:'/biblioteca/#pensadores-na-biblioteca',work:'Conceito transversal'}
 ];
 const graphEdges=[
- ['plato','aristotle','tradição clássica'],['plato','state','formas de governo'],['aristotle','state','constituições e cidadania'],
- ['machiavelli','state','fundação e manutenção do poder'],['machiavelli','hobbes','ordem e conflito'],
- ['hobbes','locke','debate sobre contrato e autoridade'],['locke','rousseau','consentimento e soberania popular'],['hobbes','sovereignty','autoridade soberana'],['rousseau','sovereignty','soberania popular'],
- ['smith','economy','mercados e riqueza'],['marx','economy','capital e trabalho'],['smith','marx','debates de economia política'],
- ['weber','state','Estado e burocracia'],['weber','arendt','poder e legitimidade: problemas distintos'],['arendt','democracy','pluralidade e ação política'],['dahl','democracy','pluralismo e competição']
+ {from:'plato',to:'aristotle',label:'Academia e interlocução crítica',kind:'documented',basis:'Aristóteles estudou na Academia de Platão por cerca de duas décadas e desenvolveu argumentos próprios em diálogo crítico com seu mestre.',source:'https://plato.stanford.edu/entries/aristotle/',sourceLabel:'Stanford Encyclopedia of Philosophy · Aristotle'},
+ {from:'confucius',to:'plato',label:'virtude, educação e governo',kind:'comparison',basis:'Comparação temática entre tradições distintas sobre formação moral e governo. Não implica contato histórico nem influência.',source:'https://plato.stanford.edu/entries/confucius/',sourceLabel:'Stanford Encyclopedia of Philosophy · Confucius'},
+ {from:'hobbes',to:'locke',label:'contrato, consentimento e autoridade',kind:'dialogue',basis:'Ambos mobilizam o vocabulário do contrato, mas divergem sobre a origem, os limites e a extensão da autoridade política.',source:'https://plato.stanford.edu/entries/legitimacy/',sourceLabel:'Stanford Encyclopedia of Philosophy · Political Legitimacy'},
+ {from:'locke',to:'rousseau',label:'consentimento e soberania popular',kind:'comparison',basis:'As teorias do contrato social permitem uma comparação entre consentimento, vontade geral e titularidade da soberania; não se afirma influência direta entre os dois autores.',source:'https://plato.stanford.edu/entries/contractarianism/',sourceLabel:'Stanford Encyclopedia of Philosophy · Contractarianism'},
+ {from:'locke',to:'montesquieu',label:'limites e distribuição do poder',kind:'comparison',basis:'Comparação entre governo limitado, separação de funções e prevenção do despotismo. A conexão é conceitual e não presume uma cadeia linear de influência.',source:'https://plato.stanford.edu/entries/montesquieu/',sourceLabel:'Stanford Encyclopedia of Philosophy · Montesquieu'},
+ {from:'smith',to:'marx',label:'economia política clássica e crítica',kind:'dialogue',basis:'Marx discute e critica a economia política clássica, incluindo Smith, ao desenvolver sua análise de valor, trabalho, capital e acumulação.',source:'https://www.marxists.org/archive/marx/works/1867-c1/',sourceLabel:'Karl Marx · O capital, Livro I'},
+ {from:'marx',to:'luxemburg',label:'tradição marxista e debate sobre acumulação',kind:'tradition',basis:'Luxemburg desenvolve problemas da acumulação e da expansão capitalista no interior da tradição marxista, apresentando teses próprias e controversas.',source:'https://www.marxists.org/archive/luxemburg/1913/accumulation-capital/',sourceLabel:'Rosa Luxemburg · A acumulação do capital'},
+ {from:'marx',to:'gramsci',label:'tradição marxista e hegemonia',kind:'tradition',basis:'Gramsci trabalha a partir do marxismo e reelabora a análise das relações entre estrutura, Estado, sociedade civil e consentimento.',source:'https://www.marxists.org/archive/gramsci/prison_notebooks/',sourceLabel:'Antonio Gramsci · Cadernos do cárcere'},
+ {from:'tocqueville',to:'mill',label:'leitura e interlocução sobre democracia',kind:'documented',basis:'Mill escreveu e publicou avaliações da democracia norte-americana de Tocqueville. A conexão é documental, não apenas uma semelhança temática.',source:'https://oll.libertyfund.org/titles/mill-the-collected-works-of-john-stuart-mill-volume-xviii-essays-on-politics-and-society-part-i',sourceLabel:'John Stuart Mill · Essays on Politics and Society'},
+ {from:'locke',to:'rawls',label:'contratualismo e justiça política',kind:'comparison',basis:'Rawls retoma a tradição do contrato social, mas a transforma por meio da posição original e do véu da ignorância. A linha indica filiação problemática, não equivalência teórica.',source:'https://www.hup.harvard.edu/books/9780674000780',sourceLabel:'John Rawls · A Theory of Justice'},
+ {from:'ibn-khaldun',to:'weber',label:'sociologia histórica do poder',kind:'comparison',basis:'Comparação entre explicações da formação estatal, autoridade, coesão social e organização administrativa. Não é atribuída influência direta.',source:'https://www.britannica.com/biography/Ibn-Khaldun',sourceLabel:'Encyclopaedia Britannica · Ibn Khaldun'},
+ {from:'arendt',to:'weber',label:'poder, dominação e legitimidade',kind:'comparison',basis:'Aproximação crítica entre a distinção arendtiana entre poder e violência e a análise weberiana da dominação e da legitimidade.',source:'https://plato.stanford.edu/entries/legitimacy/',sourceLabel:'Stanford Encyclopedia of Philosophy · Political Legitimacy'},
+ {from:'dahl',to:'arendt',label:'pluralismo, participação e espaço público',kind:'comparison',basis:'Comparação entre a abordagem institucional da poliarquia e a ênfase arendtiana na ação e na pluralidade política.',source:'https://yalebooks.yale.edu/book/9780300204636/on-democracy/',sourceLabel:'Robert Dahl · On Democracy'},
+ {from:'burke',to:'mill',label:'reforma institucional e liberdade',kind:'comparison',basis:'Contraste entre prudência e continuidade institucional em Burke e a defesa milliana da liberdade individual e do debate público.',source:'https://plato.stanford.edu/entries/mill/',sourceLabel:'Stanford Encyclopedia of Philosophy · John Stuart Mill'},
+ {from:'rousseau',to:'tocqueville',label:'soberania popular e democracia moderna',kind:'comparison',basis:'Comparação entre soberania popular e vontade geral em Rousseau e a análise tocquevilliana da igualdade de condições e dos costumes democráticos.',source:'https://www.gutenberg.org/ebooks/815',sourceLabel:'Alexis de Tocqueville · Democracy in America'},
+ {from:'hobbes',to:'sovereignty',label:'autoridade soberana',kind:'concept',basis:'A soberania é o princípio organizador da solução hobbesiana para a insegurança e o conflito.',source:'https://www.gutenberg.org/ebooks/3207',sourceLabel:'Thomas Hobbes · Leviatã'},
+ {from:'rousseau',to:'sovereignty',label:'soberania popular',kind:'concept',basis:'A soberania reside no povo e não pode ser alienada ou representada sem perda de seu sentido normativo.',source:'https://www.gutenberg.org/ebooks/46333',sourceLabel:'Jean-Jacques Rousseau · Do contrato social'},
+ {from:'weber',to:'legitimacy',label:'tipos de dominação legítima',kind:'concept',basis:'Weber distingue formas tradicional, carismática e legal-racional de crença na legitimidade da dominação.',source:'https://plato.stanford.edu/entries/legitimacy/',sourceLabel:'Stanford Encyclopedia of Philosophy · Political Legitimacy'},
+ {from:'locke',to:'legitimacy',label:'consentimento e limites do governo',kind:'concept',basis:'Para Locke, o consentimento é central à justificação do poder político e à legitimidade do governo.',source:'https://plato.stanford.edu/entries/legitimacy/',sourceLabel:'Stanford Encyclopedia of Philosophy · Political Legitimacy'},
+ {from:'smith',to:'economy',label:'mercados, trabalho e riqueza',kind:'concept',basis:'A economia política de Smith articula divisão do trabalho, produtividade, comércio, justiça e instituições.',source:'https://www.econlib.org/library/Smith/smWN.html',sourceLabel:'Adam Smith · A riqueza das nações'},
+ {from:'marx',to:'class',label:'classes e relações de produção',kind:'concept',basis:'A análise de classe é relacionada às relações de produção, propriedade e apropriação do excedente.',source:'https://www.marxists.org/archive/marx/works/1867-c1/',sourceLabel:'Karl Marx · O capital'},
+ {from:'gramsci',to:'hegemony',label:'hegemonia e sociedade civil',kind:'concept',basis:'Hegemonia descreve direção política e cultural, combinando consentimento, organização e relações de força.',source:'https://www.marxists.org/archive/gramsci/prison_notebooks/',sourceLabel:'Antonio Gramsci · Cadernos do cárcere'},
+ {from:'arendt',to:'democracy',label:'ação, pluralidade e espaço público',kind:'concept',basis:'A liberdade política é associada à ação entre pessoas plurais e à existência de espaços públicos.',source:'https://www.loc.gov/exhibits/archives/arendt.html',sourceLabel:'Library of Congress · Hannah Arendt'},
+ {from:'dahl',to:'democracy',label:'pluralismo e competição',kind:'concept',basis:'Dahl identifica garantias institucionais de participação, competição e fontes alternativas de informação.',source:'https://yalebooks.yale.edu/book/9780300204636/on-democracy/',sourceLabel:'Robert Dahl · On Democracy'}
 ];
 function initConstellation(){
  const svg=$('#av-knowledge-graph');if(!svg)return;
  const filter='[data-graph-filter]',search=$('#av-graph-search'),detail=$('#av-graph-detail'),relations=$('#av-graph-relations'),open=$('#av-graph-open');
- let mode='all',query='',selected='plato',zoom=1,panX=0,panY=0,drag=null;
+ let mode='all',relationMode='all',query='',selected='plato',zoom=1,panX=0,panY=0,drag=null;
+ const baseWidth=1200,baseHeight=760;
  const ns=(tag,attrs={})=>{const el=document.createElementNS(svgNS,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,String(v)));return el;};
  function nodeBy(id){return graphNodes.find(n=>n.id===id);}
+ function relationKindLabel(kind){return ({documented:'Vínculo documentado',dialogue:'Debate e crítica',tradition:'Tradição intelectual',comparison:'Comparação temática',concept:'Relação conceitual'})[kind]||'Relação';}
+ function edgeVisible(edge){
+  const a=nodeBy(edge.from),b=nodeBy(edge.to);
+  const nodePass=(mode==='all'||[a,b].every(n=>n.type===mode));
+  const relationPass=relationMode==='all'||edge.kind===relationMode;
+  const queryPass=!query||[a.name,a.summary,a.area,b.name,b.summary,b.area,edge.label,edge.basis].join(' ').toLocaleLowerCase('pt-BR').includes(query);
+  return nodePass&&relationPass&&queryPass;
+ }
  function applyView(){
-  const w=900/zoom,h=550/zoom,x=(900-w)/2-panX,y=(550-h)/2-panY;
-  svg.setAttribute('viewBox',x+' '+y+' '+w+' '+h);
+  const w=baseWidth/zoom,h=baseHeight/zoom;
+  const maxPanX=Math.max(0,(baseWidth-w)/2),maxPanY=Math.max(0,(baseHeight-h)/2);
+  panX=Math.max(-maxPanX,Math.min(maxPanX,panX));panY=Math.max(-maxPanY,Math.min(maxPanY,panY));
+  svg.setAttribute('viewBox',((baseWidth-w)/2-panX)+' '+((baseHeight-h)/2-panY)+' '+w+' '+h);
  }
  function selectNode(id){
   const item=nodeBy(id);if(!item)return;selected=id;
   $$('[data-graph-node]',svg).forEach(g=>g.classList.toggle('is-active',g.dataset.graphNode===id));
-  const links=graphEdges.filter(e=>e[0]===id||e[1]===id);
-  if(detail){detail.querySelector('small').textContent=(item.type==='thinker'?'PENSADOR':'CONCEITO')+' · '+item.area;detail.querySelector('h3').textContent=item.name;detail.querySelector('p').textContent=item.summary;
-   relations.innerHTML='<div class="av-graph-work"><small>OBRA / REFERÊNCIA DE LEITURA</small><strong>'+esc(item.work)+'</strong></div><div class="av-graph-rel-list"><small>RELAÇÕES NO MAPA</small>'+links.map(e=>{const other=nodeBy(e[0]===id?e[1]:e[0]);return '<span><b>'+esc(other.name)+'</b><i>'+esc(e[2])+'</i></span>'}).join('')+'</div>';
-   open.href=item.url;open.textContent='Continuar na Biblioteca ↗';
+  $$('[data-graph-edge-group]',svg).forEach(g=>{const edge=graphEdges[+g.dataset.graphEdgeGroup];g.classList.toggle('is-related',edge.from===id||edge.to===id)});
+  const links=graphEdges.map((edge,index)=>({edge,index})).filter(x=>x.edge.from===id||x.edge.to===id);
+  if(detail){
+   detail.querySelector('small').textContent=(item.type==='thinker'?'PENSADOR':'CONCEITO')+' · '+item.area;
+   detail.querySelector('h3').textContent=item.name;
+   detail.querySelector('p').textContent=item.summary;
+   const portrait=item.portrait?'<figure class="av-graph-portrait"><img src="'+esc(item.portrait)+'" alt="'+esc('Imagem de '+item.name)+'" loading="eager" decoding="async"><figcaption>'+esc(item.credit||'Imagem de acervo')+' · <a href="'+esc(item.creditUrl||'#')+'" target="_blank" rel="noopener noreferrer">procedência ↗</a></figcaption></figure>':'';
+   const work=item.work?'<div class="av-graph-work"><small>OBRA / REFERÊNCIA DE LEITURA</small><strong>'+esc(item.work)+'</strong></div>':'';
+   const cards=links.map(({edge,index})=>{
+    const other=nodeBy(edge.from===id?edge.to:edge.from);
+    const direction=edge.from===id?'parte de':'converge em';
+    return '<article class="av-graph-relation-card '+esc(edge.kind)+'"><button type="button" data-graph-related="'+esc(other.id)+'"><span>'+esc(relationKindLabel(edge.kind))+'</span><b>'+esc(other.name)+'</b><i>'+esc(edge.label)+'</i></button><p>'+esc(edge.basis)+'</p><a href="'+esc(edge.source)+'" target="_blank" rel="noopener noreferrer">'+esc(edge.sourceLabel||'Consultar referência')+' ↗</a><small class="av-graph-relation-direction">A conexão '+direction+' este registro.</small></article>';
+   }).join('');
+   relations.innerHTML=portrait+work+'<div class="av-graph-rel-list"><small>CONEXÕES E FUNDAMENTOS · '+links.length+'</small>'+cards+'</div>';
+   open.href=item.url||'/biblioteca/';open.textContent='Continuar na Biblioteca ↗';
   }
  }
  function render(){
   svg.replaceChildren();
   const defs=ns('defs');
-  const spectrum=ns('linearGradient',{id:'av-graph-spectrum',x1:'0%',y1:'100%',x2:'100%',y2:'0%'});
-  [['0%','#86b7aa'],['38%','#71364c'],['68%','#c47b98'],['100%','#ead0a1']].forEach(stop=>spectrum.append(ns('stop',{offset:stop[0],'stop-color':stop[1]})));
-  defs.append(spectrum);
-  const nodeFill=ns('radialGradient',{id:'av-graph-node-fill',cx:'32%',cy:'24%',r:'82%'});
-  [['0%','#604052'],['62%','#2b2029'],['100%','#15191c']].forEach(stop=>nodeFill.append(ns('stop',{offset:stop[0],'stop-color':stop[1]})));
-  defs.append(nodeFill);
-  const nodeHalo=ns('radialGradient',{id:'av-graph-node-halo'});
-  [['0%','rgba(174,112,145,.28)'],['100%','rgba(174,112,145,0)']].forEach(stop=>nodeHalo.append(ns('stop',{offset:stop[0],'stop-color':stop[1]})));
-  defs.append(nodeHalo);
-  const glow=ns('filter',{id:'av-graph-glow',x:'-80%',y:'-80%',width:'260%',height:'260%'});
-  glow.append(ns('feGaussianBlur',{stdDeviation:'2.4',result:'blur'}));
-  const merge=ns('feMerge');merge.append(ns('feMergeNode',{in:'blur'}));merge.append(ns('feMergeNode',{in:'SourceGraphic'}));glow.append(merge);defs.append(glow);
+  const flow=ns('linearGradient',{id:'av-graph-flow',x1:'0%',y1:'0%',x2:'100%',y2:'0%'});
+  [['0%','#762b48'],['52%','#b38b68'],['100%','#e1cfad']].forEach(stop=>flow.append(ns('stop',{offset:stop[0],'stop-color':stop[1]})));
+  defs.append(flow);
+  const nodeGlow=ns('radialGradient',{id:'av-graph-node-glow',cx:'35%',cy:'22%',r:'90%'});
+  [['0%','#50303f'],['65%','#211a20'],['100%','#100e11']].forEach(stop=>nodeGlow.append(ns('stop',{offset:stop[0],'stop-color':stop[1]})));
+  defs.append(nodeGlow);
+  const halo=ns('filter',{id:'av-graph-halo',x:'-90%',y:'-90%',width:'280%',height:'280%'});
+  halo.append(ns('feGaussianBlur',{stdDeviation:'3',result:'blur'}));
+  const merge=ns('feMerge');merge.append(ns('feMergeNode',{in:'blur'}));merge.append(ns('feMergeNode',{in:'SourceGraphic'}));halo.append(merge);defs.append(halo);
+  graphNodes.filter(n=>n.type==='thinker'&&n.portrait).forEach(n=>{
+   const clip=ns('clipPath',{id:'clip-graph-'+n.id});clip.append(ns('circle',{cx:n.x,cy:n.y,r:22}));defs.append(clip);
+  });
   svg.append(defs);
-  const spectralPaths=ns('g',{class:'av-graph-spectral-lines','aria-hidden':'true'});
-  spectralPaths.append(ns('ellipse',{cx:450,cy:275,rx:372,ry:148,transform:'rotate(-17 450 275)',class:'av-graph-spectrum-orbit orbit-a'}));
-  spectralPaths.append(ns('ellipse',{cx:450,cy:275,rx:292,ry:216,transform:'rotate(31 450 275)',class:'av-graph-spectrum-orbit orbit-b'}));
-  spectralPaths.append(ns('path',{d:'M 34 420 C 190 48 690 45 866 292',class:'av-graph-spectrum-curve curve-a'}));
-  spectralPaths.append(ns('path',{d:'M 82 130 C 300 480 610 495 830 118',class:'av-graph-spectrum-curve curve-b'}));
-  svg.append(spectralPaths);
-  graphEdges.forEach((edge,i)=>{const a=nodeBy(edge[0]),b=nodeBy(edge[1]);if(!a||!b)return;const line=ns('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,class:'av-graph-edge','data-edge':i});svg.append(line);});
+  const clusters=[
+   {x:18,y:38,w:185,h:675,title:'TRADIÇÕES ANTIGAS'},
+   {x:230,y:38,w:420,h:675,title:'ESTADO · SOBERANIA · LEIS'},
+   {x:670,y:38,w:250,h:675,title:'ECONOMIA POLÍTICA'},
+   {x:940,y:38,w:245,h:675,title:'DEMOCRACIA · PODER'}
+  ];
+  clusters.forEach(c=>{
+   svg.append(ns('rect',{x:c.x,y:c.y,width:c.w,height:c.h,rx:13,class:'av-graph-cluster'}));
+   const label=ns('text',{x:c.x+14,y:c.y+22,class:'av-graph-cluster-label'});label.textContent=c.title;svg.append(label);
+  });
+  graphEdges.forEach((edge,i)=>{
+   const a=nodeBy(edge.from),b=nodeBy(edge.to);if(!a||!b)return;
+   const dx=b.x-a.x,dy=b.y-a.y,len=Math.max(1,Math.hypot(dx,dy)),bend=(i%2===0?1:-1)*Math.min(34,len*.12);
+   const cx=(a.x+b.x)/2-(dy/len)*bend,cy=(a.y+b.y)/2+(dx/len)*bend;
+   const d='M '+a.x+' '+a.y+' Q '+cx+' '+cy+' '+b.x+' '+b.y;
+   const group=ns('g',{class:'av-graph-edge-group '+edge.kind,'data-graph-edge-group':i});
+   const path=ns('path',{d,class:'av-graph-edge'+(edge.kind==='documented'?' is-directed':'')+(edgeVisible(edge)?'':' is-muted'),'marker-end':edge.kind==='documented'?'url(#av-graph-arrow)':'none'});
+   group.append(path);
+   const title=ns('title');title.textContent=edge.label+' — '+edge.basis;group.append(title);
+   const t=ns('text',{x:cx,y:cy-5,class:'av-graph-edge-label'});t.textContent=edge.label;group.append(t);
+   svg.append(group);
+  });
   graphNodes.forEach(n=>{
-   const visible=(mode==='all'||n.type===mode)&&(!query||(n.name+' '+n.summary+' '+n.area).toLocaleLowerCase('pt-BR').includes(query));
-   const g=ns('g',{class:'av-graph-node '+n.type+(visible?'':' is-filtered'),'data-graph-node':n.id,role:'button',tabindex:visible?'0':'-1','aria-label':n.name+', '+(n.type==='thinker'?'pensador':'conceito')});
-   const radius=n.type==='thinker'?22:18;
-   g.append(ns('ellipse',{cx:n.x,cy:n.y,rx:34,ry:13,transform:'rotate(-27 '+n.x+' '+n.y+')',class:'av-graph-node-orbit'}));
-   g.append(ns('circle',{cx:n.x,cy:n.y,r:radius+8,class:'av-graph-node-halo'}));
-   g.append(ns('circle',{cx:n.x,cy:n.y,r:radius,class:'av-graph-node-core'}));
-   const t=ns('text',{x:n.x,y:n.y+(n.type==='thinker'?39:34),'text-anchor':'middle'});t.textContent=n.name;g.append(t);
-   g.addEventListener('click',()=>selectNode(n.id));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectNode(n.id)}});
+   const visible=(mode==='all'||n.type===mode)&&(!query||[n.name,n.summary,n.area].join(' ').toLocaleLowerCase('pt-BR').includes(query));
+   const g=ns('g',{class:'av-graph-node '+n.type+(visible?'':' is-filtered')+(n.id===selected?' is-active':''),'data-graph-node':n.id,role:'button',tabindex:visible?'0':'-1','aria-label':n.name+', '+(n.type==='thinker'?'pensador':'conceito')+', '+n.area});
+   if(n.type==='thinker'){
+    g.append(ns('circle',{cx:n.x,cy:n.y,r:29,class:'av-graph-node-halo'}));
+    g.append(ns('circle',{cx:n.x,cy:n.y,r:25,class:'av-graph-node-ring'}));
+    g.append(ns('image',{href:n.portrait,x:n.x-22,y:n.y-22,width:44,height:44,'clip-path':'url(#clip-graph-'+n.id+')',preserveAspectRatio:'xMidYMid slice',class:'av-graph-node-image'}));
+    g.append(ns('circle',{cx:n.x,cy:n.y,r:22,class:'av-graph-node-image-ring'}));
+   }else{
+    g.append(ns('rect',{x:n.x-45,y:n.y-18,width:90,height:36,rx:5,class:'av-graph-concept-node'}));
+    const cat=ns('text',{x:n.x,y:n.y+3,'text-anchor':'middle',class:'av-graph-concept-label'});cat.textContent=n.name;g.append(cat);
+   }
+   if(n.type==='thinker'){
+    const name=n.name.length>17?n.name.split(' ').slice(-2).join(' '):n.name;
+    const t=ns('text',{x:n.x,y:n.y+42,'text-anchor':'middle',class:'av-graph-node-label'});t.textContent=name;g.append(t);
+    const area=ns('text',{x:n.x,y:n.y+54,'text-anchor':'middle',class:'av-graph-node-era'});area.textContent=n.area;g.append(area);
+   }
+   const title=ns('title');title.textContent=n.name+' · '+n.area;g.append(title);
+   g.addEventListener('click',()=>selectNode(n.id));
+   g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectNode(n.id)}});
    svg.append(g);
   });
-  $$('[data-edge]',svg).forEach(line=>{const e=graphEdges[+line.dataset.edge];const a=nodeBy(e[0]),b=nodeBy(e[1]);const vis=[a,b].every(n=>(mode==='all'||n.type===mode)&&(!query||(n.name+' '+n.summary).toLocaleLowerCase('pt-BR').includes(query)));line.classList.toggle('is-muted',!vis);});
   applyView();selectNode(selected);
  }
  $$(filter).forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.graphFilter;$$ (filter).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()}));
+ $$('[data-graph-relation]').forEach(b=>b.addEventListener('click',()=>{relationMode=b.dataset.graphRelation;$$('[data-graph-relation]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()}));
  if(search)search.addEventListener('input',()=>{query=search.value.trim().toLocaleLowerCase('pt-BR');render()});
+ relations?.addEventListener('click',event=>{const button=event.target.closest('[data-graph-related]');if(button)selectNode(button.dataset.graphRelated)});
  $$('[data-graph-zoom]').forEach(btn=>btn.addEventListener('click',()=>{zoom=Math.max(.85,Math.min(2.15,zoom+(Number(btn.dataset.graphZoom)||0)*.18));applyView()}));
  $('[data-graph-reset]')?.addEventListener('click',()=>{zoom=1;panX=0;panY=0;applyView()});
- svg.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.85,Math.min(2.15,zoom*(e.deltaY<0?1.12:.89)));applyView()},{passive:false});
+ svg.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.85,Math.min(2.15,zoom*(e.deltaY<0?1.1:.91)));applyView()},{passive:false});
  svg.addEventListener('pointerdown',e=>{if(e.target.closest('[data-graph-node]'))return;if(e.button!==0)return;drag={x:e.clientX,y:e.clientY,panX,panY};svg.classList.add('is-panning');svg.setPointerCapture(e.pointerId)});
- svg.addEventListener('pointermove',e=>{if(!drag)return;const rect=svg.getBoundingClientRect(),w=900/zoom,h=550/zoom;panX=drag.panX-(e.clientX-drag.x)*w/rect.width;panY=drag.panY-(e.clientY-drag.y)*h/rect.height;applyView()});
+ svg.addEventListener('pointermove',e=>{if(!drag)return;const rect=svg.getBoundingClientRect(),w=baseWidth/zoom,h=baseHeight/zoom;panX=drag.panX-(e.clientX-drag.x)*w/rect.width;panY=drag.panY-(e.clientY-drag.y)*h/rect.height;applyView()});
  const stopDrag=()=>{drag=null;svg.classList.remove('is-panning')};
  svg.addEventListener('pointerup',stopDrag);svg.addEventListener('pointercancel',stopDrag);svg.addEventListener('lostpointercapture',stopDrag);
  document.addEventListener('keydown',e=>{if(e.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement?.tagName)&&rootContains()){e.preventDefault();search?.focus()}});
  function rootContains(){return !!svg.closest('[data-av-experience="thinker-constellation"]')?.isConnected;}
  render();
 }
+
 
 /* 03 — Global timeline, with regional simultaneity and an explicit comparison mode */
 const timelinePeriods=[
