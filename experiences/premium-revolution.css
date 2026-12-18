@@ -266,6 +266,9 @@ html[data-av-theme="light"] body .av-studio-panel textarea{background:#fffdf9!im
   html body .brand-copy strong{font-size:17px!important}
   html body .brand-copy small{font-size:7px!important}
   html body .nav{display:none!important}
+  html body .nav.open{display:flex!important;position:absolute!important;left:14px!important;right:14px!important;top:calc(100% + 1px)!important;z-index:110!important;flex-direction:column!important;align-items:stretch!important;gap:4px!important;padding:12px!important;background:var(--pr-surface)!important;border:1px solid var(--pr-line)!important;box-shadow:var(--pr-shadow)!important}
+  html body .nav.open a{display:flex!important;justify-content:flex-start!important;min-height:42px!important;padding:10px 12px!important;font-size:10px!important}
+  html body .nav.open a .nav-icon{display:grid!important}
   html body .menu{margin-left:auto!important}
   .fn-theme-toggle{margin-left:0;min-height:34px}
   html body :is(.home-hero,.academy-hero,.lab-hero,.institution-hero,.currents-hero,.page-head){min-height:0!important;padding:54px 0 42px!important}
