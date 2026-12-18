@@ -1501,3 +1501,558 @@ html[data-av-theme="light"] body main .av-archive-figure .av-image-trigger{backg
   html body main .av-field-node span{font-size:8px!important}
 }
 /* AVANTY_PANEL_CRAFT_V2_END */
+
+
+
+/* AVANTY_SPECTRAL_ORBIT_V1
+   A restrained visual language for analytical instruments:
+   orbital geometry, spectral data paths, layered graph nodes and precise controls. */
+:root{
+  --av-spectral-wine:#71364c;
+  --av-spectral-rose:#ad718d;
+  --av-spectral-copper:#c59b88;
+  --av-spectral-champagne:#d2b184;
+  --av-spectral-teal:#78a49a;
+  --av-spectral-ice:#a8c7c0;
+  --av-spectral-line:rgba(195,163,124,.2);
+  --av-spectral-glass:rgba(255,255,255,.026);
+  --av-spectral-panel:#15171a;
+  --av-spectral-ink:#eee8df;
+}
+@keyframes av-spectral-orbit{
+  from{transform:translate(-50%,-50%) rotate(-24deg)}
+  to{transform:translate(-50%,-50%) rotate(336deg)}
+}
+@keyframes av-spectral-flow{to{stroke-dashoffset:-84}}
+@keyframes av-spectral-pulse{
+  0%,100%{opacity:.56}
+  50%{opacity:.92}
+}
+
+/* Graph stages: a technical field with two quiet orbital planes behind the data. */
+html body main :is(.av-graph-stage,.av-system-stage,.av-economy-chart-wrap){
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  border:1px solid rgba(195,163,124,.25)!important;
+  border-top:2px solid rgba(113,54,76,.88)!important;border-radius:4px!important;
+  background:
+    radial-gradient(ellipse at 50% 48%,rgba(113,54,76,.22),transparent 56%),
+    radial-gradient(ellipse at 16% 90%,rgba(88,137,130,.07),transparent 40%),
+    linear-gradient(145deg,#17171c,#101417 72%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035),inset 0 0 48px rgba(0,0,0,.18),0 16px 38px rgba(0,0,0,.14)!important;
+}
+html body main :is(.av-graph-stage,.av-system-stage,.av-economy-chart-wrap)::before{
+  content:"";position:absolute;z-index:0;pointer-events:none;
+  left:50%;top:50%;width:66%;max-width:430px;aspect-ratio:1;
+  border:1px solid rgba(195,163,124,.105);border-radius:50%;
+  box-shadow:0 0 0 22px rgba(113,54,76,.025),0 0 0 54px rgba(120,164,154,.018),inset 0 0 42px rgba(113,54,76,.06);
+  transform:translate(-50%,-50%) rotate(-18deg);
+}
+html body main :is(.av-graph-stage,.av-system-stage,.av-economy-chart-wrap)::after{
+  content:"";position:absolute;z-index:0;pointer-events:none;
+  left:50%;top:50%;width:76%;max-width:500px;aspect-ratio:1.22;
+  border:1px solid rgba(173,113,141,.14);border-radius:50%;
+  box-shadow:0 0 24px rgba(113,54,76,.06);
+  animation:av-spectral-orbit 58s linear infinite;
+}
+html body main :is(.av-graph-stage,.av-system-stage,.av-economy-chart-wrap)>svg,
+html body main :is(.av-graph-stage,.av-system-stage,.av-economy-chart-wrap)>canvas,
+html body main :is(.av-graph-stage,.av-system-stage,.av-economy-chart-wrap)>.chart-container{
+  position:relative!important;z-index:1!important;
+}
+html body main .av-graph-view-controls,
+html body main .av-graph-legend{position:relative!important;z-index:2!important}
+
+/* Spectral constellation: the relationships themselves carry the color. */
+html body main .av-graph-edge{
+  stroke:url(#av-graph-spectrum)!important;stroke-width:1.55!important;
+  stroke-dasharray:3 7!important;opacity:.76!important;
+  animation:av-spectral-flow 30s linear infinite;
+}
+html body main .av-graph-edge.is-muted{opacity:.055!important;animation:none!important}
+html body main .av-graph-node{cursor:pointer;outline:none}
+html body main .av-graph-node-orbit{
+  fill:none!important;stroke:url(#av-graph-spectrum)!important;stroke-width:1!important;
+  stroke-dasharray:2 6!important;opacity:.18!important;
+  transform-box:fill-box;transform-origin:center;
+  animation:av-spectral-pulse 5.8s ease-in-out infinite;
+  pointer-events:none;
+}
+html body main .av-graph-node-halo{
+  fill:url(#av-graph-node-halo)!important;stroke:none!important;opacity:.72!important;
+  filter:url(#av-graph-glow);pointer-events:none;
+}
+html body main .av-graph-node-core{
+  fill:url(#av-graph-node-fill)!important;stroke:rgba(210,177,132,.82)!important;
+  stroke-width:1.35!important;filter:drop-shadow(0 0 7px rgba(113,54,76,.22));
+  transition:fill .22s ease,stroke .22s ease,stroke-width .22s ease,filter .22s ease;
+}
+html body main .av-graph-node.thinker .av-graph-node-core{stroke:#c98da5!important}
+html body main .av-graph-node.concept .av-graph-node-core{stroke:#83aaa1!important}
+html body main .av-graph-node text{
+  fill:#eee8df!important;font:500 11px var(--pr-sans)!important;
+  paint-order:stroke;stroke:rgba(15,17,20,.72);stroke-width:2.4px;stroke-linejoin:round;
+}
+html body main .av-graph-node:hover .av-graph-node-orbit,
+html body main .av-graph-node:focus .av-graph-node-orbit,
+html body main .av-graph-node.is-active .av-graph-node-orbit{
+  opacity:.94!important;stroke-width:1.55!important;stroke-dasharray:5 5!important;
+  filter:url(#av-graph-glow);
+}
+html body main .av-graph-node:hover .av-graph-node-core,
+html body main .av-graph-node:focus .av-graph-node-core,
+html body main .av-graph-node.is-active .av-graph-node-core{
+  fill:url(#av-graph-node-fill)!important;stroke:#f0d4c0!important;stroke-width:2.3!important;
+  filter:url(#av-graph-glow) drop-shadow(0 0 8px rgba(173,113,141,.26));
+}
+html body main .av-graph-node.is-filtered{opacity:.07!important}
+html body main .av-graph-detail{
+  position:relative!important;overflow:hidden!important;
+  border:1px solid rgba(195,163,124,.2)!important;border-top:2px solid var(--av-spectral-wine)!important;
+  border-radius:4px!important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(113,54,76,.22),transparent 48%),
+    linear-gradient(145deg,#201a20,#14171a 76%)!important;
+  box-shadow:0 14px 32px rgba(0,0,0,.15)!important;
+}
+html body main .av-graph-detail::before,
+html body main .av-system-detail::before{
+  content:"";position:absolute;right:-54px;top:-66px;width:160px;height:160px;
+  border:1px solid rgba(173,113,141,.17);border-radius:50%;pointer-events:none;
+  box-shadow:0 0 0 18px rgba(113,54,76,.035),0 0 0 40px rgba(120,164,154,.018);
+}
+html body main .av-graph-detail>small,
+html body main .av-system-detail>small{color:#d0a0b1!important;letter-spacing:.18em!important}
+html body main .av-graph-work{
+  border-left:2px solid #9b6078!important;
+  background:linear-gradient(100deg,rgba(113,54,76,.23),rgba(113,54,76,.055))!important;
+}
+html body main .av-graph-rel-list>span{border-bottom-color:rgba(195,163,124,.13)!important}
+html body main .av-graph-rel-list b{color:#e8d8d0!important}
+html body main .av-graph-rel-list i{color:#b3aaa4!important}
+html body main .av-graph-detail>a{border-bottom-color:rgba(173,113,141,.48)!important;color:#e0bdc8!important}
+
+/* Systems diagram: each variable has a luminous core and a thin orbital boundary. */
+html body main .av-system-edge{
+  stroke:url(#av-system-spectrum)!important;stroke-width:1.7!important;
+  opacity:.84!important;transition:opacity .24s ease,stroke-width .24s ease,filter .24s ease;
+}
+html body main .av-system-edge.hypothesis{stroke:#bd819c!important;stroke-dasharray:7 5!important}
+html body main .av-system-edge.association{stroke:#7fa9a0!important;stroke-dasharray:2 6!important}
+html body main .av-system-edge.is-hidden{opacity:.035!important}
+html body main .av-system-edge.is-traced{
+  stroke-width:2.8!important;opacity:1!important;filter:drop-shadow(0 0 4px rgba(173,113,141,.55));
+}
+html body main .av-system-edge-label{
+  fill:#c6b5ad!important;font:9px var(--pr-sans)!important;
+  paint-order:stroke;stroke:#111417;stroke-width:3px;stroke-linejoin:round;
+}
+html body main .av-system-node{cursor:pointer;outline:none}
+html body main .av-system-node-orbit{
+  fill:none!important;stroke:url(#av-system-spectrum)!important;stroke-width:1.15!important;
+  stroke-dasharray:3 7!important;opacity:.16!important;pointer-events:none;
+  transform-box:fill-box;transform-origin:center;transition:opacity .24s ease;
+}
+html body main .av-system-node-halo{
+  fill:url(#av-system-node-halo)!important;stroke:none!important;opacity:.68!important;
+  filter:url(#av-system-glow)!important;pointer-events:none;
+}
+html body main .av-system-node-core{
+  fill:url(#av-system-node-fill)!important;stroke:rgba(195,163,124,.68)!important;stroke-width:1.15!important;
+  filter:drop-shadow(0 5px 10px rgba(0,0,0,.2));
+  transition:fill .2s ease,stroke .2s ease,stroke-width .2s ease;
+}
+html body main .av-system-node-beacon{
+  fill:#c78ba2!important;filter:drop-shadow(0 0 4px rgba(199,139,162,.8));
+}
+html body main .av-system-node text{
+  fill:#f0e8df!important;font:500 11px var(--pr-sans)!important;
+  paint-order:stroke;stroke:rgba(15,17,20,.55);stroke-width:2px;stroke-linejoin:round;
+}
+html body main .av-system-node.is-active .av-system-node-orbit,
+html body main .av-system-node:hover .av-system-node-orbit,
+html body main .av-system-node:focus .av-system-node-orbit{
+  opacity:.9!important;stroke-width:1.6!important;stroke-dasharray:5 5!important;
+  filter:url(#av-system-glow)!important;
+}
+html body main .av-system-node.is-active .av-system-node-core,
+html body main .av-system-node:hover .av-system-node-core,
+html body main .av-system-node:focus .av-system-node-core{
+  stroke:#e6c8ce!important;stroke-width:2!important;filter:url(#av-system-glow)!important;
+}
+html body main .av-system-detail{
+  position:relative!important;overflow:hidden!important;
+  border:1px solid rgba(195,163,124,.2)!important;border-top:2px solid var(--av-spectral-wine)!important;
+  border-radius:4px!important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(113,54,76,.2),transparent 48%),
+    linear-gradient(145deg,#211b20,#15181a 76%)!important;
+  box-shadow:0 14px 32px rgba(0,0,0,.14)!important;
+}
+html body main .av-system-links>span{
+  border-bottom-color:rgba(195,163,124,.13)!important;color:#c7bdb6!important;
+}
+html body main .av-system-links b{color:#d1a1b1!important}
+
+/* Home atlas and institutional visual maps inherit the spectral instrument language. */
+html body main .av-atlas-map{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  border:1px solid rgba(195,163,124,.22)!important;border-radius:3px!important;
+  background:
+    radial-gradient(ellipse at 50% 50%,rgba(113,54,76,.23),transparent 58%),
+    radial-gradient(ellipse at 14% 82%,rgba(120,164,154,.08),transparent 45%),
+    repeating-linear-gradient(0deg,transparent 0 44px,rgba(195,163,124,.04) 45px),
+    repeating-linear-gradient(90deg,transparent 0 44px,rgba(195,163,124,.04) 45px),
+    #111518!important;
+}
+html body main .av-atlas-map::before{
+  content:"";position:absolute;z-index:0;pointer-events:none;
+  left:50%;top:50%;width:55%;aspect-ratio:1;border:1px solid rgba(173,113,141,.14);
+  border-radius:50%;transform:translate(-50%,-50%) rotate(-20deg);
+  box-shadow:0 0 0 24px rgba(113,54,76,.026),0 0 0 58px rgba(120,164,154,.018);
+}
+html body main .av-atlas-map::after{
+  content:"";position:absolute;z-index:0;pointer-events:none;
+  left:50%;top:50%;width:68%;aspect-ratio:1.16;border:1px solid rgba(210,177,132,.11);
+  border-radius:50%;transform:translate(-50%,-50%) rotate(26deg);
+}
+html body main .av-atlas-map :is(.av-atlas-lines,.av-field-node,.av-atlas-coordinate){z-index:1}
+html body main .av-atlas-lines{stroke:rgba(173,113,141,.36)!important;stroke-dasharray:3 7!important}
+html body main .av-field-node{
+  border-color:rgba(195,163,124,.28)!important;
+  background:linear-gradient(145deg,rgba(55,34,46,.97),rgba(18,22,24,.97))!important;
+  box-shadow:0 7px 16px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.04)!important;
+}
+html body main .av-field-node:hover,
+html body main .av-field-node.is-active{
+  border-color:#c58ba1!important;
+  background:linear-gradient(130deg,#71364c,#39222d 68%,#1a2021)!important;
+  box-shadow:0 0 0 2px rgba(173,113,141,.12),0 10px 24px rgba(0,0,0,.24)!important;
+}
+
+/* Research desk: the controls become a coherent instrument console. */
+html body main .av-studio-tabs{
+  border-bottom-color:rgba(173,113,141,.42)!important;
+  background:linear-gradient(90deg,rgba(84,37,54,.14),transparent 70%)!important;
+}
+html body main .av-studio-tabs button[aria-selected="true"],
+html body main .av-studio-tabs button.active{
+  border-color:rgba(173,113,141,.48)!important;
+  background:linear-gradient(135deg,rgba(113,54,76,.84),rgba(68,34,49,.55))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 4px 12px rgba(84,37,54,.18)!important;
+}
+html body main .av-studio-panel{
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(113,54,76,.105),transparent 45%),
+    linear-gradient(145deg,rgba(255,255,255,.022),rgba(255,255,255,.008))!important;
+}
+html body main .av-studio-fields label,
+html body main .av-studio-brief-grid label,
+html body main .av-studio-note-label,
+html body main .av-studio-collection-toolbar label,
+html body main .av-studio-collection-create label{
+  color:#d0a0b1!important;font-size:9px!important;letter-spacing:.11em!important;
+}
+html body main .av-studio-fields :is(input,select),
+html body main .av-studio-brief-grid :is(input,textarea),
+html body main .av-studio-notebook textarea,
+html body main .av-studio-collection-create input,
+html body main .av-studio-collection-toolbar select{
+  border:1px solid rgba(195,163,124,.22)!important;border-bottom-color:rgba(173,113,141,.58)!important;
+  border-radius:3px!important;
+  background:linear-gradient(145deg,rgba(113,54,76,.09),transparent 58%),#111518!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.025)!important;
+}
+html body main .av-studio-fields :is(input,select):focus,
+html body main .av-studio-brief-grid :is(input,textarea):focus,
+html body main .av-studio-notebook textarea:focus,
+html body main .av-studio-collection-create input:focus,
+html body main .av-studio-collection-toolbar select:focus{
+  border-color:#b87991!important;outline:2px solid rgba(173,113,141,.2)!important;
+  outline-offset:1px!important;box-shadow:0 0 0 3px rgba(113,54,76,.12)!important;
+}
+html body main .av-studio-button{
+  min-height:40px!important;border:1px solid rgba(173,113,141,.58)!important;border-radius:3px!important;
+  background:linear-gradient(135deg,#71364c,#542536 72%,#3d2630)!important;color:#f7eeeb!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 5px 14px rgba(84,37,54,.2)!important;
+}
+html body main .av-studio-button:hover{
+  border-color:#d2a5b5!important;background:linear-gradient(135deg,#82435b,#613047)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 8px 18px rgba(84,37,54,.25)!important;
+  transform:translateY(-1px)!important;
+}
+html body main .av-studio-button.is-quiet{
+  border-color:rgba(195,163,124,.24)!important;background:rgba(255,255,255,.025)!important;
+  color:#d0c5bb!important;box-shadow:none!important;
+}
+html body main .av-studio-comparison{
+  border:1px solid rgba(195,163,124,.18)!important;border-top:2px solid rgba(113,54,76,.8)!important;
+  border-radius:3px!important;background:rgba(8,10,12,.14)!important;
+}
+html body main .av-studio-table thead th{
+  background:linear-gradient(100deg,#71364c,#542536 65%,#37242e)!important;
+  color:#f4e8e8!important;border-bottom:1px solid rgba(210,177,132,.27)!important;
+}
+html body main .av-studio-table tbody tr:nth-child(even){background:rgba(113,54,76,.055)!important}
+html body main .av-studio-output,
+html body main .av-studio-report{
+  border:1px solid rgba(173,113,141,.26)!important;border-left:3px solid #8e536b!important;
+  border-radius:3px!important;
+  background:linear-gradient(105deg,rgba(113,54,76,.2),rgba(120,164,154,.035) 78%),#151619!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.025)!important;
+}
+html body main .av-studio-note,
+html body main .av-studio-collection-item{
+  border:1px solid rgba(195,163,124,.17)!important;border-left:2px solid rgba(113,54,76,.68)!important;
+  border-radius:3px!important;background:linear-gradient(145deg,rgba(113,54,76,.11),rgba(255,255,255,.014))!important;
+}
+html body main .av-studio-note h4{color:#d8aebe!important}
+html body main .av-studio-delete{color:#d39aaf!important}
+html body main .av-studio-focus{
+  border-color:rgba(195,163,124,.22)!important;border-top:2px solid var(--av-spectral-wine)!important;
+  background:radial-gradient(ellipse at 50% 0%,rgba(113,54,76,.25),transparent 68%),#13171a!important;
+}
+html body main .av-studio-clock{color:#f0d7dc!important;text-shadow:0 0 24px rgba(173,113,141,.18)!important}
+html body main .av-studio-privacy{border-color:rgba(173,113,141,.2)!important}
+
+/* Country profiles, economy instruments and timeline controls. */
+html body main .av-country-profile-toolbar,
+html body main .av-economy-toolbar{
+  border:1px solid rgba(195,163,124,.18)!important;border-left:2px solid var(--av-spectral-wine)!important;
+  border-radius:3px!important;background:linear-gradient(135deg,rgba(113,54,76,.11),rgba(255,255,255,.012))!important;
+}
+html body main .av-country-profile-indicators{
+  border-color:rgba(195,163,124,.18)!important;border-radius:3px!important;
+  background:rgba(255,255,255,.018)!important;
+}
+html body main .av-country-profile-indicators legend{color:#d0a0b1!important}
+html body main .av-country-profile-indicators label,
+html body main .av-country-profile-countries label{color:#d2c8c0!important}
+html body main .av-country-profile-indicators input,
+html body main .av-country-profile-countries input,
+html body main .av-timeline-check input{accent-color:#965a73!important}
+html body main .av-country-profile-grid>*{
+  border:1px solid rgba(195,163,124,.16)!important;border-top:2px solid rgba(113,54,76,.65)!important;
+  border-radius:3px!important;background:linear-gradient(145deg,rgba(113,54,76,.09),rgba(255,255,255,.012))!important;
+}
+html body main #av-timeline-range{
+  appearance:none!important;height:4px!important;border-radius:999px!important;
+  background:linear-gradient(90deg,#6e354c,#ad718d 54%,#d2b184)!important;accent-color:#ad718d!important;
+}
+html body main #av-timeline-range::-webkit-slider-thumb{
+  appearance:none;width:15px;height:15px;border:2px solid #e8c8cf;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#e4c4cb,#71364c 75%);
+  box-shadow:0 0 0 4px rgba(173,113,141,.14),0 0 12px rgba(173,113,141,.32);
+}
+html body main #av-timeline-range::-moz-range-thumb{
+  width:12px;height:12px;border:2px solid #e8c8cf;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#e4c4cb,#71364c 75%);
+  box-shadow:0 0 0 4px rgba(173,113,141,.14),0 0 12px rgba(173,113,141,.32);
+}
+html body main .av-timeline-filters button[aria-pressed="true"]{
+  background:linear-gradient(135deg,#71364c,#542536 76%)!important;
+  border-color:#a76d85!important;color:#fff0ed!important;
+}
+html body main .av-timeline-controls{
+  border-left:2px solid rgba(113,54,76,.82)!important;
+  background:linear-gradient(110deg,rgba(113,54,76,.09),rgba(255,255,255,.018))!important;
+}
+html body main .av-era-block{
+  border-top-color:rgba(173,113,141,.58)!important;
+  background:linear-gradient(145deg,rgba(113,54,76,.07),rgba(255,255,255,.012))!important;
+}
+
+/* Simulations and multi-stage learning instruments share the spectral material. */
+html body main .av-simulation-stage{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  border:1px solid rgba(195,163,124,.22)!important;border-top:2px solid var(--av-spectral-wine)!important;
+  border-radius:4px!important;
+  background:
+    radial-gradient(ellipse at 96% 0%,rgba(113,54,76,.25),transparent 45%),
+    radial-gradient(ellipse at 8% 100%,rgba(120,164,154,.075),transparent 40%),
+    linear-gradient(145deg,#211a20,#14171a 78%)!important;
+  box-shadow:0 16px 34px rgba(0,0,0,.16)!important;
+}
+html body main .av-simulation-stage::after{
+  content:"";position:absolute;z-index:-1;right:-68px;top:-115px;width:260px;aspect-ratio:1;
+  border:1px solid rgba(173,113,141,.17);border-radius:50%;
+  box-shadow:0 0 0 22px rgba(113,54,76,.03),0 0 0 54px rgba(120,164,154,.018);
+  pointer-events:none;
+}
+html body main .av-simulation-list button{
+  border-color:rgba(195,163,124,.16)!important;border-left:2px solid transparent!important;border-radius:3px!important;
+  background:linear-gradient(100deg,rgba(255,255,255,.025),rgba(255,255,255,.008))!important;
+}
+html body main .av-simulation-list button[aria-pressed="true"]{
+  border-color:rgba(173,113,141,.48)!important;border-left-color:#965a73!important;
+  background:linear-gradient(100deg,rgba(113,54,76,.38),rgba(255,255,255,.025))!important;
+}
+html body main .av-dilemma-question{
+  border-left-color:#9c6079!important;background:linear-gradient(100deg,rgba(113,54,76,.2),rgba(255,255,255,.02))!important;
+}
+html body main .av-dilemma-options button{
+  border-color:rgba(195,163,124,.19)!important;border-radius:3px!important;
+  background:linear-gradient(145deg,rgba(113,54,76,.085),rgba(255,255,255,.016))!important;
+}
+html body main .av-dilemma-options button:hover,
+html body main .av-dilemma-options button.is-selected{
+  border-color:#aa6e86!important;background:linear-gradient(145deg,rgba(113,54,76,.33),rgba(255,255,255,.025))!important;
+}
+html body main .av-dilemma-result{
+  border-color:rgba(173,113,141,.28)!important;border-left:3px solid #8e536b!important;border-radius:3px!important;
+  background:linear-gradient(110deg,rgba(113,54,76,.16),rgba(120,164,154,.035))!important;
+}
+html body main .av-trilogy-track{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  border-color:rgba(195,163,124,.2)!important;border-top:2px solid var(--av-spectral-wine)!important;
+  border-radius:4px!important;
+  background:radial-gradient(ellipse at 50% 50%,rgba(113,54,76,.24),transparent 62%),#151619!important;
+}
+html body main .av-trilogy-track>svg path{
+  stroke:url(#av-trilogy-spectrum)!important;stroke-width:1.8!important;stroke-dasharray:4 6!important;
+}
+html body main .av-trilogy-node{
+  border-color:rgba(195,163,124,.2)!important;border-radius:3px!important;
+  background:linear-gradient(145deg,#231b22,#16191b)!important;
+}
+html body main .av-trilogy-node.is-active{
+  border-color:#b67a91!important;background:linear-gradient(145deg,#71364c,#382330)!important;
+  box-shadow:0 0 0 2px rgba(173,113,141,.1),0 12px 25px rgba(0,0,0,.22)!important;
+}
+
+/* Light theme: spectral colors remain, while the plotting field becomes warm paper. */
+html[data-av-theme="light"] body main :is(.av-graph-stage,.av-system-stage,.av-economy-chart-wrap){
+  background:
+    radial-gradient(ellipse at 50% 48%,rgba(120,61,81,.12),transparent 58%),
+    radial-gradient(ellipse at 16% 90%,rgba(86,133,124,.08),transparent 40%),
+    linear-gradient(145deg,#f6f1e9,#e9e2d8)!important;
+  border-color:rgba(84,56,39,.22)!important;border-top-color:#783d51!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 12px 28px rgba(56,39,26,.08)!important;
+}
+html[data-av-theme="light"] body main :is(.av-graph-stage,.av-system-stage,.av-economy-chart-wrap)::before{
+  border-color:rgba(120,61,81,.14)!important;
+  box-shadow:0 0 0 22px rgba(120,61,81,.025),0 0 0 54px rgba(86,133,124,.02)!important;
+}
+html[data-av-theme="light"] body main :is(.av-graph-stage,.av-system-stage,.av-economy-chart-wrap)::after{
+  border-color:rgba(120,61,81,.16)!important;
+}
+html[data-av-theme="light"] body main .av-graph-node text,
+html[data-av-theme="light"] body main .av-system-node text{
+  fill:#302a28!important;stroke:rgba(246,241,233,.82)!important;
+}
+html[data-av-theme="light"] body main .av-graph-node-orbit,
+html[data-av-theme="light"] body main .av-system-node-orbit{opacity:.28!important}
+html[data-av-theme="light"] body main .av-graph-node-core{
+  fill:url(#av-graph-node-fill)!important;stroke:#80613f!important;
+  filter:drop-shadow(0 4px 7px rgba(72,52,39,.12))!important;
+}
+html[data-av-theme="light"] body main .av-system-node-core{
+  fill:url(#av-system-node-fill)!important;stroke:#80613f!important;
+  filter:drop-shadow(0 4px 7px rgba(72,52,39,.12))!important;
+}
+html[data-av-theme="light"] body main .av-graph-node-halo,
+html[data-av-theme="light"] body main .av-system-node-halo{opacity:.32!important}
+html[data-av-theme="light"] body main .av-graph-edge{opacity:.72!important}
+html[data-av-theme="light"] body main .av-graph-edge.is-muted{opacity:.06!important}
+html[data-av-theme="light"] body main .av-system-edge-label{
+  fill:#6a5b53!important;stroke:#eee8df!important;
+}
+html[data-av-theme="light"] body main .av-graph-detail,
+html[data-av-theme="light"] body main .av-system-detail{
+  background:radial-gradient(ellipse at 100% 0%,rgba(120,61,81,.1),transparent 48%),linear-gradient(145deg,#f8f3eb,#ece5dc)!important;
+  border-color:rgba(84,56,39,.2)!important;border-top-color:#783d51!important;
+  box-shadow:0 12px 28px rgba(56,39,26,.08)!important;
+}
+html[data-av-theme="light"] body main .av-graph-detail::before,
+html[data-av-theme="light"] body main .av-system-detail::before{
+  border-color:rgba(120,61,81,.17)!important;
+  box-shadow:0 0 0 18px rgba(120,61,81,.025),0 0 0 40px rgba(86,133,124,.02)!important;
+}
+html[data-av-theme="light"] body main .av-graph-detail>small,
+html[data-av-theme="light"] body main .av-system-detail>small{color:#783d51!important}
+html[data-av-theme="light"] body main .av-graph-detail h3,
+html[data-av-theme="light"] body main .av-system-detail h3{color:#28221f!important}
+html[data-av-theme="light"] body main .av-graph-detail>p,
+html[data-av-theme="light"] body main .av-system-detail>p,
+html[data-av-theme="light"] body main .av-graph-rel-list b{color:#514840!important}
+html[data-av-theme="light"] body main .av-graph-work{
+  background:rgba(120,61,81,.08)!important;border-left-color:#783d51!important;
+}
+html[data-av-theme="light"] body main .av-graph-work strong{color:#542536!important}
+html[data-av-theme="light"] body main .av-studio-panel{
+  background:radial-gradient(ellipse at 100% 0%,rgba(120,61,81,.07),transparent 46%),rgba(255,255,255,.38)!important;
+}
+html[data-av-theme="light"] body main .av-studio-tabs{
+  background:linear-gradient(90deg,rgba(120,61,81,.06),transparent 70%)!important;
+}
+html[data-av-theme="light"] body main .av-studio-tabs button[aria-selected="true"]{
+  background:linear-gradient(135deg,#783d51,#542536)!important;color:#fff1ef!important;
+}
+html[data-av-theme="light"] body main .av-studio-button{
+  background:linear-gradient(135deg,#783d51,#542536)!important;color:#fff1ef!important;border-color:#783d51!important;
+}
+html[data-av-theme="light"] body main .av-studio-button.is-quiet{
+  background:rgba(120,61,81,.045)!important;color:#542536!important;border-color:rgba(120,61,81,.24)!important;
+}
+html[data-av-theme="light"] body main .av-studio-output,
+html[data-av-theme="light"] body main .av-studio-report,
+html[data-av-theme="light"] body main .av-dilemma-result{
+  background:linear-gradient(105deg,rgba(120,61,81,.085),rgba(86,133,124,.035)),#f6f1e9!important;
+  color:#403832!important;border-color:rgba(120,61,81,.25)!important;
+}
+html[data-av-theme="light"] body main .av-studio-note,
+html[data-av-theme="light"] body main .av-studio-collection-item,
+html[data-av-theme="light"] body main .av-dilemma-options button{
+  background:linear-gradient(145deg,#faf6ef,#eee7df)!important;
+  border-color:rgba(84,56,39,.17)!important;color:#403832!important;
+}
+html[data-av-theme="light"] body main .av-studio-note h4{color:#783d51!important}
+html[data-av-theme="light"] body main .av-country-profile-toolbar,
+html[data-av-theme="light"] body main .av-economy-toolbar{
+  background:linear-gradient(135deg,rgba(120,61,81,.075),rgba(255,255,255,.48))!important;
+  border-color:rgba(84,56,39,.2)!important;border-left-color:#783d51!important;
+}
+html[data-av-theme="light"] body main .av-country-profile-indicators{
+  background:rgba(255,255,255,.4)!important;border-color:rgba(84,56,39,.18)!important;
+}
+html[data-av-theme="light"] body main .av-country-profile-indicators label,
+html[data-av-theme="light"] body main .av-country-profile-countries label{color:#514840!important}
+html[data-av-theme="light"] body main .av-simulation-stage{
+  background:radial-gradient(ellipse at 96% 0%,rgba(120,61,81,.12),transparent 45%),linear-gradient(145deg,#f7f1e9,#ece5dc)!important;
+  border-color:rgba(84,56,39,.2)!important;border-top-color:#783d51!important;
+  box-shadow:0 12px 28px rgba(56,39,26,.08)!important;
+}
+html[data-av-theme="light"] body main .av-simulation-stage h3{color:#28221f!important}
+html[data-av-theme="light"] body main .av-simulation-stage>p{color:#514840!important}
+html[data-av-theme="light"] body main .av-simulation-list button{
+  background:linear-gradient(100deg,#faf6ef,#eee7df)!important;color:#514840!important;
+  border-color:rgba(84,56,39,.16)!important;
+}
+html[data-av-theme="light"] body main .av-simulation-list button[aria-pressed="true"]{
+  background:linear-gradient(100deg,rgba(120,61,81,.17),rgba(255,255,255,.55))!important;
+  border-color:#9b667c!important;color:#542536!important;
+}
+html[data-av-theme="light"] body main .av-trilogy-track{
+  background:radial-gradient(ellipse at 50% 50%,rgba(120,61,81,.12),transparent 62%),#eee8df!important;
+  border-color:rgba(84,56,39,.2)!important;border-top-color:#783d51!important;
+}
+html[data-av-theme="light"] body main .av-trilogy-node{
+  background:linear-gradient(145deg,#faf6ef,#eae2d8)!important;color:#28221f!important;
+  border-color:rgba(84,56,39,.18)!important;
+}
+html[data-av-theme="light"] body main .av-trilogy-node.is-active{
+  background:linear-gradient(145deg,#783d51,#542536)!important;color:#fff1ef!important;
+  border-color:#783d51!important;
+}
+
+/* The orbit is ornamental, never a cursor-follow effect; respect reduced motion. */
+@media(prefers-reduced-motion:reduce){
+  html body main :is(.av-graph-stage,.av-system-stage,.av-economy-chart-wrap)::after,
+  html body main .av-graph-edge,
+  html body main .av-graph-node-orbit{animation:none!important}
+}
+@media(max-width:680px){
+  html body main :is(.av-graph-stage,.av-system-stage,.av-economy-chart-wrap)::before{width:78%}
+  html body main :is(.av-graph-stage,.av-system-stage,.av-economy-chart-wrap)::after{width:84%}
+  html body main .av-system-node-orbit{opacity:.12!important}
+}
+/* AVANTY_SPECTRAL_ORBIT_V1_END */
