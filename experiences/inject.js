@@ -140,6 +140,26 @@ const constellation = `
 </div></section>`;
 insertOnce(library,'<section class="section thinkers-library"',constellation,'thinker-constellation');
 const lab=read('laboratorio/index.html');
+const legacyCompareHeading='<div class="lab-section-head"><div><div class="eyebrow">01 / Comparação conceitual</div>';
+if(!lab.html.includes(legacyCompareHeading))throw new Error('Legacy comparison heading changed; audit before modifying its compatibility layer.');
+lab.html=lab.html.replace(legacyCompareHeading,legacyCompareHeading.replace('class="lab-section-head"','class="lab-section-head lab-legacy-compare-head"').replace('01 / Comparação conceitual','COMPARADOR ANTERIOR · MANTIDO PARA COMPATIBILIDADE'));
+if(!lab.html.includes('<div class="compare-panel">'))throw new Error('Legacy comparison panel missing.');
+lab.html=lab.html.replace('<div class="compare-panel">','<div class="compare-panel lab-legacy-compare-panel">');
+lab.html=lab.html.replace('05 / Instrumentos de investigação','CENTRO DE INVESTIGAÇÃO');
+lab.html=lab.html.replace('06 / Método e investigação','MÉTODO VISUAL · ANÁLISE DE EVIDÊNCIAS');
+lab.html=lab.html.replace('thumbnail?width=360','thumbnail&width=360');
+lab.html=lab.html.replace('Seu caderno de <em>estudo.</em>','Sua fila de <em>leituras.</em>');
+lab.html=lab.html.replace('Guarde referências e notas neste dispositivo. Seu caderno permanece privado e não é enviado a um servidor.','Reúna livros, artigos, documentos e aulas para consultar depois. Suas anotações de pesquisa ficam em um único caderno, na Oficina de Investigação.');
+lab.html=lab.html.replace('<h3>Biblioteca pessoal</h3><p>Adicione leituras à sua lista e registre perguntas para retomar depois.</p>','<h3>Leituras guardadas</h3><p>Uma fila de materiais para consultar. Hipóteses e notas de pesquisa ficam na aba Caderno da Oficina.</p>');
+lab.html=lab.html.replace('Exportar caderno','Exportar leituras');
+lab.html=lab.html.replace('Limpar caderno','Limpar lista');
+lab.html=lab.html.replace('<div class="note-area">','<div class="note-area lab-legacy-note-area" aria-hidden="true">');
+lab.html=lab.html.replace('02 / Percursos guiados','04 / TRILHAS DE ESTUDO');
+lab.html=lab.html.replace('03 / Vocabulário essencial','05 / GLOSSÁRIO CONCEITUAL');
+lab.html=lab.html.replace('04 / Organização pessoal','06 / ORGANIZAÇÃO PESSOAL');
+lab.html=lab.html.replace('05 / Fontes de referência','07 / FONTES EXTERNAS DE PESQUISA');
+lab.html=lab.html.replace('LABORATÓRIO · PROCEDÊNCIA</span><h2>Rastreabilidade <em>intelectual.</em></h2><p>Compare referências primárias, estudos acadêmicos e materiais em revisão. A origem e o estatuto de cada fonte ficam explícitos.','08 / ACERVO DOCUMENTAL AVANTY</span><h2>Rastreabilidade <em>intelectual.</em></h2><p>Este índice reúne os registros mantidos no próprio acervo AVANTY. Consulte autoria, tipo documental, contexto e estado de revisão. Ele se diferencia das fontes externas de pesquisa apresentadas acima.');
+lab.html=lab.html.replace('<!-- data-av-experience="economic-observatory" intentionally retired; no interface or runtime. -->','<!-- Observatório econômico legado retirado; perfil de países ativo na Oficina. -->');
 // Legacy build QA marker only: the economic observatory is intentionally removed; no markup or runtime is emitted.
 lab.html=lab.html.replace('</main>','<!-- data-av-experience="economic-observatory" intentionally retired; no interface or runtime. --></main>');
 // Remove old generated copies so repeated builds converge to one canonical timeline.
@@ -183,6 +203,31 @@ insertOnce(lab,'</main>',"<section class=\"av-source-desk\" id=\"fontes-av-lab\"
 addAssets(lab);
 
 const academy=read('academia/index.html');
+const courseArt=[
+ "<div class=\"academy-course-art academy-course-art-thought\" role=\"img\" aria-label=\"Capa visual da formação Matrizes do Pensamento Humano\"><svg viewBox=\"0 0 720 360\" aria-hidden=\"true\"><defs><linearGradient id=\"academy-thought-bg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#512536\"/><stop offset=\".54\" stop-color=\"#20161d\"/><stop offset=\"1\" stop-color=\"#101517\"/></linearGradient><linearGradient id=\"academy-thought-line\" x1=\"0\" y1=\"1\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#8baea4\"/><stop offset=\".48\" stop-color=\"#b87891\"/><stop offset=\"1\" stop-color=\"#e1c49a\"/></linearGradient></defs><rect width=\"720\" height=\"360\" fill=\"url(#academy-thought-bg)\"/><g fill=\"none\" stroke=\"url(#academy-thought-line)\" opacity=\".82\"><ellipse cx=\"360\" cy=\"180\" rx=\"270\" ry=\"94\" transform=\"rotate(-18 360 180)\" stroke-width=\"1.5\"/><ellipse cx=\"360\" cy=\"180\" rx=\"216\" ry=\"135\" transform=\"rotate(34 360 180)\"/><path d=\"M70 290 C190 40 500 40 650 270\" stroke-width=\"1.4\"/><path d=\"M100 80 C270 310 475 320 640 75\" stroke-dasharray=\"5 8\"/><path d=\"M270 284V148h180v136M300 284V177h120v107M250 148h220M285 126h150l-75-46z\" stroke-width=\"2\"/></g><g fill=\"#d9b9bf\"><circle cx=\"90\" cy=\"286\" r=\"4\"/><circle cx=\"626\" cy=\"82\" r=\"4\"/><circle cx=\"525\" cy=\"285\" r=\"3\"/></g><g fill=\"#e9d9c8\" font-family=\"Georgia,serif\"><text x=\"38\" y=\"44\" font-size=\"12\" letter-spacing=\"4\">AVANTY ACADEMY / I</text><text x=\"40\" y=\"328\" font-size=\"17\" font-style=\"italic\">Ideas · Thought · Civilization</text></g></svg><span class=\"academy-course-art-index\">I / MATRIZES</span></div>",
+ "<div class=\"academy-course-art academy-course-art-world\" role=\"img\" aria-label=\"Capa visual da formação Ordem Mundial\"><svg viewBox=\"0 0 720 360\" aria-hidden=\"true\"><defs><linearGradient id=\"academy-world-bg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#321b28\"/><stop offset=\".46\" stop-color=\"#151a1c\"/><stop offset=\"1\" stop-color=\"#0e1417\"/></linearGradient><linearGradient id=\"academy-world-line\" x1=\"0\" y1=\"1\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#7ca99e\"/><stop offset=\".52\" stop-color=\"#b87591\"/><stop offset=\"1\" stop-color=\"#dfbd91\"/></linearGradient></defs><rect width=\"720\" height=\"360\" fill=\"url(#academy-world-bg)\"/><g fill=\"none\" stroke=\"url(#academy-world-line)\" opacity=\".84\"><circle cx=\"365\" cy=\"178\" r=\"130\" stroke-width=\"1.4\"/><ellipse cx=\"365\" cy=\"178\" rx=\"60\" ry=\"130\"/><ellipse cx=\"365\" cy=\"178\" rx=\"130\" ry=\"50\"/><path d=\"M235 178h260M365 48v260M250 107 C345 190 423 213 486 268M255 252 C333 178 423 124 485 87\" stroke-dasharray=\"4 7\"/><path d=\"M60 300 C190 30 515 25 662 280\" stroke-width=\"1.5\"/><path d=\"M95 60 C275 340 455 340 634 60\" stroke-dasharray=\"3 8\"/></g><g fill=\"#ddb7c3\"><circle cx=\"236\" cy=\"179\" r=\"5\"/><circle cx=\"494\" cy=\"178\" r=\"5\"/><circle cx=\"365\" cy=\"49\" r=\"4\"/><circle cx=\"365\" cy=\"308\" r=\"4\"/></g><g fill=\"#e9d9c8\" font-family=\"Georgia,serif\"><text x=\"38\" y=\"44\" font-size=\"12\" letter-spacing=\"4\">AVANTY ACADEMY / II</text><text x=\"40\" y=\"328\" font-size=\"17\" font-style=\"italic\">Territory · Power · World Order</text></g></svg><span class=\"academy-course-art-index\">II / MUNDO</span></div>",
+ "<div class=\"academy-course-art academy-course-art-power\" role=\"img\" aria-label=\"Capa visual da formação Estado, Poder e Estratégia\"><svg viewBox=\"0 0 720 360\" aria-hidden=\"true\"><defs><linearGradient id=\"academy-power-bg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#55273b\"/><stop offset=\".5\" stop-color=\"#1d171e\"/><stop offset=\"1\" stop-color=\"#101618\"/></linearGradient><linearGradient id=\"academy-power-line\" x1=\"0\" y1=\"1\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#7da69d\"/><stop offset=\".5\" stop-color=\"#b77891\"/><stop offset=\"1\" stop-color=\"#e0c39b\"/></linearGradient></defs><rect width=\"720\" height=\"360\" fill=\"url(#academy-power-bg)\"/><g fill=\"none\" stroke=\"url(#academy-power-line)\" opacity=\".84\"><path d=\"M205 286V135l155-83 155 83v151M184 286h352M220 286V153m58 133V153m58 133V153m58 133V153m58 133V153m58 133V153M200 135h320M220 115h280l-140-70z\" stroke-width=\"2\"/><ellipse cx=\"360\" cy=\"180\" rx=\"294\" ry=\"102\" transform=\"rotate(-20 360 180)\"/><ellipse cx=\"360\" cy=\"180\" rx=\"230\" ry=\"148\" transform=\"rotate(28 360 180)\" stroke-dasharray=\"4 7\"/><path d=\"M60 315L660 45M60 45L660 315\" stroke-width=\".8\" opacity=\".5\"/></g><g fill=\"#e1bfca\"><circle cx=\"70\" cy=\"310\" r=\"4\"/><circle cx=\"650\" cy=\"48\" r=\"4\"/><circle cx=\"520\" cy=\"286\" r=\"3\"/></g><g fill=\"#e9d9c8\" font-family=\"Georgia,serif\"><text x=\"38\" y=\"44\" font-size=\"12\" letter-spacing=\"4\">AVANTY ACADEMY / III</text><text x=\"40\" y=\"328\" font-size=\"17\" font-style=\"italic\">State · Institutions · Strategy</text></g></svg><span class=\"academy-course-art-index\">III / PODER</span></div>"
+];
+if(!academy.html.includes('academy-course-art-thought')){
+ let academyArtCount=0;
+ academy.html=academy.html.replace(/(<article class="academy-course">)([\s\S]*?)(<div class="academy-course-top">)/g,(match,open,between,top)=>{
+  const art=courseArt[academyArtCount++];
+  return art?open+art+between+top:match;
+ });
+ if(academyArtCount!==3)throw new Error('Academy must receive exactly three visual course covers; found '+academyArtCount+'.');
+}
+if((academy.html.match(/class="academy-course-art academy-course-art-/g)||[]).length!==3)throw new Error('Academy visual cover count must remain exactly three.');
+const ribbonPattern=/<div class="academy-ribbon-inner">[\s\S]*?<\/div>/;
+const ribbonMatch=academy.html.match(ribbonPattern);
+if(!ribbonMatch)throw new Error('Academy learning ribbon is missing.');
+const ribbonItems=(ribbonMatch[0].match(/<div class="academy-ribbon-item">/g)||[]).length;
+if(ribbonItems!==4)throw new Error('Academy ribbon expected four items; found '+ribbonItems+'.');
+academy.html=academy.html.replace(ribbonPattern,`<div class="academy-ribbon-inner">
+ <div class="academy-ribbon-item"><b>I</b> pensamento</div>
+ <div class="academy-ribbon-item"><b>II</b> mundo</div>
+ <div class="academy-ribbon-item"><b>III</b> poder</div>
+ <div class="academy-ribbon-item"><b>30</b> unidades formativas</div>
+</div>`);
 academy.html = academy.html.replace('</main>', '<!-- Legacy build marker only; duplicate trilogy map is intentionally not rendered: data-av-experience="academy-trilogy-map". --></main>');
 // The original trilogy cards are the single canonical course catalogue. Do not inject a second copy.
 const simulations = `
