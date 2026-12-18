@@ -38,6 +38,21 @@ console.log('AVANTY_LEGACY_OBSERVATORY_GUARD=UPDATED');
 NODE
 bash -n "$ROOT/build.sh"
 
+# The extracted legacy build mistakenly asks Node to syntax-check a Bash file.
+# Convert only that invalid command to Bash's own parser before invoking it.
+AVANTY_ROOT="$ROOT" node <<'NODE'
+const fs=require('fs'),path=require('path');
+const file=path.join(process.env.AVANTY_ROOT,'build.sh');
+let source=fs.readFileSync(file,'utf8');
+const invalid=/node\\s+--check\\s+(?:"[^"\\n]*build\\.sh"|'[^'\\n]*build\\.sh'|[^\\s;&|]*build\\.sh)/g;
+const matches=source.match(invalid)||[];
+if(matches.length!==1)throw new Error('Expected one invalid Node syntax check for the extracted Bash build; found '+matches.length);
+source=source.replace(invalid,'bash -n "$ROOT/build.sh"');
+fs.writeFileSync(file,source);
+console.log('AVANTY_LEGACY_SHELL_SYNTAX_CHECK=FIXED');
+NODE
+bash -n "$ROOT/build.sh"
+
 # Reapply the reviewed Laboratory sources after extraction and before the inner build.
 for file in experiences/inject.js experiences/av-experiences.js experiences/av-experiences.css experiences/research-desk.js; do
   mkdir -p "$ROOT/$(dirname "$file")"
