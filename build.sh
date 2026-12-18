@@ -45,8 +45,8 @@ source=source.slice(0,academyStart)+'# Academia navigation is audited from the g
 const yearMarker='Economic Observatory still lacks a dynamic year ceiling';
 const yearAt=source.indexOf(yearMarker);
 if(yearAt<0)throw new Error('Expected legacy Observatory year-ceiling assertion was not found.');
-const yearStart=source.lastIndexOf('\\n',yearAt)+1;
-const yearEnd=source.indexOf('\\n',yearAt);
+const yearStart=source.lastIndexOf('\n',yearAt)+1;
+const yearEnd=source.indexOf('\n',yearAt);
 const yearLine=source.slice(yearStart,yearEnd<0?source.length:yearEnd);
 if(!yearLine.includes('economy.includes')||!yearLine.includes('maxYear'))throw new Error('Legacy Observatory year-ceiling assertion did not match the expected check.');
 source=source.slice(0,yearStart)+'// Retired Observatory check replaced by the Laboratory country-profile year-bound audit.'+source.slice(yearEnd<0?source.length:yearEnd);
