@@ -2510,3 +2510,15 @@ html[data-av-theme="light"] body main .course-hero-copy .course-lead{color:#5425
 }
 
 /* AVANTY_SPECTRAL_ORBIT_V2_END */
+
+
+
+/* SVG gradient IDs are local to each diagram: keep Library and Laboratory lines independent. */
+html body main .av-graph-spectrum-orbit,
+html body main .av-graph-spectrum-curve{stroke:url(#av-graph-spectrum)!important}
+html body main .av-system-spectrum-orbit,
+html body main .av-system-spectrum-curve{stroke:url(#av-system-spectrum)!important}
+html[data-av-theme="light"] body main .av-graph-spectrum-orbit,
+html[data-av-theme="light"] body main .av-graph-spectrum-curve{stroke:#783d51!important}
+html[data-av-theme="light"] body main .av-system-spectrum-orbit,
+html[data-av-theme="light"] body main .av-system-spectrum-curve{stroke:#783d51!important}
