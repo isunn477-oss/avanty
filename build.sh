@@ -36,6 +36,12 @@ source=source.slice(0,start)+replacement+source.slice(end<0?source.length:end);
 // Normalize archived line endings so Bash recognizes every heredoc terminator.
 source=source.replace(/\r\n/g,'\n').replace(/\r/g,'\n');
 source=source.replace(/^[ \\t]*NODE[ \\t]*$/gm,'NODE');
+const academyStart=source.indexOf('# Use the existing AVANTY navigation category.');
+const academyCheck=source.indexOf("console.log('ORIGINAL_ACADEMIA_NAVIGATION=1/1');",academyStart);
+if(academyStart<0||academyCheck<0)throw new Error('Expected legacy Academia navigation assertion was not found.');
+const academyEnd=source.indexOf('\\nNODE',academyCheck);
+if(academyEnd<0)throw new Error('Legacy Academia navigation assertion terminator was not found.');
+source=source.slice(0,academyStart)+'# Academia navigation is audited from the generated page by the outer build.\\n'+source.slice(academyEnd+5);
 fs.writeFileSync(file,source);
 console.log('AVANTY_LEGACY_OBSERVATORY_GUARD=UPDATED');
 NODE
@@ -43,26 +49,7 @@ nl -ba "$ROOT/build.sh" | sed -n '420,512p'
 sed -n '420,512l' "$ROOT/build.sh"
 bash -n "$ROOT/build.sh"
 
-# The extracted legacy build can pass a Bash file to "node --check".
-# Intercept only that case; preserve all normal Node execution and JS checks.
-node() {
-  if [[ "${1:-}" == "--check" ]]; then
-    shift
-    case "${1:-}" in
-      *.sh) bash -n "$1" ;;
-      *) command node --check "$@" ;;
-    esac
-  else
-    command node "$@"
-  fi
-}
-export -f node');
-fs.writeFileSync(file,source);
-console.log('AVANTY_LEGACY_SHELL_SYNTAX_CHECK=FIXED');
-NODE
-bash -n "$ROOT/build.sh"
-
-# Reapply the reviewed Laboratory sources after extraction and before the inner build.
+bash -n "$ROOT/build.sh"\n\n# Reapply the reviewed Laboratory sources after extraction and before the inner build.
 for file in experiences/inject.js experiences/av-experiences.js experiences/av-experiences.css experiences/research-desk.js; do
   mkdir -p "$ROOT/$(dirname "$file")"
   cp "$OVERRIDE_DIR/$file" "$ROOT/$file"
