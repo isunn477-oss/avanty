@@ -605,8 +605,20 @@ if(fs.existsSync(jsPath)){
  let js=fs.readFileSync(jsPath,'utf8');
  const old="function applyView(){\n  const w=900/zoom,h=550/zoom,x=(900-w)/2-panX,y=(550-h)/2-panY;\n  svg.setAttribute('viewBox',x+' '+y+' '+w+' '+h);\n }";
  const fixed="function applyView(){\n  const w=900/zoom,h=550/zoom;\n  const maxPanX=Math.max(0,(900-w)/2),maxPanY=Math.max(0,(550-h)/2);\n  panX=Math.max(-maxPanX,Math.min(maxPanX,panX));\n  panY=Math.max(-maxPanY,Math.min(maxPanY,panY));\n  const x=(900-w)/2-panX,y=(550-h)/2-panY;\n  svg.setAttribute('viewBox',x+' '+y+' '+w+' '+h);\n }";
- if(js.includes(old))js=js.replace(old,fixed);
- else if(!js.includes('const maxPanX=Math.max(0,(900-w)/2)'))throw new Error('Could not locate thinker graph pan handler');
+ if(js.includes(old)){
+  js=js.replace(old,fixed);
+ }else{
+  const currentSpectralGraph=
+   js.includes('const baseWidth=1200,baseHeight=760;')&&
+   js.includes('const w=baseWidth/zoom,h=baseHeight/zoom;')&&
+   js.includes('const maxPanX=Math.max(0,(baseWidth-w)/2),maxPanY=Math.max(0,(baseHeight-h)/2);')&&
+   js.includes('panX=Math.max(-maxPanX,Math.min(maxPanX,panX));')&&
+   js.includes('panY=Math.max(-maxPanY,Math.min(maxPanY,panY));')&&
+   js.includes('svg.setAttribute(\'viewBox\',((baseWidth-w)/2-panX)+\' \'+((baseHeight-h)/2-panY)+\' \'+w+\' \'+h);');
+  const previouslyGuardedLegacyGraph=js.includes('const maxPanX=Math.max(0,(900-w)/2)')&&js.includes('const maxPanY=Math.max(0,(550-h)/2)');
+  if(!currentSpectralGraph&&!previouslyGuardedLegacyGraph)
+   throw new Error('Thinker graph pan bounds are missing or do not match a supported graph layout.');
+ }
  fs.writeFileSync(jsPath,js);
 }
 const redirects=[];
