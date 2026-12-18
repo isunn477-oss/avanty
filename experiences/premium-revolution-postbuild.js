@@ -64,6 +64,7 @@ function walk(dir){
   if(ent.isDirectory()){walk(file);continue;}
   if(!ent.isFile()||!ent.name.endsWith('.html'))continue;
   let html=fs.readFileSync(file,'utf8');
+  html=html.replaceAll('thumbnail?width=360','thumbnail&width=360');
   html=html.replace('<!-- data-av-experience="economic-observatory" intentionally retired; no interface or runtime. -->','');
   html=html.replace('<!-- data-av-experience="academy-trilogy-map" intentionally retired; no duplicate map is rendered. -->','');
   html=html.replaceAll('avanty-premium-20261218-1',version);
