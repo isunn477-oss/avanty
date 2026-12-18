@@ -60,12 +60,22 @@ const panels = `
 `;
 const additionalPanels = `
  <section class="av-studio-panel" data-studio-panel="country-profile" id="av-studio-panel-country-profile" aria-labelledby="av-studio-tab-country-profile" role="tabpanel" tabindex="0" hidden>
-  <div class="av-studio-intro"><span>09 / PERFIL ECONÔMICO COMPARADO</span><p>Consulte os quatro indicadores oficiais do Observatório para uma economia. Cada métrica informa seu próprio ano mais recente disponível; valores ausentes não são estimados.</p></div>
+  <div class="av-studio-intro"><span>09 / PERFIL ECONÔMICO COMPARADO</span><p>Escolha as séries do Banco Mundial que deseja comparar. Os anos disponíveis podem diferir entre economias e indicadores; cada valor deve ser lido junto ao ano informado. Lacunas não são interpoladas nem estimadas.</p></div>
   <div class="av-studio-collection-toolbar av-country-profile-toolbar">
    <div class="av-country-profile-countries" id="av-country-profile-countries" role="group" aria-label="Economias para comparar">
-    <label><input type="checkbox" value="BRA" checked> Brasil</label><label><input type="checkbox" value="USA" checked> Estados Unidos</label><label><input type="checkbox" value="CHN" checked> China</label><label><input type="checkbox" value="DEU"> Alemanha</label><label><input type="checkbox" value="IND"> Índia</label><label><input type="checkbox" value="JPN"> Japão</label>
+    <label><input type="checkbox" value="BRA" checked> Brasil</label><label><input type="checkbox" value="USA" checked> Estados Unidos</label><label><input type="checkbox" value="CHN" checked> China</label><label><input type="checkbox" value="DEU"> Alemanha</label><label><input type="checkbox" value="IND"> Índia</label><label><input type="checkbox" value="JPN"> Japão</label><label><input type="checkbox" value="ARG"> Argentina</label><label><input type="checkbox" value="MEX"> México</label><label><input type="checkbox" value="CAN"> Canadá</label><label><input type="checkbox" value="GBR"> Reino Unido</label><label><input type="checkbox" value="FRA"> França</label><label><input type="checkbox" value="ZAF"> África do Sul</label><label><input type="checkbox" value="IDN"> Indonésia</label><label><input type="checkbox" value="KOR"> Coreia do Sul</label><label><input type="checkbox" value="AUS"> Austrália</label><label><input type="checkbox" value="TUR"> Turquia</label>
    </div>
-   <label for="av-country-profile-start">ANO INICIAL<input id="av-country-profile-start" type="number" min="1960" value="2000"></label>
+   <fieldset class="av-country-profile-indicators" id="av-country-profile-indicators"><legend>INDICADORES A CONSULTAR</legend>
+    <label><input type="checkbox" value="NY.GDP.MKTP.CD" checked> PIB nominal (US$ correntes)</label>
+    <label><input type="checkbox" value="NY.GDP.MKTP.KD.ZG" checked> Crescimento do PIB</label>
+    <label><input type="checkbox" value="FP.CPI.TOTL.ZG" checked> Inflação ao consumidor</label>
+    <label><input type="checkbox" value="SL.UEM.TOTL.ZS" checked> Desemprego total</label>
+    <label><input type="checkbox" value="NY.GDP.PCAP.CD"> PIB per capita</label>
+    <label><input type="checkbox" value="NE.TRD.GNFS.ZS"> Comércio (% do PIB)</label>
+    <label><input type="checkbox" value="BX.KLT.DINV.WD.GD.ZS"> Investimento estrangeiro direto (% do PIB)</label>
+    <label><input type="checkbox" value="SI.POV.GINI"> Índice de Gini</label>
+   </fieldset>
+   <label for="av-country-profile-start">ANO INICIAL<input id="av-country-profile-start" type="number" min="1960" value="2000"></label><label for="av-country-profile-end">ANO FINAL<input id="av-country-profile-end" type="number" min="1960" value="2026"></label>
    <button type="button" class="av-studio-button" id="av-country-profile-run">Consultar perfil</button>
   </div>
   <div class="av-studio-actions"><button type="button" class="av-studio-button is-quiet" id="av-country-profile-export" disabled>Exportar ficha (.csv)</button></div>

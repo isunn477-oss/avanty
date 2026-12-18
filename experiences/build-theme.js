@@ -10,6 +10,7 @@ const avCssPath = path.join(source, 'av-experiences.css');
 const editorialPath = path.join(source, 'editorial-theme.css');
 const avCss = fs.readFileSync(avCssPath, 'utf8');
 const editorialCss = fs.readFileSync(editorialPath, 'utf8');
+const visualQaCss = fs.readFileSync(path.join(source, 'visual-qa.css'), 'utf8');
 
 function section(text, startMarker, endMarker, label) {
   const start = text.indexOf(startMarker);
@@ -58,10 +59,9 @@ function validateCss(css, label) {
 const av = {
   base: section(avCss, '/* AVANTY — Living Atlas experience layer */', '/* HOME / map of seven fields */', 'experience base'),
   home: section(avCss, '/* HOME / map of seven fields */', '/* LIBRARY / intellectual constellation */', 'home experience'),
-  library: section(avCss, '/* LIBRARY / intellectual constellation */', '/* Global timeline */', 'library experience'),
-  timeline: section(avCss, '/* Global timeline */', '/* Lab / author comparison */', 'timeline experience'),
-  authors: section(avCss, '/* Lab / author comparison */', '/* Economic Observatory */', 'author comparison'),
-  economy: section(avCss, '/* Economic Observatory */', '/* Systems map */', 'economic observatory'),
+  library: section(avCss, '/* LIBRARY / intellectual constellation */', '/* Global timeline — single centred', 'library experience'),
+  timeline: section(avCss, '/* Global timeline — single centred', '/* Lab / author comparison */', 'timeline experience'),
+  authors: section(avCss, '/* Lab / author comparison */', '/* Systems map */', 'author comparison'),
   systems: section(avCss, '/* Systems map */', '/* Academy trilogy map */', 'systems map'),
   trilogy: section(avCss, '/* Academy trilogy map */', '/* Academy simulations */', 'academy trilogy'),
   simulations: section(avCss, '/* Academy simulations */', '/* Institution / editorial method flow */', 'academy simulations'),
@@ -74,8 +74,8 @@ const av = {
 const avSizes = {};
 avSizes['av-experiences-core.css'] = writeBundle('av-experiences-core.css', [av.base, av.responsive]);
 avSizes['av-experiences-home.css'] = writeBundle('av-experiences-home.css', [av.home]);
-avSizes['av-experiences-library.css'] = writeBundle('av-experiences-library.css', [av.library, av.timeline]);
-avSizes['av-experiences-lab.css'] = writeBundle('av-experiences-lab.css', [av.authors, av.economy, av.systems, av.controls, av.study]);
+avSizes['av-experiences-library.css'] = writeBundle('av-experiences-library.css', [av.library, av.timeline, visualQaCss]);
+avSizes['av-experiences-lab.css'] = writeBundle('av-experiences-lab.css', [av.authors, av.systems, av.controls, av.study, visualQaCss]);
 avSizes['av-experiences-academy.css'] = writeBundle('av-experiences-academy.css', [av.trilogy, av.simulations]);
 avSizes['av-experiences-institution.css'] = writeBundle('av-experiences-institution.css', [av.institution]);
 
@@ -143,7 +143,7 @@ function writeJsBundle(name, indexes, initCalls) {
 const jsSizes = {};
 jsSizes['av-experiences-home.js'] = writeJsBundle('av-experiences-home.js', [0], ['initHomeAtlas();']);
 jsSizes['av-experiences-library.js'] = writeJsBundle('av-experiences-library.js', [1,2], ['initConstellation();','initTimeline();']);
-jsSizes['av-experiences-lab.js'] = writeJsBundle('av-experiences-lab.js', [5,6,7,9], ['initAuthorCompare();','initEconomy();','initSystems();','initStudyStudio();']);
+jsSizes['av-experiences-lab.js'] = writeJsBundle('av-experiences-lab.js', [5,6,7,9], ['initAuthorCompare();','initSystems();','initStudyStudio();']);
 jsSizes['av-experiences-academy.js'] = writeJsBundle('av-experiences-academy.js', [3,4], ['initTrilogy();','initDilemmas();']);
 jsSizes['av-experiences-institution.js'] = writeJsBundle('av-experiences-institution.js', [8], ['initMethod();']);
 

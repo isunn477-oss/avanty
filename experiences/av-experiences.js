@@ -116,38 +116,55 @@ function initConstellation(){
 /* 03 — Global timeline, with regional simultaneity and an explicit comparison mode */
 const timelinePeriods=[
  {name:'Atenas, cidadania e mundo antigo',range:'c. 508 a.C. – século V',context:'A experiência da pólis, a expansão de Roma e diferentes formas de autoridade ajudam a situar as perguntas clássicas sobre cidadania, constituição e vida política.',events:[
-  {date:'c. 508–507 a.C.',title:'Reformas de Clístenes em Atenas',region:'Europa',text:'Reorganização da participação cívica ateniense, frequentemente associada a uma etapa decisiva da formação democrática.',source:'https://www.britannica.com/biography/Cleisthenes',label:'Contexto histórico'}
+  {date:'c. 508–507 a.C.',title:'Reformas de Clístenes em Atenas',region:'Europa',text:'Reorganização da participação cívica ateniense, frequentemente associada a uma etapa decisiva da formação democrática.',source:'https://www.britannica.com/biography/Cleisthenes',label:'Contexto histórico'},
+  {date:'séculos VI–III a.C.',title:'Pensamento político chinês clássico',region:'Ásia',text:'Confucionistas, moístas, daoístas e legalistas formularam respostas distintas à guerra, à autoridade, à virtude, ao ritual, à lei e à administração.',source:'https://plato.stanford.edu/entries/chinese-social-political/',label:'História das ideias'},
+  {date:'509 a.C.–476 d.C.',title:'República romana e transformação imperial',region:'Europa',text:'Conflitos sociais, expansão territorial e concentração de poder transformaram instituições republicanas e deram lugar ao principado e ao Império romano do Ocidente.',source:'https://www.britannica.com/place/ancient-Rome/The-Roman-Republic',label:'Instituições e história política'}
  ]},
  {name:'Cartas, direitos e limites do poder',range:'séculos XIII–XV',context:'Conflitos entre monarquias, elites e comunidades produziram documentos e arranjos que passaram a integrar debates sobre limites jurídicos da autoridade.',events:[
   {date:'1215',title:'Magna Carta',region:'Europa',text:'Documento inglês que estabeleceu compromissos entre o rei e barões; sua recepção posterior tornou-se importante para a história dos limites do poder.',source:'https://www.bl.uk/magna-carta/articles/magna-carta-1215',label:'Documento histórico'}
  ]},
  {name:'Soberania e Estado moderno',range:'séculos XVI–XVII',context:'Guerras, reformas religiosas e disputas sobre autoridade acompanharam a consolidação de formas modernas de Estado e novos debates sobre soberania.',events:[
+  {date:'séculos XV–XVIII',title:'Expansão imperial e colonialismo atlântico',region:'Global',text:'Conquista, colonização, escravização e extração de recursos reorganizaram territórios e relações de poder, enquanto sociedades indígenas e africanas resistiram e negociaram condições de sobrevivência.',source:'https://www.britannica.com/topic/colonialism',label:'História global'},
+  {date:'1642–1689',title:'Revoluções inglesas e rearranjo constitucional',region:'Europa',text:'Guerras civis, Commonwealth, Restauração e Revolução Gloriosa alteraram a relação entre Coroa e Parlamento e alimentaram debates sobre prerrogativa, representação e limites do poder.',source:'https://www.britannica.com/event/English-Civil-Wars',label:'Instituições e constitucionalismo'},
   {date:'1648',title:'Paz de Vestfália',region:'Europa',text:'Conjunto de tratados que encerrou a Guerra dos Trinta Anos e reorganizou relações políticas europeias; não deve ser tratado como origem única e instantânea do Estado soberano moderno.',source:'https://www.britannica.com/event/Peace-of-Westphalia',label:'Tratados e ordem política'}
  ]},
- {name:'Revoluções atlânticas',range:'1776–1789',context:'Declarações, revoluções e constituições colocaram em disputa representação, direitos, soberania popular e formas de governo.',events:[
+ {name:'Revoluções atlânticas',range:'1776–1804',context:'Declarações, revoluções e constituições colocaram em disputa representação, direitos, soberania popular e formas de governo.',events:[
   {date:'1776',title:'Declaração de Independência dos Estados Unidos',region:'Américas',text:'Documento político que articulou argumentos sobre direitos, consentimento e ruptura com a autoridade britânica.',source:'https://www.archives.gov/founding-docs/declaration-transcript',label:'Fonte primária'},
-  {date:'1789',title:'Revolução Francesa',region:'Europa',text:'Transformação política que alterou estruturas do Antigo Regime e ampliou disputas sobre cidadania, soberania e representação.',source:'https://www.britannica.com/event/French-Revolution',label:'Transformação política'}
+  {date:'1789',title:'Revolução Francesa',region:'Europa',text:'Transformação política que alterou estruturas do Antigo Regime e ampliou disputas sobre cidadania, soberania e representação.',source:'https://www.britannica.com/event/French-Revolution',label:'Transformação política'},
+  {date:'1791–1804',title:'Revolução Haitiana e independência',region:'Américas',text:'A revolta de pessoas escravizadas e livres de cor tornou-se uma revolução antiescravista e anticolonial, culminando na independência do Haiti em 1804.',source:'https://www.today.duke.edu/showcase/haitideclaration/declarationstext.html',label:'Documento histórico e tradução acadêmica'}
  ]},
- {name:'Industrialização e questão social',range:'século XIX',context:'Industrialização, expansão dos mercados, movimentos sociais e formação de Estados nacionais transformaram o debate sobre trabalho, propriedade e igualdade.',events:[
+ {name:'Industrialização e questão social',range:'séculos XVIII–XX',context:'Abolicionismos, restaurações, industrialização, expansão dos mercados, imperialismo e movimentos sociais transformaram o debate sobre trabalho, propriedade, soberania e igualdade.',events:[
+  {date:'séculos XVIII–XIX',title:'Abolicionismos e emancipações',region:'Global',text:'A abolição resultou de mobilizações políticas, resistência de pessoas escravizadas, fugas, quilombos, ações judiciais e mudanças institucionais em diferentes sociedades atlânticas.',source:'https://www.britannica.com/topic/abolitionism-European-and-American-social-movement',label:'História social e política'},
+  {date:'1814–1815',title:'Congresso de Viena e equilíbrio europeu',region:'Europa',text:'As potências reunidas após as guerras napoleônicas negociaram fronteiras, restaurações e mecanismos de equilíbrio, sem eliminar disputas nacionais e liberais.',source:'https://www.britannica.com/event/Congress-of-Vienna',label:'Diplomacia e ordem internacional'},
   {date:'1848',title:'Publicação do Manifesto Comunista',region:'Europa',text:'Texto de Marx e Engels inserido nas revoluções europeias de 1848 e nos debates sobre classes, capitalismo e transformação social.',source:'https://www.marxists.org/archive/marx/works/1848/communist-manifesto/',label:'Obra política'},
-  {date:'1848',title:'Revoluções europeias',region:'Europa',text:'Ondas revolucionárias com demandas distintas por constituição, representação, direitos e transformações sociais.',source:'https://www.britannica.com/event/Revolutions-of-1848',label:'Movimento histórico'}
+  {date:'1848',title:'Revoluções europeias',region:'Europa',text:'Ondas revolucionárias com demandas distintas por constituição, representação, direitos e transformações sociais.',source:'https://www.britannica.com/event/Revolutions-of-1848',label:'Movimento histórico'},
+  {date:'1880–1914',title:'Imperialismo e partilha colonial da África',region:'África',text:'A expansão imperial articulou competição entre potências, interesses econômicos e hierarquias raciais; tratados e fronteiras coloniais foram impostos em meio a resistências africanas diversas.',source:'https://www.britannica.com/event/Scramble-for-Africa',label:'História imperial e africana'}
  ]},
  {name:'Guerras e rupturas da ordem',range:'1914–1918',context:'Conflitos de escala mundial, revoluções e colapso de impérios modificaram profundamente a política, as fronteiras e a organização econômica.',events:[
-  {date:'1914–1918',title:'Primeira Guerra Mundial',region:'Global',text:'Conflito global que contribuiu para a desintegração de impérios, mudanças territoriais e reorganização das relações internacionais.',source:'https://www.britannica.com/event/World-War-I',label:'História global'}
+  {date:'1914–1918',title:'Primeira Guerra Mundial',region:'Global',text:'Conflito global que contribuiu para a desintegração de impérios, mudanças territoriais e reorganização das relações internacionais.',source:'https://www.britannica.com/event/World-War-I',label:'História global'},
+  {date:'1917–1922',title:'Revoluções russas e formação do Estado soviético',region:'Europa',text:'A queda do czarismo, a tomada do poder pelos bolcheviques e a guerra civil produziram uma nova forma de Estado e disputas sobre partido, revolução e organização econômica.',source:'https://www.britannica.com/event/Russian-Revolution',label:'Revolução e formação do Estado'},
+  {date:'1922–1945',title:'Fascismo, nazismo e Holocausto',region:'Europa',text:'Regimes totalitários destruíram instituições plurais, perseguiram opositores e converteram racismo, antissemitismo e expansionismo em políticas estatais de violência e extermínio.',source:'https://encyclopedia.ushmm.org/content/en/article/introduction-to-the-holocaust',label:'Memória histórica e documentação'},
+  {date:'1939–1945',title:'Segunda Guerra Mundial',region:'Global',text:'A guerra transformou a ordem internacional, ampliou a destruição civil e militar e abriu caminho para a criação da ONU e para novos debates sobre direitos humanos e responsabilização.',source:'https://www.britannica.com/event/World-War-II',label:'História global'}
  ]},
  {name:'Instituições multilaterais e pós-guerra',range:'1944–1948',context:'A reconstrução do pós-guerra acompanhou a criação de instituições multilaterais e novas normas para a cooperação e a proteção internacional.',events:[
   {date:'1944',title:'Conferência de Bretton Woods',region:'Global',text:'Encontro que definiu bases institucionais para o sistema monetário internacional do pós-guerra.',source:'https://www.imf.org/external/about/histcoop.htm',label:'Instituições econômicas'},
-  {date:'1945',title:'Carta das Nações Unidas',region:'Global',text:'Tratado fundador da ONU, que estabeleceu propósitos e princípios para a organização internacional.',source:'https://www.un.org/en/about-us/un-charter/full-text',label:'Documento institucional'}
+  {date:'1945',title:'Carta das Nações Unidas',region:'Global',text:'Tratado fundador da ONU, que estabeleceu propósitos e princípios para a organização internacional.',source:'https://www.un.org/en/about-us/un-charter/full-text',label:'Documento institucional'},
+  {date:'1945–1975',title:'Descolonização afro-asiática e novos Estados',region:'Global',text:'Independências ocorreram por negociação, guerra e mobilização política; novos Estados enfrentaram fronteiras coloniais, desigualdades estruturais e disputas sobre desenvolvimento e não alinhamento.',source:'https://www.un.org/en/global-issues/decolonization/',label:'Fonte institucional · Nações Unidas'},
+  {date:'1949',title:'Revolução Chinesa e fundação da República Popular',region:'Ásia',text:'A vitória comunista encerrou a fase principal da guerra civil e fundou a República Popular da China, alterando o equilíbrio político asiático e a Guerra Fria.',source:'https://history.state.gov/milestones/1945-1952/chinese-rev',label:'Fonte institucional · história diplomática'}
  ]},
- {name:'Redemocratização e nova constituição',range:'1988–1989',context:'Na América Latina, processos de transição democrática conviveram com mudanças políticas e o encerramento simbólico da divisão europeia da Guerra Fria.',events:[
+ {name:'Autoritarismo e transições democráticas',range:'1960–1991',context:'Ditaduras, repressão transnacional, mobilização social e transições constitucionais alteraram regimes e instituições nas Américas e na Europa.',events:[
+  {date:'1960–1990',title:'Ditaduras latino-americanas e Operação Condor',region:'Américas',text:'Regimes autoritários suspenderam direitos e competição política; a coordenação repressiva transnacional conectou órgãos de segurança de diferentes países sul-americanos.',source:'https://nsarchive.gwu.edu/project/operation-condor',label:'Arquivo documental'},
   {date:'1988',title:'Constituição da República Federativa do Brasil',region:'Brasil',text:'A Constituição de 1988 reorganizou o Estado brasileiro e estabeleceu direitos e instituições da ordem democrática vigente.',source:'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm',label:'Fonte constitucional'},
   {date:'1989',title:'Queda do Muro de Berlim',region:'Europa',text:'A abertura do Muro tornou-se símbolo da crise dos regimes comunistas do Leste Europeu e do fim da divisão da Alemanha.',source:'https://www.bpb.de/themen/deutsche-teilung/berliner-mauer/',label:'Transformação geopolítica'}
  ]},
  {name:'Reconfiguração global e crises',range:'1991–2008',context:'A dissolução da União Soviética e crises financeiras posteriores reconfiguraram debates sobre globalização, integração econômica e governança.',events:[
   {date:'1991',title:'Dissolução da União Soviética',region:'Global',text:'Fim formal da URSS e reorganização de Estados e relações internacionais na Eurásia.',source:'https://www.britannica.com/event/the-collapse-of-the-Soviet-Union',label:'Mudança geopolítica'},
+  {date:'2001–2021',title:'11 de setembro e as guerras no Afeganistão e no Iraque',region:'Global',text:'Os atentados de 2001 reorientaram políticas de segurança e intervenções militares. As guerras posteriores tiveram fundamentos jurídicos, objetivos e consequências distintas, debatidos por instituições e sociedades afetadas.',source:'https://history.state.gov/milestones/2001-2008/afghanistan',label:'Fonte institucional · história diplomática'},
   {date:'2008',title:'Crise financeira global',region:'Global',text:'Crise sistêmica que expôs fragilidades financeiras e reacendeu debates sobre regulação, risco e papel do Estado.',source:'https://www.federalreservehistory.org/essays/great-recession-and-its-aftermath',label:'História econômica'}
  ]},
- {name:'Mundo contemporâneo',range:'2020 em diante',context:'Choques sanitários, tecnológicos, climáticos e geopolíticos colocam à prova instituições, cadeias produtivas e formas de cooperação internacional.',events:[
+ {name:'Mundo contemporâneo',range:'2010–2026',context:'Protestos, compromissos climáticos, choques sanitários, transformações tecnológicas e disputas geopolíticas colocam à prova instituições, direitos e formas de cooperação internacional.',events:[
+  {date:'2010–2012',title:'Primavera Árabe: protestos e trajetórias divergentes',region:'África',text:'Mobilizações contra autoritarismo, corrupção, desemprego e violência estatal produziram trajetórias nacionais divergentes, com transições, repressões e conflitos.',source:'https://www.britannica.com/event/Arab-Spring',label:'História política contemporânea'},
+  {date:'2015',title:'Acordo de Paris e governança climática global',region:'Global',text:'O acordo estabeleceu um marco multilateral para compromissos nacionais de redução de emissões e adaptação, com mecanismos de transparência e ciclos de atualização; sua eficácia depende da implementação e do financiamento.',source:'https://unfccc.int/process-and-meetings/the-paris-agreement',label:'Tratado internacional'},
   {date:'2020',title:'Pandemia de COVID-19',region:'Global',text:'Crise sanitária global com impactos sobre saúde pública, mobilidade, produção e coordenação institucional.',source:'https://www.who.int/emergencies/diseases/novel-coronavirus-2019',label:'Saúde global'}
  ]}
 ];
@@ -230,141 +247,47 @@ const authors=[
  {id:'weber',name:'Max Weber',life:'1864–1920',work:'Economia e sociedade; A política como vocação',question:'Como se organiza a dominação e por que a autoridade é obedecida?',state:'O Estado moderno reivindica o monopólio do uso legítimo da força em um território.',freedom:'A ação individual é analisada em relação a instituições, burocracias e formas de dominação.',equality:'A estratificação envolve classe, status e poder, não apenas renda.',economy:'A ação econômica é relacionada a instituições, racionalização e formas de dominação.',institutions:'Burocracia, legalidade e tipos de dominação são centrais para compreender a organização moderna.',source:'https://www.marxists.org/reference/subject/philosophy/works/ge/weber.htm'},
  {id:'arendt',name:'Hannah Arendt',life:'1906–1975',work:'A condição humana; As origens do totalitarismo',question:'Quais condições tornam possível a ação política e a vida plural?',state:'O Estado e o poder são examinados em relação à liberdade pública, à violência e à pluralidade.',freedom:'A liberdade aparece na ação e na participação em um espaço público plural.',equality:'A igualdade política é uma condição construída entre pessoas distintas no espaço público.',economy:'Distingue labor, obra e ação; investiga como necessidades e processos sociais podem ocupar a esfera pública.',institutions:'Espaços de aparecimento, conselhos e instituições públicas podem sustentar a ação coletiva.',source:'https://www.loc.gov/exhibits/archives/arendt.html'},
  {id:'dahl',name:'Robert Dahl',life:'1915–2014',work:'Poliarquia; Sobre a democracia',question:'Quais instituições tornam a competição e a participação democráticas possíveis?',state:'O Estado democrático deve assegurar competição política, inclusão e responsividade.',freedom:'Liberdades de expressão, associação e informação são condições institucionais da democracia.',equality:'A inclusão política e a igualdade de participação são critérios importantes.',economy:'A distribuição de recursos pode afetar a participação e a influência política.',institutions:'Eleições competitivas, fontes alternativas de informação e direitos de organização compõem as garantias da poliarquia.',source:'https://yalebooks.yale.edu/book/9780300204636/on-democracy/'},
- {id:'rawls',name:'John Rawls',life:'1921–2002',work:'Uma teoria da justiça',question:'Quais princípios seriam aceitos em condições justas de escolha?',state:'As instituições básicas devem organizar direitos, oportunidades e distribuição de forma justa.',freedom:'Liberdades básicas iguais possuem prioridade na estrutura de princípios de justiça.',equality:'A igualdade equitativa de oportunidades e o princípio da diferença orientam a discussão distributiva.',economy:'A estrutura básica da sociedade distribui direitos, oportunidades e vantagens econômicas.',institutions:'A justiça é aplicada à estrutura básica e a instituições que organizam cooperação social.',source:'https://www.hup.harvard.edu/books/9780674000780'}
+ {id:'rawls',name:'John Rawls',life:'1921–2002',work:'Uma teoria da justiça',question:'Quais princípios seriam aceitos em condições justas de escolha?',state:'As instituições básicas devem organizar direitos, oportunidades e distribuição de forma justa.',freedom:'Liberdades básicas iguais possuem prioridade na estrutura de princípios de justiça.',equality:'A igualdade equitativa de oportunidades e o princípio da diferença orientam a discussão distributiva.',economy:'A estrutura básica da sociedade distribui direitos, oportunidades e vantagens econômicas.',institutions:'A justiça é aplicada à estrutura básica e a instituições que organizam cooperação social.',source:'https://www.hup.harvard.edu/books/9780674000780'},
+ {id:'confucius',name:'Confúcio',life:'c. 551–479 a.C.',work:'Analectos',question:'Como o cultivo ético, os ritos e o exemplo dos governantes sustentam uma ordem política legítima?',state:'A ordem política depende do caráter do governante, da retidão e de relações sociais normativamente estruturadas.',freedom:'Não formula liberdade como direito individual moderno; enfatiza formação moral, conduta apropriada e harmonia relacional.',equality:'A educação e o aperfeiçoamento moral são centrais, embora a tradição histórica não corresponda a uma teoria moderna de igualdade social.',economy:'A administração deve favorecer condições de vida estáveis; sua obra não constitui uma teoria econômica sistemática.',institutions:'Ritos, educação, deveres relacionais e governo virtuoso estruturam a ordem; interpretações confucionistas variaram historicamente.',source:'https://plato.stanford.edu/entries/confucius/'},
+ {id:'montesquieu',name:'Montesquieu',life:'1689–1755',work:'O espírito das leis',question:'Quais relações entre leis, costumes, formas de governo e distribuição do poder limitam o despotismo?',state:'Os regimes devem ser compreendidos em relação às condições sociais, históricas e institucionais de cada sociedade.',freedom:'A liberdade política depende de segurança jurídica e de limites efetivos ao exercício do poder.',equality:'Examina como leis, costumes e formas de governo variam; não propõe uma teoria única de igualdade social.',economy:'Comércio, clima, costumes e condições materiais participam de sua análise comparativa das sociedades.',institutions:'A separação e o equilíbrio entre poderes legislativo, executivo e judicial são fundamentais para conter abusos.',source:'https://plato.stanford.edu/entries/montesquieu/'},
+ {id:'tocqueville',name:'Alexis de Tocqueville',life:'1805–1859',work:'A democracia na América; O Antigo Regime e a Revolução',question:'Como a igualdade de condições transforma instituições, costumes, associações e riscos democráticos?',state:'A centralização administrativa pode coexistir com a igualdade política e ameaçar a autonomia local.',freedom:'Liberdades locais, associações civis, imprensa e participação limitam o isolamento individual e o poder central.',equality:'A igualdade de condições é uma tendência social profunda, mas pode conviver com novas formas de dependência e conformismo.',economy:'Analisa mobilidade social, propriedade, trabalho e costumes econômicos no contexto das sociedades democráticas.',institutions:'Municípios, júris, associações e costumes cívicos funcionam como escolas práticas da liberdade.',source:'https://www.gutenberg.org/ebooks/815'},
+ {id:'mill',name:'John Stuart Mill',life:'1806–1873',work:'Sobre a liberdade; Considerações sobre o governo representativo',question:'Quais limites ao poder social e estatal protegem a individualidade e a diversidade de modos de vida?',state:'O poder político e a pressão social precisam de limites; representação e participação devem favorecer responsabilização.',freedom:'A liberdade de pensamento, expressão e escolha individual é protegida pelo princípio do dano a terceiros.',equality:'Defende participação política ampliada e a emancipação das mulheres, com tensões e limites próprios de seu contexto histórico.',economy:'Combina economia política clássica com espaço para reformas, cooperativismo e crítica a formas de desigualdade.',institutions:'Governo representativo, debate público e instituições educacionais sustentam a formação da opinião e a participação.',source:'https://plato.stanford.edu/entries/mill/'},
+ {id:'burke',name:'Edmund Burke',life:'1729–1797',work:'Reflexões sobre a Revolução na França',question:'Como reformar instituições preservando continuidade histórica, prudência e vínculos sociais?',state:'A autoridade legítima é condicionada por tradição, representação, obrigações e limites constitucionais.',freedom:'Liberdades concretas são preservadas por instituições herdadas e práticas constitucionais, não apenas por abstrações.',equality:'Critica projetos de nivelamento abstrato; admite diferenças históricas e sociais, tema de controvérsia em sua obra.',economy:'Defende propriedade e continuidade das relações sociais, mas suas posições precisam ser lidas em contexto histórico.',institutions:'Costumes, parlamento, associação política e reforma gradual têm prioridade sobre rupturas sem lastro institucional.',source:'https://plato.stanford.edu/entries/burke/'},
+ {id:'ibn-khaldun',name:'Ibn Khaldun',life:'1332–1406',work:'Muqaddimah',question:'Como solidariedade de grupo, autoridade, tributação e ciclos dinásticos explicam a formação e a transformação dos Estados?',state:'A autoridade emerge de solidariedades coletivas e pode se transformar quando a dinastia se distancia das bases que a sustentam.',freedom:'Não formula liberdade política nos termos do liberalismo moderno; investiga coesão, autoridade, justiça e limites do poder.',equality:'A coesão de grupo e as hierarquias políticas são analisadas historicamente, sem equivaler a uma teoria igualitária moderna.',economy:'Trabalho, tributação, divisão das atividades, urbanização e prosperidade integram sua análise da vida social.',institutions:'Dinastias, administração, tributação e organização urbana são compreendidas como processos históricos interdependentes.',source:'https://www.britannica.com/biography/Ibn-Khaldun'},
+ {id:'luxemburg',name:'Rosa Luxemburg',life:'1871–1919',work:'Reforma ou revolução; A acumulação do capital',question:'Como reformas, organização de massas, democracia e dinâmica do capitalismo se relacionam à transformação social?',state:'O Estado e a ordem política são analisados em relação às classes, à luta social e às instituições da democracia.',freedom:'A liberdade política exige pluralismo real e inclui o direito de discordar, inclusive dentro dos movimentos revolucionários.',equality:'A emancipação depende de transformar relações de classe e condições materiais, articulando democracia e participação.',economy:'Analisa acumulação, expansão capitalista, imperialismo e as relações entre economias capitalistas e não capitalistas.',institutions:'Partidos, sindicatos, ação de massas e instituições democráticas são debatidos sem reduzir política à direção de elites.',source:'https://www.marxists.org/archive/luxemburg/1900/reform-revolution/'},
+ {id:'gramsci',name:'Antonio Gramsci',life:'1891–1937',work:'Cadernos do cárcere',question:'Como consentimento, hegemonia, sociedade civil e instituições estabilizam ou transformam relações de poder?',state:'O Estado é compreendido em articulação com a sociedade civil e com formas de direção intelectual e moral.',freedom:'A ação política depende de organização, consciência histórica e disputa sobre os sentidos do mundo social.',equality:'A transformação exige enfrentar relações de classe e construir alianças entre grupos sociais subalternizados.',economy:'Analisa relações entre estrutura econômica, forças sociais, cultura e organização política.',institutions:'Partidos, escola, imprensa, associações e intelectuais participam da formação e disputa da hegemonia.',source:'https://www.marxists.org/archive/gramsci/index.htm'}
 ];
 function initAuthorCompare(){
  const root=$('[data-av-experience="author-comparison"]');if(!root)return;
- const a=$('#av-author-a'),b=$('#av-author-b'),out=$('#av-author-comparison');let mode='visual';
+ const a=$('#av-author-a'),b=$('#av-author-b'),lens=$('#av-author-lens'),out=$('#av-author-comparison');let mode='visual';
  [a,b].forEach(sel=>{sel.innerHTML=authors.map(x=>'<option value="'+x.id+'">'+esc(x.name)+'</option>').join('')});a.value='hobbes';b.value='locke';
  const dimensions=[['state','Estado'],['freedom','Liberdade'],['equality','Igualdade'],['economy','Economia'],['institutions','Instituições']];
  function render(){const A=authors.find(x=>x.id===a.value),B=authors.find(x=>x.id===b.value);if(!A||!B)return;
-  if(mode==='visual'){out.innerHTML='<div class="av-author-pair"><article><span>'+esc(A.life)+'</span><h3>'+esc(A.name)+'</h3><small>'+esc(A.work)+'</small><p>'+esc(A.question)+'</p></article><div class="av-author-axis">'+dimensions.map(([k,label])=>'<div><small>'+label+'</small><section><span>'+esc(A.name)+'</span><p>'+esc(A[k])+'</p><span>'+esc(B.name)+'</span><p>'+esc(B[k])+'</p></section></div>').join('')+'</div><article><span>'+esc(B.life)+'</span><h3>'+esc(B.name)+'</h3><small>'+esc(B.work)+'</small><p>'+esc(B.question)+'</p></article></div>';}
-  else if(mode==='analytical'){out.innerHTML='<div class="av-author-analysis"><article><small>PONTO DE PARTIDA</small><h3>'+esc(A.name)+'</h3><p>'+esc(A.question)+'</p><p>'+esc(A.state)+'</p><p>'+esc(A.institutions)+'</p></article><div class="av-author-analysis-divider">EM<br>CONTRASTE</div><article><small>PONTO DE PARTIDA</small><h3>'+esc(B.name)+'</h3><p>'+esc(B.question)+'</p><p>'+esc(B.state)+'</p><p>'+esc(B.institutions)+'</p></article><p class="av-author-synthesis"><b>TENSÃO PARA INVESTIGAR</b> Como cada autor define o problema político central, quais pressupostos adota e que tipo de instituição considera legítima?</p></div>';}
+  const visibleDimensions=lens.value==='all'?dimensions:dimensions.filter(([key])=>key===lens.value);
+  if(mode==='visual'){out.innerHTML='<div class="av-author-pair"><article><span>'+esc(A.life)+'</span><h3>'+esc(A.name)+'</h3><small>'+esc(A.work)+'</small><p>'+esc(A.question)+'</p></article><div class="av-author-axis">'+visibleDimensions.map(([k,label])=>'<div><small>'+label+'</small><section><span>'+esc(A.name)+'</span><p>'+esc(A[k])+'</p><span>'+esc(B.name)+'</span><p>'+esc(B[k])+'</p></section></div>').join('')+'</div><article><span>'+esc(B.life)+'</span><h3>'+esc(B.name)+'</h3><small>'+esc(B.work)+'</small><p>'+esc(B.question)+'</p></article></div>';}
+  else if(mode==='analytical'){out.innerHTML='<div class="av-author-analysis"><article><small>PONTO DE PARTIDA</small><h3>'+esc(A.name)+'</h3><p>'+esc(A.question)+'</p>'+visibleDimensions.map(([k,label])=>'<p><b>'+label+'</b><br>'+esc(A[k])+'</p>').join('')+'</article><div class="av-author-analysis-divider">EM<br>CONTRASTE</div><article><small>PONTO DE PARTIDA</small><h3>'+esc(B.name)+'</h3><p>'+esc(B.question)+'</p>'+visibleDimensions.map(([k,label])=>'<p><b>'+label+'</b><br>'+esc(B[k])+'</p>').join('')+'</article><p class="av-author-synthesis"><b>TENSÃO PARA INVESTIGAR</b> Quais pressupostos, problemas, conceitos e consequências institucionais diferenciam as duas abordagens? A comparação não elimina diferenças de época, gênero textual e contexto.</p></div>';}
   else {out.innerHTML='<div class="av-author-sources"><article><span>REFERÊNCIA PRINCIPAL</span><h3>'+esc(A.name)+'</h3><p>'+esc(A.work)+'</p><a href="'+esc(A.source)+'" target="_blank" rel="noopener">Consultar referência ↗</a><small>Consulte também os registros e materiais do autor na Biblioteca AVANTY.</small></article><article><span>REFERÊNCIA PRINCIPAL</span><h3>'+esc(B.name)+'</h3><p>'+esc(B.work)+'</p><a href="'+esc(B.source)+'" target="_blank" rel="noopener">Consultar referência ↗</a><small>Consulte também os registros e materiais do autor na Biblioteca AVANTY.</small></article></div>';}
  }
- [a,b].forEach(x=>x.addEventListener('change',render));$$('[data-author-mode]').forEach(btn=>btn.addEventListener('click',()=>{mode=btn.dataset.authorMode;$$('[data-author-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));render()}));render();
+ [a,b,lens].forEach(x=>x.addEventListener('change',render));$$('[data-author-mode]').forEach(btn=>btn.addEventListener('click',()=>{mode=btn.dataset.authorMode;$$('[data-author-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));render()}));render();
 }
 
 /* 07 — Real economic series from the World Bank Indicators API */
-const economies={BRA:'Brasil',USA:'Estados Unidos',CHN:'China',DEU:'Alemanha',IND:'Índia',JPN:'Japão'};
+const economies={BRA:'Brasil',USA:'Estados Unidos',CHN:'China',DEU:'Alemanha',IND:'Índia',JPN:'Japão',ARG:'Argentina',MEX:'México',CAN:'Canadá',GBR:'Reino Unido',FRA:'França',ZAF:'África do Sul',IDN:'Indonésia',KOR:'Coreia do Sul',AUS:'Austrália',TUR:'Turquia'};
 const countryPalette={BRA:'#d2b18a',USA:'#a9b9c8',CHN:'#c47b7d',DEU:'#9cae9c',IND:'#c5a36a',JPN:'#b9a3c8'};
 const indicators={
  'NY.GDP.MKTP.CD':{label:'PIB · US$ correntes',unit:'USD',scale:1e12,suffix:' tri US$',digits:2},
  'NY.GDP.MKTP.KD.ZG':{label:'Crescimento do PIB',unit:'%',scale:1,suffix:'%',digits:2},
  'FP.CPI.TOTL.ZG':{label:'Inflação ao consumidor',unit:'%',scale:1,suffix:'%',digits:2},
- 'SL.UEM.TOTL.ZS':{label:'Desemprego total',unit:'%',scale:1,suffix:'%',digits:2}
+ 'SL.UEM.TOTL.ZS':{label:'Desemprego total',unit:'%',scale:1,suffix:'%',digits:2},
+ 'NY.GDP.PCAP.CD':{label:'PIB per capita em dólares correntes',unit:'USD',scale:1e3,suffix:' mil dólares',digits:2},
+ 'NE.TRD.GNFS.ZS':{label:'Comércio exterior (% do PIB)',unit:'%',scale:1,suffix:'%',digits:2},
+ 'BX.KLT.DINV.WD.GD.ZS':{label:'Investimento estrangeiro direto (% do PIB)',unit:'%',scale:1,suffix:'%',digits:2},
+ 'SI.POV.GINI':{label:'Índice de Gini',unit:'pontos',scale:1,suffix:' pontos',digits:2}
 };
-function initEconomy(){
- const root=$('[data-av-experience="economic-observatory"]');if(!root)return;
- const run=$('#av-economy-run'),indicator=$('#av-economy-indicator'),start=$('#av-economy-start'),end=$('#av-economy-end'),status=$('#av-economy-status'),chart=$('#av-economy-chart'),legend=$('#av-economy-legend'),table=$('#av-economy-latest'),updated=$('#av-economy-updated'),exportButton=$('#av-economy-export');
- const maxYear=new Date().getUTCFullYear();let latestResult=null,requestSequence=0;
- [start,end].forEach(input=>{input.max=String(maxYear);});
- if(Number(end.value)<maxYear)end.value=String(maxYear);
- const fmt=(v,meta)=>meta.unit==='USD'?(v/meta.scale).toLocaleString('pt-BR',{maximumFractionDigits:meta.digits})+meta.suffix:Number(v).toLocaleString('pt-BR',{maximumFractionDigits:meta.digits})+meta.suffix;
- function countryNames(code){return economies[code]||code;}
- async function load(){
-  const sequence=++requestSequence;
-  const countries=$$('input[type="checkbox"]:checked',root).map(x=>x.value);
-  const metric=indicators[indicator.value];const a=Number(start.value),b=Number(end.value);
-  if(!countries.length){status.textContent='Selecione pelo menos uma economia.';return;}
-  if(!Number.isInteger(a)||!Number.isInteger(b)||a<1960||b>maxYear||a>b){status.textContent='Informe um intervalo válido entre 1960 e '+maxYear+'.';return;}
-  latestResult=null;if(exportButton)exportButton.disabled=true;
-  run.disabled=true;run.textContent='Consultando fonte…';status.textContent='Consultando o Banco Mundial. Os dados podem levar alguns segundos.';chart.innerHTML='<text x="500" y="210" text-anchor="middle" class="av-chart-message">Consultando séries oficiais…</text>';
-  try{
-   const responses=await Promise.all(countries.map(async code=>{
-    const url='https://api.worldbank.org/v2/country/'+encodeURIComponent(code)+'/indicator/'+encodeURIComponent(indicator.value)+'?format=json&date='+a+':'+b+'&per_page=1000';
-    const response=await fetch(url,{headers:{Accept:'application/json'},cache:'no-store'});
-    if(!response.ok)throw new Error('A fonte respondeu com HTTP '+response.status+' para '+code+'.');
-    const payload=await response.json();
-    if(!Array.isArray(payload)||!Array.isArray(payload[1]))throw new Error('A fonte não retornou observações para '+code+'.');
-    return {code,meta:payload[0]||{},rows:payload[1]};
-   }));
-   if(sequence!==requestSequence)return;
-   const meta=responses.find(item=>item.meta.lastupdated)?.meta||responses[0]?.meta||{};
-   const data=responses.map(({code,rows})=>({code,name:countryNames(code),values:rows.filter(x=>x.value!==null&&Number.isFinite(Number(x.value))).map(x=>({year:Number(x.date),value:Number(x.value)})).sort((x,y)=>x.year-y.year)})).filter(x=>x.values.length);
-   if(!data.length)throw new Error('A fonte não retornou dados para os países selecionados.');
-   drawChart(data,metric,a,b);
-   legend.innerHTML=data.map(d=>'<span><i style="--country-color:'+countryPalette[d.code]+'"></i>'+esc(d.name)+'</span>').join('');
-   table.innerHTML=data.map(d=>{const v=d.values[d.values.length-1];return '<tr><th>'+esc(d.name)+'</th><td>'+v.year+'</td><td>'+esc(fmt(v.value,metric))+'</td></tr>'}).join('');
-   const coverage=data.map(d=>d.name+': '+d.values[d.values.length-1].year).join(' · ');
-   status.textContent=data.reduce((total,d)=>total+d.values.length,0)+' observações disponíveis · '+metric.label+' · intervalo consultado '+a+'–'+b+'. Última observação por economia: '+coverage+'.';
-   updated.textContent=meta.lastupdated?'Base consultada · última atualização informada pela fonte: '+meta.lastupdated+'. Os anos efetivamente disponíveis aparecem por país na tabela.':'Base consultada · atualização não informada pela fonte. Os anos efetivamente disponíveis aparecem por país na tabela.';
-   latestResult={data,metric,indicatorCode:indicator.value,from:a,to:b,updated:meta.lastupdated||''};if(exportButton)exportButton.disabled=false;
-  }catch(e){if(sequence!==requestSequence)return;status.textContent='Não foi possível carregar a série: '+e.message+' Verifique sua conexão e tente novamente.';chart.innerHTML='<text x="500" y="210" text-anchor="middle" class="av-chart-message">Sem dados disponíveis para esta consulta.</text>';table.innerHTML='<tr><td colspan="3">Nenhuma observação carregada.</td></tr>';legend.innerHTML='';}
-  finally{if(sequence===requestSequence){run.disabled=false;run.innerHTML='Atualizar análise <span>↗</span>';}}
- }
- function drawChart(data,metric,from,to){
-  const W=1000,H=420,L=86,R=32,T=28,B=54,pw=W-L-R,ph=H-T-B;
-  const vals=data.flatMap(d=>d.values.map(v=>v.value));let min=Math.min(...vals),max=Math.max(...vals);if(min===max){min=min===0?0:min*.9;max=max===0?1:max*1.1;}
-  if(metric.unit==='%'&&min>0)min=0;
-  const pad=(max-min)*.08;min-=pad;max+=pad;
-  const x=year=>L+(year-from)/Math.max(1,to-from)*pw;
-  const y=value=>T+(max-value)/(max-min)*ph;
-  const formatTick=v=>metric.unit==='USD'?(v/metric.scale).toLocaleString('pt-BR',{maximumFractionDigits:1}):v.toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
-  let out='';
-  for(let i=0;i<=4;i++){const v=min+(max-min)*i/4,yy=y(v);out+='<line class="av-chart-grid" x1="'+L+'" y1="'+yy+'" x2="'+(W-R)+'" y2="'+yy+'"/><text class="av-chart-axis" x="'+(L-12)+'" y="'+(yy+4)+'" text-anchor="end">'+esc(formatTick(v))+'</text>';}
-  [from,Math.round((from+to)/2),to].forEach(year=>{const xx=x(year);out+='<line class="av-chart-grid vertical" x1="'+xx+'" y1="'+T+'" x2="'+xx+'" y2="'+(H-B)+'"/><text class="av-chart-axis" x="'+xx+'" y="'+(H-20)+'" text-anchor="middle">'+year+'</text>';});
-  data.forEach(d=>{const points=d.values.map(v=>[x(v.year),y(v.value)]);if(points.length>1){const path=points.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');out+='<path class="av-chart-line" stroke="'+countryPalette[d.code]+'" d="'+path+'"/>';}points.forEach(p=>{out+='<circle class="av-chart-point" cx="'+p[0]+'" cy="'+p[1]+'" r="3.6" fill="'+countryPalette[d.code]+'"/>';});});
-  chart.innerHTML=out;
- }
- run.addEventListener('click',load);
- const invalidateExport=()=>{requestSequence++;latestResult=null;if(exportButton)exportButton.disabled=true;run.disabled=false;run.innerHTML='Atualizar análise <span>↗</span>';status.textContent='Filtros alterados. Atualize a análise antes de exportar.';};
- [indicator,start,end,...$$('input[type="checkbox"]',root)].forEach(control=>control.addEventListener('change',invalidateExport));
- if(exportButton)exportButton.addEventListener('click',()=>{
-  if(!latestResult){status.textContent='Consulte uma série antes de exportar.';return;}
-  const rows=[['Economia','Código ISO3','Ano','Indicador','Código do indicador','Valor original','Unidade','Fonte','Última atualização da base']];
-  latestResult.data.forEach(country=>country.values.forEach(point=>rows.push([country.name,country.code,point.year,latestResult.metric.label,latestResult.indicatorCode,point.value,latestResult.metric.unit,'Banco Mundial · World Development Indicators',latestResult.updated])));
-  const csv=rows.map(row=>row.map(value=>'"'+String(value??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');
-  const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');
-  link.href=url;link.download='avanty-observatorio-'+latestResult.indicatorCode.replace(/[^a-z0-9.-]/gi,'-')+'-'+latestResult.from+'-'+latestResult.to+'.csv';
-  document.body.append(link);link.click();link.remove();URL.revokeObjectURL(url);status.textContent='Arquivo CSV preparado com '+(rows.length-1)+' observações oficiais.';
- });
- load();
-}
-
 /* 08 — Systems maps distinguish mechanisms, hypotheses and associations */
-const systemsData={
- institutions:{
-  title:'Instituições e desenvolvimento',
-  nodes:[
-   ['institutions','Instituições',115,245,'Regras formais e informais estruturam incentivos, previsibilidade e capacidades de coordenação.'],
-   ['rules','Regras previsíveis',310,110,'A estabilidade e a clareza das regras podem reduzir incerteza; seus efeitos dependem de desenho, aplicação e contexto.'],
-   ['investment','Investimento',520,95,'Decisões de investimento respondem a expectativas, riscos, custos e oportunidades.'],
-   ['productivity','Produtividade',735,190,'Produtividade relaciona recursos, tecnologia, organização e capacidades produtivas.'],
-   ['income','Renda e oportunidades',720,380,'Resultados distributivos e oportunidades dependem de múltiplos fatores econômicos e institucionais.'],
-   ['trust','Confiança institucional',420,410,'Percepções de justiça, desempenho, integridade e representação podem influenciar confiança.'],
-   ['capacity','Capacidade estatal',170,410,'Recursos, competência administrativa e coordenação condicionam a implementação de políticas.']
-  ],
-  edges:[['institutions','rules','mechanism','definem incentivos'],['rules','investment','hypothesis','podem reduzir incerteza'],['investment','productivity','hypothesis','podem ampliar capacidade produtiva'],['productivity','income','hypothesis','pode afetar renda'],['income','trust','association','associação contextual'],['trust','capacity','hypothesis','pode apoiar cooperação'],['capacity','institutions','mechanism','reforça implementação'],['trust','institutions','association','legitimidade e desempenho']]
- },
- legitimacy:{
-  title:'Poder e legitimidade',
-  nodes:[
-   ['authority','Autoridade',130,245,'Capacidade de emitir decisões reconhecidas em um contexto político.'],
-   ['law','Regras e limites',340,100,'Normas e controles delimitam competências e procedimentos.'],
-   ['accountability','Responsabilização',600,100,'Mecanismos de transparência, fiscalização e sanção tornam o poder contestável.'],
-   ['participation','Participação',760,270,'Canais de participação conectam pessoas, grupos e instituições.'],
-   ['trust','Confiança',600,430,'Confiança é afetada por desempenho, integridade, inclusão e percepção de justiça.'],
-   ['public','Esfera pública',330,420,'Debates públicos organizam argumentos, conflitos e demandas coletivas.']
-  ],
-  edges:[['authority','law','mechanism','competências e limites'],['law','accountability','mechanism','define controles'],['accountability','participation','hypothesis','pode ampliar responsividade'],['participation','trust','hypothesis','depende da qualidade do processo'],['trust','public','association','associação contextual'],['public','authority','hypothesis','contestação e apoio']]
- },
- world:{
-  title:'Comércio e ordem mundial',
-  nodes:[
-   ['states','Estados',120,250,'Atores com competências territoriais e escolhas de política externa.'],
-   ['rules','Regras multilaterais',330,100,'Tratados e organizações criam quadros de cooperação e resolução de disputas.'],
-   ['trade','Fluxos comerciais',560,100,'Trocas transfronteiriças dependem de custos, logística, demanda e regras.'],
-   ['chains','Cadeias produtivas',770,250,'Produção distribuída conecta empresas, trabalhadores, tecnologia e insumos.'],
-   ['finance','Finanças',560,420,'Fluxos financeiros conectam investimento, crédito, moedas e risco.'],
-   ['distribution','Efeitos distributivos',320,420,'Benefícios e custos do comércio podem distribuir-se de forma desigual.']
-  ],
-  edges:[['states','rules','mechanism','negociação institucional'],['rules','trade','hypothesis','podem reduzir barreiras'],['trade','chains','mechanism','organiza fluxos de insumos'],['chains','distribution','hypothesis','efeitos variam por setor'],['finance','chains','hypothesis','crédito e investimento'],['distribution','states','association','pressões políticas']]
- }
-};
 function initSystems(){
  const root=$('[data-av-experience="systems-causality"]');if(!root)return;
- const svg=$('#av-system-graph'),select=$('#av-system-model'),detail=$('#av-system-detail'),reset=$('#av-system-reset'),shock=$('#av-system-shock'),trace=$('#av-system-trace'),scenario=$('#av-system-scenario-output'),newInput=$('#av-system-new-variable'),addButton=$('#av-system-add'),saveButton=$('#av-system-save'),saveStatus=$('#av-system-save-status');
+ const svg=$('#av-system-graph'),select=$('#av-system-model'),detail=$('#av-system-detail'),reset=$('#av-system-reset'),shock=$('#av-system-shock'),trace=$('#av-system-trace'),scenario=$('#av-system-scenario-output'),newInput=$('#av-system-new-variable'),relationLabel=$('#av-system-relation-label'),relationSign=$('#av-system-relation-sign'),addButton=$('#av-system-add'),saveButton=$('#av-system-save'),saveStatus=$('#av-system-save-status');
  const storeKey='avanty.systems.custom.v1';
  let activeNode='institutions',visibleTypes=new Set(['mechanism','hypothesis','association']),highlight=[];
  const ns=(tag,attrs={})=>{const el=document.createElementNS(svgNS,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,String(v)));return el;};
@@ -419,9 +342,11 @@ function initSystems(){
   if(existing.length>=5){saveStatus.textContent='Limite de cinco variáveis personalizadas neste mapa.';return;}
   const slots=[[450,255],[450,35],[850,255],[450,480],[50,245]];
   const pos=slots[existing.length],id='custom-'+Date.now().toString(36);
-  data.nodes.push([id,label,pos[0],pos[1],'Variável adicionada pelo visitante para explorar uma hipótese própria. A conexão desenhada é proposta de investigação, não causalidade demonstrada.']);
-  data.edges.push([activeNode,id,'hypothesis','hipótese proposta pelo visitante']);
-  newInput.value='';highlight=[];render();selectNode(id);saveStatus.textContent='Variável adicionada. Salve a configuração para mantê-la neste dispositivo.';
+  const relation=(relationLabel.value||'relação proposta pelo pesquisador').trim().replace(/\s+/g,' ').slice(0,48);
+  const sign=relationSign.value||'indeterminado';
+  data.nodes.push([id,label,pos[0],pos[1],'Variável adicionada pelo visitante. A conexão e seu sinal são hipóteses de investigação, não causalidade demonstrada.']);
+  data.edges.push([activeNode,id,'hypothesis',sign+': '+relation]);
+  newInput.value='';relationLabel.value='';highlight=[];render();selectNode(id);saveStatus.textContent='Hipótese adicionada ('+sign+'). A relação permanece marcada como hipótese; salve para mantê-la neste dispositivo.';
  });
  saveButton.addEventListener('click',saveCustom);
  newInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addButton.click()}});
@@ -500,15 +425,29 @@ function initStudyStudio(){
  conservadorismo:{name:'Conservadorismo',rows:['Continuidade institucional, prudência e valor das tradições.','Preservação da ordem e reforma gradual; posições variam conforme o contexto.','Associada a deveres, costumes, instituições e limites à mudança abrupta.','Frequentemente vinculada à propriedade e à continuidade social, com variações.','Pode proteger hierarquias existentes ou resistir a reformas necessárias.','Edmund Burke, Michael Oakeshott; tradições conservadoras distintas.']},
  socialismo:{name:'Socialismo',rows:['Igualdade substantiva, cooperação e crítica a relações de exploração.','Varia entre reformas democráticas, planejamento público e transformação estrutural.','Depende também de condições materiais e relações sociais.','Questiona a concentração da propriedade produtiva; propõe formas diversas de propriedade social.','Pode concentrar poder quando instituições de controle e pluralismo são frágeis.','Karl Marx, Rosa Luxemburg; tradições socialistas distintas.']},
  republicanismo:{name:'Republicanismo',rows:['Bem comum, cidadania e liberdade como não dominação.','Leis públicas, controle do poder e participação cívica.','Ser livre é não estar sujeito à vontade arbitrária de outro.','Subordinada a regras públicas e ao interesse cívico, com diferentes leituras.','Pode exigir participação intensa e consenso difícil em sociedades plurais.','Cícero, Maquiavel, Philip Pettit; tradições republicanas distintas.']},
- anarquismo:{name:'Anarquismo',rows:['Autogestão, associação voluntária e crítica à dominação hierárquica.','Questiona ou rejeita o Estado coercitivo; propõe formas descentralizadas.','Liberdade como autonomia e ausência de coerção hierárquica.','Varia entre mutualismo, coletivismo, comunismo libertário e outras correntes.','Enfrenta questões de coordenação, escala, defesa e resolução de conflitos.','Pierre-Joseph Proudhon, Mikhail Bakunin, Piotr Kropotkin.']}
+ anarquismo:{name:'Anarquismo',rows:['Autogestão, associação voluntária e crítica à dominação hierárquica.','Questiona ou rejeita o Estado coercitivo; propõe formas descentralizadas.','Liberdade como autonomia e ausência de coerção hierárquica.','Varia entre mutualismo, coletivismo, comunismo libertário e outras correntes.','Enfrenta questões de coordenação, escala, defesa e resolução de conflitos.','Pierre-Joseph Proudhon, Mikhail Bakunin, Piotr Kropotkin.']},
+ social_democracia:{name:'Social-democracia',rows:['Combina democracia representativa, direitos sociais e redução das desigualdades.','Estado social, regulação econômica, serviços públicos e negociação coletiva; há variações históricas.','Liberdade requer direitos civis e condições sociais que tornem escolhas efetivas.','Economia de mercado regulada, tributação progressiva e proteção social.','Pode enfrentar limites fiscais, coalizões instáveis e tensão entre redistribuição e competitividade.','Eduard Bernstein, Gøsta Esping-Andersen; tradições social-democratas plurais.']},
+ marxismo:{name:'Marxismo',rows:['Crítica da economia política, das relações de classe e das formas históricas de produção.','O Estado é analisado em relação às classes, às relações materiais e às lutas políticas.','Emancipação envolve superar relações de exploração e dominação material.','Analisa propriedade, trabalho assalariado, acumulação e apropriação do excedente.','Correntes divergem sobre estratégia, democracia, transição, Estado e agência política.','Karl Marx, Friedrich Engels, Rosa Luxemburg, Antonio Gramsci.']},
+ feminismos:{name:'Feminismos',rows:['Crítica às hierarquias de gênero e às formas interseccionais de dominação.','Examina como leis, Estado, família, trabalho e políticas públicas reproduzem ou contestam desigualdades.','Liberdade envolve autonomia, integridade, voz e condições materiais de participação.','Analisa trabalho remunerado e não remunerado, divisão sexual do trabalho e distribuição de recursos.','Não há uma teoria única: correntes liberais, socialistas, radicais, negras, decoloniais e outras divergem.','Mary Wollstonecraft, Simone de Beauvoir, bell hooks, Angela Davis, Kimberlé Crenshaw.']},
+ ecologia_politica:{name:'Ecologia política',rows:['Investiga a distribuição desigual de custos ambientais, recursos e poder decisório.','Combina regulação, governança multinível, justiça ambiental e disputas sobre bens comuns.','Liberdade e segurança são relacionadas à saúde, ao território e às condições ecológicas de vida.','Examina extrativismo, energia, propriedade, transição produtiva e distribuição de riscos ambientais.','Tensões entre crescimento, conservação, justiça distributiva e diferentes escalas de decisão.','Elinor Ostrom, Joan Martínez-Alier, Enrique Leff; abordagens diversas.']},
+ democracia_crista:{name:'Democracia-cristã',rows:['Dignidade humana, solidariedade, subsidiariedade e pluralismo democrático.','Estado constitucional e proteção social, com competências distribuídas entre diferentes níveis e organizações.','Liberdade é relacionada à dignidade, à responsabilidade e à participação em comunidades.','Economia social de mercado em algumas tradições; posições variam por país e período.','Pode haver tensões entre princípios religiosos, pluralismo, secularismo e escolhas distributivas.','Jacques Maritain, Luigi Sturzo; tradições político-democráticas cristãs.']}
  };
  const dims=['Ênfase central','Papel do Estado','Concepção de liberdade','Propriedade e economia','Crítica recorrente','Referências de entrada'];
  const a=one('#av-studio-ideology-a'),b=one('#av-studio-ideology-b'),out=one('#av-studio-comparison');
  function compare(){const A=data[a.value],B=data[b.value];out.replaceChildren();const table=document.createElement('table');table.className='av-studio-table';const head=document.createElement('thead'),hr=document.createElement('tr');[ 'Dimensão',A.name,B.name ].forEach(v=>{const th=document.createElement('th');th.textContent=v;hr.append(th)});head.append(hr);table.append(head);const body=document.createElement('tbody');dims.forEach((d,i)=>{const tr=document.createElement('tr');[d,A.rows[i],B.rows[i]].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td)});body.append(tr)});table.append(body);out.append(table)}
  a.addEventListener('change',compare);b.addEventListener('change',compare);compare();
- const topic=one('#av-studio-topic'),scope=one('#av-studio-scope'),op=one('#av-studio-operation'),qout=one('#av-studio-question-output');
- function question(){const t=topic.value.trim(),s=scope.value.trim();if(!t){qout.textContent='Preencha um tema para construir uma pergunta de pesquisa.';return}const lead={explain:'Quais fatores ajudam a explicar ',compare:'Como se aproximam e se distinguem ',interpret:'Que sentidos e disputas envolvem ',evaluate:'Em que medida as evidências sustentam a hipótese sobre '};qout.textContent=lead[op.value]+t+(s?' no recorte '+s:'')+'?'}
- [topic,scope].forEach(x=>x.addEventListener('input',question));op.addEventListener('change',question);
+ const topic=one('#av-studio-topic'),scope=one('#av-studio-scope'),op=one('#av-studio-operation'),unit=one('#av-studio-unit'),design=one('#av-studio-design'),evidenceType=one('#av-studio-evidence-type'),qout=one('#av-studio-question-output');
+ function question(){
+  const t=topic.value.trim(),s=scope.value.trim();
+  if(!t){qout.textContent='Preencha um tema para construir uma pergunta de pesquisa.';return;}
+  const lead={describe:'Como se caracteriza ',explain:'Quais mecanismos e condições ajudam a explicar ',compare:'Em que convergem e divergem ',interpret:'Que sentidos, disputas e enquadramentos estruturam ',evaluate:'Em que medida as evidências permitem avaliar ',trace:'Por quais etapas e mecanismos se desenvolve '};
+  const subject=unit.options[unit.selectedIndex]?.textContent||'Unidade ainda não definida';
+  const strategy=design.options[design.selectedIndex]?.textContent||'Estratégia ainda não definida';
+  const evidence=evidenceType.options[evidenceType.selectedIndex]?.textContent||'Evidência ainda não definida';
+  qout.textContent=lead[op.value]+t+(s?' no recorte '+s:'')+'? Unidade de análise: '+subject+'. Estratégia: '+strategy+'. Evidência prioritária: '+evidence+'.';
+ }
+ [topic,scope,op,unit,design,evidenceType].forEach(x=>x.addEventListener('input',question));
+ [op,unit,design,evidenceType].forEach(x=>x.addEventListener('change',question));
  const storageKey='avanty-research-notes-v1',status=one('#av-note-status'),list=one('#av-note-list'),noteTitle=one('#av-note-title'),noteBody=one('#av-note-body');let notes=[];
  try{const v=JSON.parse(localStorage.getItem(storageKey)||'[]');if(Array.isArray(v))notes=v.filter(n=>n&&typeof n.title==='string'&&typeof n.body==='string').slice(0,100)}catch(e){}
  function persist(){try{localStorage.setItem(storageKey,JSON.stringify(notes));status.textContent=notes.length+' nota(s) armazenada(s) neste navegador.'}catch(e){status.textContent='Armazenamento local indisponível ou cheio.'}}
@@ -517,11 +456,29 @@ function initStudyStudio(){
  function addNote(title,body){const v=String(body||'').trim();if(!v){status.textContent='Não há conteúdo para salvar.';return}notes.unshift({id:makeLocalId('note'),title:String(title||'Nota de pesquisa').slice(0,100),body:v.slice(0,12000),date:new Date().toLocaleString('pt-BR')});notes=notes.slice(0,100);persist();renderNotes();status.textContent='Nota salva localmente.'}
  let migratedNoteIds=false;notes.forEach(n=>{if(!n.id){n.id=makeLocalId('note');migratedNoteIds=true}});if(migratedNoteIds)persist();
  one('#av-studio-save-question').addEventListener('click',()=>{if(!topic.value.trim()){topic.focus();return}addNote('Pergunta de pesquisa',qout.textContent)});
- const refFields=['surname','name','title','city','publisher','year'].map(k=>one('#av-ref-'+k)),refOut=one('#av-ref-output');
- function reference(){const v=refFields.map(x=>x.value.trim()),[sn,n,title,city,publisher,year]=v;if(!sn||!title)return '';return sn.toLocaleUpperCase('pt-BR')+(n?', '+n:'')+'. '+title+'. '+(city||'[S. l.]')+': '+(publisher||'[s. n.]')+', '+(year||'[s. d.]')+'.'}
- refFields.forEach(x=>x.addEventListener('input',()=>{refOut.textContent=reference()||'Informe ao menos o sobrenome e o título da obra.'}));
- one('#av-ref-copy').addEventListener('click',async()=>{const v=reference();if(!v)return;try{await navigator.clipboard.writeText(v);refOut.textContent='Referência copiada: '+v}catch(e){refOut.textContent=v+' — selecione para copiar.'}});
- one('#av-ref-save').addEventListener('click',()=>{const v=reference();if(v)addNote('Referência bibliográfica',v)});
+ const refOut=one('#av-ref-output'),refType=one('#av-ref-type');
+ const refIds=['surname','name','title','edition','city','publisher','year','editor','container','volume','number','pages','period','degree','institution','doi','url','accessdate'];
+ const refValue=id=>one('#av-ref-'+id).value.trim();
+ function setReferenceFields(){const type=refType.value;all('[data-ref-field]').forEach(label=>{label.hidden=!label.dataset.refField.split(/\s+/).includes(type);});refOut.textContent='Preencha os elementos essenciais do tipo de documento selecionado.';}
+ function reference(){
+  const v=Object.fromEntries(refIds.map(id=>[id,refValue(id)])),author=v.surname?(v.surname.toLocaleUpperCase('pt-BR')+(v.name?', '+v.name:'')):'',year=v.year;
+  const required={book:['surname','title','city','publisher','year'],chapter:['surname','title','editor','container','city','publisher','year'],article:['surname','title','container','year'],thesis:['surname','title','year','degree','institution','city'],online:['title','url','accessdate'],report:['institution','title','city','publisher','year']}[refType.value]||[];
+  const missing=required.filter(id=>!v[id]);if(refType.value==='online'&&!author&&!v.institution)missing.unshift('autor ou instituição');
+  if(missing.length){refOut.textContent='Faltam elementos essenciais: '+missing.join(', ')+'.';return '';}
+  if(refType.value==='online'&&!/^https?:\/\//i.test(v.url)){refOut.textContent='Informe um endereço eletrônico válido iniciado por http:// ou https://.';return '';}
+  const edition=v.edition?(v.edition.replace(/\.?$/,'')+'. ed. '):'';let result='';
+  if(refType.value==='book')result=author+'. '+v.title+'. '+edition+v.city+': '+v.publisher+', '+year+'.';
+  if(refType.value==='chapter')result=author+'. '+v.title+'. In: '+v.editor+' (org.). '+v.container+'. '+v.city+': '+v.publisher+', '+year+'.'+(v.pages?' p. '+v.pages+'.':'');
+  if(refType.value==='article')result=author+'. '+v.title+'. '+v.container+(v.city?', '+v.city:'')+(v.volume?', v. '+v.volume:'')+(v.number?', n. '+v.number:'')+(v.pages?', p. '+v.pages:'')+(v.period?', '+v.period:'')+', '+year+'.'+(v.doi?' DOI: '+v.doi+'.':'');
+  if(refType.value==='thesis')result=author+'. '+v.title+'. '+year+'. '+v.degree+' – '+v.institution+', '+v.city+', '+year+'.';
+  if(refType.value==='online'){const responsibility=author||v.institution.toLocaleUpperCase('pt-BR');result=responsibility+'. '+v.title+'.'+(v.container?' '+v.container+',':'')+(year?' '+year+'.':'')+' Disponível em: '+v.url+'. Acesso em: '+v.accessdate+'.'+(v.doi?' DOI: '+v.doi+'.':'');}
+  if(refType.value==='report')result=v.institution.toLocaleUpperCase('pt-BR')+'. '+v.title+'. '+v.city+': '+v.publisher+', '+year+'.';
+  return result.replace(/\s+/g,' ').trim();
+ }
+ function renderReference(){const value=reference();if(value)refOut.textContent=value;}
+ refType.addEventListener('change',setReferenceFields);refIds.forEach(id=>one('#av-ref-'+id).addEventListener('input',renderReference));setReferenceFields();
+ one('#av-ref-copy').addEventListener('click',async()=>{const value=reference();if(!value)return;refOut.textContent=value;try{await navigator.clipboard.writeText(value);refOut.textContent='Referência copiada: '+value;}catch(error){refOut.textContent=value+' — selecione para copiar.';}});
+ one('#av-ref-save').addEventListener('click',()=>{const value=reference();if(value)addNote('Referência bibliográfica',value);});
  one('#av-note-save').addEventListener('click',()=>{if(!noteBody.value.trim()){noteBody.focus();status.textContent='Escreva uma anotação antes de salvar.';return}addNote(noteTitle.value.trim()||'Nota de pesquisa',noteBody.value);noteTitle.value='';noteBody.value=''});
  one('#av-note-export').addEventListener('click',()=>{if(!notes.length){status.textContent='Não há notas para exportar.';return}const content=notes.map(n=>n.title+'\n'+(n.date||'')+'\n\n'+n.body).join('\n\n------------------------\n\n');const blob=new Blob(['\uFEFF'+content],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='avanty-caderno-de-pesquisa.txt';document.body.append(link);link.click();link.remove();URL.revokeObjectURL(url)});
  one('#av-note-clear').addEventListener('click',()=>{if(!notes.length||!confirm('Apagar todas as notas salvas neste navegador?'))return;notes=[];persist();renderNotes()});persist();renderNotes();
@@ -648,14 +605,14 @@ function initStudyStudio(){
  one('#av-report-save').addEventListener('click',()=>{const result=buildAnalyticalReport();if(result)addNote('Relatório analítico — '+(one('#av-report-title').value.trim()||'sem título'),result)});
  one('#av-report-export').addEventListener('click',()=>{const result=buildAnalyticalReport();if(result)exportMarkdown('avanty-relatorio-analitico.md',result)});
 
- // Comparative country profiles use the same four World Bank indicators as the Observatory.
+ // Comparative country profiles use eight World Bank indicators with explicit units and scales.
  const profileRoot=one('[data-studio-panel="country-profile"]');
  const profileRun=one('#av-country-profile-run'),profileStatus=one('#av-country-profile-status');
- const profileStart=one('#av-country-profile-start'),profileResult=one('#av-country-profile-results');
+ const profileStart=one('#av-country-profile-start'),profileEnd=one('#av-country-profile-end'),profileResult=one('#av-country-profile-results');
  const profileExport=one('#av-country-profile-export'),profileUpdated=one('#av-country-profile-updated');
- const profileCountries=all('#av-country-profile-countries input[type="checkbox"]');
+ const profileCountries=all('#av-country-profile-countries input[type="checkbox"]'),profileIndicators=all('#av-country-profile-indicators input[type="checkbox"]');
  const profileMaxYear=new Date().getUTCFullYear();let profileSequence=0,latestProfile=null;
- profileStart.max=String(profileMaxYear);if(Number(profileStart.value)>profileMaxYear)profileStart.value=String(profileMaxYear);
+ profileStart.max=String(profileMaxYear);profileEnd.max=String(profileMaxYear);if(Number(profileStart.value)>profileMaxYear)profileStart.value=String(profileMaxYear);profileEnd.value=String(profileMaxYear);
  const formatProfileValue=(value,meta)=>meta.unit==='USD'
   ?(Number(value)/meta.scale).toLocaleString('pt-BR',{maximumFractionDigits:meta.digits})+meta.suffix
   :Number(value).toLocaleString('pt-BR',{maximumFractionDigits:meta.digits})+meta.suffix;
@@ -665,20 +622,26 @@ function initStudyStudio(){
  }
  async function loadCountryProfile(){
   const sequence=++profileSequence,codes=profileCountries.filter(input=>input.checked).map(input=>input.value);
-  const startYear=Number(profileStart.value);
+  const startYear=Number(profileStart.value),endYear=Number(profileEnd.value);
   if(!codes.length){profileStatus.textContent='Selecione pelo menos uma economia.';return;}
-  if(!Number.isInteger(startYear)||startYear<1960||startYear>profileMaxYear){profileStatus.textContent='Informe um ano inicial entre 1960 e '+profileMaxYear+'.';return;}
+  if(!Number.isInteger(startYear)||!Number.isInteger(endYear)||startYear<1960||endYear>profileMaxYear||startYear>endYear){profileStatus.textContent='Informe um intervalo válido entre 1960 e '+profileMaxYear+', com o ano inicial anterior ao final.';return;}
   latestProfile=null;profileExport.disabled=true;profileRun.disabled=true;
   profileStatus.textContent='Consultando as séries oficiais do Banco Mundial…';profileResult.replaceChildren();
-  const selected=Object.entries(indicators);
+  const selected=Object.entries(indicators).filter(([code])=>profileIndicators.some(input=>input.checked&&input.value===code));
+  if(!selected.length){profileStatus.textContent='Selecione pelo menos um indicador para consultar.';profileRun.disabled=false;return;}
   const settled=await Promise.allSettled(selected.map(async([indicatorCode,meta])=>{
-   const url='https://api.worldbank.org/v2/country/'+codes.join(';')+'/indicator/'+encodeURIComponent(indicatorCode)+'?format=json&date='+startYear+':'+profileMaxYear+'&per_page=1000';
-   const response=await fetch(url,{headers:{Accept:'application/json'},cache:'no-store'});
-   if(!response.ok)throw new Error(meta.label+' · HTTP '+response.status);
-   const payload=await response.json();
-   if(!Array.isArray(payload)||!Array.isArray(payload[1]))throw new Error(meta.label+' · formato de resposta inválido');
-   const metadata=payload[0]||{};
-   const rows=payload[1].filter(row=>row.value!==null&&Number.isFinite(Number(row.value)));
+   const baseUrl='https://api.worldbank.org/v2/country/'+codes.join(';')+'/indicator/'+encodeURIComponent(indicatorCode)+'?format=json&date='+startYear+':'+endYear+'&per_page=1000';
+   const fetchPage=async page=>{
+    const response=await fetch(baseUrl+'&page='+page,{headers:{Accept:'application/json'},cache:'no-store'});
+    if(!response.ok)throw new Error(meta.label+' · HTTP '+response.status);
+    const payload=await response.json();
+    if(!Array.isArray(payload)||!payload[0]||!(payload[1]===null||Array.isArray(payload[1])))throw new Error(meta.label+' · formato de resposta inválido');
+    return payload;
+   };
+   const firstPayload=await fetchPage(1),metadata=firstPayload[0]||{};
+   const pageCount=Math.min(100,Math.max(1,Number(metadata.pages)||1));
+   const remaining=await Promise.all(Array.from({length:pageCount-1},(_,index)=>fetchPage(index+2)));
+   const rows=[...(Array.isArray(firstPayload[1])?firstPayload[1]:[]),...remaining.flatMap(payload=>Array.isArray(payload[1])?payload[1]:[])].filter(row=>row.value!==null&&Number.isFinite(Number(row.value)));
    const countryData=codes.map(code=>{
     const series=rows.filter(row=>row.countryiso3code===code)
      .map(row=>({year:Number(row.date),value:Number(row.value)}))
@@ -724,14 +687,14 @@ function initStudyStudio(){
   }
   latestProfile={records,successCount:successes.length,failed:failures};
   profileExport.disabled=!records.length;
-  profileStatus.textContent=successes.length+'/4 indicadores consultados · '+records.length+' observações oficiais no intervalo '+startYear+'–'+profileMaxYear+'.';
+  profileStatus.textContent=successes.length+'/'+selected.length+' indicadores consultados · '+records.length+' observações oficiais no intervalo '+startYear+'–'+endYear+'.';
   const dates=[...new Set(successes.map(x=>x.metadata.lastupdated).filter(Boolean))];
   profileUpdated.textContent=dates.length?'Atualização informada pela fonte: '+dates.join(' · '):'A fonte não informou a data de atualização.';
   if(failures.length){const note=document.createElement('p');note.className='av-studio-note-status';note.textContent='Indicadores indisponíveis nesta consulta: '+failures.join(' | ');profileResult.append(note);}
   profileRun.disabled=false;
  }
  profileRun.addEventListener('click',loadCountryProfile);
- [...profileCountries,profileStart].forEach(control=>control.addEventListener('change',invalidateProfile));
+ [...profileCountries,...profileIndicators,profileStart,profileEnd].forEach(control=>control.addEventListener('change',invalidateProfile));
  profileExport.addEventListener('click',()=>{
   if(!latestProfile||!latestProfile.records.length){profileStatus.textContent='Consulte uma série antes de exportar.';return;}
   const rows=[['Economia','Código ISO3','Indicador','Código do indicador','Ano','Valor original','Unidade','Fonte','Última atualização da base']];
@@ -860,6 +823,6 @@ async function initPoliticalArchive(){
  }
 }
 
-function initAll(){initHomeAtlas();initConstellation();initTimeline();initPoliticalArchive();initTrilogy();initDilemmas();initAuthorCompare();initEconomy();initSystems();initMethod();initStudyStudio();}
+function initAll(){initHomeAtlas();initConstellation();initTimeline();initPoliticalArchive();initTrilogy();initDilemmas();initAuthorCompare();initSystems();initMethod();initStudyStudio();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initAll,{once:true});else initAll();
 })();

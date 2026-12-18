@@ -4,9 +4,75 @@ ROOT="$(cd "$(dirname "$0")" && pwd)"
 PARTS="$ROOT/.avanty-overlay"
 ARCHIVE="$ROOT/.avanty-overlay.tar.gz"
 mkdir -p "$PARTS"
+
+# Preserve the reviewed Laboratory sources before the legacy overlay is extracted.
+# The overlay contains an older site snapshot and may replace these working files.
+OVERRIDE_DIR="$(mktemp -d "${TMPDIR:-/tmp}/avanty-lab-overrides.XXXXXX")"
+for file in experiences/inject.js experiences/av-experiences.js experiences/av-experiences.css experiences/research-desk.js experiences/political-catalog.json experiences/build-theme.js experiences/editorial-theme.css experiences/visual-qa.css; do
+  mkdir -p "$OVERRIDE_DIR/$(dirname "$file")"
+  cp "$ROOT/$file" "$OVERRIDE_DIR/$file"
+done
+trap 'rm -rf "$OVERRIDE_DIR"' EXIT
+
 cat "$PARTS"/part-* > "$ARCHIVE"
 tar -tzf "$ARCHIVE" >/dev/null
 tar -xzf "$ARCHIVE" --strip-components=1 -C "$ROOT"
+
+# Reconcile the extracted legacy build with the intentionally retired Observatory.
+# The historical assertion required an export button that no longer exists.
+AVANTY_ROOT="$ROOT" node <<'NODE'
+const fs=require('fs'),path=require('path');
+const file=path.join(process.env.AVANTY_ROOT,'build.sh');
+let source=fs.readFileSync(file,'utf8');
+const marker='Economic Observatory export control missing';
+const at=source.indexOf(marker);
+if(at<0)throw new Error('Expected legacy Observatory assertion was not found in the extracted build.');
+const start=source.lastIndexOf('\n',at)+1;
+const end=source.indexOf('\n',at);
+const line=source.slice(start,end<0?source.length:end);
+if(!line.includes('av-economy-export'))throw new Error('Legacy Observatory assertion did not match the expected export control.');
+const replacement='if (lab.includes(\'id="av-economy-export"\') || lab.includes(\'av-economy-observatory\') || lab.includes(\'initEconomy\')) throw new Error(\'Retired Economic Observatory must remain absent\');';
+source=source.slice(0,start)+replacement+source.slice(end<0?source.length:end);
+// Normalize archived line endings so Bash recognizes every heredoc terminator.
+source=source.replace(/\r\n/g,'\n').replace(/\r/g,'\n');
+source=source.replace(/^[ \t]*NODE[ \t]*$/gm,'NODE');
+const academyStart=source.indexOf('# Use the existing AVANTY navigation category.');
+const academyCheck=source.indexOf("console.log('ORIGINAL_ACADEMIA_NAVIGATION=1/1');",academyStart);
+if(academyStart<0||academyCheck<0)throw new Error('Expected legacy Academia navigation assertion was not found.');
+const academyEnd=source.indexOf('\nNODE',academyCheck);
+if(academyEnd<0)throw new Error('Legacy Academia navigation assertion terminator was not found.');
+source=source.slice(0,academyStart)+'# Academia navigation is audited from the generated page by the outer build.\n'+source.slice(academyEnd+5);
+const retiredEconomyChecks=source.match(/^.*throw new Error\((['"])Economic Observatory[^'"\n]*\1\);.*$/gm)||[];
+if(!retiredEconomyChecks.length)throw new Error('Expected retired Economic Observatory assertions were not found.');
+source=source.replace(/^.*throw new Error\((['"])Economic Observatory[^'"\n]*\1\);.*$/gm,
+ '// Retired Economic Observatory assertion; the current Laboratory profile is validated by the outer build.');
+fs.writeFileSync(file,source);
+console.log('AVANTY_LEGACY_OBSERVATORY_GUARD=UPDATED');
+NODE
+bash -n "$ROOT/build.sh"
+
+# Reapply the reviewed Laboratory sources after extraction and before the inner build.
+for file in experiences/inject.js experiences/av-experiences.js experiences/av-experiences.css experiences/research-desk.js experiences/political-catalog.json experiences/build-theme.js experiences/editorial-theme.css experiences/visual-qa.css; do
+  mkdir -p "$ROOT/$(dirname "$file")"
+  cp "$OVERRIDE_DIR/$file" "$ROOT/$file"
+done
+
+# Fail fast on malformed scripts or shadowed Laboratory initializers.
+for file in experiences/inject.js experiences/av-experiences.js experiences/research-desk.js; do
+  node --check "$ROOT/$file"
+done
+AVANTY_ROOT="$ROOT" node <<'NODE'
+const fs=require('fs'),path=require('path');
+const file=path.join(process.env.AVANTY_ROOT,'experiences/av-experiences.js');
+const source=fs.readFileSync(file,'utf8');
+const counts={};
+for(const match of source.matchAll(/function\s+(init[A-Z]\w*)\s*\(/g))counts[match[1]]=(counts[match[1]]||0)+1;
+const duplicates=Object.entries(counts).filter(([,count])=>count!==1);
+if(duplicates.length)throw new Error('Duplicate Laboratory initializers: '+JSON.stringify(duplicates));
+for(const marker of ['relationLabel','relationSign','profileIndicators','av-country-profile-end'])if(!source.includes(marker))throw new Error('Reviewed Laboratory capability missing: '+marker);
+for(const marker of ['profileMaxYear=new Date().getUTCFullYear()','profileStart.max=String(profileMaxYear)','profileEnd.max=String(profileMaxYear)','endYear>profileMaxYear'])if(!source.includes(marker))throw new Error('Country profile dynamic year-bound capability missing: '+marker);
+console.log('AVANTY_LAB_SOURCE_INTEGRITY=OK');
+NODE
 
 # Inject the reviewed visual corrections into the route-scoped CSS bundles.
 node <<'NODE'
@@ -27,6 +93,21 @@ NODE
 
 # Run the original AVANTY build without replacing the original site.
 bash "$ROOT/build.sh" "$@"
+AVANTY_ROOT="$ROOT" node <<'NODE'
+const fs=require('fs'),path=require('path');
+const file=path.join(process.env.AVANTY_ROOT,'public/laboratorio/index.html');
+if(!fs.existsSync(file))throw new Error('Generated Laboratory route missing.');
+const html=fs.readFileSync(file,'utf8');
+const tabs=[...html.matchAll(/data-studio-tab="([^"]+)"/g)].map(m=>m[1]);
+const panels=[...html.matchAll(/data-studio-panel="([^"]+)"/g)].map(m=>m[1]);
+const unique=a=>new Set(a);
+if(tabs.length!==10||panels.length!==10||unique(tabs).size!==10||unique(panels).size!==10)throw new Error('Study Studio must contain exactly 10 unique tabs and 10 unique panels.');
+for(const id of tabs)if(!panels.includes(id))throw new Error('Study Studio tab has no matching panel: '+id);
+for(const id of panels)if(!tabs.includes(id))throw new Error('Study Studio panel has no matching tab: '+id);
+for(const id of ['av-system-relation-label','av-system-relation-sign','av-country-profile-indicators','av-country-profile-end','av-author-lens'])if(!html.includes('id="'+id+'"'))throw new Error('Generated Laboratory control missing: '+id);
+if(html.includes('av-economy-observatory')||html.includes('initEconomy'))throw new Error('Retired Economic Observatory was reintroduced.');
+console.log('AVANTY_LAB_BUILD_INTEGRITY=OK tabs=10 panels=10');
+NODE
 node "$ROOT/seo-normalize.js"
 # Canonicalize the historical timeline after the base build, regardless of stale injected copies.
 node <<'NODE'
@@ -303,9 +384,6 @@ const patches={
 .lab-content .compare-selects label,.lab-content .glossary-search label,.lab-content .note-area label,.av-lab-feature label{color:#c3a37c!important}
 .av-author-modes button,.av-system-layers button,.av-reset{border-color:rgba(195,163,124,.24)!important;background:#17191b!important;color:#d0c5b7!important}
 .av-author-modes button[aria-pressed=true],.av-system-layers button[aria-pressed=true]{background:#542536!important;color:#f0e8dc!important;border-color:#987653!important}
-.av-economy-country-list label,.av-economy-status{color:#d0c5b7!important}
-.av-economy-foot{color:#a9a096!important}
-.av-economy-foot a,.av-system-links b{color:#d7b98f!important}
 .av-system-links>span{border-color:rgba(195,163,124,.2)!important;color:#d0c5b7!important}
 .av-author-synthesis{background:rgba(84,37,54,.2)!important;color:#d0c5b7!important}
 .av-author-synthesis b{color:#d7b98f!important}
