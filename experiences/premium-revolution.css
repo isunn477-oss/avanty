@@ -2530,3 +2530,44 @@ html[data-av-theme="light"] #av-system-spectrum stop:nth-child(1){stop-color:#3e
 html[data-av-theme="light"] #av-system-spectrum stop:nth-child(2){stop-color:#542536!important}
 html[data-av-theme="light"] #av-system-spectrum stop:nth-child(3){stop-color:#9a4e6b!important}
 html[data-av-theme="light"] #av-system-spectrum stop:nth-child(4){stop-color:#80613f!important}
+
+
+/* AVANTY · FORMAÇÃO — três capas editoriais da vitrine, sem alterar as aulas. */
+html body main #trilogia .academy-course-art{
+ position:relative!important;isolation:isolate!important;display:block!important;overflow:hidden!important;
+ width:100%!important;aspect-ratio:2.08/1!important;min-height:178px!important;max-height:258px!important;
+ margin:0 0 18px!important;border:0!important;border-bottom:1px solid rgba(199,137,160,.62)!important;background:#151116!important;
+}
+html body main #trilogia .academy-course-art img{
+ position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;
+ object-fit:cover!important;object-position:center 38%!important;
+ filter:saturate(.78) contrast(1.16) brightness(.78)!important;transform:scale(1.015)!important;
+ transition:transform .9s cubic-bezier(.2,.72,.18,1),filter .7s ease!important;
+}
+html body main #trilogia .academy-course-art-thought img{object-position:center 42%!important}
+html body main #trilogia .academy-course-art-world img{object-position:center 50%!important;filter:saturate(.7) contrast(1.22) brightness(.7)!important}
+html body main #trilogia .academy-course-art-power img{object-position:center 42%!important;filter:saturate(.62) contrast(1.2) brightness(.74)!important}
+html body main #trilogia .academy-course-art::before{
+ content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:radial-gradient(ellipse at 16% 8%,rgba(164,93,120,.34),transparent 54%),linear-gradient(114deg,rgba(35,13,25,.65),transparent 52%,rgba(11,15,17,.2)),linear-gradient(180deg,rgba(19,13,17,.22),transparent 45%)!important;
+}
+html body main #trilogia .academy-course-art::after{
+ content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+ background:linear-gradient(0deg,rgba(12,10,13,.94) 0%,rgba(24,12,19,.62) 17%,rgba(24,12,19,.06) 62%,rgba(13,12,15,.14) 100%),linear-gradient(90deg,rgba(113,54,76,.28),transparent 58%)!important;
+}
+html body main #trilogia .academy-course-art-kicker{
+ position:absolute!important;z-index:3!important;top:16px!important;left:21px!important;
+ color:#f0d8df!important;font:700 8px/1.2 var(--pr-sans)!important;letter-spacing:.22em!important;text-shadow:0 2px 14px rgba(0,0,0,.86)!important;
+}
+html body main #trilogia .academy-course-art-index{
+ position:absolute!important;z-index:3!important;right:19px!important;bottom:15px!important;left:21px!important;
+ color:#fff2ed!important;font:600 9px/1.2 var(--pr-sans)!important;letter-spacing:.17em!important;text-shadow:0 2px 14px rgba(0,0,0,.92)!important;
+}
+html body main #trilogia .academy-course:hover .academy-course-art img{transform:scale(1.065)!important;filter:saturate(.92) contrast(1.18) brightness(.88)!important}
+html[data-av-theme="light"] body main #trilogia .academy-course-art{border-bottom-color:rgba(113,54,76,.72)!important;background:#21151d!important}
+@media(max-width:900px){html body main #trilogia .academy-course-art{aspect-ratio:2/1!important;min-height:155px!important;max-height:220px!important}}
+@media(max-width:640px){
+ html body main #trilogia .academy-course-art{aspect-ratio:1.85/1!important;min-height:145px!important;max-height:190px!important}
+ html body main #trilogia .academy-course-art-kicker{top:12px!important;left:14px!important;font-size:7px!important}
+ html body main #trilogia .academy-course-art-index{right:14px!important;bottom:12px!important;left:14px!important;font-size:8px!important}
+}
