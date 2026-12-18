@@ -453,8 +453,8 @@ function initStudyStudio(){
    let saved={items:[]};
    try{saved=JSON.parse(localStorage.getItem('avanty.study.v1')||'{}')}catch(error){}
    const items=Array.isArray(saved.items)?saved.items:[];
-   const body='AVANTY — LISTA DE LEITURAS\\n\\n'+(items.length?items.map(item=>'- '+String(item.title||'Leitura')+' ('+String(item.kind||'Referência')+')').join('\\n'):'Nenhuma leitura guardada.');
-   const blob=new Blob(['\\uFEFF'+body],{type:'text/plain;charset=utf-8'});
+   const body='AVANTY — LISTA DE LEITURAS\n\n'+(items.length?items.map(item=>'- '+String(item.title||'Leitura')+' ('+String(item.kind||'Referência')+')').join('\n'):'Nenhuma leitura guardada.');
+   const blob=new Blob(['\uFEFF'+body],{type:'text/plain;charset=utf-8'});
    const url=URL.createObjectURL(blob),link=document.createElement('a');
    link.href=url;link.download='avanty-lista-de-leituras.txt';
    document.body.append(link);link.click();link.remove();URL.revokeObjectURL(url);
