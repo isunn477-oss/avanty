@@ -121,9 +121,20 @@ function initConstellation(){
  const ns=(tag,attrs={})=>{const el=document.createElementNS(svgNS,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,String(v)));return el;};
  function nodeBy(id){return graphNodes.find(n=>n.id===id);}
  function relationKindLabel(kind){return ({documented:'Vínculo documentado',dialogue:'Debate e crítica',tradition:'Tradição intelectual',comparison:'Comparação temática',concept:'Relação conceitual'})[kind]||'Relação';}
+ function nodeVisible(node){
+  if(!node)return false;
+  if(mode==='all'||node.type===mode)return true;
+  if(mode!=='concept')return false;
+  return graphEdges.some(edge=>{
+   const otherId=edge.from===node.id?edge.to:edge.to===node.id?edge.from:null;
+   const other=nodeBy(otherId);return !!other&&other.type==='concept';
+  });
+ }
  function edgeVisible(edge){
   const a=nodeBy(edge.from),b=nodeBy(edge.to);
-  const nodePass=(mode==='all'||[a,b].every(n=>n.type===mode));
+  const nodePass=mode==='all'||
+   (mode==='thinker'&&a.type==='thinker'&&b.type==='thinker')||
+   (mode==='concept'&&(a.type==='concept'||b.type==='concept'));
   const relationPass=relationMode==='all'||edge.kind===relationMode;
   const queryPass=!query||[a.name,a.summary,a.area,b.name,b.summary,b.area,edge.label,edge.basis].join(' ').toLocaleLowerCase('pt-BR').includes(query);
   return nodePass&&relationPass&&queryPass;
@@ -197,8 +208,9 @@ function initConstellation(){
    const t=ns('text',{x:cx,y:cy-5,class:'av-graph-edge-label'});t.textContent=edge.label;group.append(t);
    svg.append(group);
   });
+  if(!nodeVisible(nodeBy(selected)))selected=(graphNodes.find(nodeVisible)||{}).id||selected;
   graphNodes.forEach(n=>{
-   const visible=(mode==='all'||n.type===mode)&&(!query||[n.name,n.summary,n.area].join(' ').toLocaleLowerCase('pt-BR').includes(query));
+   const visible=nodeVisible(n)&&(!query||[n.name,n.summary,n.area].join(' ').toLocaleLowerCase('pt-BR').includes(query));
    const g=ns('g',{class:'av-graph-node '+n.type+(visible?'':' is-filtered')+(n.id===selected?' is-active':''),'data-graph-node':n.id,role:'button',tabindex:visible?'0':'-1','aria-label':n.name+', '+(n.type==='thinker'?'pensador':'conceito')+', '+n.area});
    if(n.type==='thinker'){
     g.append(ns('circle',{cx:n.x,cy:n.y,r:29,class:'av-graph-node-halo'}));
