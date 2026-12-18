@@ -5,7 +5,7 @@ const cssSource=path.resolve('experiences/premium-revolution.css');
 const jsSource=path.resolve('experiences/premium-revolution.js');
 if(!fs.existsSync(cssSource)||!fs.existsSync(jsSource))throw new Error('AVANTY premium design sources are missing.');
 fs.mkdirSync(assets,{recursive:true});
-const version='avanty-premium-20261218-6';
+const version='avanty-premium-20261218-7';
 fs.copyFileSync(cssSource,path.join(assets,'avanty-premium.css'));
 fs.copyFileSync(jsSource,path.join(assets,'avanty-premium.js'));
 execFileSync(process.execPath,['--check',jsSource],{stdio:'inherit'});
@@ -14,19 +14,70 @@ const experienceJsSource=path.resolve('experiences/av-experiences.js');
 if(!fs.existsSync(experienceJsSource))throw new Error('AVANTY interactive graph source is missing.');
 execFileSync(process.execPath,['--check',experienceJsSource],{stdio:'inherit'});
 const experienceJs=fs.readFileSync(experienceJsSource,'utf8');
-for(const marker of ['av-graph-spectrum','av-graph-node-orbit','av-system-spectrum','av-system-node-orbit'])
-  if(!experienceJs.includes(marker))throw new Error('AVANTY spectral graph source check missing '+marker);
+const graphRendererMarkers=['av-graph-flow','av-graph-node-glow','av-graph-edge-label','av-graph-edge-group','av-graph-node-image'];
+for(const marker of graphRendererMarkers)if(!experienceJs.includes(marker))throw new Error('AVANTY thinker graph renderer check missing '+marker);
+const systemRendererMarkers=['av-system-grid','av-system-arrow','av-system-edge-group','av-system-edge-label','av-system-node-core','av-system-node-beacon'];
+for(const marker of systemRendererMarkers)if(!experienceJs.includes(marker))throw new Error('AVANTY systems renderer check missing '+marker);
 for(const sourceFile of ['experiences/inject.js','experiences/research-desk.js'])
   execFileSync(process.execPath,['--check',path.resolve(sourceFile)],{stdio:'inherit'});
 const injectSource=fs.readFileSync(path.resolve('experiences/inject.js'),'utf8');
 for(const marker of ['academy-course-art-thought','academy-course-art-world','academy-course-art-power','lab-legacy-compare-head','lab-legacy-note-area','thumbnail&width=360'])
   if(!injectSource.includes(marker))throw new Error('AVANTY route injector check missing '+marker);
 console.log('AVANTY_LAB_ACADEMY_SOURCE_JS=OK injection=checked researchDesk=checked');
-if(!experienceJs.includes('av-graph-spectral-lines')||!experienceJs.includes('av-system-spectral-lines'))
-  throw new Error('AVANTY spectral trajectory groups are missing from the interactive SVG renderers.');
+if(!experienceJs.includes('av-graph-node-halo')||!experienceJs.includes('av-graph-edge.is-directed'))
+  throw new Error('AVANTY relationship graph lacks its portrait halo or directed relationship styling.');
 if(!experienceJs.includes('legacy-caderno-migration-v1'))
   throw new Error('AVANTY legacy notebook migration safeguard is missing.');
-console.log('AVANTY_SPECTRAL_TRAJECTORIES=OK graph=4 paths systems=4 paths notebook=migrated');
+const vm=require('vm');
+function readArrayAfter(marker){
+ const markerAt=experienceJs.indexOf(marker);
+ if(markerAt<0)throw new Error('Research graph data missing: '+marker);
+ const begin=experienceJs.indexOf('[',markerAt+marker.length);
+ if(begin<0)throw new Error('Research graph array missing: '+marker);
+ const stack=[];let quote=null,escapeNext=false;
+ for(let i=begin;i<experienceJs.length;i++){
+  const c=experienceJs[i];
+  if(quote){
+   if(escapeNext){escapeNext=false;continue;}
+   if(c==='\\'){escapeNext=true;continue;}
+   if(c===quote)quote=null;
+   continue;
+  }
+  if(c==="'"||c==='"'){quote=c;continue;}
+  if(c==='[')stack.push(']');
+  else if(c==='{')stack.push('}');
+  else if(c===']'||c==='}'){
+   if(stack.pop()!==c)throw new Error('Unbalanced research graph data: '+marker);
+   if(stack.length===0)return vm.runInNewContext(experienceJs.slice(begin,i+1));
+  }
+ }
+ throw new Error('Unclosed research graph data: '+marker);
+}
+const graphNodes=readArrayAfter('const graphNodes=');
+const graphEdges=readArrayAfter('const graphEdges=');
+const systemsStart=experienceJs.indexOf('const systemsData = ')+'const systemsData = '.length;
+const systemsEnd=experienceJs.indexOf(';\nfunction initSystems',systemsStart);
+if(systemsStart<('const systemsData = '.length)||systemsEnd<0)throw new Error('System model data block is missing.');
+const systemsData=JSON.parse(experienceJs.slice(systemsStart,systemsEnd));
+const thinkerIds=new Set(graphNodes.map(node=>node.id));
+if(graphNodes.length!==27||graphNodes.filter(node=>node.type==='thinker').length!==20||graphNodes.filter(node=>node.type==='concept').length!==7)
+ throw new Error('Thinker map catalog count mismatch.');
+if(graphEdges.length!==24||graphEdges.some(edge=>!thinkerIds.has(edge.from)||!thinkerIds.has(edge.to)||!edge.basis||!edge.source||!edge.sourceLabel))
+ throw new Error('Thinker relationship references are incomplete.');
+for(const node of graphNodes.filter(node=>node.type==='thinker'))if(!node.portrait||!node.creditUrl)throw new Error('Thinker portrait provenance missing: '+node.id);
+for(const [model,data] of Object.entries(systemsData)){
+ const ids=new Set(data.nodes.map(node=>node[0]));
+ if(data.nodes.length!==8||data.edges.length!==9)throw new Error('System model shape mismatch: '+model);
+ if(data.edges.some(edge=>!ids.has(edge[0])||!ids.has(edge[1])||!edge[5]||!edge[6]||!edge[7]||!edge[8]))
+  throw new Error('Broken or unsourced system relation: '+model);
+ for(const [scenarioName,route] of Object.entries(data.scenarios)){
+  for(let i=0;i<route.nodes.length-1;i++)if(!data.edges.some(edge=>edge[0]===route.nodes[i]&&edge[1]===route.nodes[i+1]))
+   throw new Error('Broken system inquiry path '+model+'/'+scenarioName);
+ }
+}
+if(Object.keys(systemsData).length!==3)throw new Error('Three canonical system models are required.');
+console.log('AVANTY_RESEARCH_RELATION_INTEGRITY=OK thinkers=20 concepts=7 links=24 systems=3x8/9');
+console.log('AVANTY_RESEARCH_GRAPH_RENDERERS=OK portraits=enabled typed_edges=enabled systems=directional');
 const finaleJsPath=path.resolve('experiences/finale.js');
 if(!fs.existsSync(finaleJsPath))throw new Error('AVANTY finale source file is missing.');
 execFileSync(process.execPath,['--check',finaleJsPath],{stdio:'inherit'});
@@ -132,6 +183,10 @@ console.log('AVANTY_LAB_ACADEMY_EDITORIAL_QA=OK tabs=10 panels=10 visibleCompari
 
 const css=fs.readFileSync(path.join(assets,'avanty-premium.css'),'utf8');
 const js=fs.readFileSync(path.join(assets,'avanty-premium.js'),'utf8');
-for(const marker of ['data-av-theme="light"','fn-hero-plate','@media(max-width:390px)','prefers-reduced-motion','--fn-ink:#28221f','.av-era-events article','AVANTY_EDITORIAL_COMPOSITION_V1','.av-era-block','.av-constellation-section>.wrap','AVANTY_PANEL_CRAFT_V2_END','--av-editorial-wine:#71364c','AVANTY_SPECTRAL_ORBIT_V1_END','--av-spectral-wine:#71364c','.av-graph-node-orbit','.av-system-node-orbit','AVANTY_SPECTRAL_ORBIT_V2_END','.av-graph-spectral-lines','.av-system-spectral-lines','.academy-course-art','.lab-legacy-compare-head'])if(!css.includes(marker))throw new Error('Premium CSS check missing '+marker);
+for(const marker of ['data-av-theme="light"','fn-hero-plate','@media(max-width:390px)','prefers-reduced-motion','--fn-ink:#28221f','.av-era-events article','AVANTY_EDITORIAL_COMPOSITION_V1','.av-era-block','.av-constellation-section>.wrap','AVANTY_PANEL_CRAFT_V2_END','--av-editorial-wine:#71364c','AVANTY_SPECTRAL_ORBIT_V1_END','--av-spectral-wine:#71364c','AVANTY_SPECTRAL_ORBIT_V2_END','.academy-course-art','.lab-legacy-compare-head'])if(!css.includes(marker))throw new Error('Premium CSS check missing '+marker);
+const libraryCss=fs.readFileSync(path.join(assets,'av-experiences-library.css'),'utf8');
+const labCss=fs.readFileSync(path.join(assets,'av-experiences-lab.css'),'utf8');
+for(const marker of ['.av-graph-node-halo','.av-graph-node-image','.av-graph-edge-group','.av-graph-edge-label'])if(!libraryCss.includes(marker))throw new Error('Library relationship graph CSS missing '+marker);
+for(const marker of ['.av-system-node-core','.av-system-node-beacon','.av-system-edge-group','.av-system-edge-label'])if(!labCss.includes(marker))throw new Error('Laboratory systems graph CSS missing '+marker);
 for(const marker of ['avanty-visual-theme','fn-theme-toggle','data-av-page','AVANTY'])if(!js.includes(marker))throw new Error('Premium JS check missing '+marker);
 console.log('AVANTY_PREMIUM_LAYER=OK pages='+pages+' theme=dark/light responsive=390/680/820/1100');
