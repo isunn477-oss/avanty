@@ -36,6 +36,8 @@ source=source.slice(0,start)+replacement+source.slice(end<0?source.length:end);
 fs.writeFileSync(file,source);
 console.log('AVANTY_LEGACY_OBSERVATORY_GUARD=UPDATED');
 NODE
+# Diagnostic context for the extracted legacy shell around its parser failure.
+sed -n '496,508p' "$ROOT/build.sh"
 bash -n "$ROOT/build.sh"
 
 # The extracted legacy build can pass a Bash file to "node --check".
