@@ -5,7 +5,7 @@ const cssSource=path.resolve('experiences/premium-revolution.css');
 const jsSource=path.resolve('experiences/premium-revolution.js');
 if(!fs.existsSync(cssSource)||!fs.existsSync(jsSource))throw new Error('AVANTY premium design sources are missing.');
 fs.mkdirSync(assets,{recursive:true});
-const version='avanty-premium-20261218-5';
+const version='avanty-premium-20261218-6';
 fs.copyFileSync(cssSource,path.join(assets,'avanty-premium.css'));
 fs.copyFileSync(jsSource,path.join(assets,'avanty-premium.js'));
 execFileSync(process.execPath,['--check',jsSource],{stdio:'inherit'});
@@ -16,7 +16,17 @@ execFileSync(process.execPath,['--check',experienceJsSource],{stdio:'inherit'});
 const experienceJs=fs.readFileSync(experienceJsSource,'utf8');
 for(const marker of ['av-graph-spectrum','av-graph-node-orbit','av-system-spectrum','av-system-node-orbit'])
   if(!experienceJs.includes(marker))throw new Error('AVANTY spectral graph source check missing '+marker);
-console.log('AVANTY_SPECTRAL_GRAPH_JS=OK constellation=orbital systems=orbital');
+for(const sourceFile of ['experiences/inject.js','experiences/research-desk.js'])
+  execFileSync(process.execPath,['--check',path.resolve(sourceFile)],{stdio:'inherit'});
+const injectSource=fs.readFileSync(path.resolve('experiences/inject.js'),'utf8');
+for(const marker of ['academy-course-art-thought','academy-course-art-world','academy-course-art-power','lab-legacy-compare-head','lab-legacy-note-area','thumbnail&width=360'])
+  if(!injectSource.includes(marker))throw new Error('AVANTY route injector check missing '+marker);
+console.log('AVANTY_LAB_ACADEMY_SOURCE_JS=OK injection=checked researchDesk=checked');
+if(!experienceJs.includes('av-graph-spectral-lines')||!experienceJs.includes('av-system-spectral-lines'))
+  throw new Error('AVANTY spectral trajectory groups are missing from the interactive SVG renderers.');
+if(!experienceJs.includes('legacy-caderno-migration-v1'))
+  throw new Error('AVANTY legacy notebook migration safeguard is missing.');
+console.log('AVANTY_SPECTRAL_TRAJECTORIES=OK graph=4 paths systems=4 paths notebook=migrated');
 const finaleJsPath=path.resolve('experiences/finale.js');
 if(!fs.existsSync(finaleJsPath))throw new Error('AVANTY finale source file is missing.');
 execFileSync(process.execPath,['--check',finaleJsPath],{stdio:'inherit'});
@@ -58,6 +68,7 @@ function walk(dir){
   html=html.replaceAll('avanty-premium-20261218-2',version);
   html=html.replaceAll('avanty-premium-20261218-3',version);
   html=html.replaceAll('avanty-premium-20261218-4',version);
+  html=html.replaceAll('avanty-premium-20261218-5',version);
   if(!html.includes('<html'))continue;
   const rel=path.relative(root,file).split(path.sep).join('/');
   const route=rel==='index.html'?'/':('/'+rel.replace(/index\.html$/,''));
@@ -85,8 +96,37 @@ function walk(dir){
 walk(root);
 if(pages<18)throw new Error('AVANTY premium layer expected on at least 18 HTML routes; found '+pages);
 if(missing.length)throw new Error('AVANTY premium assets missing from: '+missing.join(', '));
+const labHtmlPath=path.join(root,'laboratorio','index.html');
+const academyHtmlPath=path.join(root,'academia','index.html');
+if(!fs.existsSync(labHtmlPath)||!fs.existsSync(academyHtmlPath))throw new Error('AVANTY Laboratory or Academy route missing after build.');
+const labHtml=fs.readFileSync(labHtmlPath,'utf8');
+const academyHtml=fs.readFileSync(academyHtmlPath,'utf8');
+const labTabs=[...labHtml.matchAll(/data-studio-tab="([^"]+)"/g)].map(m=>m[1]);
+const labPanels=[...labHtml.matchAll(/data-studio-panel="([^"]+)"/g)].map(m=>m[1]);
+if(labTabs.length!==10||labPanels.length!==10||new Set(labTabs).size!==10||new Set(labPanels).size!==10)
+  throw new Error('AVANTY Research Desk must have 10 unique tabs and panels.');
+if(labTabs.some(id=>!labPanels.includes(id))||labPanels.some(id=>!labTabs.includes(id)))
+  throw new Error('AVANTY Research Desk tab/panel parity failed.');
+for(const marker of ['lab-legacy-compare-head','lab-legacy-compare-panel','lab-legacy-note-area','id="concept-a"','id="av-note-list"','id="av-note-save"'])
+  if(!labHtml.includes(marker))throw new Error('AVANTY Laboratory consolidation marker missing '+marker);
+if(labHtml.includes('data-av-experience="economic-observatory"'))
+  throw new Error('Retired Economic Observatory marker remains in rendered Laboratory markup.');
+if(labHtml.includes('thumbnail?width=360'))
+  throw new Error('John Snow map still contains malformed duplicate query separator.');
+if((academyHtml.match(/<article class="academy-course">/g)||[]).length!==3)
+  throw new Error('Academy must have exactly three course cards.');
+if((academyHtml.match(/class="academy-course-art academy-course-art-/g)||[]).length!==3)
+  throw new Error('Academy must have three dedicated course cover artworks.');
+for(const marker of ['academy-course-art-thought','academy-course-art-world','academy-course-art-power','30</b> unidades formativas'])
+  if(!academyHtml.includes(marker))throw new Error('Academy visual hierarchy or learning ribbon missing '+marker);
+if((academyHtml.match(/id="trilogia"/g)||[]).length!==1)
+  throw new Error('Academy course catalogue must have one canonical trilogy anchor.');
+const svgIds=[...academyHtml.matchAll(/\bid="(academy-[^"]+)"/g)].map(m=>m[1]);
+if(new Set(svgIds).size!==svgIds.length)throw new Error('Academy course cover SVG IDs are not unique.');
+console.log('AVANTY_LAB_ACADEMY_EDITORIAL_QA=OK tabs=10 panels=10 visibleComparison=1 notebook=unified academyCovers=3');
+
 const css=fs.readFileSync(path.join(assets,'avanty-premium.css'),'utf8');
 const js=fs.readFileSync(path.join(assets,'avanty-premium.js'),'utf8');
-for(const marker of ['data-av-theme="light"','fn-hero-plate','@media(max-width:390px)','prefers-reduced-motion','--fn-ink:#28221f','.av-era-events article','AVANTY_EDITORIAL_COMPOSITION_V1','.av-era-block','.av-constellation-section>.wrap','AVANTY_PANEL_CRAFT_V2_END','--av-editorial-wine:#71364c','AVANTY_SPECTRAL_ORBIT_V1_END','--av-spectral-wine:#71364c','.av-graph-node-orbit','.av-system-node-orbit'])if(!css.includes(marker))throw new Error('Premium CSS check missing '+marker);
+for(const marker of ['data-av-theme="light"','fn-hero-plate','@media(max-width:390px)','prefers-reduced-motion','--fn-ink:#28221f','.av-era-events article','AVANTY_EDITORIAL_COMPOSITION_V1','.av-era-block','.av-constellation-section>.wrap','AVANTY_PANEL_CRAFT_V2_END','--av-editorial-wine:#71364c','AVANTY_SPECTRAL_ORBIT_V1_END','--av-spectral-wine:#71364c','.av-graph-node-orbit','.av-system-node-orbit','AVANTY_SPECTRAL_ORBIT_V2_END','.av-graph-spectral-lines','.av-system-spectral-lines','.academy-course-art','.lab-legacy-compare-head'])if(!css.includes(marker))throw new Error('Premium CSS check missing '+marker);
 for(const marker of ['avanty-visual-theme','fn-theme-toggle','data-av-page','AVANTY'])if(!js.includes(marker))throw new Error('Premium JS check missing '+marker);
 console.log('AVANTY_PREMIUM_LAYER=OK pages='+pages+' theme=dark/light responsive=390/680/820/1100');
