@@ -1908,7 +1908,7 @@ html body main .av-trilogy-track{
   background:radial-gradient(ellipse at 50% 50%,rgba(113,54,76,.24),transparent 62%),#151619!important;
 }
 html body main .av-trilogy-track>svg path{
-  stroke:url(#av-trilogy-spectrum)!important;stroke-width:1.8!important;stroke-dasharray:4 6!important;
+  stroke:#b77d92!important;filter:drop-shadow(0 0 3px rgba(173,113,141,.28))!important;stroke-width:1.8!important;stroke-dasharray:4 6!important;
 }
 html body main .av-trilogy-node{
   border-color:rgba(195,163,124,.2)!important;border-radius:3px!important;
