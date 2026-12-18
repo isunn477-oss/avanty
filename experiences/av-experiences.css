@@ -132,6 +132,8 @@
 .av-graph-edge-group.concept .av-graph-edge{stroke:#b79b7e;stroke-dasharray:4 3;opacity:.78}
 .av-graph-edge-group:hover .av-graph-edge,.av-graph-edge-group.is-related .av-graph-edge{stroke:#d4bb96;stroke-width:2.25;opacity:1}
 .av-graph-edge.is-muted{opacity:.045}
+.av-graph-edge-group.is-muted{opacity:.04;pointer-events:none}
+.av-graph-edge-group.is-muted .av-graph-edge-label{opacity:0}
 .av-graph-edge-label{fill:#b6a18f;font:9px var(--avx-sans);text-anchor:middle;paint-order:stroke;stroke:#111014;stroke-width:4px;stroke-linejoin:round;pointer-events:none}
 .av-graph-node{cursor:pointer;outline:none}
 .av-graph-node-halo{fill:rgba(118,43,72,.12);stroke:rgba(201,167,126,.26);stroke-width:1}
