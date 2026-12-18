@@ -699,3 +699,5 @@ console.log('AVANTY_POLITICAL_ARCHIVE_SINGLETON=OK library=1 laboratory=0');
 console.log('AVANTY_ACADEMY_LAB_EDITORIAL_LINKS=OK academy=1 lab=1 editorial=1');
 NODE
 
+# AVANTY_PREMIUM_REVOLUTION_POSTBUILD
+node "$ROOT/experiences/premium-revolution-postbuild.js"
