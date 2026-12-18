@@ -47,7 +47,7 @@ if(!retiredEconomyChecks.length)throw new Error('Expected retired Economic Obser
 source=source.replace(/^.*throw new Error\((['"])Economic Observatory[^'"\n]*\1\);.*$/gm,
  '// Retired Economic Observatory assertion; the current Laboratory profile is validated by the outer build.');
 const oldRouteBundleVersion='avanty-route-bundles-20261216-1';
-const currentRouteBundleVersion='avanty-research-maps-20261218-1';
+const currentRouteBundleVersion='avanty-research-maps-20261218-2';
 let updatedRouteBundleAssertions=0;
 const bundleAssertionPattern = new RegExp(String.raw`(read\('[^']+\.html'\)\.includes\(['"]\/assets\/[^'"]+\.js\?v=)avanty-route-bundles-20261216-1`, 'g');
 source=source.replace(bundleAssertionPattern, (_match,prefix)=>{updatedRouteBundleAssertions++;return prefix+currentRouteBundleVersion;});
