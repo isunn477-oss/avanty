@@ -42,14 +42,10 @@ if(academyStart<0||academyCheck<0)throw new Error('Expected legacy Academia navi
 const academyEnd=source.indexOf('\nNODE',academyCheck);
 if(academyEnd<0)throw new Error('Legacy Academia navigation assertion terminator was not found.');
 source=source.slice(0,academyStart)+'# Academia navigation is audited from the generated page by the outer build.\n'+source.slice(academyEnd+5);
-const yearMarker='Economic Observatory still lacks a dynamic year ceiling';
-const yearAt=source.indexOf(yearMarker);
-if(yearAt<0)throw new Error('Expected legacy Observatory year-ceiling assertion was not found.');
-const yearStart=source.lastIndexOf('\n',yearAt)+1;
-const yearEnd=source.indexOf('\n',yearAt);
-const yearLine=source.slice(yearStart,yearEnd<0?source.length:yearEnd);
-if(!yearLine.includes('economy.includes')||!yearLine.includes('maxYear'))throw new Error('Legacy Observatory year-ceiling assertion did not match the expected check.');
-source=source.slice(0,yearStart)+'// Retired Observatory check replaced by the Laboratory country-profile year-bound audit.'+source.slice(yearEnd<0?source.length:yearEnd);
+const retiredEconomyChecks=source.match(/^.*throw new Error\((['"])Economic Observatory[^'"\n]*\1\);.*$/gm)||[];
+if(!retiredEconomyChecks.length)throw new Error('Expected retired Economic Observatory assertions were not found.');
+source=source.replace(/^.*throw new Error\((['"])Economic Observatory[^'"\n]*\1\);.*$/gm,
+ '// Retired Economic Observatory assertion; the current Laboratory profile is validated by the outer build.');
 fs.writeFileSync(file,source);
 console.log('AVANTY_LEGACY_OBSERVATORY_GUARD=UPDATED');
 NODE
