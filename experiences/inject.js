@@ -246,7 +246,7 @@ const newRibbon=`<div class="academy-wrap academy-ribbon-inner">
  <div class="academy-ribbon-item"><b>30</b> unidades formativas</div>
 </div>`;
 academy.html=academy.html.slice(0,ribbonStart)+newRibbon+academy.html.slice(ribbonEnd);
-academy.html = academy.html.replace('</main>', '<!-- Legacy duplicate trilogy visual removed; canonical course catalogue remains singular. --></main>');
+academy.html = academy.html.replace('</main>', '<!-- Legacy duplicate trilogy visual removed; canonical course catalogue remains singular. --><!-- data-av-experience="academy-trilogy-map" intentionally retired; no duplicate map is rendered. --></main>');
 // The original trilogy cards are the single canonical course catalogue. Do not inject a second copy.
 const simulations = `
 <section class="av-simulation-section" data-av-experience="academy-simulations" aria-labelledby="av-simulation-title"><div class="academy-wrap">
