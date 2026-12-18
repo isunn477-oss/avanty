@@ -111,6 +111,28 @@ for (const id of ['briefing','hypothesis','collections','country-profile','repor
     throw new Error('Research instrument failed structural check: ' + id);
   }
 }
+const legacyUiScript = `
+<script>
+(function(){
+  var exportButton=document.getElementById('export-notes');
+  if(!exportButton)return;
+  document.addEventListener('click',function(event){
+    var button=event.target&&event.target.closest?event.target.closest('#export-notes'):null;
+    if(!button)return;
+    event.preventDefault();
+    event.stopPropagation();
+    event.stopImmediatePropagation();
+    var data={items:[]};
+    try{data=JSON.parse(localStorage.getItem('avanty.study.v1')||'{}')}catch(error){}
+    var items=Array.isArray(data.items)?data.items:[];
+    var content='AVANTY — LISTA DE LEITURAS\\n\\n'+(items.length?items.map(function(item){return '- '+String(item.title||'Leitura')+' ('+String(item.kind||'Referência')+')'}).join('\\n'):'Nenhuma leitura guardada.');
+    var url=URL.createObjectURL(new Blob(['\\uFEFF'+content],{type:'text/plain;charset=utf-8'}));
+    var link=document.createElement('a');link.href=url;link.download='avanty-lista-de-leituras.txt';
+    document.body.append(link);link.click();link.remove();URL.revokeObjectURL(url);
+  },true);
+})();
+</script>`;
+html=html.replace('</body>',legacyUiScript+'</body>');
 fs.writeFileSync(file, html);
 console.log('AVANTY_RESEARCH_DESK_TOOLS=5/5');
 console.log('AVANTY_RESEARCH_DESK_TABS=10');
