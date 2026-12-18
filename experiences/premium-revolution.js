@@ -76,7 +76,7 @@
   }
   applyTheme(saved==='light'?'light':'dark');
 
-  var header=document.querySelector('.header-inner');
+  var header=document.querySelector('.header-inner,.academy-header');
   if(header&&!document.querySelector('.fn-theme-toggle')){
     var toggle=document.createElement('button');
     toggle.type='button';toggle.className='fn-theme-toggle';
