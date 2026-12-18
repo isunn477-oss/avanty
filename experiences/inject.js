@@ -111,7 +111,7 @@ fs.copyFileSync(path.join(exp,'homepage.js'),path.join(root,'assets','avanty-hom
 if(!home.html.includes('/assets/avanty-home.css'))home.html=home.html.replace('</head>','<link rel="stylesheet" href="/assets/avanty-home.css?v=avanty-intellectual-house-20261216-1"></head>');
 if(!home.html.includes('/assets/avanty-home.js'))home.html=home.html.replace('</body>','<script src="/assets/avanty-home.js?v=avanty-reading-map-20261218-1" defer></script></body>');
 home.html=home.html.replaceAll('avanty-intellectual-house-20261216-1','avanty-reading-map-20261218-1');
-else home.html=home.html.replace(/(src=["']\\/assets\\/avanty-home\\.js\\?v=)[^"']*/, '$1avanty-reading-map-20261218-1');
+
 
 // Publish the homepage's editorial identity in the initial HTML as well as at runtime.
 function replaceRequired(html, pattern, replacement, label) {
