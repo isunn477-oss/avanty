@@ -87,11 +87,28 @@ function initConstellation(){
  }
  function render(){
   svg.replaceChildren();
+  const defs=ns('defs');
+  const spectrum=ns('linearGradient',{id:'av-graph-spectrum',x1:'0%',y1:'100%',x2:'100%',y2:'0%'});
+  [['0%','#668f89'],['46%','#a36c87'],['100%','#d2b184']].forEach(stop=>spectrum.append(ns('stop',{offset:stop[0],'stop-color':stop[1]})));
+  defs.append(spectrum);
+  const nodeFill=ns('radialGradient',{id:'av-graph-node-fill',cx:'32%',cy:'24%',r:'82%'});
+  [['0%','#604052'],['62%','#2b2029'],['100%','#15191c']].forEach(stop=>nodeFill.append(ns('stop',{offset:stop[0],'stop-color':stop[1]})));
+  defs.append(nodeFill);
+  const nodeHalo=ns('radialGradient',{id:'av-graph-node-halo'});
+  [['0%','rgba(174,112,145,.28)'],['100%','rgba(174,112,145,0)']].forEach(stop=>nodeHalo.append(ns('stop',{offset:stop[0],'stop-color':stop[1]})));
+  defs.append(nodeHalo);
+  const glow=ns('filter',{id:'av-graph-glow',x:'-80%',y:'-80%',width:'260%',height:'260%'});
+  glow.append(ns('feGaussianBlur',{stdDeviation:'2.4',result:'blur'}));
+  const merge=ns('feMerge');merge.append(ns('feMergeNode',{in:'blur'}));merge.append(ns('feMergeNode',{in:'SourceGraphic'}));glow.append(merge);defs.append(glow);
+  svg.append(defs);
   graphEdges.forEach((edge,i)=>{const a=nodeBy(edge[0]),b=nodeBy(edge[1]);if(!a||!b)return;const line=ns('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,class:'av-graph-edge','data-edge':i});svg.append(line);});
   graphNodes.forEach(n=>{
    const visible=(mode==='all'||n.type===mode)&&(!query||(n.name+' '+n.summary+' '+n.area).toLocaleLowerCase('pt-BR').includes(query));
    const g=ns('g',{class:'av-graph-node '+n.type+(visible?'':' is-filtered'),'data-graph-node':n.id,role:'button',tabindex:visible?'0':'-1','aria-label':n.name+', '+(n.type==='thinker'?'pensador':'conceito')});
-   g.append(ns('circle',{cx:n.x,cy:n.y,r:n.type==='thinker'?22:18}));
+   const radius=n.type==='thinker'?22:18;
+   g.append(ns('ellipse',{cx:n.x,cy:n.y,rx:34,ry:13,transform:'rotate(-27 '+n.x+' '+n.y+')',class:'av-graph-node-orbit'}));
+   g.append(ns('circle',{cx:n.x,cy:n.y,r:radius+8,class:'av-graph-node-halo'}));
+   g.append(ns('circle',{cx:n.x,cy:n.y,r:radius,class:'av-graph-node-core'}));
    const t=ns('text',{x:n.x,y:n.y+(n.type==='thinker'?39:34),'text-anchor':'middle'});t.textContent=n.name;g.append(t);
    g.addEventListener('click',()=>selectNode(n.id));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectNode(n.id)}});
    svg.append(g);
@@ -305,7 +322,20 @@ function initSystems(){
  function render(){
   const data=current();svg.replaceChildren();
   const defs=ns('defs'),marker=ns('marker',{id:'av-system-arrow',viewBox:'0 0 10 10',refX:'8',refY:'5',markerWidth:'5',markerHeight:'5',orient:'auto-start-reverse'});
-  marker.append(ns('path',{d:'M 0 0 L 10 5 L 0 10 z',fill:'#c3a37c'}));defs.append(marker);svg.append(defs);
+  marker.append(ns('path',{d:'M 0 0 L 10 5 L 0 10 z',fill:'#d2b184'}));defs.append(marker);
+  const systemSpectrum=ns('linearGradient',{id:'av-system-spectrum',x1:'0%',y1:'100%',x2:'100%',y2:'0%'});
+  [['0%','#6c9992'],['48%','#ae708f'],['100%','#d4b17f']].forEach(stop=>systemSpectrum.append(ns('stop',{offset:stop[0],'stop-color':stop[1]})));
+  defs.append(systemSpectrum);
+  const systemFill=ns('radialGradient',{id:'av-system-node-fill',cx:'28%',cy:'18%',r:'95%'});
+  [['0%','#553346'],['58%','#262129'],['100%','#14191c']].forEach(stop=>systemFill.append(ns('stop',{offset:stop[0],'stop-color':stop[1]})));
+  defs.append(systemFill);
+  const systemHalo=ns('radialGradient',{id:'av-system-node-halo'});
+  [['0%','rgba(166,103,137,.25)'],['100%','rgba(166,103,137,0)']].forEach(stop=>systemHalo.append(ns('stop',{offset:stop[0],'stop-color':stop[1]})));
+  defs.append(systemHalo);
+  const systemGlow=ns('filter',{id:'av-system-glow',x:'-80%',y:'-80%',width:'260%',height:'260%'});
+  systemGlow.append(ns('feGaussianBlur',{stdDeviation:'2.8',result:'blur'}));
+  const systemMerge=ns('feMerge');systemMerge.append(ns('feMergeNode',{in:'blur'}));systemMerge.append(ns('feMergeNode',{in:'SourceGraphic'}));systemGlow.append(systemMerge);defs.append(systemGlow);
+  svg.append(defs);
   data.edges.forEach((e,i)=>{
    const a=data.nodes.find(n=>n[0]===e[0]),b=data.nodes.find(n=>n[0]===e[1]);if(!a||!b)return;
    const l=ns('line',{x1:a[2],y1:a[3],x2:b[2],y2:b[3],class:'av-system-edge '+e[2]+(highlight.includes(i)?' is-traced':'')+' '+(!visibleTypes.has(e[2])?' is-hidden':''),'data-system-edge':i,'marker-end':'url(#av-system-arrow)'});
@@ -313,8 +343,11 @@ function initSystems(){
   });
   data.nodes.forEach(n=>{
    const g=ns('g',{class:'av-system-node'+(n[0]===activeNode?' is-active':''),'data-system-node':n[0],role:'button',tabindex:'0','aria-label':n[1]});
-   g.append(ns('rect',{x:n[2]-67,y:n[3]-25,width:134,height:50,rx:2}));
-   const t=ns('text',{x:n[2],y:n[3]+5,'text-anchor':'middle'});t.textContent=n[1];g.append(t);
+   g.append(ns('ellipse',{cx:n[2],cy:n[3],rx:82,ry:34,transform:'rotate(-18 '+n[2]+' '+n[3]+')',class:'av-system-node-orbit'}));
+   g.append(ns('rect',{x:n[2]-73,y:n[3]-31,width:146,height:62,rx:8,class:'av-system-node-halo'}));
+   g.append(ns('rect',{x:n[2]-67,y:n[3]-25,width:134,height:50,rx:5,class:'av-system-node-core'}));
+   g.append(ns('circle',{cx:n[2]-53,cy:n[3],r:3,class:'av-system-node-beacon'}));
+   const t=ns('text',{x:n[2]+4,y:n[3]+5,'text-anchor':'middle'});t.textContent=n[1];g.append(t);
    g.addEventListener('click',()=>selectNode(n[0]));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectNode(n[0])}});
    svg.append(g);
   });
