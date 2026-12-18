@@ -70,6 +70,10 @@ if(graphNodes.length!==27||graphNodes.filter(node=>node.type==='thinker').length
  throw new Error('Thinker map catalog count mismatch.');
 if(graphEdges.length!==25||graphEdges.some(edge=>!thinkerIds.has(edge.from)||!thinkerIds.has(edge.to)||!edge.basis||!edge.source||!edge.sourceLabel))
  throw new Error('Thinker relationship references are incomplete.');
+const graphDegree=Object.fromEntries(graphNodes.map(node=>[node.id,0]));
+graphEdges.forEach(edge=>{graphDegree[edge.from]++;graphDegree[edge.to]++;});
+const isolatedNodes=graphNodes.filter(node=>graphDegree[node.id]===0).map(node=>node.id);
+if(isolatedNodes.length)throw new Error('Isolated thinker/concept nodes in the intellectual map: '+isolatedNodes.join(', '));
 for(const node of graphNodes.filter(node=>node.type==='thinker'))if(!node.portrait||!node.creditUrl)throw new Error('Thinker portrait provenance missing: '+node.id);
 for(const [model,data] of Object.entries(systemsData)){
  const ids=new Set(data.nodes.map(node=>node[0]));
