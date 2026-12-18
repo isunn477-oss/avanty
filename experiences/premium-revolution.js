@@ -102,7 +102,7 @@
       var imgs=Array.prototype.slice.call(document.querySelectorAll('main img'));
       var img=imgs.find(function(node){
         var src=node.getAttribute('src')||'';
-        return src&&!src.includes('avanty-emblem.svg')&&!src.startsWith('data:')&&node.naturalWidth!==0;
+        return src&&!src.includes('avanty-emblem.svg')&&!src.startsWith('data:');
       });
       if(img){
         figure=document.createElement('figure');figure.className='fn-hero-plate';
@@ -126,16 +126,4 @@
   }
   addPlate();
 
-  /* O menu móvel mantém seu comportamento nativo e fecha após navegação. */
-  var menu=document.querySelector('.menu'),nav=document.querySelector('.nav');
-  if(menu&&nav){
-    menu.addEventListener('click',function(){
-      var open=menu.getAttribute('aria-expanded')==='true';
-      menu.setAttribute('aria-expanded',String(!open));
-      nav.classList.toggle('fn-mobile-open',!open);
-    });
-    nav.addEventListener('click',function(e){
-      if(e.target.closest('a')){menu.setAttribute('aria-expanded','false');nav.classList.remove('fn-mobile-open')}
-    });
-  }
 })();
