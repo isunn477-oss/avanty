@@ -2,13 +2,18 @@
 const fs=require('fs'),path=require('path');
 const root=path.resolve('public');
 const ver='avanty-finale-20261217-1';
+const artVer='avanty-editorial-art-20261218-1';
 fs.copyFileSync(path.resolve('experiences/finale.css'),path.join(root,'assets/avanty-finale.css'));
 fs.copyFileSync(path.resolve('experiences/finale.js'),path.join(root,'assets/avanty-finale.js'));
+fs.copyFileSync(path.resolve('experiences/editorial-art-direction.css'),path.join(root,'assets/avanty-editorial-art.css'));
+fs.copyFileSync(path.resolve('experiences/editorial-art-direction.js'),path.join(root,'assets/avanty-editorial-art.js'));
 const font='<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">';
 const css='<link rel="stylesheet" href="/assets/avanty-finale.css?v='+ver+'">';
 const js='<script src="/assets/avanty-finale.js?v='+ver+'" defer></script>';
 const premiumCss='<link rel="stylesheet" href="/assets/avanty-premium.css?v=avanty-premium-20261218-7">';
 const premiumJs='<script src="/assets/avanty-premium.js?v=avanty-premium-20261218-7" defer></script>';
+const editorialCss='<link rel="stylesheet" href="/assets/avanty-editorial-art.css?v='+artVer+'">';
+const editorialJs='<script src="/assets/avanty-editorial-art.js?v='+artVer+'" defer></script>';
 let n=0;
 (function walk(dir){
  for(const ent of fs.readdirSync(dir,{withFileTypes:true})){
@@ -17,10 +22,10 @@ let n=0;
   if(!ent.name.endsWith('.html'))continue;
   let h=fs.readFileSync(f,'utf8');
   if(h.includes('avanty-finale.css')||!h.includes('</head>')||!h.includes('</body>'))continue;
-  h=h.replace(/<link[^>]*avanty-premium\.css[^>]*>/gi,'');
-  h=h.replace(/<script[^>]*avanty-premium\.js[^>]*><\/script>/gi,'');
-  fs.writeFileSync(f,h.replace('</head>',font+css+premiumCss+'</head>').replace('</body>',js+premiumJs+'</body>'));n++;
+  h=h.replace(/<link[^>]*avanty-premium\\.css[^>]*>/gi,'');
+  h=h.replace(/<script[^>]*avanty-premium\\.js[^>]*><\\/script>/gi,'');
+  fs.writeFileSync(f,h.replace('</head>',font+css+premiumCss+editorialCss+'</head>').replace('</body>',js+premiumJs+editorialJs+'</body>'));n++;
  }
 })(root);
 if(n<10)throw new Error('AVANTY finale layer injected in only '+n+' pages');
-console.log('AVANTY_FINALE_LAYER_PAGES='+n);
+console.log('AVANTY_FINALE_LAYER_PAGES='+n+' editorial_art=enabled');
