@@ -21,7 +21,7 @@ tar -xzf "$ARCHIVE" --strip-components=1 -C "$ROOT"
 # Reconcile the extracted legacy build with the intentionally retired Observatory.
 # The historical assertion required an export button that no longer exists.
 AVANTY_ROOT="$ROOT" node <<'NODE'
-const fs=require('fs'),path=require('path');
+const fs=require('fs'),path=require('path'),crypto=require('crypto');
 const file=path.join(process.env.AVANTY_ROOT,'build.sh');
 let source=fs.readFileSync(file,'utf8');
 const marker='Economic Observatory export control missing';
@@ -508,6 +508,43 @@ function walk(dir){
  }
 }
 walk(root);
+
+// Resolve timeline artwork to direct Wikimedia thumbnail URLs at build time.
+// This keeps the browser bundles free of Special:FilePath redirects.
+const commonsSource=fs.readFileSync(path.resolve('experiences/av-experiences.js'),'utf8');
+const commonsFiles=[...commonsSource.matchAll(/commonsVisual\((["'])(.*?)\1/g)].map(match=>match[2]);
+if(commonsFiles.length<25)throw new Error('Expected timeline Commons filename inventory is incomplete: '+commonsFiles.length);
+function commonsDirectUrl(filename){
+ const normalized=String(filename).replace(/ /g,'_');
+ const digest=crypto.createHash('md5').update(normalized,'utf8').digest('hex');
+ const encode=value=>encodeURIComponent(value).replace(/[!'()*]/g,char=>'%'+char.charCodeAt(0).toString(16).toUpperCase());
+ return 'https://upload.wikimedia.org/wikipedia/commons/thumb/'+digest[0]+'/'+digest.slice(0,2)+'/'+encode(normalized)+'/1280px-'+encode(normalized);
+}
+if(!commonsDirectUrl('Raphael School of Athens.jpg').includes('/c/c3/') ||
+   !commonsDirectUrl('Map_of_the_world_as_known_to_the_ancients.jpg').includes('/e/e4/'))
+ throw new Error('Wikimedia thumbnail hash derivation failed its known-file checks.');
+const commonsDirectImageUrls=Object.fromEntries([...new Set(commonsFiles)].map(file=>[file,commonsDirectUrl(file)]));
+const homeJsPath=path.join(root,'assets/av-experiences-home.js');
+const libraryJsPath=path.join(root,'assets/av-experiences-library.js');
+let homeJs=fs.readFileSync(homeJsPath,'utf8');
+const worldRedirect='https://commons.wikimedia.org/wiki/Special:FilePath/16th%20century%20Portuguese%20Spanish%20trade%20routes.png?width=1280';
+if(!homeJs.includes(worldRedirect))throw new Error('Expected homepage world-map redirect was not found.');
+homeJs=homeJs.replaceAll(worldRedirect,commonsDirectUrl('16th century Portuguese Spanish trade routes.png'));
+if(homeJs.includes('Special:FilePath'))throw new Error('Wikimedia redirect remains in homepage JavaScript bundle.');
+fs.writeFileSync(homeJsPath,homeJs);
+let libraryJs=fs.readFileSync(libraryJsPath,'utf8');
+const commonsVisualMarker="const commonsVisual=(file,alt,credit,license='Licença conforme ficha de origem')=>({";
+const commonsVisualRedirect="src:'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(file)+'?width=1280',";
+const commonsFallback="function imageURL(art){return art?.src||(art?.file?'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(art.file)+'?width=1280':'');}";
+if(!libraryJs.includes(commonsVisualMarker)||!libraryJs.includes(commonsVisualRedirect)||!libraryJs.includes(commonsFallback))
+ throw new Error('Expected dynamic Commons image helpers were not found in the Library bundle.');
+libraryJs=libraryJs.replace(commonsVisualMarker,'const commonsDirectImageUrls='+JSON.stringify(commonsDirectImageUrls)+';\n'+commonsVisualMarker);
+libraryJs=libraryJs.replace(commonsVisualRedirect,"src:commonsDirectImageUrls[file]||'',");
+libraryJs=libraryJs.replace(commonsFallback,"function imageURL(art){return art?.src||(art?.file?commonsDirectImageUrls[art.file]||'':'');}");
+if(libraryJs.includes('Special:FilePath'))throw new Error('Wikimedia redirect remains in Library JavaScript bundle.');
+fs.writeFileSync(libraryJsPath,libraryJs);
+console.log('AVANTY_WIKIMEDIA_DIRECT_THUMBS='+Object.keys(commonsDirectImageUrls).length+' homepage=1 library=dynamic');
+
 // The generated CSS/JS bundles were updated but their URL version was not.
 // Vercel serves /assets with a 7-day cache, so force a new cache key.
 const assetVersion='avanty-integrity-20261217-1';
