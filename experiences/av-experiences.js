@@ -58,98 +58,181 @@ function initHomeAtlas(){
 
 /* 02 — Curated knowledge constellation. Edges describe thematic dialogue, not automatic causation. */
 const graphNodes=[
- {id:'plato',type:'thinker',name:'Platão',x:100,y:90,area:'Antiguidade',summary:'A justiça, a organização da pólis e a relação entre conhecimento e governo atravessam a investigação política platônica.',url:'/biblioteca/#pensadores-na-biblioteca',work:'A República'},
- {id:'aristotle',type:'thinker',name:'Aristóteles',x:112,y:260,area:'Antiguidade',summary:'Examina constituições, regimes, cidadania e a finalidade da comunidade política a partir da observação comparativa.',url:'/biblioteca/#pensadores-na-biblioteca',work:'Política'},
- {id:'machiavelli',type:'thinker',name:'Maquiavel',x:300,y:82,area:'Renascimento',summary:'Analisa conflito, fundação, manutenção do poder e a autonomia relativa da ação política.',url:'/biblioteca/#pensadores-na-biblioteca',work:'O Príncipe'},
- {id:'hobbes',type:'thinker',name:'Hobbes',x:390,y:205,area:'Século XVII',summary:'Investiga como autoridade soberana e pacto podem produzir ordem diante da insegurança.',url:'/biblioteca/#pensadores-na-biblioteca',work:'Leviatã'},
- {id:'locke',type:'thinker',name:'Locke',x:575,y:115,area:'Século XVII',summary:'Relaciona governo limitado, direitos, consentimento e proteção da propriedade.',url:'/biblioteca/#pensadores-na-biblioteca',work:'Segundo tratado sobre o governo'},
- {id:'rousseau',type:'thinker',name:'Rousseau',x:575,y:300,area:'Século XVIII',summary:'Interroga soberania popular, vontade geral, liberdade civil e os fundamentos da associação política.',url:'/biblioteca/#pensadores-na-biblioteca',work:'Do contrato social'},
- {id:'smith',type:'thinker',name:'Adam Smith',x:785,y:82,area:'Século XVIII',summary:'Investiga divisão do trabalho, mercados, comércio, riqueza e instituições morais.',url:'/biblioteca/#pensadores-na-biblioteca',work:'A riqueza das nações'},
- {id:'marx',type:'thinker',name:'Karl Marx',x:785,y:225,area:'Século XIX',summary:'Analisa capital, trabalho, classes sociais, produção e transformação histórica.',url:'/biblioteca/#pensadores-na-biblioteca',work:'O capital'},
- {id:'weber',type:'thinker',name:'Max Weber',x:310,y:425,area:'Séculos XIX–XX',summary:'Estuda dominação, legitimidade, burocracia, Estado e formas de organização social.',url:'/biblioteca/#pensadores-na-biblioteca',work:'Economia e sociedade'},
- {id:'arendt',type:'thinker',name:'Hannah Arendt',x:555,y:445,area:'Século XX',summary:'Investiga poder, ação, pluralidade, autoridade e as condições da vida política.',url:'/biblioteca/#pensadores-na-biblioteca',work:'A condição humana'},
- {id:'dahl',type:'thinker',name:'Robert Dahl',x:785,y:410,area:'Século XX',summary:'Examina pluralismo, competição, participação e instituições democráticas.',url:'/biblioteca/#pensadores-na-biblioteca',work:'Poliarquia'},
- {id:'state',type:'concept',name:'Estado',x:220,y:185,area:'Instituições',summary:'Forma histórica de organização do poder político, da autoridade e da administração territorial.',url:'/biblioteca/#estado',work:'Conceito transversal'},
- {id:'sovereignty',type:'concept',name:'Soberania',x:470,y:340,area:'Autoridade',summary:'Problema da autoridade política suprema, de seus limites e de seu reconhecimento.',url:'/biblioteca/#estado',work:'Conceito transversal'},
- {id:'economy',type:'concept',name:'Economia política',x:705,y:160,area:'Produção e distribuição',summary:'Campo que investiga relações entre produção, riqueza, trabalho, mercados e poder.',url:'/biblioteca/economia-politica.html',work:'Campo de estudo'},
- {id:'democracy',type:'concept',name:'Democracia',x:690,y:390,area:'Regimes',summary:'Regime e prática política que envolvem participação, competição, direitos e responsabilização.',url:'/biblioteca/#democracia',work:'Conceito transversal'}
+ {id:'plato',type:'thinker',name:'Platão',x:105,y:115,area:'Antiguidade clássica',life:'c. 427–347 a.C.',work:'A República',summary:'Investiga justiça, educação, constituição da cidade e a relação entre conhecimento e governo. A cidade justa é organizada por uma concepção normativa da vida comum.',url:'/biblioteca/#pensadores-na-biblioteca',portrait:'https://upload.wikimedia.org/wikipedia/commons/d/db/Plato_bust.png',credit:'Busto clássico de Platão',creditUrl:'https://commons.wikimedia.org/wiki/File:Plato_bust.png'},
+ {id:'aristotle',type:'thinker',name:'Aristóteles',x:105,y:285,area:'Antiguidade clássica',life:'384–322 a.C.',work:'Política',summary:'Compara constituições, regimes e formas de cidadania; examina a pólis como comunidade voltada à vida boa. Sua relação com Platão é de formação e interlocução crítica.',url:'/biblioteca/#pensadores-na-biblioteca',portrait:'https://upload.wikimedia.org/wikipedia/commons/6/65/Aristotle.jpg',credit:'Retrato histórico de Aristóteles',creditUrl:'https://commons.wikimedia.org/wiki/File:Aristotle.jpg'},
+ {id:'confucius',type:'thinker',name:'Confúcio',x:105,y:455,area:'China antiga',life:'c. 551–479 a.C.',work:'Analectos',summary:'Relaciona governo, exemplo moral, educação e ritos. A aproximação com a filosofia grega neste mapa é comparativa: não sugere contato ou influência entre as tradições.',url:'/biblioteca/#pensadores-na-biblioteca',portrait:'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Portrait_of_Konfucius%2C_18th_century.jpg/960px-Portrait_of_Konfucius%2C_18th_century.jpg',credit:'Pintura chinesa do século XVIII; representação posterior',creditUrl:'https://commons.wikimedia.org/wiki/File:Portrait_of_Konfucius,_18th_century.jpg'},
+ {id:'machiavelli',type:'thinker',name:'Maquiavel',x:325,y:115,area:'Renascimento',life:'1469–1527',work:'O Príncipe; Discursos',summary:'Analisa fundação, manutenção do poder, conflito social e liberdade republicana. A política é examinada a partir de suas circunstâncias, instituições e relações de força.',url:'/biblioteca/#pensadores-na-biblioteca',portrait:'https://upload.wikimedia.org/wikipedia/commons/d/dd/Niccolo_Machiavelli.jpg',credit:'Retrato histórico de Nicolau Maquiavel',creditUrl:'https://commons.wikimedia.org/wiki/File:Niccolo_Machiavelli.jpg'},
+ {id:'hobbes',type:'thinker',name:'Thomas Hobbes',x:325,y:285,area:'Século XVII',life:'1588–1679',work:'Leviatã',summary:'Investiga como o pacto e a autoridade soberana podem interromper a insegurança. A unidade da decisão política ocupa lugar central em sua teoria da ordem.',url:'/biblioteca/#pensadores-na-biblioteca',portrait:'https://upload.wikimedia.org/wikipedia/commons/d/d8/Thomas_Hobbes_%28portrait%29.jpg',credit:'Retrato histórico de Thomas Hobbes',creditUrl:'https://commons.wikimedia.org/wiki/File:Thomas_Hobbes_(portrait).jpg'},
+ {id:'ibn-khaldun',type:'thinker',name:'Ibn Khaldun',x:325,y:615,area:'Norte da África · século XIV',life:'1332–1406',work:'Muqaddimah',summary:'Relaciona solidariedade de grupo, autoridade, tributação, trabalho e ciclos dinásticos. Sua aproximação com a sociologia histórica moderna é comparativa, não uma genealogia de influência presumida.',url:'/biblioteca/#pensadores-na-biblioteca',portrait:'https://upload.wikimedia.org/wikipedia/commons/0/03/Ibn_Khald%C5%ABn.jpg',credit:'Representação posterior; não é retrato contemporâneo',creditUrl:'https://commons.wikimedia.org/wiki/File:Ibn_Khald%C5%ABn.jpg'},
+ {id:'locke',type:'thinker',name:'John Locke',x:535,y:115,area:'Século XVII',life:'1632–1704',work:'Segundo tratado sobre o governo',summary:'Defende governo limitado, consentimento, direitos e autoridade fiduciária. Sua teoria ajuda a estruturar debates posteriores sobre legitimidade e limites do poder.',url:'/biblioteca/#pensadores-na-biblioteca',portrait:'https://upload.wikimedia.org/wikipedia/commons/8/8a/JohnLocke.jpg',credit:'Retrato histórico de John Locke',creditUrl:'https://commons.wikimedia.org/wiki/File:JohnLocke.jpg'},
+ {id:'rousseau',type:'thinker',name:'Rousseau',x:535,y:285,area:'Século XVIII',life:'1712–1778',work:'Do contrato social',summary:'Investiga soberania popular, vontade geral e liberdade civil. O problema central é como a associação política pode produzir obediência sem abolir a liberdade.',url:'/biblioteca/#pensadores-na-biblioteca',portrait:'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Allan_Ramsay_-_Jean-Jacques_Rousseau_%281712_-_1778%29_-_Google_Art_Project.jpg/1280px-Allan_Ramsay_-_Jean-Jacques_Rousseau_%281712_-_1778%29_-_Google_Art_Project.jpg',credit:'Retrato de Allan Ramsay',creditUrl:'https://commons.wikimedia.org/wiki/File:Allan_Ramsay_-_Jean-Jacques_Rousseau_(1712_-_1778)_-_Google_Art_Project.jpg'},
+ {id:'montesquieu',type:'thinker',name:'Montesquieu',x:535,y:455,area:'Século XVIII',life:'1689–1755',work:'O espírito das leis',summary:'Compara leis, costumes e formas de governo; associa liberdade política a limites institucionais e à distribuição do poder.',url:'/biblioteca/#pensadores-na-biblioteca',portrait:'https://upload.wikimedia.org/wikipedia/commons/e/e4/Charles_Montesquieu.jpg',credit:'Retrato histórico de Montesquieu',creditUrl:'https://commons.wikimedia.org/wiki/File:Charles_Montesquieu.jpg'},
+ {id:'burke',type:'thinker',name:'Edmund Burke',x:535,y:615,area:'Século XVIII',life:'1729–1797',work:'Reflexões sobre a Revolução na França',summary:'Defende prudência política, continuidade institucional e reforma gradual. Sua crítica à abstração revolucionária torna-se referência para debates conservadores.',url:'/biblioteca/#pensadores-na-biblioteca',portrait:'https://upload.wikimedia.org/wikipedia/commons/5/50/Burke.jpg',credit:'Retrato histórico de Edmund Burke',creditUrl:'https://commons.wikimedia.org/wiki/File:Burke.jpg'},
+ {id:'smith',type:'thinker',name:'Adam Smith',x:755,y:115,area:'Século XVIII',life:'1723–1790',work:'A riqueza das nações',summary:'Investiga divisão do trabalho, produtividade, mercados e comércio, sem separar a economia das condições morais, jurídicas e institucionais.',url:'/biblioteca/#pensadores-na-biblioteca',portrait:'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/AdamSmith.jpg/1280px-AdamSmith.jpg',credit:'Retrato histórico de Adam Smith',creditUrl:'https://commons.wikimedia.org/wiki/File:AdamSmith.jpg'},
+ {id:'marx',type:'thinker',name:'Karl Marx',x:755,y:285,area:'Século XIX',life:'1818–1883',work:'O capital',summary:'Analisa capital, trabalho assalariado, classes, acumulação e crise. Sua crítica dialoga diretamente com a economia política clássica e suas categorias.',url:'/biblioteca/#pensadores-na-biblioteca',portrait:'https://upload.wikimedia.org/wikipedia/commons/f/fc/Karl_Marx.jpg',credit:'Retrato histórico de Karl Marx',creditUrl:'https://commons.wikimedia.org/wiki/File:Karl_Marx.jpg'},
+ {id:'tocqueville',type:'thinker',name:'Tocqueville',x:755,y:455,area:'Século XIX',life:'1805–1859',work:'A democracia na América',summary:'Examina igualdade de condições, associações, costumes, centralização e riscos democráticos. Interessa-se pelas condições sociais que sustentam a liberdade.',url:'/biblioteca/#pensadores-na-biblioteca',portrait:'https://upload.wikimedia.org/wikipedia/commons/5/5b/Portrait_of_Alexis_de_Tocqueville.jpg',credit:'Retrato histórico de Alexis de Tocqueville',creditUrl:'https://commons.wikimedia.org/wiki/File:Portrait_of_Alexis_de_Tocqueville.jpg'},
+ {id:'luxemburg',type:'thinker',name:'Rosa Luxemburg',x:755,y:615,area:'Séculos XIX–XX',life:'1871–1919',work:'A acumulação do capital; Reforma ou revolução',summary:'Debate acumulação capitalista, imperialismo, organização popular e democracia. Desenvolve e critica problemas internos da tradição marxista.',url:'/biblioteca/#pensadores-na-biblioteca',portrait:'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Rosa_Luxemburg.jpg/1280px-Rosa_Luxemburg.jpg',credit:'Fotografia histórica de Rosa Luxemburg',creditUrl:'https://commons.wikimedia.org/wiki/File:Rosa_Luxemburg.jpg'},
+ {id:'weber',type:'thinker',name:'Max Weber',x:975,y:115,area:'Séculos XIX–XX',life:'1864–1920',work:'Economia e sociedade; A política como vocação',summary:'Investiga dominação, legitimidade, burocracia e racionalização. Distingue formas de autoridade e analisa a organização do Estado moderno.',url:'/biblioteca/#pensadores-na-biblioteca',portrait:'https://upload.wikimedia.org/wikipedia/commons/4/40/Max_Weber_1878.jpg',credit:'Fotografia histórica de Max Weber',creditUrl:'https://commons.wikimedia.org/wiki/File:Max_Weber_1878.jpg'},
+ {id:'mill',type:'thinker',name:'John Stuart Mill',x:975,y:285,area:'Século XIX',life:'1806–1873',work:'Sobre a liberdade; Governo representativo',summary:'Defende liberdade de pensamento e limites ao poder social; discute representação, participação e diversidade de opiniões.',url:'/biblioteca/#pensadores-na-biblioteca',portrait:'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/JohnStuartMill.jpg/960px-JohnStuartMill.jpg',credit:'Retrato histórico de John Stuart Mill',creditUrl:'https://commons.wikimedia.org/wiki/File:JohnStuartMill.jpg'},
+ {id:'arendt',type:'thinker',name:'Hannah Arendt',x:975,y:455,area:'Século XX',life:'1906–1975',work:'A condição humana; As origens do totalitarismo',summary:'Distingue poder e violência e investiga ação, pluralidade e espaço público. A liberdade política depende da possibilidade de agir em comum.',url:'/biblioteca/#pensadores-na-biblioteca',portrait:'https://upload.wikimedia.org/wikipedia/commons/8/81/Hannah_Arendt_1924.jpg',credit:'Fotografia de Hannah Arendt, 1924',creditUrl:'https://commons.wikimedia.org/wiki/File:Hannah_Arendt_1924.jpg'},
+ {id:'gramsci',type:'thinker',name:'Antonio Gramsci',x:975,y:615,area:'Século XX',life:'1891–1937',work:'Cadernos do cárcere',summary:'Analisa hegemonia, sociedade civil, consentimento e direção intelectual e moral. Amplia a análise das relações entre Estado e sociedade.',url:'/biblioteca/#pensadores-na-biblioteca',portrait:'https://upload.wikimedia.org/wikipedia/commons/e/e6/Gramsci.png',credit:'Retrato histórico de Antonio Gramsci',creditUrl:'https://commons.wikimedia.org/wiki/File:Gramsci.png'},
+ {id:'rawls',type:'thinker',name:'John Rawls',x:1120,y:285,area:'Século XX',life:'1921–2002',work:'Uma teoria da justiça',summary:'Formula princípios de justiça para a estrutura básica da sociedade, articulando liberdades iguais, oportunidades e distribuição.',url:'/biblioteca/#pensadores-na-biblioteca',portrait:'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/John_Rawls_%281971_photo_portrait%29.jpg/960px-John_Rawls_%281971_photo_portrait%29.jpg',credit:'Fotografia de John Rawls, 1971',creditUrl:'https://commons.wikimedia.org/wiki/File:John_Rawls_(1971_photo_portrait).jpg'},
+ {id:'dahl',type:'thinker',name:'Robert Dahl',x:1120,y:455,area:'Século XX',life:'1915–2014',work:'Poliarquia; Sobre a democracia',summary:'Examina pluralismo, competição, participação e as instituições que tornam regimes democráticos mais inclusivos e responsivos.',url:'/biblioteca/#pensadores-na-biblioteca',portrait:'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Robert_A._Dahl_in_the_Classroom_%28cropped%29.jpg/960px-Robert_A._Dahl_in_the_Classroom_%28cropped%29.jpg',credit:'Fotografia de arquivo de Robert A. Dahl',creditUrl:'https://commons.wikimedia.org/wiki/File:Robert_A._Dahl_in_the_Classroom_(cropped).jpg'},
+ {id:'state',type:'concept',name:'Estado',x:215,y:190,area:'Instituições',summary:'Forma histórica de organização do poder, da administração e da autoridade territorial.',url:'/biblioteca/#estado',work:'Conceito transversal'},
+ {id:'sovereignty',type:'concept',name:'Soberania',x:430,y:365,area:'Autoridade',summary:'Problema da autoridade política suprema, de seus limites, titularidade e reconhecimento.',url:'/biblioteca/#estado',work:'Conceito transversal'},
+ {id:'legitimacy',type:'concept',name:'Legitimidade',x:1120,y:115,area:'Autoridade política',summary:'Critério normativo ou crença social que sustenta a autoridade e diferencia poder efetivo de poder justificável.',url:'/biblioteca/#estado',work:'Conceito transversal'},
+ {id:'economy',type:'concept',name:'Economia política',x:860,y:190,area:'Produção e distribuição',summary:'Campo que investiga as relações entre produção, riqueza, trabalho, mercados, instituições e poder.',url:'/biblioteca/economia-politica.html',work:'Campo de estudo'},
+ {id:'class',type:'concept',name:'Classe social',x:860,y:365,area:'Estratificação',summary:'Posições sociais relacionadas às condições de produção, propriedade, trabalho e distribuição de recursos.',url:'/biblioteca/#pensadores-na-biblioteca',work:'Conceito transversal'},
+ {id:'democracy',type:'concept',name:'Democracia',x:1120,y:615,area:'Regimes',summary:'Regime e prática política que envolvem participação, competição, pluralismo, direitos e responsabilização.',url:'/biblioteca/#democracia',work:'Conceito transversal'},
+ {id:'hegemony',type:'concept',name:'Hegemonia',x:860,y:615,area:'Poder e cultura',summary:'Forma de direção que combina consentimento, organização, cultura e relações de força na sociedade civil.',url:'/biblioteca/#pensadores-na-biblioteca',work:'Conceito transversal'}
 ];
 const graphEdges=[
- ['plato','aristotle','tradição clássica'],['plato','state','formas de governo'],['aristotle','state','constituições e cidadania'],
- ['machiavelli','state','fundação e manutenção do poder'],['machiavelli','hobbes','ordem e conflito'],
- ['hobbes','locke','debate sobre contrato e autoridade'],['locke','rousseau','consentimento e soberania popular'],['hobbes','sovereignty','autoridade soberana'],['rousseau','sovereignty','soberania popular'],
- ['smith','economy','mercados e riqueza'],['marx','economy','capital e trabalho'],['smith','marx','debates de economia política'],
- ['weber','state','Estado e burocracia'],['weber','arendt','poder e legitimidade: problemas distintos'],['arendt','democracy','pluralidade e ação política'],['dahl','democracy','pluralismo e competição']
+ {from:'plato',to:'aristotle',label:'Academia e interlocução crítica',kind:'documented',basis:'Aristóteles estudou na Academia de Platão por cerca de duas décadas e desenvolveu argumentos próprios em diálogo crítico com seu mestre.',source:'https://plato.stanford.edu/entries/aristotle/',sourceLabel:'Stanford Encyclopedia of Philosophy · Aristotle'},
+ {from:'confucius',to:'plato',label:'virtude, educação e governo',kind:'comparison',basis:'Comparação temática entre tradições distintas sobre formação moral e governo. Não implica contato histórico nem influência.',source:'https://plato.stanford.edu/entries/confucius/',sourceLabel:'Stanford Encyclopedia of Philosophy · Confucius'},
+ {from:'hobbes',to:'locke',label:'contrato, consentimento e autoridade',kind:'dialogue',basis:'Ambos mobilizam o vocabulário do contrato, mas divergem sobre a origem, os limites e a extensão da autoridade política.',source:'https://plato.stanford.edu/entries/legitimacy/',sourceLabel:'Stanford Encyclopedia of Philosophy · Political Legitimacy'},
+ {from:'locke',to:'rousseau',label:'consentimento e soberania popular',kind:'comparison',basis:'As teorias do contrato social permitem uma comparação entre consentimento, vontade geral e titularidade da soberania; não se afirma influência direta entre os dois autores.',source:'https://plato.stanford.edu/entries/contractarianism/',sourceLabel:'Stanford Encyclopedia of Philosophy · Contractarianism'},
+ {from:'locke',to:'montesquieu',label:'limites e distribuição do poder',kind:'comparison',basis:'Comparação entre governo limitado, separação de funções e prevenção do despotismo. A conexão é conceitual e não presume uma cadeia linear de influência.',source:'https://plato.stanford.edu/entries/montesquieu/',sourceLabel:'Stanford Encyclopedia of Philosophy · Montesquieu'},
+ {from:'smith',to:'marx',label:'economia política clássica e crítica',kind:'dialogue',basis:'Marx discute e critica a economia política clássica, incluindo Smith, ao desenvolver sua análise de valor, trabalho, capital e acumulação.',source:'https://www.marxists.org/archive/marx/works/1867-c1/',sourceLabel:'Karl Marx · O capital, Livro I'},
+ {from:'marx',to:'luxemburg',label:'tradição marxista e debate sobre acumulação',kind:'tradition',basis:'Luxemburg desenvolve problemas da acumulação e da expansão capitalista no interior da tradição marxista, apresentando teses próprias e controversas.',source:'https://www.marxists.org/archive/luxemburg/1913/accumulation-capital/',sourceLabel:'Rosa Luxemburg · A acumulação do capital'},
+ {from:'marx',to:'gramsci',label:'tradição marxista e hegemonia',kind:'tradition',basis:'Gramsci trabalha a partir do marxismo e reelabora a análise das relações entre estrutura, Estado, sociedade civil e consentimento.',source:'https://www.marxists.org/archive/gramsci/prison_notebooks/',sourceLabel:'Antonio Gramsci · Cadernos do cárcere'},
+ {from:'tocqueville',to:'mill',label:'leitura e interlocução sobre democracia',kind:'documented',basis:'Mill escreveu e publicou avaliações da democracia norte-americana de Tocqueville. A conexão é documental, não apenas uma semelhança temática.',source:'https://oll.libertyfund.org/titles/mill-the-collected-works-of-john-stuart-mill-volume-xviii-essays-on-politics-and-society-part-i',sourceLabel:'John Stuart Mill · Essays on Politics and Society'},
+ {from:'locke',to:'rawls',label:'contratualismo e justiça política',kind:'comparison',basis:'Rawls retoma a tradição do contrato social, mas a transforma por meio da posição original e do véu da ignorância. A linha indica filiação problemática, não equivalência teórica.',source:'https://www.hup.harvard.edu/books/9780674000780',sourceLabel:'John Rawls · A Theory of Justice'},
+ {from:'ibn-khaldun',to:'weber',label:'sociologia histórica do poder',kind:'comparison',basis:'Comparação entre explicações da formação estatal, autoridade, coesão social e organização administrativa. Não é atribuída influência direta.',source:'https://www.britannica.com/biography/Ibn-Khaldun',sourceLabel:'Encyclopaedia Britannica · Ibn Khaldun'},
+ {from:'arendt',to:'weber',label:'poder, dominação e legitimidade',kind:'comparison',basis:'Aproximação crítica entre a distinção arendtiana entre poder e violência e a análise weberiana da dominação e da legitimidade.',source:'https://plato.stanford.edu/entries/legitimacy/',sourceLabel:'Stanford Encyclopedia of Philosophy · Political Legitimacy'},
+ {from:'dahl',to:'arendt',label:'pluralismo, participação e espaço público',kind:'comparison',basis:'Comparação entre a abordagem institucional da poliarquia e a ênfase arendtiana na ação e na pluralidade política.',source:'https://yalebooks.yale.edu/book/9780300204636/on-democracy/',sourceLabel:'Robert Dahl · On Democracy'},
+ {from:'burke',to:'mill',label:'reforma institucional e liberdade',kind:'comparison',basis:'Contraste entre prudência e continuidade institucional em Burke e a defesa milliana da liberdade individual e do debate público.',source:'https://plato.stanford.edu/entries/mill/',sourceLabel:'Stanford Encyclopedia of Philosophy · John Stuart Mill'},
+ {from:'rousseau',to:'tocqueville',label:'soberania popular e democracia moderna',kind:'comparison',basis:'Comparação entre soberania popular e vontade geral em Rousseau e a análise tocquevilliana da igualdade de condições e dos costumes democráticos.',source:'https://www.gutenberg.org/ebooks/815',sourceLabel:'Alexis de Tocqueville · Democracy in America'},
+ {from:'hobbes',to:'sovereignty',label:'autoridade soberana',kind:'concept',basis:'A soberania é o princípio organizador da solução hobbesiana para a insegurança e o conflito.',source:'https://www.gutenberg.org/ebooks/3207',sourceLabel:'Thomas Hobbes · Leviatã'},
+ {from:'rousseau',to:'sovereignty',label:'soberania popular',kind:'concept',basis:'A soberania reside no povo e não pode ser alienada ou representada sem perda de seu sentido normativo.',source:'https://www.gutenberg.org/ebooks/46333',sourceLabel:'Jean-Jacques Rousseau · Do contrato social'},
+ {from:'weber',to:'legitimacy',label:'tipos de dominação legítima',kind:'concept',basis:'Weber distingue formas tradicional, carismática e legal-racional de crença na legitimidade da dominação.',source:'https://plato.stanford.edu/entries/legitimacy/',sourceLabel:'Stanford Encyclopedia of Philosophy · Political Legitimacy'},
+ {from:'locke',to:'legitimacy',label:'consentimento e limites do governo',kind:'concept',basis:'Para Locke, o consentimento é central à justificação do poder político e à legitimidade do governo.',source:'https://plato.stanford.edu/entries/legitimacy/',sourceLabel:'Stanford Encyclopedia of Philosophy · Political Legitimacy'},
+ {from:'smith',to:'economy',label:'mercados, trabalho e riqueza',kind:'concept',basis:'A economia política de Smith articula divisão do trabalho, produtividade, comércio, justiça e instituições.',source:'https://www.econlib.org/library/Smith/smWN.html',sourceLabel:'Adam Smith · A riqueza das nações'},
+ {from:'marx',to:'class',label:'classes e relações de produção',kind:'concept',basis:'A análise de classe é relacionada às relações de produção, propriedade e apropriação do excedente.',source:'https://www.marxists.org/archive/marx/works/1867-c1/',sourceLabel:'Karl Marx · O capital'},
+ {from:'gramsci',to:'hegemony',label:'hegemonia e sociedade civil',kind:'concept',basis:'Hegemonia descreve direção política e cultural, combinando consentimento, organização e relações de força.',source:'https://www.marxists.org/archive/gramsci/prison_notebooks/',sourceLabel:'Antonio Gramsci · Cadernos do cárcere'},
+ {from:'arendt',to:'democracy',label:'ação, pluralidade e espaço público',kind:'concept',basis:'A liberdade política é associada à ação entre pessoas plurais e à existência de espaços públicos.',source:'https://www.loc.gov/exhibits/archives/arendt.html',sourceLabel:'Library of Congress · Hannah Arendt'},
+ {from:'dahl',to:'democracy',label:'pluralismo e competição',kind:'concept',basis:'Dahl identifica garantias institucionais de participação, competição e fontes alternativas de informação.',source:'https://yalebooks.yale.edu/book/9780300204636/on-democracy/',sourceLabel:'Robert Dahl · On Democracy'}
 ];
 function initConstellation(){
  const svg=$('#av-knowledge-graph');if(!svg)return;
  const filter='[data-graph-filter]',search=$('#av-graph-search'),detail=$('#av-graph-detail'),relations=$('#av-graph-relations'),open=$('#av-graph-open');
- let mode='all',query='',selected='plato',zoom=1,panX=0,panY=0,drag=null;
+ let mode='all',relationMode='all',query='',selected='plato',zoom=1,panX=0,panY=0,drag=null;
+ const baseWidth=1200,baseHeight=760;
  const ns=(tag,attrs={})=>{const el=document.createElementNS(svgNS,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,String(v)));return el;};
  function nodeBy(id){return graphNodes.find(n=>n.id===id);}
+ function relationKindLabel(kind){return ({documented:'Vínculo documentado',dialogue:'Debate e crítica',tradition:'Tradição intelectual',comparison:'Comparação temática',concept:'Relação conceitual'})[kind]||'Relação';}
+ function edgeVisible(edge){
+  const a=nodeBy(edge.from),b=nodeBy(edge.to);
+  const nodePass=(mode==='all'||[a,b].every(n=>n.type===mode));
+  const relationPass=relationMode==='all'||edge.kind===relationMode;
+  const queryPass=!query||[a.name,a.summary,a.area,b.name,b.summary,b.area,edge.label,edge.basis].join(' ').toLocaleLowerCase('pt-BR').includes(query);
+  return nodePass&&relationPass&&queryPass;
+ }
  function applyView(){
-  const w=900/zoom,h=550/zoom,x=(900-w)/2-panX,y=(550-h)/2-panY;
-  svg.setAttribute('viewBox',x+' '+y+' '+w+' '+h);
+  const w=baseWidth/zoom,h=baseHeight/zoom;
+  const maxPanX=Math.max(0,(baseWidth-w)/2),maxPanY=Math.max(0,(baseHeight-h)/2);
+  panX=Math.max(-maxPanX,Math.min(maxPanX,panX));panY=Math.max(-maxPanY,Math.min(maxPanY,panY));
+  svg.setAttribute('viewBox',((baseWidth-w)/2-panX)+' '+((baseHeight-h)/2-panY)+' '+w+' '+h);
  }
  function selectNode(id){
   const item=nodeBy(id);if(!item)return;selected=id;
   $$('[data-graph-node]',svg).forEach(g=>g.classList.toggle('is-active',g.dataset.graphNode===id));
-  const links=graphEdges.filter(e=>e[0]===id||e[1]===id);
-  if(detail){detail.querySelector('small').textContent=(item.type==='thinker'?'PENSADOR':'CONCEITO')+' · '+item.area;detail.querySelector('h3').textContent=item.name;detail.querySelector('p').textContent=item.summary;
-   relations.innerHTML='<div class="av-graph-work"><small>OBRA / REFERÊNCIA DE LEITURA</small><strong>'+esc(item.work)+'</strong></div><div class="av-graph-rel-list"><small>RELAÇÕES NO MAPA</small>'+links.map(e=>{const other=nodeBy(e[0]===id?e[1]:e[0]);return '<span><b>'+esc(other.name)+'</b><i>'+esc(e[2])+'</i></span>'}).join('')+'</div>';
-   open.href=item.url;open.textContent='Continuar na Biblioteca ↗';
+  $$('[data-graph-edge-group]',svg).forEach(g=>{const edge=graphEdges[+g.dataset.graphEdgeGroup];g.classList.toggle('is-related',edge.from===id||edge.to===id)});
+  const links=graphEdges.map((edge,index)=>({edge,index})).filter(x=>x.edge.from===id||x.edge.to===id);
+  if(detail){
+   detail.querySelector('small').textContent=(item.type==='thinker'?'PENSADOR':'CONCEITO')+' · '+item.area;
+   detail.querySelector('h3').textContent=item.name;
+   detail.querySelector('p').textContent=item.summary;
+   const portrait=item.portrait?'<figure class="av-graph-portrait"><img src="'+esc(item.portrait)+'" alt="'+esc('Imagem de '+item.name)+'" loading="eager" decoding="async"><figcaption>'+esc(item.credit||'Imagem de acervo')+' · <a href="'+esc(item.creditUrl||'#')+'" target="_blank" rel="noopener noreferrer">procedência ↗</a></figcaption></figure>':'';
+   const work=item.work?'<div class="av-graph-work"><small>OBRA / REFERÊNCIA DE LEITURA</small><strong>'+esc(item.work)+'</strong></div>':'';
+   const cards=links.map(({edge,index})=>{
+    const other=nodeBy(edge.from===id?edge.to:edge.from);
+    const direction=edge.from===id?'parte de':'converge em';
+    return '<article class="av-graph-relation-card '+esc(edge.kind)+'"><button type="button" data-graph-related="'+esc(other.id)+'"><span>'+esc(relationKindLabel(edge.kind))+'</span><b>'+esc(other.name)+'</b><i>'+esc(edge.label)+'</i></button><p>'+esc(edge.basis)+'</p><a href="'+esc(edge.source)+'" target="_blank" rel="noopener noreferrer">'+esc(edge.sourceLabel||'Consultar referência')+' ↗</a><small class="av-graph-relation-direction">A conexão '+direction+' este registro.</small></article>';
+   }).join('');
+   relations.innerHTML=portrait+work+'<div class="av-graph-rel-list"><small>CONEXÕES E FUNDAMENTOS · '+links.length+'</small>'+cards+'</div>';
+   open.href=item.url||'/biblioteca/';open.textContent='Continuar na Biblioteca ↗';
   }
  }
  function render(){
   svg.replaceChildren();
   const defs=ns('defs');
-  const spectrum=ns('linearGradient',{id:'av-graph-spectrum',x1:'0%',y1:'100%',x2:'100%',y2:'0%'});
-  [['0%','#86b7aa'],['38%','#71364c'],['68%','#c47b98'],['100%','#ead0a1']].forEach(stop=>spectrum.append(ns('stop',{offset:stop[0],'stop-color':stop[1]})));
-  defs.append(spectrum);
-  const nodeFill=ns('radialGradient',{id:'av-graph-node-fill',cx:'32%',cy:'24%',r:'82%'});
-  [['0%','#604052'],['62%','#2b2029'],['100%','#15191c']].forEach(stop=>nodeFill.append(ns('stop',{offset:stop[0],'stop-color':stop[1]})));
-  defs.append(nodeFill);
-  const nodeHalo=ns('radialGradient',{id:'av-graph-node-halo'});
-  [['0%','rgba(174,112,145,.28)'],['100%','rgba(174,112,145,0)']].forEach(stop=>nodeHalo.append(ns('stop',{offset:stop[0],'stop-color':stop[1]})));
-  defs.append(nodeHalo);
-  const glow=ns('filter',{id:'av-graph-glow',x:'-80%',y:'-80%',width:'260%',height:'260%'});
-  glow.append(ns('feGaussianBlur',{stdDeviation:'2.4',result:'blur'}));
-  const merge=ns('feMerge');merge.append(ns('feMergeNode',{in:'blur'}));merge.append(ns('feMergeNode',{in:'SourceGraphic'}));glow.append(merge);defs.append(glow);
+  const arrow=ns('marker',{id:'av-graph-arrow',viewBox:'0 0 10 10',refX:'8',refY:'5',markerWidth:'6',markerHeight:'6',orient:'auto'});
+  arrow.append(ns('path',{d:'M 0 0 L 10 5 L 0 10 z',fill:'#c9a77e'}));defs.append(arrow);
+  const flow=ns('linearGradient',{id:'av-graph-flow',x1:'0%',y1:'0%',x2:'100%',y2:'0%'});
+  [['0%','#762b48'],['52%','#b38b68'],['100%','#e1cfad']].forEach(stop=>flow.append(ns('stop',{offset:stop[0],'stop-color':stop[1]})));
+  defs.append(flow);
+  const nodeGlow=ns('radialGradient',{id:'av-graph-node-glow',cx:'35%',cy:'22%',r:'90%'});
+  [['0%','#50303f'],['65%','#211a20'],['100%','#100e11']].forEach(stop=>nodeGlow.append(ns('stop',{offset:stop[0],'stop-color':stop[1]})));
+  defs.append(nodeGlow);
+  const halo=ns('filter',{id:'av-graph-halo',x:'-90%',y:'-90%',width:'280%',height:'280%'});
+  halo.append(ns('feGaussianBlur',{stdDeviation:'3',result:'blur'}));
+  const merge=ns('feMerge');merge.append(ns('feMergeNode',{in:'blur'}));merge.append(ns('feMergeNode',{in:'SourceGraphic'}));halo.append(merge);defs.append(halo);
+  graphNodes.filter(n=>n.type==='thinker'&&n.portrait).forEach(n=>{
+   const clip=ns('clipPath',{id:'clip-graph-'+n.id});clip.append(ns('circle',{cx:n.x,cy:n.y,r:22}));defs.append(clip);
+  });
   svg.append(defs);
-  const spectralPaths=ns('g',{class:'av-graph-spectral-lines','aria-hidden':'true'});
-  spectralPaths.append(ns('ellipse',{cx:450,cy:275,rx:372,ry:148,transform:'rotate(-17 450 275)',class:'av-graph-spectrum-orbit orbit-a'}));
-  spectralPaths.append(ns('ellipse',{cx:450,cy:275,rx:292,ry:216,transform:'rotate(31 450 275)',class:'av-graph-spectrum-orbit orbit-b'}));
-  spectralPaths.append(ns('path',{d:'M 34 420 C 190 48 690 45 866 292',class:'av-graph-spectrum-curve curve-a'}));
-  spectralPaths.append(ns('path',{d:'M 82 130 C 300 480 610 495 830 118',class:'av-graph-spectrum-curve curve-b'}));
-  svg.append(spectralPaths);
-  graphEdges.forEach((edge,i)=>{const a=nodeBy(edge[0]),b=nodeBy(edge[1]);if(!a||!b)return;const line=ns('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,class:'av-graph-edge','data-edge':i});svg.append(line);});
+  const clusters=[
+   {x:18,y:38,w:185,h:675,title:'TRADIÇÕES ANTIGAS'},
+   {x:230,y:38,w:420,h:675,title:'ESTADO · SOBERANIA · LEIS'},
+   {x:670,y:38,w:250,h:675,title:'ECONOMIA POLÍTICA'},
+   {x:940,y:38,w:245,h:675,title:'DEMOCRACIA · PODER'}
+  ];
+  clusters.forEach(c=>{
+   svg.append(ns('rect',{x:c.x,y:c.y,width:c.w,height:c.h,rx:13,class:'av-graph-cluster'}));
+   const label=ns('text',{x:c.x+14,y:c.y+22,class:'av-graph-cluster-label'});label.textContent=c.title;svg.append(label);
+  });
+  graphEdges.forEach((edge,i)=>{
+   const a=nodeBy(edge.from),b=nodeBy(edge.to);if(!a||!b)return;
+   const dx=b.x-a.x,dy=b.y-a.y,len=Math.max(1,Math.hypot(dx,dy)),bend=(i%2===0?1:-1)*Math.min(34,len*.12);
+   const cx=(a.x+b.x)/2-(dy/len)*bend,cy=(a.y+b.y)/2+(dx/len)*bend;
+   const d='M '+a.x+' '+a.y+' Q '+cx+' '+cy+' '+b.x+' '+b.y;
+   const group=ns('g',{class:'av-graph-edge-group '+edge.kind+(edgeVisible(edge)?'':' is-muted'),'data-graph-edge-group':i});
+   const path=ns('path',{d,class:'av-graph-edge'+(edge.kind==='documented'?' is-directed':'')+(edgeVisible(edge)?'':' is-muted'),'marker-end':edge.kind==='documented'?'url(#av-graph-arrow)':'none'});
+   group.append(path);
+   const title=ns('title');title.textContent=edge.label+' — '+edge.basis;group.append(title);
+   const t=ns('text',{x:cx,y:cy-5,class:'av-graph-edge-label'});t.textContent=edge.label;group.append(t);
+   svg.append(group);
+  });
   graphNodes.forEach(n=>{
-   const visible=(mode==='all'||n.type===mode)&&(!query||(n.name+' '+n.summary+' '+n.area).toLocaleLowerCase('pt-BR').includes(query));
-   const g=ns('g',{class:'av-graph-node '+n.type+(visible?'':' is-filtered'),'data-graph-node':n.id,role:'button',tabindex:visible?'0':'-1','aria-label':n.name+', '+(n.type==='thinker'?'pensador':'conceito')});
-   const radius=n.type==='thinker'?22:18;
-   g.append(ns('ellipse',{cx:n.x,cy:n.y,rx:34,ry:13,transform:'rotate(-27 '+n.x+' '+n.y+')',class:'av-graph-node-orbit'}));
-   g.append(ns('circle',{cx:n.x,cy:n.y,r:radius+8,class:'av-graph-node-halo'}));
-   g.append(ns('circle',{cx:n.x,cy:n.y,r:radius,class:'av-graph-node-core'}));
-   const t=ns('text',{x:n.x,y:n.y+(n.type==='thinker'?39:34),'text-anchor':'middle'});t.textContent=n.name;g.append(t);
-   g.addEventListener('click',()=>selectNode(n.id));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectNode(n.id)}});
+   const visible=(mode==='all'||n.type===mode)&&(!query||[n.name,n.summary,n.area].join(' ').toLocaleLowerCase('pt-BR').includes(query));
+   const g=ns('g',{class:'av-graph-node '+n.type+(visible?'':' is-filtered')+(n.id===selected?' is-active':''),'data-graph-node':n.id,role:'button',tabindex:visible?'0':'-1','aria-label':n.name+', '+(n.type==='thinker'?'pensador':'conceito')+', '+n.area});
+   if(n.type==='thinker'){
+    g.append(ns('circle',{cx:n.x,cy:n.y,r:29,class:'av-graph-node-halo'}));
+    g.append(ns('circle',{cx:n.x,cy:n.y,r:25,class:'av-graph-node-ring'}));
+    g.append(ns('image',{href:n.portrait,x:n.x-22,y:n.y-22,width:44,height:44,'clip-path':'url(#clip-graph-'+n.id+')',preserveAspectRatio:'xMidYMid slice',class:'av-graph-node-image'}));
+    g.append(ns('circle',{cx:n.x,cy:n.y,r:22,class:'av-graph-node-image-ring'}));
+   }else{
+    g.append(ns('rect',{x:n.x-45,y:n.y-18,width:90,height:36,rx:5,class:'av-graph-concept-node'}));
+    const cat=ns('text',{x:n.x,y:n.y+3,'text-anchor':'middle',class:'av-graph-concept-label'});cat.textContent=n.name;g.append(cat);
+   }
+   if(n.type==='thinker'){
+    const name=n.name.length>17?n.name.split(' ').slice(-2).join(' '):n.name;
+    const t=ns('text',{x:n.x,y:n.y+42,'text-anchor':'middle',class:'av-graph-node-label'});t.textContent=name;g.append(t);
+    const area=ns('text',{x:n.x,y:n.y+54,'text-anchor':'middle',class:'av-graph-node-era'});area.textContent=n.area;g.append(area);
+   }
+   const title=ns('title');title.textContent=n.name+' · '+n.area;g.append(title);
+   g.addEventListener('click',()=>selectNode(n.id));
+   g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectNode(n.id)}});
    svg.append(g);
   });
-  $$('[data-edge]',svg).forEach(line=>{const e=graphEdges[+line.dataset.edge];const a=nodeBy(e[0]),b=nodeBy(e[1]);const vis=[a,b].every(n=>(mode==='all'||n.type===mode)&&(!query||(n.name+' '+n.summary).toLocaleLowerCase('pt-BR').includes(query)));line.classList.toggle('is-muted',!vis);});
   applyView();selectNode(selected);
  }
  $$(filter).forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.graphFilter;$$ (filter).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()}));
+ $$('[data-graph-relation]').forEach(b=>b.addEventListener('click',()=>{relationMode=b.dataset.graphRelation;$$('[data-graph-relation]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()}));
  if(search)search.addEventListener('input',()=>{query=search.value.trim().toLocaleLowerCase('pt-BR');render()});
+ relations?.addEventListener('click',event=>{const button=event.target.closest('[data-graph-related]');if(button)selectNode(button.dataset.graphRelated)});
  $$('[data-graph-zoom]').forEach(btn=>btn.addEventListener('click',()=>{zoom=Math.max(.85,Math.min(2.15,zoom+(Number(btn.dataset.graphZoom)||0)*.18));applyView()}));
  $('[data-graph-reset]')?.addEventListener('click',()=>{zoom=1;panX=0;panY=0;applyView()});
- svg.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.85,Math.min(2.15,zoom*(e.deltaY<0?1.12:.89)));applyView()},{passive:false});
+ svg.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.85,Math.min(2.15,zoom*(e.deltaY<0?1.1:.91)));applyView()},{passive:false});
  svg.addEventListener('pointerdown',e=>{if(e.target.closest('[data-graph-node]'))return;if(e.button!==0)return;drag={x:e.clientX,y:e.clientY,panX,panY};svg.classList.add('is-panning');svg.setPointerCapture(e.pointerId)});
- svg.addEventListener('pointermove',e=>{if(!drag)return;const rect=svg.getBoundingClientRect(),w=900/zoom,h=550/zoom;panX=drag.panX-(e.clientX-drag.x)*w/rect.width;panY=drag.panY-(e.clientY-drag.y)*h/rect.height;applyView()});
+ svg.addEventListener('pointermove',e=>{if(!drag)return;const rect=svg.getBoundingClientRect(),w=baseWidth/zoom,h=baseHeight/zoom;panX=drag.panX-(e.clientX-drag.x)*w/rect.width;panY=drag.panY-(e.clientY-drag.y)*h/rect.height;applyView()});
  const stopDrag=()=>{drag=null;svg.classList.remove('is-panning')};
  svg.addEventListener('pointerup',stopDrag);svg.addEventListener('pointercancel',stopDrag);svg.addEventListener('lostpointercapture',stopDrag);
  document.addEventListener('keydown',e=>{if(e.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement?.tagName)&&rootContains()){e.preventDefault();search?.focus()}});
  function rootContains(){return !!svg.closest('[data-av-experience="thinker-constellation"]')?.isConnected;}
  render();
 }
+
 
 /* 03 — Global timeline, with regional simultaneity and an explicit comparison mode */
 const timelinePeriods=[
@@ -391,120 +474,161 @@ const indicators={
  'SI.POV.GINI':{label:'Índice de Gini',unit:'pontos',scale:1,suffix:' pontos',digits:2}
 };
 /* 08 — Systems maps distinguish mechanisms, hypotheses and associations */
+const systemsData = {"institutions":{"title":"Instituições e desenvolvimento","question":"Como instituições moldam incentivos e capacidades de desenvolvimento?","summary":"Regras previsíveis, capacidade de implementação, investimento e distribuição interagem no tempo. O modelo separa mecanismos discutidos na literatura de hipóteses contextuais e associações que ainda exigem investigação.","image":"https://upload.wikimedia.org/wikipedia/commons/5/5c/1911_Britannica-Architecture-Palace-of-Westminster.png","imageAlt":"Gravura histórica do Palácio de Westminster.","imageCaption":"Palácio de Westminster · Encyclopaedia Britannica · 1911","imageSource":"https://commons.wikimedia.org/wiki/File:1911_Britannica-Architecture-Palace-of-Westminster.png","source":"https://www.worldbank.org/en/publication/wdr2017","sourceLabel":"World Development Report 2017 · Governance and the Law","nodes":[["institutions","Instituições",130,310,"Regras formais e informais que estruturam autoridade, incentivos e coordenação.","ESTRUTURA INSTITUCIONAL"],["rules","Previsibilidade das regras",350,125,"Estabilidade, aplicação e credibilidade das regras que organizam decisões.","INCENTIVOS E COMPROMISSO"],["capacity","Capacidade estatal",350,495,"Recursos, competência administrativa e capacidade de formular e executar políticas.","IMPLEMENTAÇÃO"],["investment","Investimento",590,125,"Formação de capital público e privado, condicionada por risco, retorno e horizonte temporal.","DECISÃO ECONÔMICA"],["infrastructure","Infraestrutura",590,495,"Redes físicas e serviços que conectam pessoas, empresas, mercados e territórios.","CAPACIDADE PRODUTIVA"],["productivity","Produtividade",840,125,"Eficiência com que trabalho, capital, conhecimento e tecnologia geram bens e serviços.","RESULTADO ECONÔMICO"],["distribution","Distribuição de ganhos",840,495,"Forma como renda, oportunidades, custos e benefícios se distribuem entre grupos e regiões.","RESULTADO DISTRIBUTIVO"],["trust","Confiança e cooperação",1080,310,"Expectativas sobre reciprocidade, cumprimento de regras e capacidade de ação coletiva.","RETROALIMENTAÇÃO SOCIAL"]],"edges":[["institutions","rules","mechanism","regras críveis estruturam expectativas","+","O WDR 2017 destaca compromisso crível, coordenação e cooperação como funções das instituições.","O desenho e a aplicação das regras podem reduzir incerteza; seus efeitos dependem de poder, implementação e contexto.","https://www.worldbank.org/en/publication/wdr2017","World Bank · WDR 2017"],["capacity","rules","mechanism","capacidade sustenta implementação","+","Regras formais produzem efeitos distintos conforme a capacidade de aplicação e execução institucional.","A capacidade estatal influencia a distância entre norma, implementação e resultado observado.","https://www.worldbank.org/en/publication/wdr2017","World Bank · WDR 2017"],["rules","investment","hypothesis","previsibilidade pode reduzir incerteza","+","A literatura institucional formula a hipótese de que regras previsíveis alteram horizontes de investimento e percepção de risco.","O efeito precisa ser testado considerando estabilidade macroeconômica, acesso a crédito, demanda e estrutura de mercado.","https://www.worldbank.org/en/publication/wdr2017","World Bank · WDR 2017"],["investment","infrastructure","hypothesis","capital pode financiar infraestrutura","+","Investimento público e privado pode ampliar infraestrutura; composição, financiamento e seleção de projetos alteram o resultado.","A conexão é hipótese contextual: não presume que todo investimento se converta em infraestrutura produtiva.","https://www.worldbank.org/en/publication/wdr2020","World Bank · WDR 2020"],["infrastructure","productivity","mechanism","conectividade pode reduzir custos","+","Infraestrutura e conectividade podem diminuir custos de transporte, comunicação e coordenação.","O mecanismo depende de qualidade, manutenção, acesso e complementaridade com capital humano e instituições.","https://www.worldbank.org/en/publication/wdr2020","World Bank · WDR 2020"],["productivity","distribution","association","produtividade e distribuição observadas","±","Ganhos de produtividade e distribuição de renda são fenômenos relacionados, mas não equivalentes.","A direção e a intensidade dependem de salários, propriedade, tributação, tecnologia e mercado de trabalho.","https://www.worldbank.org/en/publication/wdr2017","World Bank · WDR 2017"],["distribution","trust","hypothesis","desigualdade percebida pode afetar confiança","−","A literatura sobre cooperação e assimetria de poder permite formular hipóteses sobre distribuição, confiança e ação coletiva.","Não é lei universal: confiança também depende de identidade, participação, história e qualidade institucional.","https://www.worldbank.org/en/publication/wdr2017","World Bank · WDR 2017"],["trust","institutions","association","confiança e desempenho institucional","±","Confiança e instituições podem apresentar relações de mão dupla em diferentes contextos.","A seta organiza uma trilha de investigação e não estabelece causalidade unidirecional.","https://www.worldbank.org/en/publication/wdr2017","World Bank · WDR 2017"],["capacity","infrastructure","mechanism","capacidade coordena execução","+","Planejamento, compras, regulação e manutenção condicionam a execução de projetos e a prestação de serviços.","A capacidade de implementação liga desenho institucional à entrega de infraestrutura.","https://www.worldbank.org/en/publication/wdr2017","World Bank · WDR 2017"]],"scenarios":{"investment":{"nodes":["rules","investment","infrastructure","productivity","distribution"],"text":"Investigue como previsibilidade, decisão de investimento e infraestrutura podem se relacionar a produtividade e distribuição. Cada elo exige indicadores e explicações alternativas."},"trust":{"nodes":["distribution","trust","institutions","rules","investment"],"text":"O percurso começa por uma hipótese sobre distribuição e confiança e acompanha possíveis retroalimentações sobre instituições, previsibilidade e decisão de investimento. Não representa uma sequência causal já demonstrada."},"rules":{"nodes":["institutions","rules","investment","infrastructure","productivity"],"text":"O percurso destaca como instituições e regras podem estruturar incentivos, investimento e condições de produtividade. O caminho é teórico e precisa de teste empírico."}}},"legitimacy":{"title":"Poder e legitimidade","question":"Por que uma autoridade é reconhecida como legítima — e quando deixa de sê-lo?","summary":"O modelo distingue autoridade, regras, prestação de contas, confiança, consentimento e obediência. Reúne conceitos normativos e sociológicos sem reduzir legitimidade a popularidade ou capacidade coercitiva.","image":"https://upload.wikimedia.org/wikipedia/commons/d/d8/Thomas_Hobbes_%28portrait%29.jpg","imageAlt":"Retrato histórico de Thomas Hobbes, autor do Leviatã.","imageCaption":"Thomas Hobbes · retrato histórico","imageSource":"https://commons.wikimedia.org/wiki/File:Thomas_Hobbes_(portrait).jpg","source":"https://plato.stanford.edu/entries/legitimacy/","sourceLabel":"Stanford Encyclopedia of Philosophy · Political Legitimacy","nodes":[["authority","Autoridade",130,310,"Capacidade reconhecida de emitir decisões e orientar condutas.","PODER POLÍTICO"],["law","Legalidade e regras",350,125,"Normas que delimitam competências, procedimentos e limites ao exercício do poder.","QUADRO JURÍDICO"],["coercion","Coerção",350,495,"Uso ou ameaça de sanção para obter conformidade; não é sinônimo de legitimidade.","RECURSO DE PODER"],["accountability","Prestação de contas",590,125,"Mecanismos de explicação, fiscalização, contestação e responsabilização.","CONTROLE INSTITUCIONAL"],["participation","Participação",590,495,"Canais pelos quais cidadãos e grupos podem influenciar decisões e contestar autoridades.","INCLUSÃO POLÍTICA"],["legitimacy","Legitimidade",840,125,"Justificação normativa e/ou crença social que sustenta a aceitação da autoridade.","RECONHECIMENTO"],["trust","Confiança pública",840,495,"Expectativa de que autoridades e instituições agirão de modo confiável ou justificável.","RELAÇÃO SOCIAL"],["compliance","Conformidade",1080,310,"Adesão às decisões e regras, que pode decorrer de consentimento, hábito, cálculo ou coerção.","COMPORTAMENTO POLÍTICO"]],"edges":[["authority","law","mechanism","competências delimitadas por regras","+","Concepções legais de autoridade relacionam poderes a competências e procedimentos instituídos.","A legalidade ordena a autoridade, mas não resolve sozinha a questão normativa da legitimidade.","https://plato.stanford.edu/entries/legitimacy/","SEP · Political Legitimacy"],["law","accountability","mechanism","regras habilitam controles","+","Constituições e leis podem criar mecanismos de fiscalização, revisão e responsabilização.","A existência formal de controles não garante sua independência ou eficácia.","https://www.worldbank.org/en/publication/wdr2017","World Bank · WDR 2017"],["participation","legitimacy","hypothesis","participação pode reforçar reconhecimento","+","Participação e inclusão podem contribuir para o reconhecimento de decisões como justificáveis.","O efeito depende de representatividade, informação, igualdade de acesso e resposta institucional.","https://www.worldbank.org/en/publication/wdr2017","World Bank · WDR 2017"],["accountability","legitimacy","hypothesis","controle pode elevar justificabilidade","+","Mecanismos de responsabilização podem tornar o poder mais contestável e justificável.","A hipótese exige avaliar independência, transparência e capacidade real de correção.","https://plato.stanford.edu/entries/legitimacy/","SEP · Political Legitimacy"],["legitimacy","compliance","mechanism","reconhecimento favorece adesão voluntária","+","A aceitação da autoridade pode contribuir para conformidade sem uso contínuo de coerção.","É um mecanismo sociopolítico proposto; motivos individuais e institucionais variam.","https://plato.stanford.edu/entries/legitimacy/","SEP · Political Legitimacy"],["coercion","compliance","association","sanção e conformidade observadas","±","Coerção pode produzir conformidade observável, mas não equivale a consentimento ou legitimidade.","A associação pode esconder resistência, adaptação estratégica ou custos de repressão.","https://plato.stanford.edu/entries/legitimacy/","SEP · Political Legitimacy"],["trust","legitimacy","association","confiança e reconhecimento","±","Confiança pública e legitimidade podem reforçar-se ou divergir conforme o contexto.","A relação não é unidirecional nem pode ser inferida apenas por medidas de confiança.","https://www.worldbank.org/en/publication/wdr2017","World Bank · WDR 2017"],["compliance","authority","association","adesão e estabilidade da autoridade","±","A conformidade pode sustentar a operação da autoridade, mas também ocorrer sob coerção ou falta de alternativas.","A linha não presume que obediência prove legitimidade.","https://plato.stanford.edu/entries/legitimacy/","SEP · Political Legitimacy"],["accountability","trust","hypothesis","controle percebido pode afetar confiança","+","Transparência e possibilidade de contestar decisões podem alterar a confiança pública.","A hipótese depende de desempenho, imparcialidade e expectativas sociais.","https://www.worldbank.org/en/publication/wdr2017","World Bank · WDR 2017"]],"scenarios":{"investment":{"nodes":["authority","law","accountability","legitimacy","compliance"],"text":"Investigue como autoridade, regras e controles podem estruturar reconhecimento e conformidade; obediência não deve ser tratada como prova de legitimidade."},"trust":{"nodes":["accountability","trust","legitimacy","compliance"],"text":"O percurso destaca hipóteses sobre prestação de contas, confiança, reconhecimento e conformidade. A associação pode ser recíproca e contextual."},"rules":{"nodes":["authority","law","accountability","legitimacy","compliance"],"text":"O percurso parte da autoridade e das regras e segue até o reconhecimento e a adesão. Para testá-lo, é necessário distinguir legalidade, legitimidade normativa e crença social."}}},"world":{"title":"Comércio e ordem mundial","question":"Como regras, redes produtivas e assimetrias distribuem ganhos e vulnerabilidades no comércio mundial?","summary":"O modelo acompanha regras comerciais, acesso a mercados, cadeias globais de valor, investimento, aprendizado produtivo e distribuição. As conexões indicam canais possíveis e não presumem ganhos automáticos ou equivalentes entre países.","image":"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Map_of_the_world_as_known_to_the_ancients.jpg/1280px-Map_of_the_world_as_known_to_the_ancients.jpg","imageAlt":"Mapa histórico do mundo conhecido na Antiguidade.","imageCaption":"Cartografia histórica · representação do mundo antigo","imageSource":"https://commons.wikimedia.org/wiki/File:Map_of_the_world_as_known_to_the_ancients.jpg","source":"https://www.worldbank.org/en/publication/wdr2020","sourceLabel":"World Development Report 2020 · Global Value Chains","nodes":[["rules","Regras comerciais",130,310,"Acordos, padrões, tarifas e instituições que organizam acesso e previsibilidade no comércio.","GOVERNANÇA COMERCIAL"],["connectivity","Conectividade",350,125,"Infraestrutura logística, digital e institucional que conecta empresas e territórios.","INTEGRAÇÃO"],["policy","Política industrial e comercial",350,495,"Políticas públicas que influenciam capacidades, concorrência, aprendizagem e inserção produtiva.","ESCOLHAS DE POLÍTICA"],["market-access","Acesso a mercados",590,125,"Condições para vender bens e serviços em mercados externos.","OPORTUNIDADE COMERCIAL"],["supply-chains","Cadeias produtivas",590,495,"Etapas de produção, serviços, logística e fornecedores distribuídos entre empresas e países.","ORGANIZAÇÃO PRODUTIVA"],["investment","Investimento",840,125,"Capital que pode ampliar capacidade produtiva, tecnologia e infraestrutura.","FORMAÇÃO DE CAPITAL"],["upgrading","Aprendizado e upgrading",840,495,"Aumento de capacidade, produtividade ou valor agregado dentro das redes produtivas.","CAPACIDADE DINÂMICA"],["distribution","Distribuição e vulnerabilidade",1080,310,"Distribuição de ganhos, empregos, riscos e dependências entre empresas, grupos e países.","EFEITOS DISTRIBUTIVOS"]],"edges":[["rules","market-access","mechanism","regras estruturam acesso","+","Regras e padrões influenciam condições de entrada, comércio e previsibilidade.","O efeito varia conforme capacidade regulatória, poder de barganha e desenho dos acordos.","https://www.worldbank.org/en/publication/wdr2020","World Bank · WDR 2020"],["connectivity","supply-chains","mechanism","conectividade permite coordenação","+","Logística, transporte e infraestrutura digital permitem coordenar etapas de produção distantes.","Custos, confiabilidade e capacidade local condicionam o alcance do mecanismo.","https://www.worldbank.org/en/publication/wdr2020","World Bank · WDR 2020"],["market-access","investment","hypothesis","acesso pode atrair investimento","+","A possibilidade de alcançar mercados maiores pode influenciar localização e escala de investimento.","É necessário considerar estabilidade, custos, tecnologia, demanda e políticas nacionais.","https://www.worldbank.org/en/publication/wdr2020","World Bank · WDR 2020"],["investment","supply-chains","hypothesis","capital pode integrar fornecedores","+","Investimento pode ampliar capacidade e integrar empresas a redes produtivas.","A integração depende de qualificação, escala, infraestrutura, padrões e relações entre empresas líderes e fornecedores.","https://www.worldbank.org/en/publication/wdr2020","World Bank · WDR 2020"],["supply-chains","upgrading","hypothesis","participação pode facilitar aprendizagem","+","A participação em cadeias pode abrir canais de aprendizagem, tecnologia e padrões de qualidade.","Upgrading não é automático: depende de capacidades locais, governança da cadeia e estratégia empresarial.","https://www.worldbank.org/en/publication/wdr2020","World Bank · WDR 2020"],["upgrading","distribution","association","upgrading e ganhos observados","±","A melhora de capacidades pode relacionar-se à distribuição de valor e oportunidades.","O resultado distributivo varia conforme salários, poder de negociação, propriedade, tributação e posição na cadeia.","https://www.worldbank.org/en/publication/wdr2020","World Bank · WDR 2020"],["policy","upgrading","mechanism","políticas moldam capacidades","+","Educação, infraestrutura, regulação e políticas de competição influenciam as condições de aprendizagem produtiva.","Não existe uma receita única; instrumentos e resultados variam por setor e contexto.","https://www.worldbank.org/en/publication/wdr2020","World Bank · WDR 2020"],["distribution","policy","hypothesis","ganhos e custos influenciam respostas políticas","±","A distribuição de benefícios e vulnerabilidades pode alterar coalizões e prioridades de política.","A seta é uma hipótese político-econômica, não uma regularidade universal.","https://www.worldbank.org/en/publication/wdr2017","World Bank · WDR 2017"],["rules","policy","association","regras e espaço de política","±","Regras internacionais e políticas domésticas interagem na definição do espaço de decisão.","A associação exige leitura específica do acordo, do setor e das capacidades estatais.","https://www.worldbank.org/en/publication/wdr2020","World Bank · WDR 2020"]],"scenarios":{"investment":{"nodes":["rules","market-access","investment","supply-chains","upgrading","distribution"],"text":"O caminho destaca uma hipótese entre acesso a mercados, investimento, integração produtiva, aprendizagem e distribuição. Cada etapa deve ser observada com evidências e desagregação por setor."},"trust":{"nodes":["distribution","policy","upgrading","distribution"],"text":"O percurso fecha um circuito de investigação: resultados distributivos podem influenciar respostas de política; políticas podem alterar capacidades produtivas; e os ganhos dessas capacidades podem voltar a afetar a distribuição."},"rules":{"nodes":["rules","market-access","investment","supply-chains","upgrading"],"text":"O trajeto segue de regras e acesso a mercados para investimento e participação em cadeias, terminando em aprendizagem produtiva. Não implica que abertura, por si só, gere upgrading."}}}};
 function initSystems(){
  const root=$('[data-av-experience="systems-causality"]');if(!root)return;
- const svg=$('#av-system-graph'),select=$('#av-system-model'),detail=$('#av-system-detail'),reset=$('#av-system-reset'),shock=$('#av-system-shock'),trace=$('#av-system-trace'),scenario=$('#av-system-scenario-output'),newInput=$('#av-system-new-variable'),relationLabel=$('#av-system-relation-label'),relationSign=$('#av-system-relation-sign'),addButton=$('#av-system-add'),saveButton=$('#av-system-save'),saveStatus=$('#av-system-save-status');
- const storeKey='avanty.systems.custom.v1';
- let activeNode='institutions',visibleTypes=new Set(['mechanism','hypothesis','association']),highlight=[];
+ const one=id=>$('#'+id,root),svg=one('av-system-graph'),select=one('av-system-model'),detail=one('av-system-detail'),reset=one('av-system-reset'),shock=one('av-system-shock'),trace=one('av-system-trace'),scenario=one('av-system-scenario-output'),newInput=one('av-system-new-variable'),relationLabel=one('av-system-relation-label'),relationSign=one('av-system-relation-sign'),addButton=one('av-system-add'),saveButton=one('av-system-save'),saveStatus=one('av-system-save-status'),links=one('av-system-links');
+ const storeKey='avanty.systems.custom.v2',width=1200,height=650;
+ if(!svg||!select||!detail||!reset||!shock||!trace||!scenario||!newInput||!relationLabel||!relationSign||!addButton||!saveButton||!saveStatus||!links)return;
+ const baseData=JSON.parse(JSON.stringify(systemsData));
+ let activeNode='institutions',activeEdge=-1,visibleTypes=new Set(['mechanism','hypothesis','association']),highlight=[],zoom=1,panX=0,panY=0,drag=null;
  const ns=(tag,attrs={})=>{const el=document.createElementNS(svgNS,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,String(v)));return el;};
- function current(){return systemsData[select.value]||systemsData.institutions;}
+ const current=()=>systemsData[select.value]||systemsData.institutions;
+ const nodeBy=(data,id)=>data.nodes.find(n=>n[0]===id);
+ const typeName=type=>({mechanism:'MECANISMO TEÓRICO',hypothesis:'HIPÓTESE A TESTAR',association:'ASSOCIAÇÃO · SEM INFERÊNCIA CAUSAL'})[type]||'RELAÇÃO';
+ const signName=sign=>({'+':'favorece / tende a ampliar','−':'reduz / tende a inibir','±':'sinal condicional / variável','?':'sinal ainda não definido'})[sign]||'sinal não especificado';
+ function resetModelData(model){systemsData[model]=JSON.parse(JSON.stringify(baseData[model]));}
  function loadCustom(model){
-  const data=systemsData[model];if(!data)return;
-  data.nodes=data.nodes.filter(n=>!String(n[0]).startsWith('custom-'));
-  data.edges=data.edges.filter(e=>!String(e[0]).startsWith('custom-')&&!String(e[1]).startsWith('custom-'));
+  resetModelData(model);
   try{
-   const all=JSON.parse(localStorage.getItem(storeKey)||'{}'),saved=all[model]||{};
-   (saved.nodes||[]).forEach(n=>{if(Array.isArray(n)&&n[0]&&String(n[0]).startsWith('custom-'))data.nodes.push(n)});
-   (saved.edges||[]).forEach(e=>{if(Array.isArray(e)&&data.nodes.some(n=>n[0]===e[0])&&data.nodes.some(n=>n[0]===e[1]))data.edges.push(e)});
-  }catch(e){}
+   const all=JSON.parse(localStorage.getItem(storeKey)||'{}'),saved=all[model]||{},data=systemsData[model];
+   (saved.nodes||[]).forEach(n=>{if(Array.isArray(n)&&String(n[0]).startsWith('custom-')&&!data.nodes.some(x=>x[0]===n[0]))data.nodes.push(n)});
+   (saved.edges||[]).forEach(e=>{if(Array.isArray(e)&&data.nodes.some(x=>x[0]===e[0])&&data.nodes.some(x=>x[0]===e[1]))data.edges.push(e)});
+  }catch(e){saveStatus.textContent='Não foi possível ler a configuração local anterior.';}
+ }
+ function updateContext(){
+  const data=current(),img=one('av-system-art-image'),caption=one('av-system-art-caption'),source=one('av-system-art-source'),question=one('av-system-question'),overview=one('av-system-overview'),overviewSource=one('av-system-overview-source');
+  if(img){img.src=data.image;img.alt=data.imageAlt;img.classList.remove('is-unavailable');img.onerror=()=>img.closest('figure')?.classList.add('is-image-unavailable');}
+  if(caption)caption.textContent=data.imageCaption;
+  if(source){source.href=data.imageSource;source.textContent='Procedência da imagem ↗';}
+  if(question)question.textContent=data.question;
+  if(overview)overview.textContent=data.summary;
+  if(overviewSource){overviewSource.href=data.source;overviewSource.textContent=data.sourceLabel+' ↗';}
+ }
+ function applyView(){
+  const w=width/zoom,h=height/zoom,maxX=Math.max(0,(width-w)/2),maxY=Math.max(0,(height-h)/2);
+  panX=Math.max(-maxX,Math.min(maxX,panX));panY=Math.max(-maxY,Math.min(maxY,panY));
+  svg.setAttribute('viewBox',((width-w)/2-panX)+' '+((height-h)/2-panY)+' '+w+' '+h);
+ }
+ function relationPath(a,b,index){
+  const dx=b[2]-a[2],dy=b[3]-a[3],len=Math.max(1,Math.hypot(dx,dy)),bend=(index%2===0?1:-1)*Math.min(48,len*.13);
+  const cx=(a[2]+b[2])/2-(dy/len)*bend,cy=(a[3]+b[3])/2+(dx/len)*bend;
+  return {d:'M '+a[2]+' '+a[3]+' Q '+cx+' '+cy+' '+b[2]+' '+b[3],cx,cy};
+ }
+ function sourceLink(url,label){
+  return url&&label?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>':'';
+ }
+ function edgeCard(edge,index,fromId){
+  const other=nodeBy(current(),edge[0]===fromId?edge[1]:edge[0]);
+  const direction=edge[0]===fromId?'PARTE DESTA VARIÁVEL →':'← CHEGA A ESTA VARIÁVEL';
+  return '<article class="av-system-relation-card '+esc(edge[2])+'"><button type="button" data-system-edge-select="'+index+'"><span>'+esc(typeName(edge[2]))+' · '+esc(edge[4]||'?')+'</span><b>'+esc(other?other[1]:edge[1])+'</b><i>'+esc(edge[3])+'</i></button><p>'+esc(edge[6]||edge[5]||'Relação proposta para investigação.')+'</p><small>'+direction+' · '+esc(signName(edge[4]||'?'))+'</small>'+sourceLink(edge[7],edge[8])+'</article>';
+ }
+ function selectNode(id){
+  const data=current(),node=nodeBy(data,id)||data.nodes[0];if(!node)return;
+  activeNode=node[0];activeEdge=-1;
+  $$('[data-system-node]',svg).forEach(g=>g.classList.toggle('is-active',g.dataset.systemNode===activeNode));
+  $$('[data-system-edge-group]',svg).forEach(g=>g.classList.remove('is-selected'));
+  const incident=data.edges.map((e,i)=>({e,i})).filter(x=>x.e[0]===activeNode||x.e[1]===activeNode);
+  detail.querySelector('small').textContent='VARIÁVEL · '+data.title.toUpperCase()+' · '+String(node[5]||'').toUpperCase();
+  detail.querySelector('h3').textContent=node[1];
+  detail.querySelector('p').textContent=node[4];
+  links.innerHTML='<small>RELAÇÕES QUE ENTRAM E SAEM · '+incident.length+'</small>'+incident.map(x=>edgeCard(x.e,x.i,activeNode)).join('');
+ }
+ function selectEdge(index){
+  const data=current(),edge=data.edges[index];if(!edge)return;
+  activeEdge=index;
+  $$('[data-system-edge-group]',svg).forEach(g=>g.classList.toggle('is-selected',+g.dataset.systemEdgeGroup===index));
+  const a=nodeBy(data,edge[0]),b=nodeBy(data,edge[1]);
+  detail.querySelector('small').textContent=typeName(edge[2])+' · CONEXÃO '+String(index+1).padStart(2,'0');
+  detail.querySelector('h3').textContent=(a?a[1]:edge[0])+' → '+(b?b[1]:edge[1]);
+  detail.querySelector('p').textContent=edge[3]+'. Sinal interpretativo: '+signName(edge[4]||'?')+'.';
+  links.innerHTML='<article class="av-system-edge-explanation"><span>BASE / EVIDÊNCIA</span><p>'+esc(edge[5]||'Proposição a investigar; requer validação empírica.')+'</p><span>INTERPRETAÇÃO E LIMITE</span><p>'+esc(edge[6]||'Não interpretar a direção visual como causalidade estabelecida.')+'</p>'+sourceLink(edge[7],edge[8])+'</article>';
  }
  function render(){
   const data=current();svg.replaceChildren();
-  const defs=ns('defs'),marker=ns('marker',{id:'av-system-arrow',viewBox:'0 0 10 10',refX:'8',refY:'5',markerWidth:'5',markerHeight:'5',orient:'auto-start-reverse'});
-  marker.append(ns('path',{d:'M 0 0 L 10 5 L 0 10 z',fill:'#d2b184'}));defs.append(marker);
-  const systemSpectrum=ns('linearGradient',{id:'av-system-spectrum',x1:'0%',y1:'100%',x2:'100%',y2:'0%'});
-  [['0%','#82aea3'],['38%','#542536'],['70%','#c27e99'],['100%','#e2c59a']].forEach(stop=>systemSpectrum.append(ns('stop',{offset:stop[0],'stop-color':stop[1]})));
-  defs.append(systemSpectrum);
-  const systemFill=ns('radialGradient',{id:'av-system-node-fill',cx:'28%',cy:'18%',r:'95%'});
-  [['0%','#553346'],['58%','#262129'],['100%','#14191c']].forEach(stop=>systemFill.append(ns('stop',{offset:stop[0],'stop-color':stop[1]})));
-  defs.append(systemFill);
-  const systemHalo=ns('radialGradient',{id:'av-system-node-halo'});
-  [['0%','rgba(166,103,137,.25)'],['100%','rgba(166,103,137,0)']].forEach(stop=>systemHalo.append(ns('stop',{offset:stop[0],'stop-color':stop[1]})));
-  defs.append(systemHalo);
-  const systemGlow=ns('filter',{id:'av-system-glow',x:'-80%',y:'-80%',width:'260%',height:'260%'});
-  systemGlow.append(ns('feGaussianBlur',{stdDeviation:'2.8',result:'blur'}));
-  const systemMerge=ns('feMerge');systemMerge.append(ns('feMergeNode',{in:'blur'}));systemMerge.append(ns('feMergeNode',{in:'SourceGraphic'}));systemGlow.append(systemMerge);defs.append(systemGlow);
-  svg.append(defs);
-  const systemSpectralPaths=ns('g',{class:'av-system-spectral-lines','aria-hidden':'true'});
-  systemSpectralPaths.append(ns('ellipse',{cx:450,cy:255,rx:370,ry:155,transform:'rotate(-15 450 255)',class:'av-system-spectrum-orbit orbit-a'}));
-  systemSpectralPaths.append(ns('ellipse',{cx:450,cy:255,rx:285,ry:220,transform:'rotate(29 450 255)',class:'av-system-spectrum-orbit orbit-b'}));
-  systemSpectralPaths.append(ns('path',{d:'M 28 394 C 202 24 680 28 872 264',class:'av-system-spectrum-curve curve-a'}));
-  systemSpectralPaths.append(ns('path',{d:'M 70 118 C 265 472 642 490 848 102',class:'av-system-spectrum-curve curve-b'}));
-  svg.append(systemSpectralPaths);
-  data.edges.forEach((e,i)=>{
-   const a=data.nodes.find(n=>n[0]===e[0]),b=data.nodes.find(n=>n[0]===e[1]);if(!a||!b)return;
-   const l=ns('line',{x1:a[2],y1:a[3],x2:b[2],y2:b[3],class:'av-system-edge '+e[2]+(highlight.includes(i)?' is-traced':'')+' '+(!visibleTypes.has(e[2])?' is-hidden':''),'data-system-edge':i,'marker-end':'url(#av-system-arrow)'});
-   svg.append(l);const mx=(a[2]+b[2])/2,my=(a[3]+b[3])/2-9;const t=ns('text',{x:mx,y:my,class:'av-system-edge-label'});t.textContent=e[3];svg.append(t);
+  const defs=ns('defs'),marker=ns('marker',{id:'av-system-arrow',viewBox:'0 0 10 10',refX:'8',refY:'5',markerWidth:'6',markerHeight:'6',orient:'auto'});
+  marker.append(ns('path',{d:'M 0 0 L 10 5 L 0 10 z',fill:'#c8a77e'}));defs.append(marker);
+  const grid=ns('pattern',{id:'av-system-grid',width:'38',height:'38',patternUnits:'userSpaceOnUse'});
+  grid.append(ns('path',{d:'M 38 0 L 0 0 0 38',fill:'none',stroke:'rgba(191,160,126,.075)','stroke-width':'1'}));defs.append(grid);
+  svg.append(defs,ns('rect',{x:0,y:0,width:width,height:height,fill:'url(#av-system-grid)'}));
+  const clusters=[
+   {x:22,y:32,w:252,h:586,title:'REGRAS / CAPACIDADE'},
+   {x:300,y:32,w:300,h:586,title:'INCENTIVOS / RECURSOS'},
+   {x:626,y:32,w:260,h:586,title:'RESULTADOS'},
+   {x:912,y:32,w:266,h:586,title:'RETROALIMENTAÇÃO'}
+  ];
+  clusters.forEach(c=>{svg.append(ns('rect',{x:c.x,y:c.y,width:c.w,height:c.h,rx:8,class:'av-system-cluster'}));const t=ns('text',{x:c.x+14,y:c.y+22,class:'av-system-cluster-label'});t.textContent=c.title;svg.append(t);});
+  data.edges.forEach((edge,index)=>{
+   const a=nodeBy(data,edge[0]),b=nodeBy(data,edge[1]);if(!a||!b)return;
+   const curve=relationPath(a,b,index),visible=visibleTypes.has(edge[2]),traced=highlight.includes(index);
+   const group=ns('g',{class:'av-system-edge-group '+edge[2]+(traced?' is-traced':'')+(visible?'':' is-hidden')+(activeEdge===index?' is-selected':''),'data-system-edge-group':index,role:'button',tabindex:visible?'0':'-1','aria-label':a[1]+' '+edge[3]+' '+b[1]});
+   const path=ns('path',{d:curve.d,class:'av-system-edge '+edge[2]+(traced?' is-traced':'')+(visible?'':' is-hidden'),'marker-end':'url(#av-system-arrow)'});
+   group.append(path);
+   const title=ns('title');title.textContent=a[1]+' → '+b[1]+' · '+edge[3]+' · '+typeName(edge[2]);group.append(title);
+   const label=ns('text',{x:curve.cx,y:curve.cy-8,class:'av-system-edge-label'});label.textContent=edge[3];group.append(label);
+   group.addEventListener('click',()=>selectEdge(index));group.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectEdge(index)}});
+   svg.append(group);
   });
-  data.nodes.forEach(n=>{
-   const g=ns('g',{class:'av-system-node'+(n[0]===activeNode?' is-active':''),'data-system-node':n[0],role:'button',tabindex:'0','aria-label':n[1]});
-   g.append(ns('ellipse',{cx:n[2],cy:n[3],rx:82,ry:34,transform:'rotate(-18 '+n[2]+' '+n[3]+')',class:'av-system-node-orbit'}));
-   g.append(ns('rect',{x:n[2]-73,y:n[3]-31,width:146,height:62,rx:8,class:'av-system-node-halo'}));
-   g.append(ns('rect',{x:n[2]-67,y:n[3]-25,width:134,height:50,rx:5,class:'av-system-node-core'}));
-   g.append(ns('circle',{cx:n[2]-53,cy:n[3],r:3,class:'av-system-node-beacon'}));
-   const t=ns('text',{x:n[2]+4,y:n[3]+5,'text-anchor':'middle'});t.textContent=n[1];g.append(t);
-   g.addEventListener('click',()=>selectNode(n[0]));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectNode(n[0])}});
+  data.nodes.forEach(node=>{
+   const g=ns('g',{class:'av-system-node'+(node[0]===activeNode?' is-active':''),'data-system-node':node[0],role:'button',tabindex:'0','aria-label':node[1]+', '+(node[5]||'variável')});
+   g.append(ns('rect',{x:node[2]-83,y:node[3]-31,width:166,height:62,rx:7,class:'av-system-node-core'}));
+   g.append(ns('circle',{cx:node[2]-67,cy:node[3],r:4,class:'av-system-node-beacon'}));
+   const label=ns('text',{x:node[2]+5,y:node[3]-1,'text-anchor':'middle',class:'av-system-node-label'});label.textContent=node[1];g.append(label);
+   const role=ns('text',{x:node[2]+5,y:node[3]+16,'text-anchor':'middle',class:'av-system-node-role'});role.textContent=node[5]||'VARIÁVEL';g.append(role);
+   g.addEventListener('click',()=>selectNode(node[0]));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectNode(node[0])}});
    svg.append(g);
   });
-  selectNode(activeNode);
- }
- function selectNode(id){
-  const data=current(),n=data.nodes.find(x=>x[0]===id)||data.nodes[0];activeNode=n[0];
-  $$('[data-system-node]',svg).forEach(g=>g.classList.toggle('is-active',g.dataset.systemNode===activeNode));
-  const rel=data.edges.filter(e=>e[0]===activeNode||e[1]===activeNode);
-  detail.querySelector('small').textContent='VARIÁVEL · '+data.title.toUpperCase();detail.querySelector('h3').textContent=n[1];detail.querySelector('p').textContent=n[4];
-  $('#av-system-links').innerHTML='<small>RELAÇÕES ASSOCIADAS</small>'+rel.map(e=>'<span>'+esc(e[3])+' <b>('+({mechanism:'mecanismo teórico',hypothesis:'hipótese',association:'associação'}[e[2]])+')</b></span>').join('');
- }
- function setLayer(){
-  $$('[data-system-edge]',svg).forEach(l=>{const e=current().edges[+l.dataset.systemEdge];l.classList.toggle('is-hidden',!visibleTypes.has(e[2]));});
+  applyView();
+  if(activeEdge>=0)selectEdge(activeEdge);else selectNode(activeNode);
  }
  function saveCustom(){
   const data=current(),nodes=data.nodes.filter(n=>String(n[0]).startsWith('custom-')),edges=data.edges.filter(e=>String(e[0]).startsWith('custom-')||String(e[1]).startsWith('custom-'));
   try{const all=JSON.parse(localStorage.getItem(storeKey)||'{}');all[select.value]={nodes,edges};localStorage.setItem(storeKey,JSON.stringify(all));saveStatus.textContent='Configuração salva neste dispositivo.';}
   catch(e){saveStatus.textContent='Não foi possível salvar neste navegador.';}
  }
+ links.addEventListener('click',event=>{const btn=event.target.closest('[data-system-edge-select]');if(btn)selectEdge(+btn.dataset.systemEdgeSelect)});
  addButton.addEventListener('click',()=>{
   const label=(newInput.value||'').trim().replace(/\s+/g,' ');
   if(label.length<2){saveStatus.textContent='Digite um nome com pelo menos dois caracteres.';newInput.focus();return;}
   const data=current(),existing=data.nodes.filter(n=>String(n[0]).startsWith('custom-'));
   if(existing.length>=5){saveStatus.textContent='Limite de cinco variáveis personalizadas neste mapa.';return;}
-  const slots=[[450,255],[450,35],[850,255],[450,480],[50,245]];
-  const pos=slots[existing.length],id='custom-'+Date.now().toString(36);
-  const relation=(relationLabel.value||'relação proposta pelo pesquisador').trim().replace(/\s+/g,' ').slice(0,48);
-  const sign=relationSign.value||'indeterminado';
-  data.nodes.push([id,label,pos[0],pos[1],'Variável adicionada pelo visitante. A conexão e seu sinal são hipóteses de investigação, não causalidade demonstrada.']);
-  data.edges.push([activeNode,id,'hypothesis',sign+': '+relation]);
-  newInput.value='';relationLabel.value='';highlight=[];render();selectNode(id);saveStatus.textContent='Hipótese adicionada ('+sign+'). A relação permanece marcada como hipótese; salve para mantê-la neste dispositivo.';
+  const active=nodeBy(data,activeNode)||data.nodes[0],offsets=[[155,-92],[155,92],[-155,-92],[-155,92],[0,145]],offset=offsets[existing.length];
+  let x=active[2]+offset[0],y=active[3]+offset[1];
+  if(x<95)x=active[2]+145;if(x>1105)x=active[2]-145;if(y<82)y=active[3]+115;if(y>570)y=active[3]-115;
+  x=Math.max(95,Math.min(1105,x));y=Math.max(82,Math.min(570,y));
+  const id='custom-'+Date.now().toString(36),relation=(relationLabel.value||'relação proposta pelo pesquisador').trim().replace(/\s+/g,' ').slice(0,48),sign=relationSign.value||'?';
+  data.nodes.push([id,label,x,y,'Variável adicionada pelo visitante. A conexão é uma hipótese de investigação, não causalidade demonstrada.','VARIÁVEL DO PESQUISADOR','','']);
+  data.edges.push([active[0],id,'hypothesis',relation,({positivo:'+',negativo:'−',condicional:'±',indeterminado:'?'}[sign]||'?'),'Conexão proposta pelo pesquisador; ainda não possui evidência externa associada.','Hipótese criada localmente para orientar uma investigação. Deve receber fonte, operacionalização e teste antes de qualquer conclusão.','','']);
+  newInput.value='';relationLabel.value='';highlight=[];activeEdge=-1;activeNode=id;render();
+  saveStatus.textContent='Hipótese adicionada. Salve para mantê-la neste dispositivo.';
  });
  saveButton.addEventListener('click',saveCustom);
  newInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addButton.click()}});
  select.addEventListener('change',()=>{
-  loadCustom(select.value);activeNode=current().nodes[0][0];highlight=[];
-  scenario.textContent='Modelo selecionado: '+current().title+'. Explore as variáveis e suas relações.';
-  render();
+  loadCustom(select.value);activeNode=current().nodes[0][0];activeEdge=-1;highlight=[];zoom=1;panX=0;panY=0;updateContext();render();
+  scenario.textContent='Modelo selecionado: '+current().title+'. Selecione variáveis e examine as ligações.';
  });
- $$('[data-system-layer]').forEach(b=>b.addEventListener('click',()=>{
-  const type=b.dataset.systemLayer;if(visibleTypes.has(type))visibleTypes.delete(type);else visibleTypes.add(type);
-  b.setAttribute('aria-pressed',String(visibleTypes.has(type)));setLayer();
+ $$('[data-system-layer]').forEach(button=>button.addEventListener('click',()=>{
+  const type=button.dataset.systemLayer;if(visibleTypes.has(type))visibleTypes.delete(type);else visibleTypes.add(type);
+  button.setAttribute('aria-pressed',String(visibleTypes.has(type)));render();
  }));
  reset.addEventListener('click',()=>{
   visibleTypes=new Set(['mechanism','hypothesis','association']);$$('[data-system-layer]').forEach(b=>b.setAttribute('aria-pressed','true'));
-  highlight=[];render();scenario.textContent='Mapa restaurado. Suas variáveis personalizadas permanecem disponíveis.';
+  highlight=[];activeEdge=-1;zoom=1;panX=0;panY=0;render();scenario.textContent='Mapa restaurado. Suas variáveis personalizadas permanecem disponíveis.';
  });
  trace.addEventListener('click',()=>{
-  const key=shock.value,model=select.value;
-  const sets={
-   investment:model==='institutions'?['rules','investment','productivity','income']:model==='world'?['rules','trade','chains','distribution']:['law','accountability','participation','trust'],
-   trust:model==='institutions'?['income','trust','capacity','institutions']:model==='world'?['distribution','states','rules']:['participation','trust','public','authority'],
-   rules:model==='institutions'?['institutions','rules','investment','productivity']:model==='world'?['states','rules','trade','chains']:['authority','law','accountability','participation']
-  };
-  const ids=sets[key]||sets.investment,d=current();
-  highlight=d.edges.map((e,i)=>ids.includes(e[0])&&ids.includes(e[1])?i:-1).filter(i=>i>=0);
-  render();scenario.textContent='Caminho hipotético destacado: '+ids.map(id=>d.nodes.find(n=>n[0]===id)?.[1]).filter(Boolean).join(' → ')+'. O destaque organiza uma hipótese para investigação; não calcula efeitos nem comprova causalidade.';
+  const route=current().scenarios[shock.value]||current().scenarios.investment,data=current();
+  highlight=[];
+  for(let i=0;i<route.nodes.length-1;i++){const index=data.edges.findIndex(e=>e[0]===route.nodes[i]&&e[1]===route.nodes[i+1]);if(index>=0)highlight.push(index);}
+  activeEdge=-1;activeNode=route.nodes[0]||data.nodes[0][0];render();
+  scenario.textContent=route.nodes.map(id=>nodeBy(data,id)?.[1]).filter(Boolean).join('  →  ')+'. '+route.text+' O percurso é uma hipótese interpretativa, não uma previsão quantitativa nem uma prova causal.';
  });
- loadCustom(select.value);render();
+ svg.addEventListener('wheel',event=>{event.preventDefault();zoom=Math.max(.85,Math.min(1.8,zoom*(event.deltaY<0?1.08:.92)));applyView()},{passive:false});
+ svg.addEventListener('pointerdown',event=>{if(event.target.closest('[data-system-node],[data-system-edge-group]'))return;if(event.button!==0)return;drag={x:event.clientX,y:event.clientY,panX,panY};svg.classList.add('is-panning');svg.setPointerCapture(event.pointerId)});
+ svg.addEventListener('pointermove',event=>{if(!drag)return;const rect=svg.getBoundingClientRect(),w=width/zoom,h=height/zoom;panX=drag.panX-(event.clientX-drag.x)*w/rect.width;panY=drag.panY-(event.clientY-drag.y)*h/rect.height;applyView()});
+ const stopDrag=()=>{drag=null;svg.classList.remove('is-panning')};svg.addEventListener('pointerup',stopDrag);svg.addEventListener('pointercancel',stopDrag);svg.addEventListener('lostpointercapture',stopDrag);
+ loadCustom(select.value);updateContext();render();
 }
-
 /* 09 — Editorial method flow */
 const methodSteps=[
  {name:'Identificação do tema',desc:'Uma investigação começa com uma pergunta delimitada: qual problema merece atenção, por que ele importa e qual é o objeto que será observado?',checks:['Questão de investigação formulada.','Objeto e relevância identificados.','Escopo inicial registrado.']},
