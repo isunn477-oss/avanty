@@ -24,7 +24,7 @@ function initHomeAtlas(){
   economy:{src:'https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Eisenwalzwerk_%28Moderne_Cyklopen%29_-_Adolf_Friedrich_Erdmann_von_Menzel_%28Alte_Nationalgalerie%29.jpg/1280px-Eisenwalzwerk_%28Moderne_Cyklopen%29_-_Adolf_Friedrich_Erdmann_von_Menzel_%28Alte_Nationalgalerie%29.jpg',alt:'Trabalhadores em uma siderúrgica, na pintura de Adolf von Menzel.',title:'Adolf von Menzel · A usina de laminagem de ferro',credit:'1872–1875 · pintura · domínio público',page:'https://commons.wikimedia.org/wiki/File:Eisenwalzwerk_(Moderne_Cyklopen)_-_Adolf_Friedrich_Erdmann_von_Menzel_(Alte_Nationalgalerie).jpg'},
   institutions:{src:'https://upload.wikimedia.org/wikipedia/commons/5/5c/1911_Britannica-Architecture-Palace_of_Westminster.png',alt:'Gravura arquitetônica do Palácio de Westminster, sede do Parlamento britânico.',title:'Palácio de Westminster · arquitetura parlamentar',credit:'Gravura publicada em 1911 · domínio público',page:'https://commons.wikimedia.org/wiki/File:1911_Britannica-Architecture-Palace_of_Westminster.png'},
   democracy:{src:'https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Assembleia_Constituinte_%2837023751884%29.jpg/1280px-Assembleia_Constituinte_%2837023751884%29.jpg',alt:'Plenário da Assembleia Nacional Constituinte brasileira na votação do texto constitucional, em 22 de setembro de 1988.',title:'Arquivo do Senado Federal · Assembleia Constituinte',credit:'22 set. 1988 · Foto: Arquivo/Senado Federal · CC BY 2.0',page:'https://commons.wikimedia.org/wiki/File:Assembleia_Constituinte_(37023751884).jpg'},
-  world:{src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Map_of_the_world_as_known_to_the_ancients.jpg/1280px-Map_of_the_world_as_known_to_the_ancients.jpg',alt:'Mapa histórico do mundo conhecido na Antiguidade.',title:'Cartografia histórica · o mundo conhecido na Antiguidade',credit:'Mapa histórico · registro no Wikimedia Commons',page:'https://commons.wikimedia.org/wiki/File:Map_of_the_world_as_known_to_the_ancients.jpg'},
+  world:{src:'https://commons.wikimedia.org/wiki/Special:FilePath/16th%20century%20Portuguese%20Spanish%20trade%20routes.png?width=1280',alt:'Mapa das rotas oceânicas portuguesas e espanholas no século XVI, mostrando circulação comercial e projeção de poder.',title:'Cartografia histórica · rotas oceânicas do século XVI',credit:'Uxbona · mapa derivado de dados topográficos NASA · domínio público',page:'https://commons.wikimedia.org/wiki/File:16th_century_Portuguese_Spanish_trade_routes.png'},
   brazil:{src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/A_Gl%C3%B3ria_vista_de_Santa_Teresa_%28001AMF015002%29.jpg/1280px-A_Gl%C3%B3ria_vista_de_Santa_Teresa_%28001AMF015002%29.jpg',alt:'Vista histórica do bairro da Glória, no Rio de Janeiro, a partir de Santa Teresa.',title:'Arquivo visual do Rio · A Glória vista de Santa Teresa',credit:'Fotografia histórica · Wikimedia Commons',page:'https://commons.wikimedia.org/wiki/File:A_Gl%C3%B3ria_vista_de_Santa_Teresa_(001AMF015002).jpg'}
  };
  nodes.forEach(node=>{const art=atlasVisuals[node.dataset.atlasField];if(art){node.style.setProperty('--atlas-field-image','url("'+art.src+'")');node.setAttribute('aria-label',node.querySelector('span')?.textContent+' · '+art.title);}});
@@ -207,7 +207,7 @@ const timelinePeriods=[
  ]}
 ];
 
-const commonsVisual=(file,alt,credit,license='Domínio público')=>({
+const commonsVisual=(file,alt,credit,license='Licença conforme ficha de origem')=>({
  src:'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(file)+'?width=1280',
  alt,caption:file.replace(/\\.(jpg|jpeg|png)$/i,'').replace(/_/g,' '),credit,license,
  page:'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file.replace(/ /g,'_'))
@@ -216,7 +216,7 @@ const timelinePeriodVisuals=[
  commonsVisual('Raphael School of Athens.jpg','A Escola de Atenas, afresco de Rafael, evoca o pensamento clássico e a formação da filosofia política.','Rafael · c. 1509–1511'),
  commonsVisual('Magna Carta (1215) - BL Cotton MS Augustus II 106.jpg','Manuscrito da Magna Carta, documento inglês de 1215.','British Library · manuscrito de 1215'),
  commonsVisual('Westfaelischer Friede in Muenster (Gerard Terborch 1648).jpg','Pintura histórica da ratificação do Tratado de Münster, parte da Paz de Vestfália.','Gerard ter Borch · 1648'),
- commonsVisual('Declaration of Independence (1819), by John Trumbull.jpg','John Trumbull representa a apresentação da Declaração de Independência ao Congresso Continental.','John Trumbull · 1819'),
+ commonsVisual('Jacques-Louis David - Serment du Jeu de paume, le 20 juin 1789 - P67 - musée Carnavalet - 3.jpg','Jacques-Louis David representa o Juramento do Jogo da Péla, episódio político da Revolução Francesa.','Jacques-Louis David · 1789'),
  commonsVisual('Eisenwalzwerk (Moderne Cyklopen) - Adolf Friedrich Erdmann von Menzel (Alte Nationalgalerie).jpg','A usina de laminagem de ferro, pintura de Adolf von Menzel sobre trabalho industrial.','Adolf von Menzel · 1872–1875'),
  commonsVisual('Aerial Photography on the Western Front, 1916. HU100394.jpg','Fotografia aérea de trincheiras na Frente Ocidental durante a Primeira Guerra Mundial.','No. 10 Squadron RFC · 9 jun. 1916'),
  commonsVisual('Frank Forde signing the UN Charter.jpg','Frank Forde assina a Carta das Nações Unidas em nome da Austrália.','Department of Information, Australian Government · 26 jun. 1945'),
@@ -256,7 +256,7 @@ const timelineEventVisuals={
  'Crise financeira global':{kind:'financial',alt:'Ilustração editorial original da AVANTY sobre instabilidade financeira, mercados e transmissão sistêmica.'},
  'Primavera Árabe: protestos e trajetórias divergentes':commonsVisual('Tahrir Square on April 1 2011.jpg','Manifestação popular na Praça Tahrir, Cairo, em 1 de abril de 2011.','Lilian Wagdy · 2011 · CC BY 2.0','CC BY 2.0'),
  'Acordo de Paris e governança climática global':commonsVisual('Adoption of the Paris Agreement (26122982356).jpg','Delegados celebram a adoção do Acordo de Paris na COP21, em 12 de dezembro de 2015.','UNclimatechange · 2015 · CC BY 2.0','CC BY 2.0'),
- 'Pandemia de COVID-19':commonsVisual('Regent Street Central London UK COVID 19 Empty Street.jpg','Regent Street, em Londres, durante o lockdown de maio de 2020.','Kwh1050 · 23 mai. 2020')
+ 'Pandemia de COVID-19':commonsVisual('Regent Street Central London UK COVID 19 Empty Street.jpg','Regent Street, em Londres, durante o lockdown de maio de 2020.','Kwh1050 · 23 mai. 2020 · CC BY-SA 4.0','CC BY-SA 4.0')
 };
 
 function initTimeline(){

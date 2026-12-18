@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101112">
+<meta name="description" content="AVANTY Academy — conheça a formação e a publicação editorial da AVANTY em um único espaço.">
+<title>Academia — AVANTY</title>
+<link rel="stylesheet" href="/academia/academy.css">
+<style>
+:root{--hub-bg:#101112;--hub-panel:#171819;--hub-ink:#eee9df;--hub-muted:#b5ada2;--hub-gold:#b89a70;--hub-line:rgba(190,169,139,.22);--hub-serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+body.academy{margin:0;background:var(--hub-bg);color:var(--hub-ink);font-family:Arial,sans-serif}
+.academy-header{height:78px;padding:0 clamp(20px,5vw,76px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--hub-line);background:#101112}
+.academy-header .wordmark,.academy-footer .wordmark{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}
+.wordmark img{width:42px;height:40px;object-fit:contain}
+.wordmark span{display:flex;flex-direction:column;gap:4px}
+.wordmark strong{font:600 18px/1 var(--hub-serif);letter-spacing:.2em}
+.wordmark small{font-size:8px;letter-spacing:.28em;color:var(--hub-gold)}
+.academy-nav{display:flex;align-items:center;gap:24px}
+.academy-nav a,.academy-footer a{font-size:10px;letter-spacing:.16em;text-decoration:none;color:var(--hub-muted)}
+.academy-nav a:hover,.academy-footer a:hover{color:var(--hub-gold)}
+.academy-nav .nav-cta{border:1px solid var(--hub-gold);padding:12px 17px;color:var(--hub-gold)}
+.menu-toggle{display:none}
+.hub-hero{position:relative;min-height:420px;padding:clamp(68px,10vw,132px) clamp(22px,9vw,140px) 64px;overflow:hidden;background:radial-gradient(ellipse at 80% 35%,rgba(83,47,39,.24),transparent 48%),linear-gradient(115deg,#111314,#191516 60%,#111314);border-bottom:1px solid var(--hub-line)}
+.hub-hero:after{content:"";position:absolute;right:10%;top:15%;width:260px;height:260px;border:1px solid rgba(184,154,112,.18);border-radius:50%;box-shadow:0 0 0 28px rgba(184,154,112,.025),0 0 0 56px rgba(184,154,112,.02);pointer-events:none}
+.hub-eyebrow{font-size:9px;letter-spacing:.28em;color:var(--hub-gold);text-transform:uppercase}
+.hub-hero h1{position:relative;z-index:1;margin:22px 0 14px;font:400 clamp(46px,8vw,92px)/.98 var(--hub-serif);letter-spacing:.035em}
+.hub-hero h1 i,.promo h2 i{color:var(--hub-gold);font-weight:400}
+.hub-hero p:last-child{position:relative;z-index:1;max-width:610px;color:var(--hub-muted);font-size:15px;line-height:1.9}
+.hub-main{max-width:1180px;margin:0 auto;padding:76px 24px 100px}
+.hub-intro{max-width:680px;margin:0 0 34px}
+.hub-intro h2{font:400 clamp(28px,4vw,42px)/1.15 var(--hub-serif);margin:12px 0}
+.hub-intro p{color:var(--hub-muted);line-height:1.8;font-size:13px}
+.promo-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.promo{position:relative;min-height:390px;padding:clamp(25px,4vw,44px);background:linear-gradient(145deg,#1b1c1d,#141516);border:1px solid var(--hub-line);display:flex;flex-direction:column;align-items:flex-start}
+.promo-label{font-size:9px;letter-spacing:.22em;color:var(--hub-gold);text-transform:uppercase}
+.promo h2{font:400 clamp(28px,3.3vw,40px)/1.12 var(--hub-serif);margin:25px 0 14px;max-width:430px}
+.promo p{font-size:13px;line-height:1.85;color:var(--hub-muted);max-width:480px}
+.promo-meta{margin-top:10px;font-size:9px;letter-spacing:.13em;line-height:2;color:#c2ad8d}
+.promo-action{margin-top:auto;padding-top:30px}
+.promo-action a{display:inline-block;padding:14px 18px;border:1px solid var(--hub-gold);color:var(--hub-gold);text-decoration:none;font-size:9px;letter-spacing:.16em}
+.promo-action a:hover{background:var(--hub-gold);color:#111}
+.ebook-art{width:112px;height:148px;margin:22px 0 0 8px;padding:16px 12px;background:linear-gradient(145deg,#30232a,#171719 70%);border:1px solid rgba(184,154,112,.55);box-shadow:12px 14px 26px rgba(0,0,0,.32);display:flex;flex-direction:column;justify-content:space-between;transform:rotate(-3deg)}
+.ebook-art small{font-size:6px;letter-spacing:.2em;color:var(--hub-gold)}
+.ebook-art strong{font:400 15px/1.12 var(--hub-serif);color:#f0e9df}
+.ebook-art em{font:normal 6px/1.4 Arial;color:#c5b9a8;letter-spacing:.08em}
+.hub-note{margin-top:24px;padding-top:18px;border-top:1px solid var(--hub-line);font-size:10px;line-height:1.7;color:#928b82}
+.academy-footer{padding:26px clamp(20px,5vw,76px);border-top:1px solid var(--hub-line);display:flex;align-items:center;justify-content:space-between;gap:18px}
+.academy-footer p{font-size:8px;letter-spacing:.2em;color:#958b7e}
+@media(max-width:700px){.academy-header{height:68px}.academy-nav{display:none}.menu-toggle{display:none}.hub-hero{min-height:350px;padding-top:76px}.hub-hero:after{right:-100px;top:30px;width:210px;height:210px}.promo-grid{grid-template-columns:1fr}.promo{min-height:350px}.hub-main{padding-top:56px;padding-bottom:68px}.academy-footer{flex-wrap:wrap}.academy-footer p{order:3;width:100%;margin:0}}
+</style>
+</head>
+<body class="academy">
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="academy-header">
+ <a class="wordmark" href="/" aria-label="AVANTY — página inicial"><img src="/assets/avanty-emblem.svg" alt="" width="42" height="40"><span><strong>AVANTY</strong><small>ACADEMY</small></span></a>
+ <nav class="academy-nav" aria-label="Navegação principal"><a href="/">AVANTY</a><a class="nav-cta" href="#destaques">CONHECER A ACADEMY</a></nav>
+</header>
+<main id="conteudo">
+<section class="hub-hero">
+ <p class="hub-eyebrow">UM ESPAÇO DE FORMAÇÃO E PENSAMENTO</p>
+ <h1>AVANTY <i>Academy</i></h1>
+ <p>Conhecimento para compreender as ideias, interpretar as transformações do mundo e investigar as estruturas que organizam a sociedade.</p>
+</section>
+<section class="hub-main" id="destaques">
+ <div class="hub-intro"><p class="hub-eyebrow">FORMAÇÃO · PUBLICAÇÃO</p><h2>Dois caminhos para aprofundar sua perspectiva.</h2><p>A Academy reúne, em um único espaço, a proposta de formação intelectual da AVANTY e sua publicação editorial de estreia.</p></div>
+ <div class="promo-grid">
+  <article class="promo" id="curso">
+   <span class="promo-label">FORMAÇÃO EM DESTAQUE · AVANTY ACADEMY</span>
+   <h2>Curso de <i>Formação Intelectual</i></h2>
+   <p>Um percurso de estudos que conecta pensamento humano, ordem mundial e estruturas de poder. Filosofia, história das ideias, geopolítica, economia política e instituições em uma trilha de aprendizagem integrada.</p>
+   <div class="promo-meta">PENSAMENTO · MUNDO · PODER</div>
+   <div class="promo-action"><a href="#sobre-curso">CONHECER A PROPOSTA</a></div>
+  </article>
+  <article class="promo" id="ebook">
+   <span class="promo-label">PUBLICAÇÃO EM DESTAQUE · E-BOOK</span>
+   <div class="ebook-art" aria-label="Capa editorial de A Política como Eixo Fundante"><small>AVANTY ACADEMY</small><strong>A POLÍTICA<br>COMO EIXO<br><i>FUNDANTE</i></strong><em>PODER · ESTADO · CIVILIZAÇÃO</em></div>
+   <h2>A Política como <i>Eixo Fundante</i></h2>
+   <p>Uma investigação sobre política, poder, sociedade e Estado — das primeiras comunidades à organização das instituições e da ordem internacional.</p>
+   <div class="promo-action"><a href="#sobre-ebook">CONHECER O E-BOOK</a></div>
+  </article>
+ </div>
+ <div class="hub-note" id="sobre-curso"><strong>Sobre a formação:</strong> a proposta acadêmica está organizada em três eixos progressivos. Informações de calendário, carga horária, inscrição e condições de oferta serão divulgadas quando estiverem definidas.</div>
+ <div class="hub-note" id="sobre-ebook"><strong>Sobre o e-book:</strong> publicação autoral em preparação editorial. A versão textual de estudo está disponível no acervo interno do projeto; esta página apresenta o lançamento e a proposta da obra, sem simular checkout ou distribuição comercial.</div>
+</section>
+</main>
+<footer class="academy-footer"><a class="wordmark" href="/"><img src="/assets/avanty-emblem.svg" alt="" width="38" height="36"><span><strong>AVANTY</strong><small>ACADEMY</small></span></a><p>PENSAMENTO · MUNDO · PODER</p><a href="/">VOLTAR AO SITE OFICIAL ↗</a></footer>
+</body>
+</html>

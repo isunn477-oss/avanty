@@ -1,0 +1,3724 @@
+{
+  "meta": {
+    "title": "AVANTY · Arquivo de História e Pensamento Político",
+    "version": "2026.12.17.2",
+    "updatedAt": "2026-12-17",
+    "editorialStandard": "Cada acontecimento separa contexto, causas estruturais, fatores imediatos, atores, desenvolvimento, consequências e controvérsias. Relações são tipadas; cronologia e simultaneidade não provam influência causal.",
+    "sourcePolicy": "Verified = página institucional ou acadêmica consultada nesta revisão. To-review = referência de trabalho que precisa de validação editorial específica. Fontes primárias, secundárias, terciárias e traduções não são intercambiáveis.",
+    "imagePolicy": "As IDs de imagem são resolvidas pelo manifesto de créditos do AVANTY; sem manifesto ou licença, a imagem não é exibida.",
+    "scope": "Acervo inicial expandido; cronologia seletiva e aberta a novas edições."
+  },
+  "sources": [
+    {
+      "id": "sep-authority",
+      "title": "Authority",
+      "institution": "Stanford Encyclopedia of Philosophy",
+      "year": "2025",
+      "kind": "secondary",
+      "url": "https://plato.stanford.edu/entries/authority/",
+      "status": "to-review",
+      "accessedAt": "2026-12-17"
+    },
+    {
+      "id": "sep-sovereignty",
+      "title": "Sovereignty",
+      "institution": "Stanford Encyclopedia of Philosophy",
+      "year": "2024",
+      "kind": "secondary",
+      "url": "https://plato.stanford.edu/entries/sovereignty/",
+      "status": "to-review",
+      "accessedAt": "2026-12-17"
+    },
+    {
+      "id": "sep-constitutionalism",
+      "title": "Constitutionalism",
+      "institution": "Stanford Encyclopedia of Philosophy",
+      "year": "2023",
+      "kind": "secondary",
+      "url": "https://plato.stanford.edu/entries/constitutionalism/",
+      "status": "verified",
+      "accessedAt": "2026-12-17"
+    },
+    {
+      "id": "sep-democracy",
+      "title": "Democracy",
+      "institution": "Stanford Encyclopedia of Philosophy",
+      "year": "s.d.",
+      "kind": "secondary",
+      "url": "https://plato.stanford.edu/entries/democracy/",
+      "status": "to-review",
+      "accessedAt": "2026-12-17"
+    },
+    {
+      "id": "sep-china",
+      "title": "Social and Political Thought in Chinese Philosophy",
+      "institution": "Stanford Encyclopedia of Philosophy",
+      "year": "2022",
+      "kind": "secondary",
+      "url": "https://plato.stanford.edu/entries/chinese-social-political/",
+      "status": "to-review",
+      "accessedAt": "2026-12-17"
+    },
+    {
+      "id": "sep-confucius",
+      "title": "Confucius",
+      "institution": "Stanford Encyclopedia of Philosophy",
+      "year": "2024",
+      "kind": "secondary",
+      "url": "https://plato.stanford.edu/entries/confucius/",
+      "status": "to-review",
+      "accessedAt": "2026-12-17"
+    },
+    {
+      "id": "sep-medieval",
+      "title": "Medieval Political Philosophy",
+      "institution": "Stanford Encyclopedia of Philosophy",
+      "year": "2025",
+      "kind": "secondary",
+      "url": "https://plato.stanford.edu/entries/medieval-political/",
+      "status": "to-review",
+      "accessedAt": "2026-12-17"
+    },
+    {
+      "id": "sep-realism",
+      "title": "Political Realism in International Relations",
+      "institution": "Stanford Encyclopedia of Philosophy",
+      "year": "2026",
+      "kind": "secondary",
+      "url": "https://plato.stanford.edu/entries/realism-intl-relations/",
+      "status": "verified",
+      "notes": "Revisão publicada em 29/07/2026.",
+      "accessedAt": "2026-12-17"
+    },
+    {
+      "id": "nara-founding",
+      "title": "America's Founding Documents",
+      "institution": "United States National Archives",
+      "year": "s.d.",
+      "kind": "primary-collection",
+      "url": "https://www.archives.gov/founding-docs",
+      "status": "verified",
+      "accessedAt": "2026-12-17"
+    },
+    {
+      "id": "nara-constitution",
+      "title": "The Constitution of the United States: A Transcription",
+      "institution": "United States National Archives",
+      "year": "1787",
+      "kind": "primary",
+      "url": "https://www.archives.gov/founding-docs/constitution-transcript",
+      "status": "verified",
+      "accessedAt": "2026-12-17"
+    },
+    {
+      "id": "nara-rights",
+      "title": "The Bill of Rights: A Transcription",
+      "institution": "United States National Archives",
+      "year": "1791",
+      "kind": "primary",
+      "url": "https://www.archives.gov/founding-docs/bill-of-rights-transcript",
+      "status": "verified",
+      "accessedAt": "2026-12-17"
+    },
+    {
+      "id": "un-charter",
+      "title": "Charter of the United Nations — Full Text",
+      "institution": "United Nations",
+      "year": "1945",
+      "kind": "primary-treaty",
+      "url": "https://www.un.org/en/about-us/un-charter/full-text",
+      "status": "verified",
+      "accessedAt": "2026-12-17"
+    },
+    {
+      "id": "un-udhr",
+      "title": "Universal Declaration of Human Rights",
+      "institution": "United Nations",
+      "year": "1948",
+      "kind": "primary-normative",
+      "url": "https://www.un.org/en/about-us/universal-declaration-of-human-rights",
+      "status": "to-review",
+      "accessedAt": "2026-12-17"
+    },
+    {
+      "id": "un-decolonization",
+      "title": "Decolonization",
+      "institution": "United Nations",
+      "year": "s.d.",
+      "kind": "institutional",
+      "url": "https://www.un.org/en/global-issues/decolonization/",
+      "status": "to-review",
+      "accessedAt": "2026-12-17"
+    },
+    {
+      "id": "unesco-ai",
+      "title": "Recommendation on the Ethics of Artificial Intelligence",
+      "institution": "UNESCO",
+      "year": "2021",
+      "kind": "primary-normative",
+      "url": "https://www.unesco.org/en/legal-affairs/recommendation-ethics-artificial-intelligence",
+      "status": "verified",
+      "accessedAt": "2026-12-17"
+    },
+    {
+      "id": "paris-agreement",
+      "title": "The Paris Agreement",
+      "institution": "UNFCCC",
+      "year": "2015",
+      "kind": "primary-treaty",
+      "url": "https://unfccc.int/process-and-meetings/the-paris-agreement",
+      "status": "verified",
+      "accessedAt": "2026-12-17"
+    },
+    {
+      "id": "br-constitution",
+      "title": "Constituição Federal de 1988 — texto atualizado",
+      "institution": "Câmara dos Deputados",
+      "year": "2026",
+      "kind": "primary",
+      "url": "https://www2.camara.leg.br/atividade-legislativa/legislacao/Constituicoes_Brasileiras/constituicao1988",
+      "status": "verified",
+      "notes": "Página consultada em 17/12/2026; indica atualização até a EC 142/2026.",
+      "accessedAt": "2026-12-17"
+    },
+    {
+      "id": "br-archive",
+      "title": "Acervo do Arquivo Nacional",
+      "institution": "Arquivo Nacional do Brasil",
+      "year": "s.d.",
+      "kind": "primary-archive-catalog",
+      "url": "https://www.gov.br/arquivonacional/pt-br/acesso-a-informacao/institucional/acervo",
+      "status": "to-review",
+      "accessedAt": "2026-12-17"
+    },
+    {
+      "id": "br-ai5",
+      "title": "Instituído o AI-5",
+      "institution": "Memórias Reveladas / Arquivo Nacional",
+      "year": "2025",
+      "kind": "primary-archive-context",
+      "url": "https://www.gov.br/memoriasreveladas/pt-br/centrais-de-conteudo/destaques/instituido-o-ai-5/",
+      "status": "verified",
+      "accessedAt": "2026-12-17"
+    },
+    {
+      "id": "fgv-vargas",
+      "title": "Getúlio Vargas",
+      "institution": "FGV CPDOC",
+      "year": "s.d.",
+      "kind": "secondary",
+      "url": "https://cpdoc.fgv.br/biografias/getulio-vargas",
+      "status": "verified",
+      "accessedAt": "2026-12-17"
+    },
+    {
+      "id": "fgv-jk",
+      "title": "Juscelino Kubitschek",
+      "institution": "FGV CPDOC",
+      "year": "s.d.",
+      "kind": "secondary",
+      "url": "https://cpdoc.fgv.br/biografias/juscelino-kubitschek",
+      "status": "to-review",
+      "accessedAt": "2026-12-17"
+    },
+    {
+      "id": "imf-crisis",
+      "title": "The Global Financial Crisis and Its Aftermath",
+      "institution": "International Monetary Fund",
+      "year": "2011",
+      "kind": "secondary",
+      "url": "https://www.elibrary.imf.org/display/book/9781616350789/ch01.xml",
+      "status": "verified",
+      "accessedAt": "2026-12-17"
+    },
+    {
+      "id": "ushmm-holocaust",
+      "title": "Introduction to the Holocaust",
+      "institution": "United States Holocaust Memorial Museum",
+      "year": "s.d.",
+      "kind": "secondary",
+      "url": "https://encyclopedia.ushmm.org/content/en/article/introduction-to-the-holocaust",
+      "status": "verified",
+      "accessedAt": "2026-12-17"
+    },
+    {
+      "id": "haiti-translation",
+      "title": "Haitian Declaration of Independence",
+      "institution": "Duke University — tradução acadêmica",
+      "year": "1804",
+      "kind": "primary-translation",
+      "url": "https://www.today.duke.edu/showcase/haitideclaration/declarationstext.html",
+      "status": "to-review",
+      "notes": "Tradução acadêmica; não é fac-símile do original.",
+      "accessedAt": "2026-12-17"
+    },
+    {
+      "id": "condor-archive",
+      "title": "Operation Condor — archival project",
+      "institution": "National Security Archive",
+      "year": "s.d.",
+      "kind": "primary-archive-collection",
+      "url": "https://nsarchive.gwu.edu/project/operation-condor",
+      "status": "to-review",
+      "accessedAt": "2026-12-17"
+    },
+    {
+      "id": "arab-spring",
+      "title": "Arab Spring",
+      "institution": "Encyclopaedia Britannica",
+      "year": "s.d.",
+      "kind": "tertiary",
+      "url": "https://www.britannica.com/event/Arab-Spring",
+      "status": "to-review",
+      "accessedAt": "2026-12-17"
+    },
+    {
+      "id": "russian-revolution",
+      "title": "The Russian Revolution",
+      "institution": "Encyclopaedia Britannica",
+      "year": "s.d.",
+      "kind": "tertiary",
+      "url": "https://www.britannica.com/event/Russian-Revolution",
+      "status": "to-review",
+      "accessedAt": "2026-12-17"
+    },
+    {
+      "id": "china-1949",
+      "title": "The Chinese Revolution of 1949",
+      "institution": "Office of the Historian, U.S. Department of State",
+      "year": "s.d.",
+      "kind": "secondary",
+      "url": "https://history.state.gov/milestones/1945-1952/chinese-rev",
+      "status": "to-review",
+      "accessedAt": "2026-12-17"
+    },
+    {
+      "id": "iraq-war",
+      "title": "The Iraq War",
+      "institution": "Office of the Historian, U.S. Department of State",
+      "year": "s.d.",
+      "kind": "secondary",
+      "url": "https://history.state.gov/milestones/2001-2008/iraq-war",
+      "status": "to-review",
+      "accessedAt": "2026-12-17"
+    },
+    {
+      "id": "afghanistan-war",
+      "title": "The War in Afghanistan",
+      "institution": "Office of the Historian, U.S. Department of State",
+      "year": "s.d.",
+      "kind": "secondary",
+      "url": "https://history.state.gov/milestones/2001-2008/afghanistan",
+      "status": "to-review",
+      "accessedAt": "2026-12-17"
+    },
+    {
+      "id": "magna-carta",
+      "title": "Magna Carta 1215",
+      "institution": "British Library",
+      "year": "2015",
+      "kind": "secondary",
+      "url": "https://www.bl.uk/magna-carta/articles/magna-carta-1215",
+      "status": "to-review",
+      "accessedAt": "2026-12-17"
+    }
+  ],
+  "timelines": {
+    "world": [
+      {
+        "id": "ancient",
+        "name": "Antiguidade: cidades e impérios",
+        "range": "c. 800 a.C.–século V",
+        "summary": "Pólis, repúblicas, dinastias e impérios desenvolveram concepções distintas de cidadania, lei e autoridade.",
+        "events": [
+          {
+            "id": "w-athens",
+            "date": "508/507 a.C.–século V",
+            "location": "Atenas, Grécia",
+            "region": "Europa",
+            "title": "Reformas de Clístenes e democracia ateniense",
+            "context": "A reorganização dos demos e das tribos ampliou a participação de cidadãos homens. Mulheres, metecos e pessoas escravizadas permaneceram excluídos.",
+            "structuralCauses": "Conflitos aristocráticos e disputa pelo pertencimento cívico.",
+            "immediateFactors": "Reformas após a queda da tirania dos Pisistrátidas.",
+            "actors": "Clístenes, assembleia, Conselho dos Quinhentos e cidadãos atenienses.",
+            "development": "As reformas contribuíram para instituições participativas posteriores.",
+            "institutionalConsequences": "Assembleia e conselho ganharam centralidade; cidadania permaneceu restrita.",
+            "economicSocialConsequences": "O trabalho escravizado sustentava parte importante da vida econômica.",
+            "interpretiveDebates": "Atenas é um caso histórico específico, não origem única da democracia.",
+            "references": [
+              "sep-democracy"
+            ],
+            "thinkers": [
+              "Clístenes",
+              "Aristóteles"
+            ],
+            "documents": [
+              "Constituição dos Atenienses"
+            ],
+            "imageId": "school"
+          },
+          {
+            "id": "w-china-classical",
+            "date": "séculos VI–III a.C.",
+            "location": "China",
+            "region": "Ásia",
+            "title": "Pensamento político chinês clássico",
+            "context": "A fragmentação política estimulou debates sobre virtude, ritual, mérito, lei e técnicas de governo.",
+            "structuralCauses": "Competição entre Estados e crise das instituições aristocráticas Zhou.",
+            "immediateFactors": "Guerras entre Estados e reformas administrativas.",
+            "actors": "Confúcio, Mêncio, Mozi, Han Fei e governantes.",
+            "development": "Tradições confucianas, moístas, daoistas e legalistas formularam projetos distintos.",
+            "institutionalConsequences": "Ideias sobre governo moral e burocracia foram reinterpretadas em dinastias posteriores.",
+            "economicSocialConsequences": "Reformas administrativas e fiscais alteraram relações entre governo e comunidade.",
+            "interpretiveDebates": "Não reduzir a China clássica a uma tradição única ou modelo atemporal.",
+            "references": [
+              "sep-china",
+              "sep-confucius"
+            ],
+            "thinkers": [
+              "Confúcio",
+              "Mêncio",
+              "Mozi",
+              "Han Fei"
+            ],
+            "documents": [
+              "Analectos",
+              "Mêncio",
+              "Han Feizi"
+            ],
+            "imageId": null
+          },
+          {
+            "id": "w-rome",
+            "date": "509 a.C.–476 d.C.",
+            "location": "Roma e Mediterrâneo",
+            "region": "Europa",
+            "title": "Roma: República, crise e ordem imperial",
+            "context": "A expansão transformou uma república urbana em domínio mediterrânico e reconfigurou instituições e hierarquias.",
+            "structuralCauses": "Expansão territorial, concentração fundiária, escravidão e competição entre elites.",
+            "immediateFactors": "Guerras civis e concentração de comandos militares.",
+            "actors": "Senado, assembleias, magistrados, tribunos, generais e Augusto.",
+            "development": "O Principado manteve formas republicanas sob centralidade imperial.",
+            "institutionalConsequences": "Direito e administração provincial foram ampliados.",
+            "economicSocialConsequences": "Tributos e comércio cresceram junto de extração provincial e desigualdade.",
+            "interpretiveDebates": "A crise republicana exige explicação estrutural, não apenas biografias.",
+            "references": [
+              "sep-authority"
+            ],
+            "thinkers": [
+              "Políbio",
+              "Cícero"
+            ],
+            "documents": [
+              "Lei das Doze Tábuas",
+              "Res Gestae Divi Augusti"
+            ],
+            "imageId": null
+          }
+        ]
+      },
+      {
+        "id": "medieval",
+        "name": "Idade Média: autoridades plurais",
+        "range": "séculos V–XV",
+        "summary": "Impérios, senhorios, cidades e tradições religiosas diversas articularam múltiplas fontes de autoridade.",
+        "events": [
+          {
+            "id": "w-byzantium",
+            "date": "330–1453",
+            "location": "Constantinopla",
+            "region": "Europa/Ásia",
+            "title": "Império Bizantino: continuidade romana",
+            "context": "O Império Bizantino preservou e transformou instituições romanas, articulando direito, administração, Igreja e diplomacia.",
+            "structuralCauses": "Continuidade imperial e pressões militares em fronteiras múltiplas.",
+            "immediateFactors": "Reorganizações administrativas e dinásticas.",
+            "actors": "Imperadores, patriarcado, burocracia, exército e elites urbanas.",
+            "development": "Direito, fiscalidade e diplomacia formaram ordem imperial própria.",
+            "institutionalConsequences": "Administração imperial e direito romano foram preservados e transformados.",
+            "economicSocialConsequences": "Comércio coexistiu com tributação e guerras.",
+            "interpretiveDebates": "Os habitantes se identificavam como romanos; “bizantino” é classificação posterior.",
+            "references": [
+              "sep-medieval"
+            ],
+            "thinkers": [
+              "Justiniano"
+            ],
+            "documents": [
+              "Corpus Juris Civilis"
+            ],
+            "imageId": null
+          },
+          {
+            "id": "w-magna",
+            "date": "1215",
+            "location": "Runnymede, Inglaterra",
+            "region": "Europa",
+            "title": "Magna Carta: pacto e recepção constitucional",
+            "context": "A carta foi acordo entre João e barões rebeldes sobre justiça, tributação e costumes; sua recepção posterior ampliou seu simbolismo.",
+            "structuralCauses": "Conflitos fiscais, militares e jurisdicionais da monarquia inglesa.",
+            "immediateFactors": "Rebelião baronial e negociação em Runnymede.",
+            "actors": "João, barões, clero e conselheiros régios.",
+            "development": "O texto registrou compromissos específicos sem instaurar democracia universal.",
+            "institutionalConsequences": "Sua recepção posterior tornou-se símbolo de limitação do poder.",
+            "economicSocialConsequences": "Beneficiários imediatos eram sobretudo elites e homens livres.",
+            "interpretiveDebates": "Separar o texto de 1215 da mitificação constitucional posterior.",
+            "references": [
+              "magna-carta",
+              "sep-constitutionalism"
+            ],
+            "thinkers": [
+              "João da Inglaterra"
+            ],
+            "documents": [
+              "Magna Carta (1215)"
+            ],
+            "imageId": null
+          },
+          {
+            "id": "w-medieval-thought",
+            "date": "c. 900–1400",
+            "location": "Europa, Norte da África e Ásia Ocidental",
+            "region": "Global",
+            "title": "Filosofias políticas medievais",
+            "context": "Autores cristãos, judeus e muçulmanos discutiram lei, virtude, comunidade e autoridade em contextos distintos.",
+            "structuralCauses": "Interação entre tradições clássicas, textos religiosos, direito e universidades.",
+            "immediateFactors": "Controvérsias sobre jurisdição, governo, cidade e império.",
+            "actors": "Al-Fārābī, Maimônides, Tomás de Aquino, Ibn Khaldūn e Marsílio de Pádua.",
+            "development": "Tratados dialogaram com instituições concretas e tradições interpretativas.",
+            "institutionalConsequences": "Pensamento político vinculou-se a direito, governo, religião e vida urbana.",
+            "economicSocialConsequences": "Traduções e redes intelectuais conectaram centros do Mediterrâneo e da Eurásia.",
+            "interpretiveDebates": "Rejeitar a ideia de uma Idade Média intelectualmente monolítica.",
+            "references": [
+              "sep-medieval"
+            ],
+            "thinkers": [
+              "Al-Fārābī",
+              "Maimônides",
+              "Tomás de Aquino",
+              "Ibn Khaldūn"
+            ],
+            "documents": [
+              "Muqaddimah",
+              "De regno"
+            ],
+            "imageId": null
+          }
+        ]
+      },
+      {
+        "id": "early-modern",
+        "name": "Idade Moderna e revoluções atlânticas",
+        "range": "séculos XV–XVIII",
+        "summary": "Estados, impérios, Reforma e revoluções transformaram debates sobre soberania, direitos e representação.",
+        "events": [
+          {
+            "id": "w-colonial",
+            "date": "séculos XV–XVIII",
+            "location": "Américas, África, Ásia e Europa atlântica",
+            "region": "Global",
+            "title": "Expansão imperial e colonialismo atlântico",
+            "context": "A expansão reorganizou soberania, território, trabalho e comércio por conquista, colonização e escravidão.",
+            "structuralCauses": "Competição imperial, acumulação mercantil e busca por rotas e recursos.",
+            "immediateFactors": "Conquistas, ocupações e tratados assimétricos.",
+            "actors": "Coroas, povos indígenas, colonos, comerciantes e africanos escravizados.",
+            "development": "Vice-reinos, capitanias, companhias e tribunais criaram ordens coloniais variadas.",
+            "institutionalConsequences": "Regimes coloniais impuseram e negociaram novas jurisdições.",
+            "economicSocialConsequences": "Extração e escravidão integraram mercados e produziram violência e resistência.",
+            "interpretiveDebates": "“Descobrimento” não é descrição neutra; agência indígena e africana deve estar no centro.",
+            "references": [
+              "br-archive",
+              "un-decolonization"
+            ],
+            "thinkers": [
+              "Bartolomé de las Casas",
+              "Francisco de Vitoria",
+              "Frantz Fanon"
+            ],
+            "documents": [
+              "Leis de Burgos"
+            ],
+            "imageId": "world-map"
+          },
+          {
+            "id": "w-westphalia",
+            "date": "1648",
+            "location": "Münster e Osnabrück",
+            "region": "Europa",
+            "title": "Paz de Vestfália e soberania",
+            "context": "Os tratados encerraram a Guerra dos Trinta Anos e reorganizaram territórios e relações confessionais no Sacro Império.",
+            "structuralCauses": "Conflitos dinásticos, religiosos e territoriais e limites da autoridade imperial.",
+            "immediateFactors": "Negociações após décadas de guerra.",
+            "actors": "Imperador, príncipes, França, Suécia, Espanha e Províncias Unidas.",
+            "development": "O acordo confirmou direitos e competências de unidades políticas do Império.",
+            "institutionalConsequences": "Os tratados reorganizaram territórios e arranjos confessionais.",
+            "economicSocialConsequences": "Guerra e negociação afetaram população, tributação e reconstrução.",
+            "interpretiveDebates": "A ideia de que Vestfália criou instantaneamente a soberania moderna é debatida.",
+            "references": [
+              "sep-sovereignty"
+            ],
+            "thinkers": [
+              "Jean Bodin",
+              "Hugo Grotius"
+            ],
+            "documents": [
+              "Tratados de Münster e Osnabrück"
+            ],
+            "imageId": null
+          },
+          {
+            "id": "w-english",
+            "date": "1642–1689",
+            "location": "Inglaterra, Escócia e Irlanda",
+            "region": "Europa",
+            "title": "Revoluções inglesas e rearranjo constitucional",
+            "context": "Guerras civis, Commonwealth, Restauração e Revolução Gloriosa transformaram a relação entre Coroa e Parlamento.",
+            "structuralCauses": "Conflitos fiscais, prerrogativa régia, religião e representação.",
+            "immediateFactors": "Guerra civil e crise dinástica de 1688.",
+            "actors": "Carlos I, Parlamento, Oliver Cromwell, James II, William e Mary.",
+            "development": "A Bill of Rights limitou prerrogativas da Coroa, sem instaurar sufrágio universal.",
+            "institutionalConsequences": "O Parlamento ganhou garantias específicas e a Coroa foi juridicamente limitada.",
+            "economicSocialConsequences": "Mudanças acompanharam expansão comercial e imperial britânica.",
+            "interpretiveDebates": "Não confundir a Revolução Gloriosa com democratização plena.",
+            "references": [
+              "sep-constitutionalism"
+            ],
+            "thinkers": [
+              "Thomas Hobbes",
+              "John Locke"
+            ],
+            "documents": [
+              "Habeas Corpus Act",
+              "Bill of Rights"
+            ],
+            "imageId": "westminster"
+          },
+          {
+            "id": "w-us",
+            "date": "1776–1791",
+            "location": "Treze colônias e Estados Unidos",
+            "region": "Américas",
+            "title": "Independência dos EUA e constitucionalismo federal",
+            "context": "A ruptura com a autoridade britânica foi seguida por Convenção Constitucional e debate sobre ratificação e direitos.",
+            "structuralCauses": "Conflitos tributários, representação imperial e autonomia colonial.",
+            "immediateFactors": "Declaração de 1776, guerra e Convenção de 1787.",
+            "actors": "Congresso Continental, colonos, povos indígenas, pessoas escravizadas e elites políticas.",
+            "development": "A Constituição de 1787 estruturou uma república federal.",
+            "institutionalConsequences": "Federalismo e separação de poderes foram institucionalizados; sufrágio permaneceu restrito.",
+            "economicSocialConsequences": "Expansão territorial coexistiu com escravidão e expropriação indígena.",
+            "interpretiveDebates": "A linguagem universal de direitos foi tensionada por escravidão, gênero e exclusões.",
+            "references": [
+              "nara-founding",
+              "nara-constitution",
+              "nara-rights"
+            ],
+            "thinkers": [
+              "James Madison",
+              "Alexander Hamilton"
+            ],
+            "documents": [
+              "Declaração de Independência",
+              "Constituição dos EUA",
+              "Bill of Rights"
+            ],
+            "imageId": null
+          },
+          {
+            "id": "w-french",
+            "date": "1789–1799",
+            "location": "França",
+            "region": "Europa",
+            "title": "Revolução Francesa: soberania nacional e cidadania",
+            "context": "A crise fiscal e a contestação do Antigo Regime abriram experiências constitucionais e republicanas.",
+            "structuralCauses": "Privilégios jurídicos, desigualdade fiscal, circulação de ideias e crise monárquica.",
+            "immediateFactors": "Convocação dos Estados Gerais e crise de legitimidade.",
+            "actors": "Assembleia, monarquia, jacobinos, girondinos, mulheres e camponeses.",
+            "development": "Abolição de privilégios, Declaração de Direitos, república e constituições reorganizaram o poder.",
+            "institutionalConsequences": "Soberania nacional e cidadania foram redefinidas por sucessivas ordens constitucionais.",
+            "economicSocialConsequences": "Recrutamento, propriedade e administração foram alterados.",
+            "interpretiveDebates": "Universalismo conviveu com exclusões de gênero, escravidão colonial e violência.",
+            "references": [
+              "sep-democracy"
+            ],
+            "thinkers": [
+              "Sieyès",
+              "Robespierre",
+              "Olympe de Gouges",
+              "Mary Wollstonecraft"
+            ],
+            "documents": [
+              "Declaração dos Direitos do Homem e do Cidadão"
+            ],
+            "imageId": "liberty"
+          },
+          {
+            "id": "w-haiti",
+            "date": "1791–1804",
+            "location": "Saint-Domingue / Haiti",
+            "region": "Caribe",
+            "title": "Revolução Haitiana: emancipação e soberania",
+            "context": "Uma insurreição em sociedade escravista transformou-se em revolução de emancipação e fundação de Estado independente.",
+            "structuralCauses": "Plantation, escravidão racializada e rivalidade imperial.",
+            "immediateFactors": "Insurreição de 1791, abolição francesa e tentativas de restaurar escravidão.",
+            "actors": "Pessoas escravizadas insurgentes, libertos, Toussaint Louverture, Dessalines e potências coloniais.",
+            "development": "A independência de 1804 rompeu a ordem colonial francesa.",
+            "institutionalConsequences": "A revolução fundou um Estado independente e desafiou o sistema escravista colonial.",
+            "economicSocialConsequences": "O novo Estado enfrentou isolamento e coerção financeira internacional.",
+            "interpretiveDebates": "O Haiti deve ser central na história atlântica; não atribuir emancipação a elites europeias.",
+            "references": [
+              "haiti-translation",
+              "un-decolonization"
+            ],
+            "thinkers": [
+              "Toussaint Louverture",
+              "Jean-Jacques Dessalines"
+            ],
+            "documents": [
+              "Declaração de Independência do Haiti"
+            ],
+            "imageId": null
+          }
+        ]
+      },
+      {
+        "id": "nineteenth",
+        "name": "Século XIX: nações, trabalho e impérios",
+        "range": "1815–1900",
+        "summary": "Revoluções, nacionalismos, industrialização, abolição e imperialismo reconfiguraram Estados e relações coloniais.",
+        "events": [
+          {
+            "id": "w-vienna",
+            "date": "1814–1815",
+            "location": "Viena e Europa",
+            "region": "Europa",
+            "title": "Congresso de Viena e equilíbrio europeu",
+            "context": "Potências vencedoras de Napoleão negociaram fronteiras e mecanismos de equilíbrio.",
+            "structuralCauses": "Guerras napoleônicas, crises territoriais e temor de hegemonia continental.",
+            "immediateFactors": "Derrota napoleônica e negociações de 1814–1815.",
+            "actors": "Áustria, Rússia, Prússia, Grã-Bretanha, França e diplomatas.",
+            "development": "Redesenho territorial e concertos diplomáticos sem governo supranacional central.",
+            "institutionalConsequences": "Consultas e intervenções entre grandes potências ganharam estrutura.",
+            "economicSocialConsequences": "Estabilização coexistiu com repressão a movimentos liberais e nacionais.",
+            "interpretiveDebates": "A ordem pode ser lida como cooperação e restauração conservadora.",
+            "references": [
+              "sep-sovereignty"
+            ],
+            "thinkers": [
+              "Metternich",
+              "Castlereagh"
+            ],
+            "documents": [
+              "Ato Final de Viena"
+            ],
+            "imageId": null
+          },
+          {
+            "id": "w-1848",
+            "date": "1830–1871",
+            "location": "Europa continental",
+            "region": "Europa",
+            "title": "Revoluções de 1830 e 1848 e a Comuna de Paris",
+            "context": "Ondas revolucionárias combinaram demandas liberais, nacionais, democráticas e sociais.",
+            "structuralCauses": "Urbanização, industrialização, desigualdade e restrição de representação.",
+            "immediateFactors": "Crises políticas e conflitos sobre sufrágio e trabalho.",
+            "actors": "Trabalhadores, artesãos, estudantes, republicanos, liberais e socialistas.",
+            "development": "A Comuna de Paris foi experiência breve de autogoverno revolucionário.",
+            "institutionalConsequences": "Repressão e reformas alteraram associações, sindicatos e regimes representativos.",
+            "economicSocialConsequences": "Conflitos sobre trabalho, propriedade e direitos políticos ganharam centralidade.",
+            "interpretiveDebates": "Não houve revolução europeia única; agendas populares divergiram.",
+            "references": [
+              "sep-democracy"
+            ],
+            "thinkers": [
+              "Karl Marx",
+              "Alexis de Tocqueville",
+              "Flora Tristan"
+            ],
+            "documents": [
+              "Manifesto do Partido Comunista"
+            ],
+            "imageId": "liberty"
+          },
+          {
+            "id": "w-industrial",
+            "date": "século XIX",
+            "location": "Europa, Américas e circuitos globais",
+            "region": "Global",
+            "title": "Industrialização, capitalismo e movimento operário",
+            "context": "Transformações produtivas e urbanização alteraram relações de trabalho, vida urbana e capacidade fiscal estatal.",
+            "structuralCauses": "Mudanças tecnológicas, concentração produtiva, expansão mercantil e colonialismo.",
+            "immediateFactors": "Crescimento fabril e conflitos sobre jornada e salário.",
+            "actors": "Trabalhadores, empresários, sindicatos, partidos, mulheres e legisladores.",
+            "development": "Leis fabris, direitos de associação e sufrágio ampliaram-se de forma desigual.",
+            "institutionalConsequences": "Sindicatos e partidos operários passaram a disputar legislação e representação.",
+            "economicSocialConsequences": "Crescimento produtivo coexistiu com precariedade laboral e exploração colonial.",
+            "interpretiveDebates": "Industrialização não produz democratização automaticamente.",
+            "references": [
+              "imf-crisis"
+            ],
+            "thinkers": [
+              "Karl Marx",
+              "Friedrich Engels",
+              "Flora Tristan"
+            ],
+            "documents": [
+              "Factory Acts",
+              "Manifesto do Partido Comunista"
+            ],
+            "imageId": "archive-marshall-flax-mill-exterior"
+          },
+          {
+            "id": "w-abolition",
+            "date": "séculos XVIII–XIX",
+            "location": "Atlântico, Américas e Caribe",
+            "region": "Global",
+            "title": "Abolicionismos e emancipações",
+            "context": "A abolição decorreu de resistência de escravizados, fugas, quilombos, campanhas, redes negras e mudanças legais.",
+            "structuralCauses": "Plantation, tráfico atlântico e hierarquias raciais.",
+            "immediateFactors": "Revoltas, guerras, mobilizações e campanhas pressionaram mudanças legais.",
+            "actors": "Pessoas escravizadas e libertas, quilombolas, abolicionistas e parlamentares.",
+            "development": "Abolições ocorreram em ritmos diferentes e nem sempre incluíram reparação ou cidadania substantiva.",
+            "institutionalConsequences": "Leis emancipacionistas alteraram regimes jurídicos sem necessariamente redistribuir poder.",
+            "economicSocialConsequences": "Liberdade formal coexistiu com desigualdades raciais e econômicas.",
+            "interpretiveDebates": "Recuperar agência de escravizados e libertos; não apresentar emancipação como concessão de elites.",
+            "references": [
+              "br-archive"
+            ],
+            "thinkers": [
+              "Frederick Douglass",
+              "Luís Gama",
+              "Joaquim Nabuco"
+            ],
+            "documents": [
+              "Lei Áurea",
+              "Lei Eusébio de Queirós"
+            ],
+            "imageId": null
+          },
+          {
+            "id": "w-imperialism",
+            "date": "1880–1914",
+            "location": "África, Ásia e potências imperiais",
+            "region": "África/Ásia",
+            "title": "Imperialismo e partilha colonial",
+            "context": "Expansão imperial combinou competição geopolítica, interesses econômicos, racismo e estratégias de controle; sociedades locais resistiram.",
+            "structuralCauses": "Capital industrial, nacionalismos, rivalidade e ideologias raciais.",
+            "immediateFactors": "Conquistas e tratados assimétricos aceleraram ocupações.",
+            "actors": "Potências europeias, sociedades africanas e asiáticas, companhias e movimentos de resistência.",
+            "development": "Regimes coloniais impuseram fronteiras, administrações e trabalho coercivo.",
+            "institutionalConsequences": "Governos coloniais reorganizaram jurisdições, propriedade e autoridade.",
+            "economicSocialConsequences": "Extração e reorganização de economias locais aumentaram dependências.",
+            "interpretiveDebates": "A Conferência de Berlim não desenhou sozinha o mapa colonial; incluir agência local.",
+            "references": [
+              "un-decolonization"
+            ],
+            "thinkers": [
+              "J. A. Hobson",
+              "Hannah Arendt",
+              "Frantz Fanon"
+            ],
+            "documents": [
+              "Ato Geral da Conferência de Berlim"
+            ],
+            "imageId": "world-map"
+          }
+        ]
+      },
+      {
+        "id": "twentieth",
+        "name": "Século XX: guerra, revolução, direitos e descolonização",
+        "range": "1900–1991",
+        "summary": "Guerras mundiais, regimes autoritários, revoluções, descolonização e instituições multilaterais transformaram a ordem política global.",
+        "events": [
+          {
+            "id": "w-ww1",
+            "date": "1914–1918",
+            "location": "Europa, África, Ásia e Oriente Médio",
+            "region": "Global",
+            "title": "Primeira Guerra Mundial e crise dos impérios",
+            "context": "A guerra resultou de rivalidades imperiais, alianças, nacionalismos, militarização e crises diplomáticas.",
+            "structuralCauses": "Competição imperial, alianças, nacionalismo e militarização.",
+            "immediateFactors": "A crise de julho de 1914 e decisões de mobilização escalaram o conflito.",
+            "actors": "Potências Aliadas e Centrais, governos, soldados coloniais e civis.",
+            "development": "A guerra destruiu impérios e transformou fronteiras e regimes.",
+            "institutionalConsequences": "Novos Estados e arranjos internacionais emergiram do colapso imperial.",
+            "economicSocialConsequences": "Guerra total e crise de abastecimento mudaram sociedades.",
+            "interpretiveDebates": "Responsabilidades e causas de longo prazo são debatidas; Sarajevo não explica sozinho a guerra.",
+            "references": [
+              "un-charter"
+            ],
+            "thinkers": [
+              "E. H. Carr",
+              "John Maynard Keynes"
+            ],
+            "documents": [
+              "Tratado de Versalhes"
+            ],
+            "imageId": null
+          },
+          {
+            "id": "w-russian",
+            "date": "1917–1922",
+            "location": "Rússia e antigo Império Russo",
+            "region": "Europa/Ásia",
+            "title": "Revoluções russas e formação do Estado soviético",
+            "context": "As revoluções de fevereiro e outubro derrubaram o czarismo e o Governo Provisório; seguiram-se guerra civil e centralização estatal.",
+            "structuralCauses": "Autocracia, crise agrária, desigualdade e desgaste da guerra.",
+            "immediateFactors": "Colapso militar, crise de abastecimento e disputa sobre paz, terra e poder.",
+            "actors": "Sovietes, bolcheviques, mencheviques, camponeses, soldados e forças rivais.",
+            "development": "A tomada do poder bolchevique foi seguida por guerra civil e reorganização do Estado.",
+            "institutionalConsequences": "O partido-Estado foi consolidado e substituiu instituições imperiais e concorrentes.",
+            "economicSocialConsequences": "Guerra civil e reorganização econômica produziram coerção e transformações profundas.",
+            "interpretiveDebates": "Distinguir mobilização popular, estratégia bolchevique, centralização e evolução soviética.",
+            "references": [
+              "russian-revolution"
+            ],
+            "thinkers": [
+              "Vladimir Lenin",
+              "Rosa Luxemburg"
+            ],
+            "documents": [
+              "Decreto sobre a Paz",
+              "Decreto sobre a Terra"
+            ],
+            "imageId": "vladimir-lenin"
+          },
+          {
+            "id": "w-fascism",
+            "date": "1922–1945",
+            "location": "Itália, Alemanha e Europa ocupada",
+            "region": "Europa",
+            "title": "Fascismo, nazismo e Holocausto",
+            "context": "Regimes fascistas e nazistas destruíram o pluralismo, perseguiram opositores e converteram racismo e expansionismo em políticas de Estado.",
+            "structuralCauses": "Crises de representação, nacionalismo radical, racismo e violência política.",
+            "immediateFactors": "Consolidação ditatorial e políticas de exceção permitiram perseguição e genocídio.",
+            "actors": "Partidos fascistas, burocracias, forças policiais, vítimas, resistentes e colaboradores.",
+            "development": "O Holocausto foi genocídio organizado pelo Estado nazista e seus colaboradores.",
+            "institutionalConsequences": "Partido único, polícia política e exceção jurídica eliminaram controles democráticos.",
+            "economicSocialConsequences": "Expropriação, pilhagem, trabalho forçado e guerra reordenaram economias e sociedades.",
+            "interpretiveDebates": "Fascismo, nazismo e totalitarismo são conceitos distintos; analisar ideologia, instituições e práticas.",
+            "references": [
+              "ushmm-holocaust"
+            ],
+            "thinkers": [
+              "Hannah Arendt",
+              "Carl Schmitt"
+            ],
+            "documents": [
+              "Leis de Nuremberg"
+            ],
+            "imageId": "arendt"
+          },
+          {
+            "id": "w-ww2",
+            "date": "1939–1948",
+            "location": "Europa, África, Ásia e sistema internacional",
+            "region": "Global",
+            "title": "Segunda Guerra Mundial, ONU e Declaração Universal",
+            "context": "A guerra terminou com derrota do Eixo; a reconstrução criou instituições multilaterais e novas normas, sem encerrar o colonialismo.",
+            "structuralCauses": "Expansionismo, militarismo, racismo e crise da ordem do pós-Primeira Guerra.",
+            "immediateFactors": "A guerra europeia começou em 1939; conflitos na Ásia precederam esse marco.",
+            "actors": "Aliados, Eixo, movimentos de resistência, civis e delegações da ONU.",
+            "development": "A Carta da ONU e a Declaração Universal estabeleceram referências normativas do pós-guerra.",
+            "institutionalConsequences": "A ONU tornou-se centro permanente de cooperação e segurança coletiva.",
+            "economicSocialConsequences": "Reconstrução e descolonização reordenaram relações políticas e econômicas.",
+            "interpretiveDebates": "O pós-guerra foi avanço normativo e também ordem desigual entre grandes potências.",
+            "references": [
+              "un-charter",
+              "un-udhr"
+            ],
+            "thinkers": [
+              "Hannah Arendt"
+            ],
+            "documents": [
+              "Carta das Nações Unidas",
+              "Declaração Universal dos Direitos Humanos"
+            ],
+            "imageId": null
+          },
+          {
+            "id": "w-cold-war",
+            "date": "1947–1991",
+            "location": "Europa, Ásia, África e Américas",
+            "region": "Global",
+            "title": "Guerra Fria e competição entre superpotências",
+            "context": "A rivalidade entre Estados Unidos e URSS foi estratégica e ideológica, mas atores regionais mantiveram agência e projetos próprios.",
+            "structuralCauses": "Ordem do pós-guerra, armas nucleares e competição por influência.",
+            "immediateFactors": "Doutrinas, alianças e crises consolidaram dois blocos.",
+            "actors": "Superpotências, aliados, países não alinhados e movimentos anticoloniais.",
+            "development": "Alianças e crises consolidaram dois blocos sem guerra direta entre as superpotências.",
+            "institutionalConsequences": "OTAN, Pacto de Varsóvia e Movimento dos Não Alinhados estruturaram fóruns e alianças.",
+            "economicSocialConsequences": "Ajuda externa, corrida armamentista e planejamento foram instrumentos de competição.",
+            "interpretiveDebates": "Incluir Sul Global, guerras regionais e políticas domésticas.",
+            "references": [
+              "un-charter"
+            ],
+            "thinkers": [
+              "Raymond Aron",
+              "Hedley Bull",
+              "Zbigniew Brzezinski"
+            ],
+            "documents": [
+              "Tratado do Atlântico Norte"
+            ],
+            "imageId": null
+          },
+          {
+            "id": "w-decolonization",
+            "date": "1945–1975",
+            "location": "África, Ásia, Caribe e Pacífico",
+            "region": "Global",
+            "title": "Descolonização afro-asiática e novos Estados",
+            "context": "Independências envolveram negociação, guerra e mobilização; novos Estados herdaram fronteiras e instituições coloniais.",
+            "structuralCauses": "Dominação colonial, racismo, nacionalismos e enfraquecimento das metrópoles.",
+            "immediateFactors": "Mobilização popular, pressão internacional e decisões de independência.",
+            "actors": "Movimentos anticoloniais, potências imperiais, ONU e governos emergentes.",
+            "development": "Novos Estados e adesões à ONU ampliaram soberania formal.",
+            "institutionalConsequences": "Novos Estados ingressaram em organizações multilaterais e disputaram regras internacionais.",
+            "economicSocialConsequences": "Economias exportadoras e infraestruturas coloniais condicionaram desenvolvimento.",
+            "interpretiveDebates": "Evitar tratar descolonização como processo uniforme.",
+            "references": [
+              "un-decolonization",
+              "un-udhr"
+            ],
+            "thinkers": [
+              "Frantz Fanon",
+              "Kwame Nkrumah",
+              "Amílcar Cabral"
+            ],
+            "documents": [
+              "Declaração 1514 (XV)"
+            ],
+            "imageId": null
+          },
+          {
+            "id": "w-china-1949",
+            "date": "1949",
+            "location": "China",
+            "region": "Ásia",
+            "title": "Revolução Chinesa e fundação da República Popular",
+            "context": "A vitória comunista encerrou a fase principal da guerra civil e fundou um Estado de partido único em contexto de ocupação e mobilização rural.",
+            "structuralCauses": "Desigualdade agrária, crise estatal, nacionalismo e ocupação japonesa.",
+            "immediateFactors": "Derrota do Kuomintang no continente e proclamação da República Popular.",
+            "actors": "Partido Comunista, Kuomintang, camponeses, trabalhadores e forças estrangeiras.",
+            "development": "A República Popular foi proclamada em outubro de 1949.",
+            "institutionalConsequences": "Reorganização do partido-Estado e reforma agrária alteraram instituições e propriedade.",
+            "economicSocialConsequences": "Planejamento e coletivização tiveram efeitos profundos e desiguais.",
+            "interpretiveDebates": "Debates avaliam mobilização camponesa, organização partidária e contexto internacional.",
+            "references": [
+              "china-1949"
+            ],
+            "thinkers": [
+              "Mao Zedong"
+            ],
+            "documents": [
+              "Programa Comum (1949)"
+            ],
+            "imageId": null
+          },
+          {
+            "id": "w-latin-dictatorships",
+            "date": "1960–1990",
+            "location": "Brasil, Chile, Argentina e outros países",
+            "region": "Américas",
+            "title": "Ditaduras latino-americanas e Operação Condor",
+            "context": "Regimes autoritários suspenderam direitos e competição política; a repressão transnacional conectou serviços de segurança de diferentes países.",
+            "structuralCauses": "Guerra Fria, conflitos distributivos, polarização e fragilidade institucional.",
+            "immediateFactors": "Golpes e estados de exceção ocorreram em conjunturas nacionais distintas.",
+            "actors": "Forças armadas, elites civis, partidos, sindicatos, organizações de direitos humanos e vítimas.",
+            "development": "A Operação Condor articulou repressão transfronteiriça em parte da América do Sul.",
+            "institutionalConsequences": "Constituições autoritárias, censura e repressão alteraram instituições e garantias.",
+            "economicSocialConsequences": "Endividamento e reestruturação econômica variaram entre países.",
+            "interpretiveDebates": "Não tratar os regimes como idênticos; distinguir estruturas nacionais e cooperação regional.",
+            "references": [
+              "condor-archive",
+              "br-ai5"
+            ],
+            "thinkers": [
+              "Guillermo O’Donnell",
+              "Juan Linz"
+            ],
+            "documents": [
+              "Documentos desclassificados da Operação Condor"
+            ],
+            "imageId": null
+          },
+          {
+            "id": "w-1989",
+            "date": "1989–1991",
+            "location": "Europa Central, Berlim e antiga URSS",
+            "region": "Europa/Ásia",
+            "title": "Queda do Muro de Berlim e dissolução da URSS",
+            "context": "Mobilizações cívicas, crise de legitimidade e reformas precipitaram o colapso de regimes comunistas europeus e o fim formal da União Soviética.",
+            "structuralCauses": "Crise econômica, perda de legitimidade e pressões sociais e nacionais.",
+            "immediateFactors": "Abertura do Muro em 1989 e dissolução soviética em 1991.",
+            "actors": "Movimentos cívicos, governos do Leste Europeu, liderança soviética e instituições europeias.",
+            "development": "Novos Estados independentes e integração europeia reconfiguraram a ordem regional.",
+            "institutionalConsequences": "Novas instituições e fronteiras reordenaram soberania.",
+            "economicSocialConsequences": "Transições econômicas e privatizações produziram desigualdade e trajetórias distintas.",
+            "interpretiveDebates": "Evitar narrativa inevitabilista de vitória linear de um único modelo.",
+            "references": [
+              "sep-sovereignty"
+            ],
+            "thinkers": [
+              "Adam Przeworski",
+              "Mikhail Gorbachev"
+            ],
+            "documents": [
+              "Tratado de Maastricht"
+            ],
+            "imageId": null
+          }
+        ]
+      },
+      {
+        "id": "contemporary",
+        "name": "Século XXI: crises e governança global",
+        "range": "2001–2026",
+        "summary": "Crises financeiras, disputas geopolíticas, plataformas digitais e mudanças climáticas desafiam instituições nacionais e multilaterais.",
+        "events": [
+          {
+            "id": "w-post911",
+            "date": "2001–2021",
+            "location": "Estados Unidos, Afeganistão, Iraque e sistema internacional",
+            "region": "Global",
+            "title": "11 de setembro e guerras no Afeganistão e no Iraque",
+            "context": "Os atentados de 2001 alteraram políticas de segurança; intervenções posteriores tiveram bases jurídicas e consequências distintas.",
+            "structuralCauses": "Conflitos regionais, redes transnacionais de violência e disputas sobre segurança.",
+            "immediateFactors": "Atentados de 2001 e decisões posteriores de intervenção.",
+            "actors": "Governos, ONU, OTAN, autoridades locais e populações civis.",
+            "development": "Políticas de contraterrorismo ampliaram poderes executivos, vigilância e intervenções militares.",
+            "institutionalConsequences": "Debates sobre direitos, soberania e autorização internacional foram intensificados.",
+            "economicSocialConsequences": "Guerras, reconstrução e deslocamento produziram custos prolongados.",
+            "interpretiveDebates": "Distinguir cronologias, bases jurídicas e contextos locais.",
+            "references": [
+              "un-charter",
+              "iraq-war",
+              "afghanistan-war"
+            ],
+            "thinkers": [
+              "Hedley Bull",
+              "Joseph Nye"
+            ],
+            "documents": [
+              "Resoluções 1368 e 1373"
+            ],
+            "imageId": null
+          },
+          {
+            "id": "w-2008",
+            "date": "2007–2009",
+            "location": "Estados Unidos, Europa e sistema financeiro global",
+            "region": "Global",
+            "title": "Crise financeira global de 2008",
+            "context": "A crise combinou expansão de crédito, securitização, alavancagem, supervisão e desequilíbrios macroeconômicos; não teve causa única.",
+            "structuralCauses": "Integração financeira, crédito expandido, inovação complexa e supervisão insuficiente.",
+            "immediateFactors": "Deterioração do mercado hipotecário e crise de liquidez.",
+            "actors": "Bancos, fundos, reguladores, bancos centrais, governos, famílias e trabalhadores.",
+            "development": "Resgates e reformas prudenciais alteraram a relação entre Estado e sistema financeiro.",
+            "institutionalConsequences": "Supervisão financeira e intervenção pública foram reavaliadas.",
+            "economicSocialConsequences": "Desemprego, perda patrimonial e austeridade ampliaram custos sociais.",
+            "interpretiveDebates": "Debates envolvem regulação, política monetária, risco sistêmico e distribuição dos custos.",
+            "references": [
+              "imf-crisis"
+            ],
+            "thinkers": [
+              "Susan Strange",
+              "John Maynard Keynes",
+              "Karl Polanyi"
+            ],
+            "documents": [
+              "Dodd–Frank Act"
+            ],
+            "imageId": "archive-stock-exchange-1908"
+          },
+          {
+            "id": "w-arab-spring",
+            "date": "2010–2012",
+            "location": "Tunísia, Egito, Líbia, Síria, Iêmen e outros países",
+            "region": "África/Ásia",
+            "title": "Primavera Árabe: protestos e trajetórias divergentes",
+            "context": "Mobilizações contra autoritarismo, corrupção, desemprego e violência estatal abriram transições, repressões e conflitos distintos.",
+            "structuralCauses": "Autoritarismo, desigualdade, desemprego e bloqueios de representação.",
+            "immediateFactors": "Mobilizações iniciadas na Tunísia em 2010–2011 repercutiram regionalmente.",
+            "actors": "Movimentos populares, sindicatos, jovens, mulheres, forças armadas, partidos e governos.",
+            "development": "Regimes caíram, reformaram-se ou reprimiram; instituições transicionais variaram amplamente.",
+            "institutionalConsequences": "Rearranjos constitucionais e institucionais variaram por país.",
+            "economicSocialConsequences": "Instabilidade afetou migração, serviços, investimento e segurança.",
+            "interpretiveDebates": "Redes digitais foram um fator entre vários, não explicação causal suficiente.",
+            "references": [
+              "arab-spring"
+            ],
+            "thinkers": [
+              "Charles Tilly",
+              "Theda Skocpol"
+            ],
+            "documents": [
+              "Constituições e atos de transição"
+            ],
+            "imageId": null
+          },
+          {
+            "id": "w-climate",
+            "date": "1992–2026",
+            "location": "Sistema ONU e políticas climáticas nacionais",
+            "region": "Global",
+            "title": "Mudanças climáticas e governança internacional",
+            "context": "A governança climática articula ciência, negociação multilateral e compromissos nacionais, com disputas sobre responsabilidade e financiamento.",
+            "structuralCauses": "Dependência fóssil, desigualdade de emissões e vulnerabilidade territorial.",
+            "immediateFactors": "Conferências multilaterais e negociações climáticas.",
+            "actors": "Estados, UNFCCC, comunidades indígenas, cientistas, empresas e movimentos.",
+            "development": "Acordos e mecanismos de transparência organizam compromissos nacionais.",
+            "institutionalConsequences": "Mecanismos multilaterais criaram obrigações e ciclos de revisão.",
+            "economicSocialConsequences": "Transição energética e adaptação afetam territórios, emprego e investimento.",
+            "interpretiveDebates": "Justiça climática, soberania e eficácia devem ser analisadas por indicadores e textos oficiais.",
+            "references": [
+              "paris-agreement"
+            ],
+            "thinkers": [
+              "Elinor Ostrom",
+              "Amartya Sen"
+            ],
+            "documents": [
+              "Acordo de Paris"
+            ],
+            "imageId": "world-map"
+          },
+          {
+            "id": "w-ai",
+            "date": "2021–2026",
+            "location": "Estados e instituições multilaterais",
+            "region": "Global",
+            "title": "Inteligência artificial e governança: direitos e responsabilidade",
+            "context": "Sistemas automatizados desafiam direitos, trabalho, segurança, administração pública e concentração econômica.",
+            "structuralCauses": "Concentração computacional, assimetria informacional e dependência tecnológica.",
+            "immediateFactors": "Difusão de modelos generativos e propostas regulatórias.",
+            "actors": "Estados, UNESCO, empresas, pesquisadores, trabalhadores e sociedade civil.",
+            "development": "Recomendações e leis propõem avaliação de risco, transparência e supervisão.",
+            "institutionalConsequences": "Padrões internacionais e normas nacionais começam a definir responsabilidades.",
+            "economicSocialConsequences": "Automação pode alterar produtividade, trabalho e poder de mercado.",
+            "interpretiveDebates": "A Recomendação UNESCO é não vinculante; não confundir princípios com legislação nacional.",
+            "references": [
+              "unesco-ai"
+            ],
+            "thinkers": [
+              "Elinor Ostrom",
+              "Susan Strange",
+              "Jürgen Habermas"
+            ],
+            "documents": [
+              "Recomendação UNESCO sobre Ética da IA"
+            ],
+            "imageId": null
+          }
+        ]
+      }
+    ],
+    "brazil": [
+      {
+        "id": "br-colonial",
+        "name": "Brasil colonial: administração, escravidão e resistência",
+        "range": "1500–1808",
+        "summary": "A formação colonial articulou instituições metropolitanas, poderes locais, escravidão e resistência indígena e africana.",
+        "events": [
+          {
+            "id": "br-capitanias",
+            "date": "1534–1549 e séculos seguintes",
+            "location": "América portuguesa",
+            "region": "Brasil",
+            "title": "Capitanias, governo-geral e câmaras municipais",
+            "context": "A administração colonial foi construída em camadas e coexistiu com poderes locais.",
+            "structuralCauses": "Expansão imperial, defesa territorial, arrecadação e disputa por terras.",
+            "immediateFactors": "Criação das capitanias em 1534 e governo-geral em 1549.",
+            "actors": "Coroa, donatários, governadores, câmaras, colonos e povos indígenas.",
+            "development": "Câmaras mediaram justiça, tributos e decisões regionais.",
+            "institutionalConsequences": "Administração régia e poderes locais foram articulados por instituições múltiplas.",
+            "economicSocialConsequences": "Produção exportadora e monopólios estruturaram economias coloniais.",
+            "interpretiveDebates": "Debate-se o grau de centralização metropolitana.",
+            "references": [
+              "br-archive"
+            ],
+            "thinkers": [
+              "Maria Fernanda Bicalho"
+            ],
+            "documents": [
+              "Regimentos e cartas régias"
+            ],
+            "imageId": "archive-rio-gloria-santa-teresa"
+          },
+          {
+            "id": "br-slavery",
+            "date": "séculos XVI–XIX",
+            "location": "Brasil colonial e atlântico",
+            "region": "Brasil",
+            "title": "Escravidão atlântica, quilombos e demandas por liberdade",
+            "context": "A escravidão estruturou a sociedade colonial; pessoas escravizadas e libertas organizaram fugas, quilombos, ações judiciais e redes de autonomia.",
+            "structuralCauses": "Economia de plantation, tráfico e hierarquias raciais.",
+            "immediateFactors": "Expansão de engenhos, mineração e circuitos atlânticos.",
+            "actors": "Coroa, traficantes, senhores, pessoas escravizadas, libertos, quilombolas e povos indígenas.",
+            "development": "Leis sustentaram escravidão; ações judiciais e resistência disputaram autonomia.",
+            "institutionalConsequences": "Direito colonial sustentou escravidão e registrou disputas por liberdade.",
+            "economicSocialConsequences": "Exportações coexistiram com violência, deslocamentos e desigualdade.",
+            "interpretiveDebates": "Historiografia enfatiza agência de escravizados e libertos.",
+            "references": [
+              "br-archive"
+            ],
+            "thinkers": [
+              "Luís Gama",
+              "Clóvis Moura",
+              "João José Reis"
+            ],
+            "documents": [
+              "Processos de liberdade e cartas de emancipação"
+            ],
+            "imageId": null
+          },
+          {
+            "id": "br-revolts",
+            "date": "séculos XVII–XVIII",
+            "location": "Maranhão, Pernambuco, Minas Gerais e Bahia",
+            "region": "Brasil",
+            "title": "Revoltas coloniais e conjurações",
+            "context": "Movimentos tiveram bases distintas: tributos, monopólios, escravidão, hierarquias raciais e circulação de ideias.",
+            "structuralCauses": "Monopólios, fiscalidade, desigualdade e tensões regionais.",
+            "immediateFactors": "Crises fiscais e disputas comerciais.",
+            "actors": "Comerciantes, soldados, elites locais, pessoas negras livres e escravizadas e autoridades.",
+            "development": "Repressão reafirmou autoridade colonial e produziu memórias políticas diferentes.",
+            "institutionalConsequences": "A Coroa reforçou vigilância e repressão.",
+            "economicSocialConsequences": "Tributos e monopólios afetaram a produção.",
+            "interpretiveDebates": "Inconfidência Mineira e Conjuração Baiana não foram processos equivalentes.",
+            "references": [
+              "br-archive"
+            ],
+            "thinkers": [
+              "Tiradentes"
+            ],
+            "documents": [
+              "Autos da Devassa da Inconfidência Mineira",
+              "Autos da Devassa da Conjuração Baiana"
+            ],
+            "imageId": null
+          }
+        ]
+      },
+      {
+        "id": "br-empire",
+        "name": "Independência e Império: Constituição, escravidão e Estado",
+        "range": "1808–1889",
+        "summary": "A independência criou monarquia constitucional, mas o Estado manteve escravidão, conflitos regionais e cidadania restrita.",
+        "events": [
+          {
+            "id": "br-court",
+            "date": "1808–1822",
+            "location": "Rio de Janeiro e América portuguesa",
+            "region": "Brasil",
+            "title": "Transferência da corte e abertura dos portos",
+            "context": "A corte em 1808 alterou a centralidade política da América portuguesa; a elevação a Reino Unido em 1815 mudou sua relação com Portugal.",
+            "structuralCauses": "Pressão napoleônica, aliança britânica e crise dinástica.",
+            "immediateFactors": "Invasão de Portugal e transferência da corte.",
+            "actors": "D. João, corte, comerciantes, funcionários e elites provinciais.",
+            "development": "Órgãos judiciais e administrativos foram criados ou transferidos ao Rio.",
+            "institutionalConsequences": "Instituições centrais da monarquia portuguesa foram transplantadas para o Brasil.",
+            "economicSocialConsequences": "Abertura dos portos reorientou comércio e hierarquias urbanas.",
+            "interpretiveDebates": "A transferência foi decisiva para formação estatal, mas não significou emancipação social.",
+            "references": [
+              "br-archive"
+            ],
+            "thinkers": [
+              "D. João VI"
+            ],
+            "documents": [
+              "Carta Régia de 1808"
+            ],
+            "imageId": "archive-rio-gloria-castelo"
+          },
+          {
+            "id": "br-independence",
+            "date": "1822–1824",
+            "location": "Rio de Janeiro e províncias",
+            "region": "Brasil",
+            "title": "Independência, Constituinte e Constituição de 1824",
+            "context": "A ruptura abriu disputas sobre soberania, centralização, representação e escravidão; a Constituinte foi dissolvida em 1823.",
+            "structuralCauses": "Crise do Império português, interesses comerciais e disputa sobre centralização.",
+            "immediateFactors": "Independência em 1822 e dissolução da Constituinte em 1823.",
+            "actors": "D. Pedro I, deputados, elites provinciais, militares e pessoas escravizadas.",
+            "development": "A Carta outorgada instituiu monarquia constitucional, quatro poderes e sufrágio censitário.",
+            "institutionalConsequences": "Poder Moderador e centralização moldaram o Império.",
+            "economicSocialConsequences": "A ordem escravista foi preservada e cidadania permaneceu restrita.",
+            "interpretiveDebates": "Carta outorgada; Poder Moderador e centralização são centrais para interpretação.",
+            "references": [
+              "br-archive"
+            ],
+            "thinkers": [
+              "José Bonifácio",
+              "D. Pedro I"
+            ],
+            "documents": [
+              "Constituição de 1824"
+            ],
+            "imageId": null
+          },
+          {
+            "id": "br-regency",
+            "date": "1831–1840",
+            "location": "Brasil imperial",
+            "region": "Brasil",
+            "title": "Período Regencial e revoltas provinciais",
+            "context": "A abdicação abriu disputas sobre centralização, autonomia provincial, cidadania e unidade territorial.",
+            "structuralCauses": "Conflitos regionais, desigualdade, escravidão e fragilidade do centro.",
+            "immediateFactors": "Abdicação de 1831 e reformas centralizadoras.",
+            "actors": "Regentes, liberais, conservadores, elites provinciais, soldados e camponeses.",
+            "development": "Ato Adicional de 1834 ampliou competências provinciais; maioridade em 1840 reequilibrou poder.",
+            "institutionalConsequences": "Reformas descentralizadoras e centralizadoras foram disputadas.",
+            "economicSocialConsequences": "Repressão e guerras afetaram produção e relações regionais.",
+            "interpretiveDebates": "Cabanagem, Balaiada, Sabinada, Malês e Farroupilha tiveram projetos distintos.",
+            "references": [
+              "br-archive"
+            ],
+            "thinkers": [
+              "Diogo Feijó",
+              "Cipriano Barata"
+            ],
+            "documents": [
+              "Ato Adicional de 1834"
+            ],
+            "imageId": null
+          },
+          {
+            "id": "br-second-reign",
+            "date": "1840–1888",
+            "location": "Brasil imperial",
+            "region": "Brasil",
+            "title": "Segundo Reinado: parlamentarismo e escravidão",
+            "context": "Partidos e gabinetes funcionaram sob influência do imperador; o parlamentarismo brasileiro diferia do britânico e conviveu com escravidão.",
+            "structuralCauses": "Construção estatal, economia exportadora, escravidão e conflitos platinos.",
+            "immediateFactors": "Maioridade em 1840, expansão cafeeira e tensões no Prata.",
+            "actors": "D. Pedro II, partidos, Exército, Guarda Nacional, províncias e diplomacia regional.",
+            "development": "Conselho de Estado e Poder Moderador moldaram gabinetes; a guerra ampliou papel militar.",
+            "institutionalConsequences": "A monarquia constitucional combinou gabinete parlamentar e prerrogativas imperiais.",
+            "economicSocialConsequences": "Café expandiu-se; fim do tráfico em 1850 não encerrou escravidão.",
+            "interpretiveDebates": "Debate-se o caráter parlamentar do regime e sua crise.",
+            "references": [
+              "br-archive"
+            ],
+            "thinkers": [
+              "Joaquim Nabuco",
+              "Tavares Bastos"
+            ],
+            "documents": [
+              "Lei Eusébio de Queirós",
+              "Lei de Terras"
+            ],
+            "imageId": null
+          },
+          {
+            "id": "br-abolition",
+            "date": "1870–1889",
+            "location": "Brasil",
+            "region": "Brasil",
+            "title": "Abolicionismo, Lei Áurea e Proclamação da República",
+            "context": "A abolição resultou de resistência negra, fugas, quilombos, campanhas e conflitos políticos; a República foi proclamada por movimento militar.",
+            "structuralCauses": "Resistência ao escravismo, pressão internacional e crise monárquica.",
+            "immediateFactors": "Mobilização abolicionista e Lei Áurea.",
+            "actors": "Pessoas escravizadas, libertos, abolicionistas, parlamentares, militares e proprietários.",
+            "development": "A abolição encerrou juridicamente a escravidão sem reparação; a República veio em 1889 sem plebiscito.",
+            "institutionalConsequences": "O Império foi substituído sem política ampla de reparação pós-abolição.",
+            "economicSocialConsequences": "Liberdade formal não foi acompanhada por terra ou igualdade material.",
+            "interpretiveDebates": "Não narrar abolição como concessão benevolente; agência negra foi central.",
+            "references": [
+              "br-archive"
+            ],
+            "thinkers": [
+              "Luís Gama",
+              "André Rebouças",
+              "Joaquim Nabuco"
+            ],
+            "documents": [
+              "Lei Áurea"
+            ],
+            "imageId": null
+          }
+        ]
+      },
+      {
+        "id": "br-first-republic",
+        "name": "Primeira República: federalismo, oligarquias e conflitos",
+        "range": "1889–1930",
+        "summary": "Federalismo e presidencialismo conviveram com competição política e cidadania limitada.",
+        "events": [
+          {
+            "id": "br-1891",
+            "date": "1889–1891",
+            "location": "Brasil",
+            "region": "Brasil",
+            "title": "Proclamação da República e Constituição de 1891",
+            "context": "O fim da monarquia levou a governo provisório e nova ordem republicana, presidencial e federativa.",
+            "structuralCauses": "Crise monárquica, conflitos militares, questão religiosa e federalismo.",
+            "immediateFactors": "Movimento de 15/11/1889 e Assembleia Constituinte.",
+            "actors": "Militares, elites republicanas, constituintes, províncias e movimentos populares.",
+            "development": "A Constituição estabeleceu república, presidencialismo, federalismo e separação Igreja–Estado.",
+            "institutionalConsequences": "Federalismo ampliou autonomia estadual.",
+            "economicSocialConsequences": "Autonomia beneficiou estados exportadores; desigualdades e exclusões eleitorais persistiram.",
+            "interpretiveDebates": "A proclamação foi movimento militar e de elites, não revolução popular ampla.",
+            "references": [
+              "br-archive"
+            ],
+            "thinkers": [
+              "Rui Barbosa"
+            ],
+            "documents": [
+              "Constituição de 1891"
+            ],
+            "imageId": null
+          },
+          {
+            "id": "br-coronelismo",
+            "date": "1891–1930",
+            "location": "Estados e municípios brasileiros",
+            "region": "Brasil",
+            "title": "Política dos governadores e coronelismo",
+            "context": "Pactos estaduais e poder local estruturaram o regime; coronelismo descreve relações de dependência política.",
+            "structuralCauses": "Economia primário-exportadora, concentração fundiária e baixa inclusão eleitoral.",
+            "immediateFactors": "Consolidação de pactos estaduais e controle eleitoral.",
+            "actors": "Presidentes, governadores, chefes locais, coronéis, eleitores e magistrados.",
+            "development": "Partidos estaduais e acordos legislativos sustentaram governabilidade.",
+            "institutionalConsequences": "Poder local e pactos federativos organizaram competição.",
+            "economicSocialConsequences": "Café e exportações influenciaram receitas e poder.",
+            "interpretiveDebates": "O conceito varia por região e período; evitar modelo uniforme.",
+            "references": [
+              "br-archive"
+            ],
+            "thinkers": [
+              "Victor Nunes Leal"
+            ],
+            "documents": [
+              "Constituição de 1891"
+            ],
+            "imageId": null
+          },
+          {
+            "id": "br-conflicts",
+            "date": "1893–1916",
+            "location": "Bahia, Paraná, Santa Catarina e grandes cidades",
+            "region": "Brasil",
+            "title": "Canudos, Contestado e revoltas urbanas",
+            "context": "Conflitos rurais e urbanos expressaram disputas por terra, religião, autoridade e trabalho.",
+            "structuralCauses": "Concentração fundiária, exclusão, conflitos religiosos e modernização.",
+            "immediateFactors": "Expedições militares e reformas urbanas.",
+            "actors": "Comunidades sertanejas, camponeses, lideranças, Exército e população urbana.",
+            "development": "A repressão ampliou presença coercitiva e expôs limites da cidadania.",
+            "institutionalConsequences": "A ação estatal reforçou presença militar e policial em regiões periféricas.",
+            "economicSocialConsequences": "Deslocamento e precariedade afetaram grupos populares.",
+            "interpretiveDebates": "Canudos, Contestado e Revolta da Vacina não são um único tipo de movimento.",
+            "references": [
+              "br-archive"
+            ],
+            "thinkers": [
+              "Euclides da Cunha"
+            ],
+            "documents": [
+              "Relatórios militares e processos"
+            ],
+            "imageId": null
+          }
+        ]
+      },
+      {
+        "id": "br-vargas",
+        "name": "Era Vargas: centralização, trabalho e industrialização",
+        "range": "1930–1945",
+        "summary": "A Era Vargas combinou construção administrativa, direitos sociais, centralização autoritária e industrialização.",
+        "events": [
+          {
+            "id": "br-1930",
+            "date": "1930–1934",
+            "location": "Brasil",
+            "region": "Brasil",
+            "title": "Revolução de 1930 e Governo Provisório",
+            "context": "A derrubada do governo reorganizou o Estado; a coalizão vencedora reuniu atores e projetos heterogêneos.",
+            "structuralCauses": "Crise de exportações, disputa eleitoral e transformações sociais.",
+            "immediateFactors": "Movimento armado de outubro de 1930.",
+            "actors": "Getúlio Vargas, tenentes, elites dissidentes, trabalhadores e forças armadas.",
+            "development": "Interventorias e novos ministérios ampliaram a capacidade do Executivo.",
+            "institutionalConsequences": "Administração central cresceu e autonomias estaduais foram reorganizadas.",
+            "economicSocialConsequences": "Intervenção estatal e crise do café reorientaram políticas econômicas.",
+            "interpretiveDebates": "1930 é interpretada como ruptura institucional e rearranjo de elites.",
+            "references": [
+              "fgv-vargas"
+            ],
+            "thinkers": [
+              "Getúlio Vargas"
+            ],
+            "documents": [
+              "Criação do Ministério do Trabalho"
+            ],
+            "imageId": null
+          },
+          {
+            "id": "br-1934",
+            "date": "1932–1937",
+            "location": "Brasil",
+            "region": "Brasil",
+            "title": "Revolução Constitucionalista e Constituição de 1934",
+            "context": "Pressões por constitucionalização precederam nova Carta com direitos sociais.",
+            "structuralCauses": "Centralização provisória e disputa sobre representação.",
+            "immediateFactors": "Revolta de 1932 e convocação da Constituinte.",
+            "actors": "Governo Vargas, constitucionalistas, constituintes, sindicatos e eleitorado.",
+            "development": "Constituição incorporou Justiça Eleitoral, voto feminino nacional e direitos sociais.",
+            "institutionalConsequences": "A Carta instituiu mecanismos eleitorais e de proteção social.",
+            "economicSocialConsequences": "Regulação trabalhista avançou com limites à autonomia sindical.",
+            "interpretiveDebates": "A experiência combinou liberalismo representativo e constitucionalismo social.",
+            "references": [
+              "fgv-vargas",
+              "br-archive"
+            ],
+            "thinkers": [
+              "Getúlio Vargas"
+            ],
+            "documents": [
+              "Constituição de 1934"
+            ],
+            "imageId": null
+          },
+          {
+            "id": "br-estado-novo",
+            "date": "1937–1945",
+            "location": "Brasil",
+            "region": "Brasil",
+            "title": "Estado Novo: ditadura e controle político",
+            "context": "O golpe de 1937 fechou Congresso, extinguiu partidos e concentrou poder; construção administrativa coexistiu com censura e repressão.",
+            "structuralCauses": "Crise do liberalismo, anticomunismo e centralização.",
+            "immediateFactors": "Golpe de 10/11/1937.",
+            "actors": "Vargas, DASP, polícias políticas, empresários, sindicatos e opositores.",
+            "development": "Constituição autoritária, fechamento do Congresso, censura e controle sindical reorganizaram o Estado.",
+            "institutionalConsequences": "Executivo concentrou competências e restringiu competição política.",
+            "economicSocialConsequences": "Industrialização e legislação trabalhista coexistiram com tutela e repressão.",
+            "interpretiveDebates": "Interpretações discutem ruptura autoritária e continuidades da centralização iniciada em 1930.",
+            "references": [
+              "fgv-vargas"
+            ],
+            "thinkers": [
+              "Getúlio Vargas"
+            ],
+            "documents": [
+              "Constituição de 1937",
+              "CLT"
+            ],
+            "imageId": null
+          },
+          {
+            "id": "br-ww2",
+            "date": "1942–1945",
+            "location": "Brasil e Atlântico",
+            "region": "Brasil",
+            "title": "Brasil na Segunda Guerra e crise do Estado Novo",
+            "context": "A participação na guerra criou contradição entre combater fascismo no exterior e manter ditadura internamente.",
+            "structuralCauses": "Pressão internacional e contradições do autoritarismo doméstico.",
+            "immediateFactors": "Entrada na guerra e envio da FEB à Itália.",
+            "actors": "Governo Vargas, FEB, militares, aliados, trabalhadores e oposição.",
+            "development": "A participação na guerra ampliou pressão por abertura.",
+            "institutionalConsequences": "A crise de legitimidade acelerou o fim do Estado Novo.",
+            "economicSocialConsequences": "Produção industrial, gasto público e relações exteriores foram reorientados.",
+            "interpretiveDebates": "A guerra acelerou crise de legitimidade, mas não foi causa única.",
+            "references": [
+              "fgv-vargas"
+            ],
+            "thinkers": [
+              "Getúlio Vargas"
+            ],
+            "documents": [
+              "Manifesto dos Mineiros"
+            ],
+            "imageId": null
+          }
+        ]
+      },
+      {
+        "id": "br-democracy-1946",
+        "name": "República de 1946 a 1964: democracia e desenvolvimentismo",
+        "range": "1945–1964",
+        "summary": "Eleições competitivas e desenvolvimentismo coexistiram com conflitos distributivos, crise e ruptura institucional.",
+        "events": [
+          {
+            "id": "br-1946",
+            "date": "1945–1946",
+            "location": "Brasil",
+            "region": "Brasil",
+            "title": "Fim do Estado Novo e Constituição de 1946",
+            "context": "A deposição de Vargas abriu processo eleitoral e constituinte que restaurou direitos e instituições liberais, com exclusões persistentes.",
+            "structuralCauses": "Crise da ditadura e pressão por eleições.",
+            "immediateFactors": "Deposição de Vargas em 1945 e eleição da Constituinte.",
+            "actors": "Partidos, militares, Congresso Constituinte, trabalhadores e empresários.",
+            "development": "Separação de poderes, direitos individuais e federalismo foram restabelecidos.",
+            "institutionalConsequences": "Nova ordem representativa foi instalada.",
+            "economicSocialConsequences": "Industrialização e regulação trabalhista continuaram.",
+            "interpretiveDebates": "A amplitude democrática deve ser lida junto a exclusões e intervenções militares.",
+            "references": [
+              "br-archive"
+            ],
+            "thinkers": [],
+            "documents": [
+              "Constituição de 1946"
+            ],
+            "imageId": null
+          },
+          {
+            "id": "br-vargas-1951",
+            "date": "1951–1954",
+            "location": "Brasil",
+            "region": "Brasil",
+            "title": "Segundo governo Vargas: nacionalismo econômico",
+            "context": "O retorno eleitoral de Vargas expressou polarização sobre industrialização, trabalho, capital estrangeiro e política econômica.",
+            "structuralCauses": "Conflitos distributivos, inflação e disputa sobre nacionalismo econômico.",
+            "immediateFactors": "Crise político-militar de 1954 culminou no suicídio presidencial.",
+            "actors": "Vargas, partidos, sindicatos, militares, imprensa e empresários.",
+            "development": "A criação da Petrobras em 1953 reorganizou a política energética.",
+            "institutionalConsequences": "A política energética tornou-se eixo de disputa sobre Estado e desenvolvimento.",
+            "economicSocialConsequences": "Política salarial e industrialização buscaram responder a conflitos distributivos.",
+            "interpretiveDebates": "O rótulo populismo é debatido; analisar mobilização, instituições e interesses.",
+            "references": [
+              "fgv-vargas"
+            ],
+            "thinkers": [
+              "Getúlio Vargas"
+            ],
+            "documents": [
+              "Lei 2.004/1953"
+            ],
+            "imageId": null
+          },
+          {
+            "id": "br-jk",
+            "date": "1956–1961",
+            "location": "Brasil",
+            "region": "Brasil",
+            "title": "Juscelino Kubitschek e desenvolvimentismo",
+            "context": "Plano de Metas e construção de Brasília expressaram industrialização acelerada com investimento estatal e capital privado.",
+            "structuralCauses": "Infraestrutura insuficiente, industrialização tardia e desigualdade regional.",
+            "immediateFactors": "Eleição de 1955 e implementação do Plano de Metas.",
+            "actors": "JK, equipe econômica, empresas, sindicatos, Congresso e governos estaduais.",
+            "development": "Planejamento e coalizões legislativas viabilizaram grandes projetos.",
+            "institutionalConsequences": "Planejamento estatal ampliou coordenação de investimentos.",
+            "economicSocialConsequences": "Crescimento coexistiu com inflação, dívida e desigualdades.",
+            "interpretiveDebates": "Avaliações contrastam crescimento, custos fiscais e distribuição.",
+            "references": [
+              "fgv-jk"
+            ],
+            "thinkers": [
+              "Celso Furtado",
+              "Juscelino Kubitschek"
+            ],
+            "documents": [
+              "Plano de Metas"
+            ],
+            "imageId": null
+          },
+          {
+            "id": "br-janio-goulart",
+            "date": "1961–1964",
+            "location": "Brasil",
+            "region": "Brasil",
+            "title": "Jânio, Jango, Reformas de Base e crise de 1964",
+            "context": "Renúncia e posse contestada abriram disputa sobre poderes presidenciais, reformas e ordem institucional.",
+            "structuralCauses": "Polarização, desigualdade e fragmentação de coalizões.",
+            "immediateFactors": "Renúncia em 1961, parlamentarismo temporário e plebiscito de 1963.",
+            "actors": "Jânio, Goulart, Congresso, militares, sindicatos, movimentos camponeses e empresários.",
+            "development": "A restauração do presidencialismo foi seguida de ruptura institucional em 1964.",
+            "institutionalConsequences": "O conflito culminou no golpe e suspensão da ordem democrática.",
+            "economicSocialConsequences": "Disputas sobre terra, salários, tributação e investimento aprofundaram tensões.",
+            "interpretiveDebates": "O golpe tem causas internas e externas debatidas; evitar explicação monocausal.",
+            "references": [
+              "br-archive"
+            ],
+            "thinkers": [
+              "João Goulart",
+              "Celso Furtado"
+            ],
+            "documents": [
+              "Emenda Constitucional nº 4/1961"
+            ],
+            "imageId": null
+          }
+        ]
+      },
+      {
+        "id": "br-dictatorship",
+        "name": "Ditadura militar: exceção, economia e abertura",
+        "range": "1964–1985",
+        "summary": "O regime restringiu direitos e competição, reorganizou Estado e economia e abriu transição gradual e disputada.",
+        "events": [
+          {
+            "id": "br-1964",
+            "date": "1964–1967",
+            "location": "Brasil",
+            "region": "Brasil",
+            "title": "Golpe de 1964 e reorganização do Estado",
+            "context": "O golpe depôs João Goulart e instaurou regime autoritário com participação militar e civil.",
+            "structuralCauses": "Polarização, crise econômica, conflitos sociais e Guerra Fria.",
+            "immediateFactors": "Ruptura político-militar de março/abril de 1964.",
+            "actors": "Comando militar, governo deposto, partidos, empresários, sindicatos e movimentos populares.",
+            "development": "Atos institucionais, cassações e reorganização partidária reduziram controles democráticos.",
+            "institutionalConsequences": "A ordem constitucional foi subordinada a atos de exceção.",
+            "economicSocialConsequences": "Reformas econômicas coexistiram com repressão ao trabalho organizado.",
+            "interpretiveDebates": "Historiografia discute coalizões civis e militares e a natureza do golpe.",
+            "references": [
+              "br-archive"
+            ],
+            "thinkers": [
+              "Guillermo O’Donnell"
+            ],
+            "documents": [
+              "AI-1",
+              "Constituição de 1967"
+            ],
+            "imageId": null
+          },
+          {
+            "id": "br-ai5",
+            "date": "1968",
+            "location": "Brasil",
+            "region": "Brasil",
+            "title": "AI-5 e aprofundamento da exceção",
+            "context": "O Ato Institucional nº 5 ampliou poderes presidenciais, permitiu fechamento do Congresso e aprofundou a suspensão de garantias.",
+            "structuralCauses": "Conflitos políticos, protestos e disputas internas no regime.",
+            "immediateFactors": "Edição do ato em 13/12/1968.",
+            "actors": "Presidência, Congresso, órgãos de segurança, opositores e sociedade civil.",
+            "development": "Poderes de exceção foram ampliados e controles constitucionais reduzidos.",
+            "institutionalConsequences": "A exceção foi aprofundada.",
+            "economicSocialConsequences": "Censura e repressão atingiram imprensa, universidades, sindicatos e oposição.",
+            "interpretiveDebates": "Distinguir texto, aplicação, resistência e efeitos de longa duração.",
+            "references": [
+              "br-ai5"
+            ],
+            "thinkers": [
+              "Hannah Arendt"
+            ],
+            "documents": [
+              "Ato Institucional nº 5"
+            ],
+            "imageId": null
+          },
+          {
+            "id": "br-miracle",
+            "date": "1968–1980",
+            "location": "Brasil",
+            "region": "Brasil",
+            "title": "Milagre econômico, concentração de renda e endividamento",
+            "context": "Crescimento acelerado ocorreu sob autoritarismo, compressão salarial, investimento e expansão de crédito e dívida externa.",
+            "structuralCauses": "Industrialização, capacidade estatal, liquidez internacional e controle do trabalho.",
+            "immediateFactors": "Expansão de crédito e investimento em conjuntura favorável.",
+            "actors": "Ministérios, estatais, setor privado, trabalhadores e credores.",
+            "development": "Planejamento e empresas públicas cresceram sem contestação democrática ampla.",
+            "institutionalConsequences": "Instituições de planejamento tiveram papel central na política econômica.",
+            "economicSocialConsequences": "Crescimento e infraestrutura coexistiram com concentração de renda e vulnerabilidade externa.",
+            "interpretiveDebates": "Avaliar crescimento, distribuição, sustentabilidade e custos humanos.",
+            "references": [
+              "br-archive"
+            ],
+            "thinkers": [
+              "Celso Furtado",
+              "Maria da Conceição Tavares"
+            ],
+            "documents": [
+              "Planos Nacionais de Desenvolvimento"
+            ],
+            "imageId": "archive-escher-wyss-machinehall-1875"
+          },
+          {
+            "id": "br-opening",
+            "date": "1974–1985",
+            "location": "Brasil",
+            "region": "Brasil",
+            "title": "Abertura política, anistia e Diretas Já",
+            "context": "A abertura foi gradual e controlada, mas pressionada por oposição social, crise econômica e disputas internas.",
+            "structuralCauses": "Crise da dívida, perda de legitimidade e mobilização.",
+            "immediateFactors": "Distensão, anistia em 1979, reforma partidária e campanha Diretas Já.",
+            "actors": "Governos militares, MDB, partidos, sindicatos, OAB, movimentos sociais e familiares de vítimas.",
+            "development": "A transição civil em 1985 ocorreu por eleição indireta.",
+            "institutionalConsequences": "O regime militar encerrou-se e começou o processo constituinte.",
+            "economicSocialConsequences": "A crise econômica condicionou a agenda do novo governo e da Constituinte.",
+            "interpretiveDebates": "Transição combinou pactos de elite e mobilização; justiça de transição permaneceu limitada.",
+            "references": [
+              "br-archive",
+              "br-ai5"
+            ],
+            "thinkers": [
+              "Ulysses Guimarães",
+              "Guillermo O’Donnell"
+            ],
+            "documents": [
+              "Lei da Anistia",
+              "Emenda Dante de Oliveira"
+            ],
+            "imageId": null
+          }
+        ]
+      },
+      {
+        "id": "br-new-republic",
+        "name": "Nova República: Constituição, coalizões e democracia",
+        "range": "1985–2026",
+        "summary": "A Constituição de 1988 organizou direitos e instituições; governabilidade depende de coalizões, federalismo e controles.",
+        "events": [
+          {
+            "id": "br-1988",
+            "date": "1985–1988",
+            "location": "Brasília e Brasil",
+            "region": "Brasil",
+            "title": "Redemocratização e Constituição de 1988",
+            "context": "A Constituinte resultou de mobilização social e negociação política após a ditadura.",
+            "structuralCauses": "Transição autoritária, demanda por direitos e reconstrução da legitimidade.",
+            "immediateFactors": "Instalação da Constituinte em 1987 e promulgação em 05/10/1988.",
+            "actors": "Constituintes, movimentos sociais, sindicatos, partidos, Executivo e Judiciário.",
+            "development": "Estado Democrático de Direito, direitos fundamentais, federalismo e controles foram reorganizados.",
+            "institutionalConsequences": "Novos direitos, instituições e competências federativas foram consolidados.",
+            "economicSocialConsequences": "Seguridade, saúde, educação e direitos sociais ampliaram responsabilidades públicas.",
+            "interpretiveDebates": "A Constituição é pacto amplo com tensões fiscais e interpretativas; emendas e jurisprudência alteram a aplicação.",
+            "references": [
+              "br-constitution"
+            ],
+            "thinkers": [
+              "Ulysses Guimarães",
+              "José Afonso da Silva"
+            ],
+            "documents": [
+              "Constituição Federal de 1988"
+            ],
+            "imageId": null
+          },
+          {
+            "id": "br-coalitions",
+            "date": "1988–2026",
+            "location": "Brasil",
+            "region": "Brasil",
+            "title": "Presidencialismo multipartidário, coalizões e federalismo",
+            "context": "O sistema combina Presidência eleita, multipartidarismo, Congresso bicameral e federalismo; coalizões formam maiorias legislativas.",
+            "structuralCauses": "Representação proporcional, fragmentação partidária e múltiplas arenas de veto.",
+            "immediateFactors": "Eleições e composições multipartidárias exigem negociação.",
+            "actors": "Presidência, Câmara, Senado, partidos, governadores, municípios e STF.",
+            "development": "Comissões, orçamento, tribunais e controles federativos organizam governabilidade e accountability.",
+            "institutionalConsequences": "A prática de coalizões articula Executivo, Legislativo e níveis federativos.",
+            "economicSocialConsequences": "Políticas e recursos são negociados entre níveis com capacidades fiscais distintas.",
+            "interpretiveDebates": "Debates sobre estabilidade, representação e accountability requerem critérios explícitos.",
+            "references": [
+              "br-constitution"
+            ],
+            "thinkers": [
+              "Sérgio Abranches"
+            ],
+            "documents": [
+              "Constituição de 1988"
+            ],
+            "imageId": null
+          },
+          {
+            "id": "br-real",
+            "date": "1993–1994",
+            "location": "Brasil",
+            "region": "Brasil",
+            "title": "Plano Real e estabilização monetária",
+            "context": "O Plano Real reordenou política monetária e fiscal e encerrou longo ciclo de inflação elevada; estabilização não resolveu por si só a desigualdade estrutural.",
+            "structuralCauses": "Inflação inercial, indexação e desequilíbrios fiscais.",
+            "immediateFactors": "Implementação da URV e entrada do real em circulação em 1994.",
+            "actors": "Ministério da Fazenda, Banco Central, Congresso, setor privado e sociedade.",
+            "development": "Mudanças monetárias e fiscais alteraram instrumentos do Estado.",
+            "institutionalConsequences": "A estabilização consolidou nova âncora monetária.",
+            "economicSocialConsequences": "Estabilização reorganizou contratos e renda com efeitos distintos entre grupos.",
+            "interpretiveDebates": "Debater sustentabilidade, distribuição e reformas posteriores.",
+            "references": [
+              "imf-crisis"
+            ],
+            "thinkers": [
+              "Fernando Henrique Cardoso",
+              "Pérsio Arida"
+            ],
+            "documents": [
+              "Medidas legais do Plano Real"
+            ],
+            "imageId": null
+          },
+          {
+            "id": "br-impeachment",
+            "date": "1992 e 2015–2016",
+            "location": "Brasília",
+            "region": "Brasil",
+            "title": "Impeachment, responsabilidade e conflito entre poderes",
+            "context": "Os processos de 1992 e 2016 ocorreram em contextos e fundamentos distintos; impeachment combina responsabilidade político-jurídica e rito constitucional.",
+            "structuralCauses": "Crises de governabilidade e disputas políticas específicas.",
+            "immediateFactors": "Denúncias e processos formais avaliados sob regras constitucionais.",
+            "actors": "Presidência, Câmara, Senado, STF, partidos e sociedade civil.",
+            "development": "O Congresso julgou segundo procedimentos constitucionais, com controle judicial de aspectos processuais.",
+            "institutionalConsequences": "Os processos alteraram governos e reconfiguraram coalizões políticas.",
+            "economicSocialConsequences": "Crises afetam confiança, investimento e políticas públicas.",
+            "interpretiveDebates": "Não equiparar casos; examinar fundamentos, votos, rito e contexto.",
+            "references": [
+              "br-constitution"
+            ],
+            "thinkers": [
+              "Norberto Bobbio",
+              "Jürgen Habermas"
+            ],
+            "documents": [
+              "Constituição de 1988",
+              "Lei 1.079/1950"
+            ],
+            "imageId": null
+          },
+          {
+            "id": "br-digital",
+            "date": "2013–2026",
+            "location": "Brasil",
+            "region": "Brasil",
+            "title": "Protestos, redes digitais, polarização e instituições",
+            "context": "A política recente combina manifestações heterogêneas, crise de representação, polarização e disputas sobre instituições, eleições e desinformação.",
+            "structuralCauses": "Desigualdade, fragmentação partidária, mudança de mídia e conflito distributivo.",
+            "immediateFactors": "Protestos de 2013 e ciclos eleitorais alteraram repertórios de mobilização.",
+            "actors": "Movimentos, partidos, plataformas, Justiça Eleitoral, Congresso, governos e sociedade civil.",
+            "development": "Integridade eleitoral, proteção de dados e regulação digital tornaram-se temas institucionais.",
+            "institutionalConsequences": "Instituições eleitorais, judiciais e legislativas enfrentam novas disputas informacionais.",
+            "economicSocialConsequences": "Comunicação digital reorganiza campanhas e mercados de atenção.",
+            "interpretiveDebates": "Tema aberto; separar evidência empírica, norma jurídica e interpretação partidária.",
+            "references": [
+              "br-constitution",
+              "unesco-ai"
+            ],
+            "thinkers": [
+              "Jürgen Habermas",
+              "Nancy Fraser"
+            ],
+            "documents": [
+              "LGPD",
+              "Recomendação UNESCO sobre Ética da IA"
+            ],
+            "imageId": null
+          }
+        ]
+      }
+    ]
+  },
+  "thinkers": [
+    {
+      "id": "confucius",
+      "name": "Confúcio",
+      "years": "551–479 a.C.",
+      "region": "China",
+      "field": "Filosofia chinesa",
+      "summary": "Cultivo moral, ritual, relações sociais e governo; tradição interpretada de formas plurais.",
+      "works": [
+        "Analectos"
+      ],
+      "references": [
+        "sep-confucius",
+        "sep-china"
+      ]
+    },
+    {
+      "id": "mencius",
+      "name": "Mêncio",
+      "years": "c. 372–289 a.C.",
+      "region": "China",
+      "field": "Filosofia política chinesa",
+      "summary": "Defendeu capacidade moral humana e governo orientado ao bem-estar do povo.",
+      "works": [
+        "Mêncio"
+      ],
+      "references": [
+        "sep-china"
+      ]
+    },
+    {
+      "id": "tucydides",
+      "name": "Tucídides",
+      "years": "c. 460–c. 400 a.C.",
+      "region": "Atenas",
+      "field": "História política e guerra",
+      "summary": "Historiador da Guerra do Peloponeso; sua narrativa permite investigar decisão, medo, interesse e poder.",
+      "works": [
+        "História da Guerra do Peloponeso"
+      ],
+      "references": [
+        "sep-realism"
+      ]
+    },
+    {
+      "id": "plato",
+      "name": "Platão",
+      "years": "c. 427–347 a.C.",
+      "region": "Atenas",
+      "field": "Filosofia política",
+      "summary": "Examinou justiça, educação, regimes e organização da cidade em diálogos filosóficos.",
+      "works": [
+        "A República",
+        "O Político",
+        "As Leis"
+      ],
+      "references": [
+        "sep-democracy"
+      ],
+      "imageId": "platao"
+    },
+    {
+      "id": "aristotle",
+      "name": "Aristóteles",
+      "years": "384–322 a.C.",
+      "region": "Estagira / Atenas",
+      "field": "Filosofia política",
+      "summary": "Analisou constituições, cidadania, virtude e comunidade política.",
+      "works": [
+        "Política",
+        "Ética a Nicômaco"
+      ],
+      "references": [
+        "sep-democracy"
+      ],
+      "imageId": "aristoteles"
+    },
+    {
+      "id": "al-farabi",
+      "name": "Al-Fārābī",
+      "years": "c. 872–950",
+      "region": "Ásia Central / mundo islâmico",
+      "field": "Filosofia política",
+      "summary": "Relacionou virtude, conhecimento, liderança e organização da comunidade.",
+      "works": [
+        "A cidade virtuosa"
+      ],
+      "references": [
+        "sep-medieval"
+      ]
+    },
+    {
+      "id": "machiavelli",
+      "name": "Nicolau Maquiavel",
+      "years": "1469–1527",
+      "region": "Florença",
+      "field": "Pensamento republicano e estratégia",
+      "summary": "Analisou fundação, manutenção do poder, conflito social e instituições republicanas.",
+      "works": [
+        "O Príncipe",
+        "Discursos sobre a primeira década de Tito Lívio"
+      ],
+      "references": [
+        "sep-realism"
+      ],
+      "imageId": "maquiavel"
+    },
+    {
+      "id": "hobbes",
+      "name": "Thomas Hobbes",
+      "years": "1588–1679",
+      "region": "Inglaterra",
+      "field": "Contratualismo",
+      "summary": "Investigou segurança, soberania e autoridade comum como respostas à insegurança.",
+      "works": [
+        "Leviatã",
+        "Do cidadão"
+      ],
+      "references": [
+        "sep-authority",
+        "sep-sovereignty"
+      ],
+      "imageId": "hobbes"
+    },
+    {
+      "id": "locke",
+      "name": "John Locke",
+      "years": "1632–1704",
+      "region": "Inglaterra",
+      "field": "Liberalismo e constitucionalismo",
+      "summary": "Relacionou consentimento, direitos, governo limitado e resistência à autoridade arbitrária.",
+      "works": [
+        "Segundo tratado sobre o governo",
+        "Carta sobre a tolerância"
+      ],
+      "references": [
+        "sep-constitutionalism"
+      ],
+      "imageId": "locke"
+    },
+    {
+      "id": "rousseau",
+      "name": "Jean-Jacques Rousseau",
+      "years": "1712–1778",
+      "region": "Genebra / França",
+      "field": "Republicanismo e contratualismo",
+      "summary": "Examinou soberania popular, vontade geral, liberdade civil e desigualdade.",
+      "works": [
+        "Do contrato social",
+        "Discurso sobre a origem da desigualdade"
+      ],
+      "references": [
+        "sep-democracy"
+      ],
+      "imageId": "rousseau"
+    },
+    {
+      "id": "kant",
+      "name": "Immanuel Kant",
+      "years": "1724–1804",
+      "region": "Prússia",
+      "field": "Filosofia política e cosmopolitismo",
+      "summary": "Relacionou republicanismo, direito cosmopolita e federação de Estados.",
+      "works": [
+        "À paz perpétua",
+        "Metafísica dos costumes"
+      ],
+      "references": [
+        "sep-constitutionalism"
+      ]
+    },
+    {
+      "id": "hegel",
+      "name": "Georg Wilhelm Friedrich Hegel",
+      "years": "1770–1831",
+      "region": "Prússia",
+      "field": "Idealismo e filosofia do Estado",
+      "summary": "Analisou liberdade, reconhecimento, sociedade civil e instituições éticas.",
+      "works": [
+        "Princípios da Filosofia do Direito"
+      ],
+      "references": [
+        "sep-authority"
+      ]
+    },
+    {
+      "id": "smith",
+      "name": "Adam Smith",
+      "years": "1723–1790",
+      "region": "Escócia",
+      "field": "Economia política",
+      "summary": "Investigou divisão do trabalho, mercados, riqueza, instituições morais, justiça e obras públicas.",
+      "works": [
+        "Teoria dos sentimentos morais",
+        "A riqueza das nações"
+      ],
+      "references": [
+        "sep-authority"
+      ],
+      "imageId": "adam-smith"
+    },
+    {
+      "id": "marx",
+      "name": "Karl Marx",
+      "years": "1818–1883",
+      "region": "Prússia / Europa",
+      "field": "Crítica da economia política",
+      "summary": "Analisou capital, trabalho, classes, acumulação, Estado e transformação histórica.",
+      "works": [
+        "O capital",
+        "Manifesto do Partido Comunista",
+        "O 18 de Brumário de Luís Bonaparte"
+      ],
+      "references": [
+        "sep-authority"
+      ],
+      "imageId": "marx"
+    },
+    {
+      "id": "engels",
+      "name": "Friedrich Engels",
+      "years": "1820–1895",
+      "region": "Prússia / Reino Unido",
+      "field": "Socialismo e crítica da economia política",
+      "summary": "Interpretou industrialização, classe e transformação social.",
+      "works": [
+        "A situação da classe trabalhadora na Inglaterra",
+        "Anti-Dühring"
+      ],
+      "references": [
+        "sep-authority"
+      ]
+    },
+    {
+      "id": "weber",
+      "name": "Max Weber",
+      "years": "1864–1920",
+      "region": "Alemanha",
+      "field": "Sociologia política",
+      "summary": "Estudou dominação, legitimidade, burocracia, Estado e racionalização.",
+      "works": [
+        "Economia e sociedade",
+        "A política como vocação"
+      ],
+      "references": [
+        "sep-authority"
+      ],
+      "imageId": "max-weber"
+    },
+    {
+      "id": "du-bois",
+      "name": "W. E. B. Du Bois",
+      "years": "1868–1963",
+      "region": "Estados Unidos",
+      "field": "Pensamento político negro",
+      "summary": "Analisou racismo, cidadania, imperialismo e experiência política da população negra.",
+      "works": [
+        "The Souls of Black Folk",
+        "Black Reconstruction in America"
+      ],
+      "references": [
+        "un-decolonization"
+      ]
+    },
+    {
+      "id": "lenin",
+      "name": "Vladimir Lenin",
+      "years": "1870–1924",
+      "region": "Império Russo",
+      "field": "Marxismo e teoria revolucionária",
+      "summary": "Analisou imperialismo, partido, Estado e estratégia revolucionária.",
+      "works": [
+        "O Estado e a Revolução",
+        "Imperialismo, fase superior do capitalismo"
+      ],
+      "references": [
+        "russian-revolution"
+      ],
+      "imageId": "vladimir-lenin"
+    },
+    {
+      "id": "luxemburg",
+      "name": "Rosa Luxemburg",
+      "years": "1871–1919",
+      "region": "Polônia / Alemanha",
+      "field": "Marxismo e democracia socialista",
+      "summary": "Defendeu ação de massas, democracia socialista e crítica de tendências burocráticas.",
+      "works": [
+        "A acumulação do capital",
+        "Reforma ou revolução"
+      ],
+      "references": [
+        "sep-democracy"
+      ],
+      "imageId": "rosa-luxemburg"
+    },
+    {
+      "id": "gramsci",
+      "name": "Antonio Gramsci",
+      "years": "1891–1937",
+      "region": "Itália",
+      "field": "Hegemonia e teoria política",
+      "summary": "Analisou hegemonia, sociedade civil, intelectuais e direção política.",
+      "works": [
+        "Cadernos do cárcere"
+      ],
+      "references": [
+        "sep-authority"
+      ],
+      "imageId": "antonio-gramsci"
+    },
+    {
+      "id": "arendt",
+      "name": "Hannah Arendt",
+      "years": "1906–1975",
+      "region": "Alemanha / Estados Unidos",
+      "field": "Teoria política",
+      "summary": "Investigou ação, pluralidade, poder, totalitarismo, autoridade e espaço público.",
+      "works": [
+        "As origens do totalitarismo",
+        "A condição humana",
+        "Sobre a violência"
+      ],
+      "references": [
+        "sep-authority",
+        "ushmm-holocaust"
+      ],
+      "imageId": "arendt"
+    },
+    {
+      "id": "prebisch",
+      "name": "Raúl Prebisch",
+      "years": "1901–1986",
+      "region": "Argentina / América Latina",
+      "field": "Estruturalismo latino-americano",
+      "summary": "Desenvolveu análises centro-periferia, restrições externas e transformação produtiva.",
+      "works": [
+        "O desenvolvimento econômico da América Latina e seus principais problemas"
+      ],
+      "references": [
+        "imf-crisis"
+      ]
+    },
+    {
+      "id": "furtado",
+      "name": "Celso Furtado",
+      "years": "1920–2004",
+      "region": "Brasil",
+      "field": "Desenvolvimento e economia política",
+      "summary": "Analisou subdesenvolvimento, estrutura produtiva, dependência e planejamento.",
+      "works": [
+        "Formação econômica do Brasil",
+        "Desenvolvimento e subdesenvolvimento"
+      ],
+      "references": [
+        "imf-crisis"
+      ],
+      "imageId": "celso-furtado"
+    },
+    {
+      "id": "odonnell",
+      "name": "Guillermo O’Donnell",
+      "years": "1936–2011",
+      "region": "Argentina",
+      "field": "Democracia e Estado",
+      "summary": "Analisou autoritarismo burocrático, transições, Estado e accountability horizontal.",
+      "works": [
+        "Modernization and Bureaucratic-Authoritarianism",
+        "Delegative Democracy"
+      ],
+      "references": [
+        "sep-democracy"
+      ]
+    },
+    {
+      "id": "dahl",
+      "name": "Robert A. Dahl",
+      "years": "1915–2014",
+      "region": "Estados Unidos",
+      "field": "Democracia comparada",
+      "summary": "Examinou pluralismo, competição, participação, inclusão e instituições democráticas.",
+      "works": [
+        "Poliarquia",
+        "Sobre a democracia"
+      ],
+      "references": [
+        "sep-democracy"
+      ]
+    },
+    {
+      "id": "foucault",
+      "name": "Michel Foucault",
+      "years": "1926–1984",
+      "region": "França",
+      "field": "Poder e governamentalidade",
+      "summary": "Analisou relações entre poder, saber, disciplina, instituições e governamentalidade.",
+      "works": [
+        "Vigiar e punir",
+        "História da sexualidade"
+      ],
+      "references": [
+        "sep-authority"
+      ]
+    },
+    {
+      "id": "levitsky",
+      "name": "Steven Levitsky",
+      "years": "1968–",
+      "region": "Estados Unidos",
+      "field": "Democracia comparada",
+      "summary": "Pesquisa autoritarismo competitivo, partidos e erosão democrática.",
+      "works": [
+        "Competitive Authoritarianism",
+        "How Democracies Die"
+      ],
+      "references": [
+        "sep-democracy"
+      ]
+    }
+  ],
+  "theories": [
+    {
+      "id": "classical-realism",
+      "name": "Realismo clássico",
+      "field": "Relações internacionais",
+      "summary": "Analisa conflito, poder, interesse nacional e prudência na ação dos Estados.",
+      "thinkers": [
+        "Tucídides",
+        "Maquiavel",
+        "Hans Morgenthau",
+        "Raymond Aron"
+      ],
+      "critique": "Pode subestimar instituições, normas e atores não estatais.",
+      "references": [
+        "sep-realism"
+      ]
+    },
+    {
+      "id": "structural-realism",
+      "name": "Neorrealismo estrutural",
+      "field": "Relações internacionais",
+      "summary": "Explica padrões do sistema pela anarquia e distribuição de capacidades entre Estados.",
+      "thinkers": [
+        "Kenneth Waltz",
+        "John Mearsheimer"
+      ],
+      "critique": "A abstração sistêmica reduz deliberadamente o papel da política doméstica e da identidade.",
+      "references": [
+        "sep-realism"
+      ]
+    },
+    {
+      "id": "liberal-institutionalism",
+      "name": "Liberalismo e institucionalismo",
+      "field": "Relações internacionais",
+      "summary": "Investiga interdependência, instituições, comércio e condições de cooperação.",
+      "thinkers": [
+        "Immanuel Kant",
+        "Robert Keohane",
+        "Joseph Nye"
+      ],
+      "critique": "Cooperação depende de assimetrias, distribuição de ganhos e preferências internas.",
+      "references": [
+        "sep-realism"
+      ]
+    },
+    {
+      "id": "english-school",
+      "name": "Escola Inglesa",
+      "field": "Relações internacionais",
+      "summary": "Estuda sociedade internacional, normas, diplomacia, direito, guerra e ordem.",
+      "thinkers": [
+        "Hedley Bull",
+        "Martin Wight"
+      ],
+      "critique": "Historicizar a categoria para não universalizar uma experiência europeia específica.",
+      "references": [
+        "sep-realism"
+      ]
+    },
+    {
+      "id": "constructivism",
+      "name": "Construtivismo",
+      "field": "Relações internacionais",
+      "summary": "Analisa como identidades, normas e práticas constituem interesses e formas de interação.",
+      "thinkers": [
+        "Alexander Wendt",
+        "Martha Finnemore"
+      ],
+      "critique": "A afirmação de que ideias importam exige demonstrar mecanismos e evidências.",
+      "references": [
+        "sep-realism"
+      ]
+    },
+    {
+      "id": "critical-ir",
+      "name": "Teoria crítica das relações internacionais",
+      "field": "Relações internacionais",
+      "summary": "Examina como ordens internacionais são produzidas por forças sociais, instituições e estruturas de poder.",
+      "thinkers": [
+        "Robert Cox",
+        "Susan Strange"
+      ],
+      "critique": "Explicitar premissas normativas, mecanismos e evidências históricas.",
+      "references": [
+        "sep-realism"
+      ]
+    },
+    {
+      "id": "dependency",
+      "name": "Estruturalismo e dependência",
+      "field": "Economia política internacional",
+      "summary": "Analisa inserção desigual, estruturas produtivas e restrições externas ao desenvolvimento.",
+      "thinkers": [
+        "Raúl Prebisch",
+        "Celso Furtado",
+        "Ruy Mauro Marini",
+        "Theotonio dos Santos"
+      ],
+      "critique": "Correntes divergem sobre classes, Estado, industrialização e autonomia.",
+      "references": [
+        "imf-crisis"
+      ]
+    },
+    {
+      "id": "world-systems",
+      "name": "Sistema-mundo",
+      "field": "Economia política internacional",
+      "summary": "Examina hierarquias centro-semiperiferia-periferia e ciclos históricos do capitalismo mundial.",
+      "thinkers": [
+        "Immanuel Wallerstein",
+        "Giovanni Arrighi",
+        "Samir Amin"
+      ],
+      "critique": "Escalas macro podem ocultar trajetórias nacionais e disputas internas.",
+      "references": [
+        "imf-crisis"
+      ]
+    },
+    {
+      "id": "postcolonial",
+      "name": "Pós-colonialismo",
+      "field": "História política",
+      "summary": "Investiga persistência de hierarquias coloniais em representação, conhecimento e instituições.",
+      "thinkers": [
+        "Edward Said",
+        "Frantz Fanon",
+        "Gayatri Spivak",
+        "Aimé Césaire"
+      ],
+      "critique": "Crítica ao eurocentrismo deve manter critérios rigorosos de evidência e comparação.",
+      "references": [
+        "un-decolonization"
+      ]
+    },
+    {
+      "id": "geopolitics",
+      "name": "Geopolítica clássica",
+      "field": "Geografia política",
+      "summary": "Interpreta poder por território, localização, rotas, recursos e profundidade estratégica.",
+      "thinkers": [
+        "Halford Mackinder",
+        "Alfred Thayer Mahan",
+        "Nicholas Spykman"
+      ],
+      "critique": "Modelos espaciais são historicamente situados, não leis deterministas.",
+      "references": [
+        "sep-realism"
+      ]
+    },
+    {
+      "id": "geoeconomics",
+      "name": "Geoeconomia",
+      "field": "Economia política internacional",
+      "summary": "Estuda o uso estratégico de comércio, finanças, tecnologia, energia, investimento e sanções.",
+      "thinkers": [
+        "Susan Strange",
+        "Edward Luttwak"
+      ],
+      "critique": "Analisar custos, respostas e dependências recíprocas; não presumir eficácia estratégica.",
+      "references": [
+        "imf-crisis"
+      ]
+    },
+    {
+      "id": "feminist-ir",
+      "name": "Teorias feministas das relações internacionais",
+      "field": "Relações internacionais",
+      "summary": "Examina como gênero, trabalho reprodutivo, violência, segurança e hierarquias estruturam a política internacional.",
+      "thinkers": [
+        "J. Ann Tickner",
+        "Cynthia Enloe",
+        "Christine Sylvester"
+      ],
+      "critique": "Há correntes feministas liberais, críticas, pós-coloniais e interseccionais; não as homogeneizar.",
+      "references": [
+        "sep-realism"
+      ]
+    },
+    {
+      "id": "republicanism",
+      "name": "Republicanismo",
+      "field": "Filosofia política",
+      "summary": "Discute liberdade como não dominação, bem comum, participação cívica e controle do poder.",
+      "thinkers": [
+        "Cícero",
+        "Maquiavel",
+        "Montesquieu",
+        "Philip Pettit"
+      ],
+      "critique": "Tradições republicanas divergem sobre participação, virtude, pluralismo e escala.",
+      "references": [
+        "sep-democracy"
+      ]
+    },
+    {
+      "id": "democratic-transitions",
+      "name": "Transições e erosão democrática",
+      "field": "Política comparada",
+      "summary": "Analisa pactos, instituições, mobilização, competição e vulnerabilidades de regimes democráticos.",
+      "thinkers": [
+        "Juan Linz",
+        "Guillermo O’Donnell",
+        "Philippe Schmitter",
+        "Adam Przeworski",
+        "Steven Levitsky"
+      ],
+      "critique": "Transição não é consolidação; instituições podem retroceder e os casos variam.",
+      "references": [
+        "sep-democracy"
+      ]
+    }
+  ],
+  "concepts": [
+    {
+      "id": "power",
+      "name": "Poder",
+      "field": "Teoria política",
+      "definition": "Capacidade relacional de influenciar decisões, condutas, recursos e agendas por coerção, autoridade, incentivos, conhecimento ou consentimento.",
+      "interpretations": [
+        "Comando e coerção",
+        "Poder estrutural",
+        "Poder disciplinar"
+      ],
+      "debates": "Influência, autoridade e violência não são sinônimos.",
+      "thinkers": [
+        "Maquiavel",
+        "Max Weber",
+        "Karl Marx",
+        "Hannah Arendt",
+        "Michel Foucault"
+      ],
+      "references": [
+        "sep-authority"
+      ]
+    },
+    {
+      "id": "authority",
+      "name": "Autoridade",
+      "field": "Teoria do Estado",
+      "definition": "Pretensão ou direito de emitir diretivas vinculantes; distingue-se da capacidade factual de impor obediência.",
+      "interpretations": [
+        "Legal-racional",
+        "Tradicional",
+        "Carismática"
+      ],
+      "debates": "Obediência não prova legitimidade; autoridades também são limitadas e contestadas.",
+      "thinkers": [
+        "Max Weber",
+        "Hannah Arendt"
+      ],
+      "references": [
+        "sep-authority"
+      ]
+    },
+    {
+      "id": "legitimacy",
+      "name": "Legitimidade",
+      "field": "Teoria do Estado",
+      "definition": "Qualidade pela qual o exercício do poder é considerado justificável ou aceitável segundo critérios normativos e sociais.",
+      "interpretations": [
+        "Normativa",
+        "Sociológica",
+        "Democrática"
+      ],
+      "debates": "Não é sinônimo de popularidade, legalidade ou justiça distributiva.",
+      "thinkers": [
+        "Max Weber",
+        "Jürgen Habermas"
+      ],
+      "references": [
+        "sep-authority"
+      ]
+    },
+    {
+      "id": "sovereignty",
+      "name": "Soberania",
+      "field": "Estado e relações internacionais",
+      "definition": "Autoridade suprema de uma ordem política sobre território e população, com dimensões internas e externas.",
+      "interpretations": [
+        "Interna",
+        "Externa",
+        "Popular"
+      ],
+      "debates": "A associação entre Vestfália e origem do sistema soberano é debatida.",
+      "thinkers": [
+        "Jean Bodin",
+        "Hugo Grotius",
+        "Thomas Hobbes"
+      ],
+      "references": [
+        "sep-sovereignty"
+      ]
+    },
+    {
+      "id": "state",
+      "name": "Estado",
+      "field": "Instituições",
+      "definition": "Forma histórica de organização que reivindica autoridade sobre território e população e organiza administração e coerção.",
+      "interpretations": [
+        "Capacidade estatal",
+        "Dominação",
+        "Arena institucional"
+      ],
+      "debates": "Não confundir Estado, governo, regime e nação.",
+      "thinkers": [
+        "Max Weber",
+        "Karl Marx",
+        "Theda Skocpol"
+      ],
+      "references": [
+        "sep-authority",
+        "sep-constitutionalism"
+      ]
+    },
+    {
+      "id": "citizenship",
+      "name": "Cidadania",
+      "field": "Direitos e democracia",
+      "definition": "Condição de pertencimento político com direitos, deveres e oportunidades de participação.",
+      "interpretations": [
+        "Civil",
+        "Política",
+        "Social"
+      ],
+      "debates": "Cidadania formal pode conviver com exclusões materiais, raciais, de gênero e classe.",
+      "thinkers": [
+        "T. H. Marshall",
+        "Hannah Arendt",
+        "W. E. B. Du Bois"
+      ],
+      "references": [
+        "sep-democracy"
+      ]
+    },
+    {
+      "id": "democracy",
+      "name": "Democracia",
+      "field": "Regimes",
+      "definition": "Regime e princípio que envolve participação, competição, igualdade política, direitos e responsabilização.",
+      "interpretations": [
+        "Eleitoral",
+        "Liberal-constitucional",
+        "Participativa e deliberativa"
+      ],
+      "debates": "Eleições não bastam sem direitos, alternância, Estado de Direito e controles.",
+      "thinkers": [
+        "Robert Dahl",
+        "Joseph Schumpeter",
+        "Jürgen Habermas"
+      ],
+      "references": [
+        "sep-democracy"
+      ]
+    },
+    {
+      "id": "constitution",
+      "name": "Constituição",
+      "field": "Constitucionalismo",
+      "definition": "Norma fundamental que organiza poderes, procedimentos e direitos em uma ordem política.",
+      "interpretations": [
+        "Limite ao poder",
+        "Pacto político",
+        "Constituição material"
+      ],
+      "debates": "Texto e prática podem divergir; distinguir constituições promulgadas, outorgadas, efetivas e nominais.",
+      "thinkers": [
+        "Hans Kelsen",
+        "John Rawls",
+        "James Madison"
+      ],
+      "references": [
+        "sep-constitutionalism",
+        "br-constitution"
+      ]
+    },
+    {
+      "id": "federalism",
+      "name": "Federalismo",
+      "field": "Organização territorial",
+      "definition": "Divisão constitucional de competências, recursos e autonomia entre níveis de governo.",
+      "interpretations": [
+        "Dual",
+        "Cooperativo",
+        "Assimétrico"
+      ],
+      "debates": "Descentralização não garante equidade ou eficiência; capacidade fiscal e coordenação importam.",
+      "thinkers": [
+        "James Madison",
+        "Elinor Ostrom"
+      ],
+      "references": [
+        "nara-constitution",
+        "br-constitution"
+      ]
+    },
+    {
+      "id": "bureaucracy",
+      "name": "Burocracia",
+      "field": "Administração pública",
+      "definition": "Organização baseada em regras, hierarquia, especialização, registros e competências.",
+      "interpretations": [
+        "Racional-legal",
+        "Capacidade estatal",
+        "Poder organizacional"
+      ],
+      "debates": "Previsibilidade pode coexistir com rigidez, captura e assimetrias.",
+      "thinkers": [
+        "Max Weber",
+        "Elinor Ostrom"
+      ],
+      "references": [
+        "sep-authority"
+      ]
+    },
+    {
+      "id": "hegemony",
+      "name": "Hegemonia",
+      "field": "Teoria política e relações internacionais",
+      "definition": "Predominância que combina recursos materiais, instituições, ideias e consentimento.",
+      "interpretations": [
+        "Cultural",
+        "Institucional",
+        "Ordem mundial"
+      ],
+      "debates": "Não confundir hegemonia com domínio militar isolado.",
+      "thinkers": [
+        "Antonio Gramsci",
+        "Robert Cox",
+        "Susan Strange"
+      ],
+      "references": [
+        "sep-realism"
+      ]
+    },
+    {
+      "id": "class",
+      "name": "Classe social",
+      "field": "Economia política",
+      "definition": "Posição relacional em estruturas de propriedade, produção, trabalho e distribuição.",
+      "interpretations": [
+        "Meios de produção",
+        "Posição de mercado",
+        "Organização coletiva"
+      ],
+      "debates": "Classe não explica sozinha toda ação política; raça, gênero, território e Estado também importam.",
+      "thinkers": [
+        "Karl Marx",
+        "Max Weber",
+        "Erik Olin Wright"
+      ],
+      "references": [
+        "sep-authority"
+      ]
+    },
+    {
+      "id": "ideology",
+      "name": "Ideologia",
+      "field": "Teoria política",
+      "definition": "Conjunto de ideias e categorias que organiza interpretações, legitima projetos e orienta ação coletiva.",
+      "interpretations": [
+        "Sistema de ideias",
+        "Hegemonia",
+        "Prática discursiva"
+      ],
+      "debates": "Nem toda crença é manipulação; indicar conteúdo, portadores e efeitos.",
+      "thinkers": [
+        "Karl Marx",
+        "Antonio Gramsci",
+        "Louis Althusser"
+      ],
+      "references": [
+        "sep-authority"
+      ]
+    },
+    {
+      "id": "imperialism",
+      "name": "Imperialismo",
+      "field": "História global",
+      "definition": "Expansão e dominação política, militar, econômica ou institucional entre poderes e sociedades.",
+      "interpretations": [
+        "Territorial",
+        "Econômico-financeiro",
+        "Informal"
+      ],
+      "debates": "Não reduzir a uma causa econômica; rivalidade, ideologia e agência local importam.",
+      "thinkers": [
+        "J. A. Hobson",
+        "V. I. Lenin",
+        "Hannah Arendt"
+      ],
+      "references": [
+        "un-decolonization"
+      ]
+    },
+    {
+      "id": "colonialism",
+      "name": "Colonialismo",
+      "field": "História global",
+      "definition": "Dominação em que uma potência controla territórios e populações e reorganiza soberania, trabalho e instituições.",
+      "interpretations": [
+        "Exploração",
+        "Povoamento",
+        "Colonialidade"
+      ],
+      "debates": "Independência formal não encerra automaticamente dependências e hierarquias coloniais.",
+      "thinkers": [
+        "Frantz Fanon",
+        "Edward Said",
+        "Aimé Césaire"
+      ],
+      "references": [
+        "un-decolonization",
+        "br-archive"
+      ]
+    },
+    {
+      "id": "populism",
+      "name": "Populismo",
+      "field": "Regimes e representação",
+      "definition": "Categoria analítica para discursos que opõem um povo apresentado como uno a uma elite considerada ilegítima.",
+      "interpretations": [
+        "Ideologia fina",
+        "Estilo comunicativo",
+        "Estratégia política"
+      ],
+      "debates": "O termo é frequentemente pejorativo; critérios comparativos precisam ser explícitos.",
+      "thinkers": [
+        "Ernesto Laclau",
+        "Cas Mudde",
+        "Margaret Canovan"
+      ],
+      "references": [
+        "sep-democracy"
+      ]
+    },
+    {
+      "id": "accountability",
+      "name": "Accountability",
+      "field": "Instituições",
+      "definition": "Mecanismos pelos quais autoridades prestam contas, justificam decisões e podem sofrer sanções ou correções.",
+      "interpretations": [
+        "Vertical",
+        "Horizontal",
+        "Social"
+      ],
+      "debates": "Transparência sem capacidade de sanção é insuficiente.",
+      "thinkers": [
+        "Guillermo O’Donnell",
+        "Robert Dahl"
+      ],
+      "references": [
+        "sep-democracy",
+        "br-constitution"
+      ]
+    },
+    {
+      "id": "public-sphere",
+      "name": "Esfera pública",
+      "field": "Comunicação política",
+      "definition": "Processo ou espaço em que problemas coletivos são discutidos e opiniões públicas se formam.",
+      "interpretations": [
+        "Deliberação",
+        "Contra-públicos",
+        "Esfera pública digital"
+      ],
+      "debates": "Acesso desigual afeta quem fala, é ouvido e define a agenda.",
+      "thinkers": [
+        "Jürgen Habermas",
+        "Nancy Fraser"
+      ],
+      "references": [
+        "unesco-ai"
+      ]
+    },
+    {
+      "id": "nationalism",
+      "name": "Nacionalismo",
+      "field": "História política",
+      "definition": "Ideologia e movimento que reivindica a nação como unidade de identidade, soberania e ação política.",
+      "interpretations": [
+        "Cívico",
+        "Étnico-cultural",
+        "Anticolonial"
+      ],
+      "debates": "Pode sustentar emancipação e também exclusão e expansionismo.",
+      "thinkers": [
+        "Benedict Anderson",
+        "Kwame Nkrumah",
+        "Ernest Gellner"
+      ],
+      "references": [
+        "un-decolonization"
+      ]
+    },
+    {
+      "id": "security-dilemma",
+      "name": "Dilema de segurança",
+      "field": "Relações internacionais",
+      "definition": "Situação em que medidas defensivas de um ator são percebidas como ameaças por outros e estimulam competição.",
+      "interpretations": [
+        "Estrutural",
+        "Regional",
+        "Perceptiva"
+      ],
+      "debates": "Não é destino inevitável; instituições, comunicação e confiança podem alterar a dinâmica.",
+      "thinkers": [
+        "John Herz",
+        "Robert Jervis"
+      ],
+      "references": [
+        "sep-realism"
+      ]
+    },
+    {
+      "id": "public-policy",
+      "name": "Política pública",
+      "field": "Administração e Estado",
+      "definition": "Decisões, instrumentos e ações estatais e não estatais orientadas a problemas coletivos.",
+      "interpretations": [
+        "Agenda",
+        "Formulação",
+        "Implementação e avaliação"
+      ],
+      "debates": "O ciclo é heurístico; agenda, orçamento e implementação são disputados.",
+      "thinkers": [
+        "Harold Lasswell",
+        "Theda Skocpol",
+        "Elinor Ostrom"
+      ],
+      "references": [
+        "br-constitution"
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "id": "magna-carta-doc",
+      "title": "Magna Carta",
+      "date": "1215",
+      "jurisdiction": "Inglaterra",
+      "context": "Acordo após rebelião baronial e crise fiscal.",
+      "objectives": "Registrar compromissos sobre justiça, tributação e costumes.",
+      "essentialContent": "Cláusulas e procedimentos jurídicos de alcance histórico situado.",
+      "politicalRelevance": "Símbolo posterior de limitação do poder; beneficiários iniciais eram restritos.",
+      "references": [
+        "magna-carta"
+      ]
+    },
+    {
+      "id": "us-declaration",
+      "title": "Declaração de Independência dos Estados Unidos",
+      "date": "1776",
+      "jurisdiction": "Estados Unidos",
+      "context": "Ruptura colonial e guerra contra a Coroa britânica.",
+      "objectives": "Justificar separação e afirmar soberania política.",
+      "essentialContent": "Direitos, consentimento e direito de alterar governo.",
+      "politicalRelevance": "Texto central do pensamento moderno, tensionado por escravidão e exclusões.",
+      "references": [
+        "nara-founding"
+      ],
+      "fullTextUrl": "https://www.archives.gov/founding-docs/declaration-transcript"
+    },
+    {
+      "id": "us-constitution-doc",
+      "title": "Constituição dos Estados Unidos",
+      "date": "1787/1788",
+      "jurisdiction": "Estados Unidos",
+      "context": "Revisão dos Artigos da Confederação.",
+      "objectives": "Organizar governo federal e distribuir competências.",
+      "essentialContent": "Federalismo, separação de poderes, bicameralismo e emendas.",
+      "politicalRelevance": "Experiência influente no constitucionalismo, marcada por compromissos com a escravidão.",
+      "references": [
+        "nara-constitution"
+      ],
+      "fullTextUrl": "https://www.archives.gov/founding-docs/constitution-transcript"
+    },
+    {
+      "id": "bill-rights-doc",
+      "title": "Bill of Rights",
+      "date": "1791",
+      "jurisdiction": "Estados Unidos",
+      "context": "Debate sobre garantias e limites ao poder federal.",
+      "objectives": "Estabelecer garantias civis e restrições ao governo federal.",
+      "essentialContent": "Liberdades civis e garantias processuais.",
+      "politicalRelevance": "Referência do constitucionalismo liberal.",
+      "references": [
+        "nara-rights"
+      ],
+      "fullTextUrl": "https://www.archives.gov/founding-docs/bill-of-rights-transcript"
+    },
+    {
+      "id": "haiti-1804-doc",
+      "title": "Declaração de Independência do Haiti",
+      "date": "1804",
+      "jurisdiction": "Haiti",
+      "context": "Ruptura com a ordem colonial escravista.",
+      "objectives": "Declarar independência e romper o domínio francês.",
+      "essentialContent": "Proclama soberania e ruptura colonial.",
+      "politicalRelevance": "Documento central de uma revolução antiescravista.",
+      "references": [
+        "haiti-translation"
+      ],
+      "fullTextUrl": "https://www.today.duke.edu/showcase/haitideclaration/declarationstext.html",
+      "sourceType": "Tradução acadêmica; não é fac-símile do original."
+    },
+    {
+      "id": "brazil-1824-doc",
+      "title": "Constituição Política do Império do Brasil",
+      "date": "25/03/1824",
+      "jurisdiction": "Império do Brasil",
+      "context": "Após independência e dissolução da Assembleia Constituinte.",
+      "objectives": "Organizar monarquia constitucional.",
+      "essentialContent": "Quatro poderes, Poder Moderador e sufrágio censitário.",
+      "politicalRelevance": "Documento central da formação do Estado imperial; preservou escravidão.",
+      "references": [
+        "br-archive"
+      ]
+    },
+    {
+      "id": "brazil-1888-doc",
+      "title": "Lei Áurea",
+      "date": "13/05/1888",
+      "jurisdiction": "Brasil",
+      "context": "Mobilização abolicionista, resistência de escravizados, fugas, quilombos e pressão política.",
+      "objectives": "Extinguir juridicamente a escravidão no Brasil.",
+      "essentialContent": "Abole a escravidão sem reparação ou política ampla de integração econômica.",
+      "politicalRelevance": "Documento decisivo para história social e jurídica.",
+      "references": [
+        "br-archive"
+      ]
+    },
+    {
+      "id": "ai5-doc",
+      "title": "Ato Institucional nº 5",
+      "date": "13/12/1968",
+      "jurisdiction": "Brasil",
+      "context": "Aprofundamento do regime de exceção.",
+      "objectives": "Ampliar poderes extraordinários do Executivo.",
+      "essentialContent": "Fechamento do Congresso, cassações e suspensão de garantias.",
+      "politicalRelevance": "Documento central para estudar ditadura e Estado de exceção.",
+      "references": [
+        "br-ai5"
+      ],
+      "fullTextUrl": "https://www.gov.br/memoriasreveladas/pt-br/centrais-de-conteudo/destaques/instituido-o-ai-5/"
+    },
+    {
+      "id": "brazil-1988-doc",
+      "title": "Constituição da República Federativa do Brasil",
+      "date": "05/10/1988",
+      "jurisdiction": "Brasil",
+      "context": "Transição democrática e mobilização social após a ditadura.",
+      "objectives": "Organizar Estado Democrático de Direito e reconhecer direitos.",
+      "essentialContent": "Direitos fundamentais, federalismo, separação de poderes e controles.",
+      "politicalRelevance": "Documento central da Nova República; versão consolidada atualizada até EC 142/2026.",
+      "references": [
+        "br-constitution"
+      ],
+      "fullTextUrl": "https://www2.camara.leg.br/atividade-legislativa/legislacao/Constituicoes_Brasileiras/constituicao1988"
+    },
+    {
+      "id": "un-charter-doc",
+      "title": "Carta das Nações Unidas",
+      "date": "26/06/1945; em vigor 24/10/1945",
+      "jurisdiction": "Internacional",
+      "context": "Negociação do pós-Segunda Guerra Mundial.",
+      "objectives": "Estabelecer organização para paz, segurança e cooperação.",
+      "essentialContent": "Propósitos, princípios, órgãos e mecanismos de solução pacífica.",
+      "politicalRelevance": "Tratado constitutivo da ONU.",
+      "references": [
+        "un-charter"
+      ],
+      "fullTextUrl": "https://www.un.org/en/about-us/un-charter/full-text"
+    },
+    {
+      "id": "udhr-doc",
+      "title": "Declaração Universal dos Direitos Humanos",
+      "date": "10/12/1948",
+      "jurisdiction": "Internacional",
+      "context": "Pós-guerra e busca de padrão comum de direitos.",
+      "objectives": "Proclamar direitos e liberdades fundamentais.",
+      "essentialContent": "Direitos civis, políticos, econômicos, sociais e culturais.",
+      "politicalRelevance": "Declaração, não tratado autônomo.",
+      "references": [
+        "un-udhr"
+      ],
+      "fullTextUrl": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+    },
+    {
+      "id": "paris-agreement-doc",
+      "title": "Acordo de Paris",
+      "date": "12/12/2015; em vigor 04/11/2016",
+      "jurisdiction": "Internacional",
+      "context": "Negociação climática multilateral na COP21.",
+      "objectives": "Fortalecer resposta global à mudança do clima.",
+      "essentialContent": "Contribuições nacionalmente determinadas, transparência e revisão periódica.",
+      "politicalRelevance": "Tratado internacional vinculante.",
+      "references": [
+        "paris-agreement"
+      ],
+      "fullTextUrl": "https://unfccc.int/process-and-meetings/the-paris-agreement"
+    },
+    {
+      "id": "unesco-ai-doc",
+      "title": "Recomendação da UNESCO sobre Ética da Inteligência Artificial",
+      "date": "23/11/2021",
+      "jurisdiction": "Internacional",
+      "context": "Impactos da IA sobre direitos, sociedade, ambiente e decisão pública.",
+      "objectives": "Orientar desenvolvimento e uso responsável da IA.",
+      "essentialContent": "Dignidade, direitos, transparência, avaliação, supervisão e responsabilidade.",
+      "politicalRelevance": "Instrumento internacional não vinculante.",
+      "references": [
+        "unesco-ai"
+      ],
+      "fullTextUrl": "https://www.unesco.org/en/legal-affairs/recommendation-ethics-artificial-intelligence"
+    }
+  ],
+  "movements": [
+    {
+      "id": "abolitionism",
+      "name": "Movimentos abolicionistas",
+      "period": "séculos XVIII–XIX",
+      "regions": [
+        "Atlântico",
+        "Américas",
+        "Caribe"
+      ],
+      "context": "Pessoas escravizadas, libertas, quilombolas e militantes pressionaram por abolição em contextos diversos.",
+      "claims": [
+        "Fim da escravidão e do tráfico",
+        "Liberdade civil",
+        "Cidadania e meios de vida"
+      ],
+      "organizations": [
+        "Redes quilombolas",
+        "Imprensa e associações negras",
+        "Sociedades abolicionistas"
+      ],
+      "debates": "Abolição gradual ou imediata, reparação, terra e cidadania.",
+      "outcomes": "Abolições ocorreram em ritmos distintos; desigualdades raciais persistiram.",
+      "references": [
+        "br-archive"
+      ]
+    },
+    {
+      "id": "labor",
+      "name": "Movimento operário e sindicalismo",
+      "period": "séculos XIX–XX",
+      "regions": [
+        "Europa",
+        "Américas",
+        "Global"
+      ],
+      "context": "Trabalhadores organizaram sindicatos, partidos, associações e greves diante das transformações industriais.",
+      "claims": [
+        "Jornada e condições de trabalho",
+        "Direito de associação e greve",
+        "Proteção social"
+      ],
+      "organizations": [
+        "Sindicatos",
+        "Sociedades de auxílio mútuo",
+        "Internacionais operárias"
+      ],
+      "debates": "Reforma ou revolução, autonomia sindical, partidos e inclusão de mulheres.",
+      "outcomes": "Direitos laborais foram conquistados de forma desigual.",
+      "references": [
+        "sep-authority"
+      ]
+    },
+    {
+      "id": "feminism-suffrage",
+      "name": "Sufragismo e movimentos feministas",
+      "period": "séculos XIX–XXI",
+      "regions": [
+        "Global"
+      ],
+      "context": "Movimentos feministas contestaram exclusões jurídicas, políticas, econômicas e sociais.",
+      "claims": [
+        "Direitos políticos",
+        "Educação e trabalho",
+        "Autonomia e igualdade civil"
+      ],
+      "organizations": [
+        "Associações sufragistas",
+        "Movimentos feministas negros",
+        "Redes transnacionais"
+      ],
+      "debates": "Universalismo, diferença, trabalho reprodutivo, raça, classe e colonialismo.",
+      "outcomes": "A ampliação do sufrágio foi gradual e desigual.",
+      "references": [
+        "sep-democracy"
+      ]
+    },
+    {
+      "id": "black-rights",
+      "name": "Movimentos negros e direitos civis",
+      "period": "séculos XIX–XXI",
+      "regions": [
+        "Américas",
+        "África",
+        "Global"
+      ],
+      "context": "Movimentos negros lutaram contra escravidão, segregação, colonialismo e discriminação.",
+      "claims": [
+        "Cidadania substantiva",
+        "Fim da segregação",
+        "Reconhecimento e reparação"
+      ],
+      "organizations": [
+        "NAACP",
+        "Redes panafricanistas",
+        "Movimentos negros brasileiros"
+      ],
+      "debates": "Integração, autodeterminação, socialismo, ação judicial e reparação.",
+      "outcomes": "Reformas legais coexistem com desigualdade estrutural.",
+      "references": [
+        "un-udhr",
+        "un-decolonization"
+      ]
+    },
+    {
+      "id": "anticolonial",
+      "name": "Movimentos anticoloniais e de independência",
+      "period": "séculos XIX–XX",
+      "regions": [
+        "África",
+        "Ásia",
+        "Caribe"
+      ],
+      "context": "Mobilizações, partidos, sindicatos e lutas armadas ou negociadas disputaram soberania.",
+      "claims": [
+        "Autodeterminação",
+        "Fim do domínio colonial",
+        "Controle de recursos e instituições"
+      ],
+      "organizations": [
+        "Frentes de libertação",
+        "Partidos de independência",
+        "Sindicatos"
+      ],
+      "debates": "Nacionalismo, socialismo, federalismo e relação com antigas metrópoles.",
+      "outcomes": "Novos Estados herdaram fronteiras e instituições coloniais.",
+      "references": [
+        "un-decolonization"
+      ]
+    },
+    {
+      "id": "environmental",
+      "name": "Movimento ambientalista e justiça climática",
+      "period": "séculos XX–XXI",
+      "regions": [
+        "Global"
+      ],
+      "context": "Movimentos articulam conservação, direitos territoriais, saúde e transição energética.",
+      "claims": [
+        "Proteção de ecossistemas",
+        "Participação comunitária",
+        "Responsabilidade climática"
+      ],
+      "organizations": [
+        "Movimentos indígenas",
+        "ONGs",
+        "Redes climáticas"
+      ],
+      "debates": "Conservação, direitos locais, extrativismo e justiça intergeracional.",
+      "outcomes": "Acordos e políticas avançaram com implementação desigual.",
+      "references": [
+        "paris-agreement"
+      ]
+    }
+  ],
+  "institutions": [
+    {
+      "id": "presidentialism",
+      "name": "Presidencialismo",
+      "definition": "Sistema em que presidente eleito exerce chefia de Estado e governo por mandato fixo.",
+      "mechanism": "Competências constitucionais, veto, orçamento, fiscalização e formação de coalizões.",
+      "advantages": [
+        "Mandato definido",
+        "Separação formal entre Executivo e Legislativo"
+      ],
+      "limits": [
+        "Risco de impasse",
+        "Personalização do poder"
+      ],
+      "cases": [
+        "Estados Unidos",
+        "Brasil"
+      ],
+      "references": [
+        "nara-constitution",
+        "br-constitution"
+      ]
+    },
+    {
+      "id": "parliamentarism",
+      "name": "Parlamentarismo",
+      "definition": "Sistema em que governo depende da confiança parlamentar e pode ser substituído quando perde apoio.",
+      "mechanism": "Chefe de governo emerge da maioria; chefe de Estado pode ser monarca ou presidente.",
+      "advantages": [
+        "Flexibilidade para substituir gabinete",
+        "Conexão entre maioria e Executivo"
+      ],
+      "limits": [
+        "Fragmentação pode gerar instabilidade"
+      ],
+      "cases": [
+        "Reino Unido",
+        "Alemanha"
+      ],
+      "references": [
+        "sep-constitutionalism"
+      ]
+    },
+    {
+      "id": "semi-presidentialism",
+      "name": "Semipresidencialismo",
+      "definition": "Sistema com presidente eleito e primeiro-ministro dependente de apoio parlamentar.",
+      "mechanism": "Competências executivas dividem-se entre presidente, primeiro-ministro e Parlamento.",
+      "advantages": [
+        "Dupla legitimidade",
+        "Flexibilidade de coalizões"
+      ],
+      "limits": [
+        "Conflito entre centros executivos"
+      ],
+      "cases": [
+        "França"
+      ],
+      "references": [
+        "sep-constitutionalism"
+      ]
+    },
+    {
+      "id": "federal-state",
+      "name": "Estado federal",
+      "definition": "Organização constitucional que distribui competências e recursos entre níveis autônomos de governo.",
+      "mechanism": "A Constituição define competências, receitas, cooperação e solução de conflitos.",
+      "advantages": [
+        "Acomodação territorial",
+        "Descentralização"
+      ],
+      "limits": [
+        "Desigualdade fiscal",
+        "Coordenação complexa"
+      ],
+      "cases": [
+        "Brasil",
+        "Estados Unidos",
+        "Alemanha"
+      ],
+      "references": [
+        "nara-constitution",
+        "br-constitution"
+      ]
+    },
+    {
+      "id": "unitary-state",
+      "name": "Estado unitário",
+      "definition": "Organização em que autoridade constitucional central concentra competências e pode delegar funções.",
+      "mechanism": "O centro estabelece a distribuição legal de atribuições locais.",
+      "advantages": [
+        "Coordenação normativa",
+        "Uniformidade"
+      ],
+      "limits": [
+        "Risco de centralização excessiva"
+      ],
+      "cases": [
+        "França",
+        "Japão"
+      ],
+      "references": [
+        "sep-constitutionalism"
+      ]
+    },
+    {
+      "id": "confederation",
+      "name": "Confederação",
+      "definition": "Associação de Estados soberanos que delegam competências limitadas a órgãos comuns por tratado.",
+      "mechanism": "O pacto mantém elevada autonomia das unidades participantes.",
+      "advantages": [
+        "Cooperação preservando soberania"
+      ],
+      "limits": [
+        "Veto e bloqueios institucionais"
+      ],
+      "cases": [
+        "Artigos da Confederação dos EUA"
+      ],
+      "references": [
+        "nara-founding"
+      ]
+    },
+    {
+      "id": "constitutional-review",
+      "name": "Controle de constitucionalidade",
+      "definition": "Mecanismos para examinar compatibilidade de atos normativos com a Constituição.",
+      "mechanism": "Pode ser difuso ou concentrado, abstrato ou concreto, preventivo ou posterior.",
+      "advantages": [
+        "Limitação jurídica do poder",
+        "Proteção de direitos"
+      ],
+      "limits": [
+        "Tensão entre jurisdição e decisão democrática"
+      ],
+      "cases": [
+        "Brasil: STF"
+      ],
+      "references": [
+        "br-constitution"
+      ]
+    },
+    {
+      "id": "electoral-systems",
+      "name": "Sistemas eleitorais",
+      "definition": "Regras que convertem votos em cargos e assentos representativos.",
+      "mechanism": "Majoritário, dois turnos, proporcional e distrital geram incentivos diferentes.",
+      "advantages": [
+        "Conexão territorial",
+        "Representação plural"
+      ],
+      "limits": [
+        "Sub-representação ou fragmentação conforme desenho"
+      ],
+      "cases": [
+        "Brasil: eleições majoritárias e proporcionais"
+      ],
+      "references": [
+        "br-constitution"
+      ]
+    },
+    {
+      "id": "multilateralism",
+      "name": "Multilateralismo",
+      "definition": "Coordenação entre três ou mais Estados sob princípios, regras e instituições comuns.",
+      "mechanism": "Tratados, organizações, conferências, regimes e processos de revisão.",
+      "advantages": [
+        "Previsibilidade e coordenação",
+        "Fóruns de negociação"
+      ],
+      "limits": [
+        "Assimetria de poder e implementação desigual"
+      ],
+      "cases": [
+        "ONU",
+        "OMC",
+        "UNFCCC"
+      ],
+      "references": [
+        "un-charter",
+        "paris-agreement"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "fromId": "w-athens",
+      "toId": "democracy",
+      "type": "caso histórico",
+      "basis": "Comparação institucional; Atenas não é origem única da democracia.",
+      "references": [
+        "sep-democracy"
+      ]
+    },
+    {
+      "fromId": "w-china-classical",
+      "toId": "confucius",
+      "type": "contexto intelectual",
+      "basis": "Tradição histórica e debate interpretativo.",
+      "references": [
+        "sep-china",
+        "sep-confucius"
+      ]
+    },
+    {
+      "fromId": "w-medieval-thought",
+      "toId": "al-farabi",
+      "type": "contexto intelectual",
+      "basis": "Produção filosófica em sociedades islâmicas medievais.",
+      "references": [
+        "sep-medieval"
+      ]
+    },
+    {
+      "fromId": "w-magna",
+      "toId": "constitution",
+      "type": "recepção constitucional",
+      "basis": "Recepção posterior; não há equivalência institucional direta.",
+      "references": [
+        "magna-carta",
+        "sep-constitutionalism"
+      ]
+    },
+    {
+      "fromId": "w-westphalia",
+      "toId": "sovereignty",
+      "type": "debate historiográfico",
+      "basis": "A associação entre Vestfália e soberania moderna é interpretação contestada.",
+      "references": [
+        "sep-sovereignty"
+      ]
+    },
+    {
+      "fromId": "w-haiti",
+      "toId": "haiti-1804-doc",
+      "type": "documento do processo",
+      "basis": "Declaração de independência em tradução acadêmica identificada.",
+      "references": [
+        "haiti-translation"
+      ]
+    },
+    {
+      "fromId": "br-independence",
+      "toId": "brazil-1824-doc",
+      "type": "documento institucional",
+      "basis": "Carta outorgada; localizar catálogo e edição documental.",
+      "references": [
+        "br-archive"
+      ]
+    },
+    {
+      "fromId": "br-1988",
+      "toId": "brazil-1988-doc",
+      "type": "documento institucional",
+      "basis": "Texto constitucional oficial atualizado.",
+      "references": [
+        "br-constitution"
+      ]
+    },
+    {
+      "fromId": "br-ai5",
+      "toId": "ai5-doc",
+      "type": "documento institucional",
+      "basis": "Documento original sob guarda do Arquivo Nacional.",
+      "references": [
+        "br-ai5"
+      ]
+    },
+    {
+      "fromId": "w-russian",
+      "toId": "structural-realism",
+      "type": "comparação teórica",
+      "basis": "Comparação entre níveis de análise; não implica influência intelectual.",
+      "references": [
+        "russian-revolution",
+        "sep-realism"
+      ]
+    },
+    {
+      "fromId": "w-climate",
+      "toId": "paris-agreement-doc",
+      "type": "documento normativo",
+      "basis": "Tratado multilateral sobre mudança climática.",
+      "references": [
+        "paris-agreement"
+      ]
+    },
+    {
+      "fromId": "w-ai",
+      "toId": "unesco-ai-doc",
+      "type": "documento normativo",
+      "basis": "Recomendação internacional não vinculante.",
+      "references": [
+        "unesco-ai"
+      ]
+    },
+    {
+      "fromId": "br-jk",
+      "toId": "dependency",
+      "type": "problema de economia política",
+      "basis": "Comparação entre industrialização e debates estruturalistas.",
+      "references": [
+        "fgv-jk",
+        "imf-crisis"
+      ]
+    }
+  ],
+  "editorial": {
+    "eventFields": [
+      "context",
+      "structuralCauses",
+      "immediateFactors",
+      "actors",
+      "development",
+      "institutionalConsequences",
+      "economicSocialConsequences",
+      "interpretiveDebates"
+    ],
+    "relationTypes": [
+      "influência documentada",
+      "contexto intelectual",
+      "recepção",
+      "documento institucional",
+      "comparação teórica",
+      "debate historiográfico"
+    ],
+    "researchChecklist": [
+      "Distinguir fonte primária, secundária, terciária e tradução.",
+      "Registrar título, instituição, data e URL.",
+      "Não converter cronologia em causalidade.",
+      "Separar texto normativo, implementação e interpretação.",
+      "Registrar data de consulta e revisar links periodicamente."
+    ]
+  }
+}

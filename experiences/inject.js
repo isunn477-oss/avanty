@@ -24,7 +24,13 @@ function removeTimelineSections(doc) {
  doc.html=doc.html.replace(pattern,'');
  return count;
 }
-function addAssets(doc) { if(!doc.html.includes('/assets/av-experiences.css')) doc.html=doc.html.replace('</head>','<link rel="stylesheet" href="/assets/av-experiences.css?v=av-living-atlas-20261216-1"></head>'); if(!doc.html.includes('/assets/av-experiences.js')) doc.html=doc.html.replace('</body>','<script src="/assets/av-experiences.js?v=av-living-atlas-20261216-1" defer></script></body>'); write(doc); }
+function addAssets(doc) {
+ if(!doc.html.includes('/assets/av-experiences.css'))doc.html=doc.html.replace('</head>','<link rel="stylesheet" href="/assets/av-experiences.css?v=avanty-visual-atlas-20261218-1"></head>');
+ else doc.html=doc.html.replace(/(href=["']\\/assets\\/av-experiences\\.css\\?v=)[^"']*/, '$1avanty-visual-atlas-20261218-1');
+ if(!doc.html.includes('/assets/av-experiences.js'))doc.html=doc.html.replace('</body>','<script src="/assets/av-experiences.js?v=avanty-visual-atlas-20261218-1" defer></script></body>');
+ else doc.html=doc.html.replace(/(src=["']\\/assets\\/av-experiences\\.js\\?v=)[^"']*/, '$1avanty-visual-atlas-20261218-1');
+ write(doc);
+}
 
 function ensureClassOnTag(doc, tagName, className) {
   const lower = doc.html.toLowerCase();
@@ -103,8 +109,9 @@ addAssets(home);
 // Homepage-only art direction assets; never loaded by the other AVANTY routes.
 fs.copyFileSync(path.join(exp,'homepage.css'),path.join(root,'assets','avanty-home.css'));
 fs.copyFileSync(path.join(exp,'homepage.js'),path.join(root,'assets','avanty-home.js'));
-if(!home.html.includes('/assets/avanty-home.css')) home.html=home.html.replace('</head>','<link rel="stylesheet" href="/assets/avanty-home.css?v=avanty-intellectual-house-20261216-1"></head>');
-if(!home.html.includes('/assets/avanty-home.js')) home.html=home.html.replace('</body>','<script src="/assets/avanty-home.js?v=avanty-intellectual-house-20261216-1" defer></script></body>');
+if(!home.html.includes('/assets/avanty-home.css'))home.html=home.html.replace('</head>','<link rel="stylesheet" href="/assets/avanty-home.css?v=avanty-intellectual-house-20261216-1"></head>');
+if(!home.html.includes('/assets/avanty-home.js'))home.html=home.html.replace('</body>','<script src="/assets/avanty-home.js?v=avanty-reading-map-20261218-1" defer></script></body>');
+else home.html=home.html.replace(/(src=["']\\/assets\\/avanty-home\\.js\\?v=)[^"']*/, '$1avanty-reading-map-20261218-1');
 
 // Publish the homepage's editorial identity in the initial HTML as well as at runtime.
 function replaceRequired(html, pattern, replacement, label) {
