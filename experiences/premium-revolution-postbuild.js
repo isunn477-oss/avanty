@@ -28,6 +28,17 @@ if(!experienceJs.includes('av-graph-node-halo')||!experienceJs.includes('is-dire
   throw new Error('AVANTY relationship graph lacks its portrait halo or directed relationship styling.');
 if(!experienceJs.includes('legacy-caderno-migration-v1'))
   throw new Error('AVANTY legacy notebook migration safeguard is missing.');
+if(!experienceJs.includes('avanty.systems.custom.v1')||!experienceJs.includes('Configurações de relações da versão anterior recuperadas'))
+  throw new Error('AVANTY saved systems hypotheses migration safeguard is missing.');
+if(!experienceJs.includes('const inset=(node)=>')||!experienceJs.includes('const inset=Math.min(83/'))
+  throw new Error('AVANTY research graph arrow paths must terminate at node boundaries.');
+console.log('AVANTY_SYSTEMS_MIGRATION=OK legacy=v1 target=v2');
+console.log('AVANTY_RESEARCH_ARROW_GEOMETRY=OK thinker=circles/concepts systems=rectangles');
+if(!experienceJs.includes("(mode==='concept'&&(a.type==='concept'||b.type==='concept'))")||!experienceJs.includes('function queryMatches(node)'))
+ throw new Error('AVANTY concept filter must retain linked thinker context and visible search selection.');
+console.log('AVANTY_CONSTELLATION_FILTERS=OK concepts=linked-thinkers search=selection-safe');
+if(!experienceJs.includes('if(!nodeVisible(item)||!queryMatches(item))'))throw new Error('AVANTY relation navigation must reveal filtered destinations.');
+console.log('AVANTY_CONSTELLATION_RELATION_NAV=OK');
 const vm=require('vm');
 function readArrayAfter(marker){
  const markerAt=experienceJs.indexOf(marker);
@@ -62,8 +73,12 @@ const systemsData=JSON.parse(experienceJs.slice(systemsStart,systemsEnd));
 const thinkerIds=new Set(graphNodes.map(node=>node.id));
 if(graphNodes.length!==27||graphNodes.filter(node=>node.type==='thinker').length!==20||graphNodes.filter(node=>node.type==='concept').length!==7)
  throw new Error('Thinker map catalog count mismatch.');
-if(graphEdges.length!==24||graphEdges.some(edge=>!thinkerIds.has(edge.from)||!thinkerIds.has(edge.to)||!edge.basis||!edge.source||!edge.sourceLabel))
+if(graphEdges.length!==25||graphEdges.some(edge=>!thinkerIds.has(edge.from)||!thinkerIds.has(edge.to)||!edge.basis||!edge.source||!edge.sourceLabel))
  throw new Error('Thinker relationship references are incomplete.');
+const graphDegree=Object.fromEntries(graphNodes.map(node=>[node.id,0]));
+graphEdges.forEach(edge=>{graphDegree[edge.from]++;graphDegree[edge.to]++;});
+const isolatedNodes=graphNodes.filter(node=>graphDegree[node.id]===0).map(node=>node.id);
+if(isolatedNodes.length)throw new Error('Isolated thinker/concept nodes in the intellectual map: '+isolatedNodes.join(', '));
 for(const node of graphNodes.filter(node=>node.type==='thinker'))if(!node.portrait||!node.creditUrl)throw new Error('Thinker portrait provenance missing: '+node.id);
 for(const [model,data] of Object.entries(systemsData)){
  const ids=new Set(data.nodes.map(node=>node[0]));
@@ -76,7 +91,7 @@ for(const [model,data] of Object.entries(systemsData)){
  }
 }
 if(Object.keys(systemsData).length!==3)throw new Error('Three canonical system models are required.');
-console.log('AVANTY_RESEARCH_RELATION_INTEGRITY=OK thinkers=20 concepts=7 links=24 systems=3x8/9');
+console.log('AVANTY_RESEARCH_RELATION_INTEGRITY=OK thinkers=20 concepts=7 links=25 systems=3x8/9');
 console.log('AVANTY_RESEARCH_GRAPH_RENDERERS=OK portraits=enabled typed_edges=enabled systems=directional');
 const finaleJsPath=path.resolve('experiences/finale.js');
 if(!fs.existsSync(finaleJsPath))throw new Error('AVANTY finale source file is missing.');

@@ -49,8 +49,8 @@ source=source.replace(/^.*throw new Error\((['"])Economic Observatory[^'"\n]*\1\
 const oldRouteBundleVersion='avanty-route-bundles-20261216-1';
 const currentRouteBundleVersion='avanty-research-maps-20261218-1';
 let updatedRouteBundleAssertions=0;
-source=source.replace(/(read\\('[^']+\\.html'\\)\\.includes\\(['"]\\/assets\\/[^'"]+\\.js\\?v=)avanty-route-bundles-20261216-1/g,
- (_match,prefix)=>{updatedRouteBundleAssertions++;return prefix+currentRouteBundleVersion;});
+const bundleAssertionPattern = new RegExp(String.raw`(read\('[^']+\.html'\)\.includes\(['"]\/assets\/[^'"]+\.js\?v=)avanty-route-bundles-20261216-1`, 'g');
+source=source.replace(bundleAssertionPattern, (_match,prefix)=>{updatedRouteBundleAssertions++;return prefix+currentRouteBundleVersion;});
 if(updatedRouteBundleAssertions===0)throw new Error('No archived route JavaScript cache assertions were updated.');
 console.log('AVANTY_LEGACY_ROUTE_BUNDLE_GUARD=UPDATED assertions='+updatedRouteBundleAssertions);
 fs.writeFileSync(file,source);

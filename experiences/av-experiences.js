@@ -110,7 +110,8 @@ const graphEdges=[
  {from:'marx',to:'class',label:'classes e relações de produção',kind:'concept',basis:'A análise de classe é relacionada às relações de produção, propriedade e apropriação do excedente.',source:'https://www.marxists.org/archive/marx/works/1867-c1/',sourceLabel:'Karl Marx · O capital'},
  {from:'gramsci',to:'hegemony',label:'hegemonia e sociedade civil',kind:'concept',basis:'Hegemonia descreve direção política e cultural, combinando consentimento, organização e relações de força.',source:'https://www.marxists.org/archive/gramsci/prison_notebooks/',sourceLabel:'Antonio Gramsci · Cadernos do cárcere'},
  {from:'arendt',to:'democracy',label:'ação, pluralidade e espaço público',kind:'concept',basis:'A liberdade política é associada à ação entre pessoas plurais e à existência de espaços públicos.',source:'https://www.loc.gov/exhibits/archives/arendt.html',sourceLabel:'Library of Congress · Hannah Arendt'},
- {from:'dahl',to:'democracy',label:'pluralismo e competição',kind:'concept',basis:'Dahl identifica garantias institucionais de participação, competição e fontes alternativas de informação.',source:'https://yalebooks.yale.edu/book/9780300204636/on-democracy/',sourceLabel:'Robert Dahl · On Democracy'}
+ {from:'dahl',to:'democracy',label:'pluralismo e competição',kind:'concept',basis:'Dahl identifica garantias institucionais de participação, competição e fontes alternativas de informação.',source:'https://yalebooks.yale.edu/book/9780300204636/on-democracy/',sourceLabel:'Robert Dahl · On Democracy'},
+ {from:'machiavelli',to:'state',label:'stato, fundação e conservação da ordem política',kind:'concept',basis:'Machiavel analisa a fundação, aquisição e conservação dos domínios políticos e a relação entre força, conflito e instituições. A ligação aponta para seu vocabulário de stato e para a formação da reflexão moderna sobre o Estado, sem atribuir a ele sozinho a criação do conceito.',source:'https://plato.stanford.edu/entries/machiavelli/',sourceLabel:'Stanford Encyclopedia of Philosophy · Niccolò Machiavelli'}
 ];
 function initConstellation(){
  const svg=$('#av-knowledge-graph');if(!svg)return;
@@ -120,9 +121,30 @@ function initConstellation(){
  const ns=(tag,attrs={})=>{const el=document.createElementNS(svgNS,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,String(v)));return el;};
  function nodeBy(id){return graphNodes.find(n=>n.id===id);}
  function relationKindLabel(kind){return ({documented:'Vínculo documentado',dialogue:'Debate e crítica',tradition:'Tradição intelectual',comparison:'Comparação temática',concept:'Relação conceitual'})[kind]||'Relação';}
+ function nodeVisible(node){
+  if(!node)return false;
+  if(mode==='all'||node.type===mode)return true;
+  if(mode!=='concept')return false;
+  return graphEdges.some(edge=>{
+   const otherId=edge.from===node.id?edge.to:edge.to===node.id?edge.from:null;
+   const other=nodeBy(otherId);return !!other&&other.type==='concept';
+  });
+ }
+ function queryMatches(node){
+  if(!node)return false;
+  if(!query)return true;
+  const ownText=[node.name,node.summary,node.area].join(' ').toLocaleLowerCase('pt-BR');
+  if(ownText.includes(query))return true;
+  return graphEdges.some(edge=>{
+   if(edge.from!==node.id&&edge.to!==node.id)return false;
+   return [edge.label,edge.basis,edge.sourceLabel].join(' ').toLocaleLowerCase('pt-BR').includes(query);
+  });
+ }
  function edgeVisible(edge){
   const a=nodeBy(edge.from),b=nodeBy(edge.to);
-  const nodePass=(mode==='all'||[a,b].every(n=>n.type===mode));
+  const nodePass=mode==='all'||
+   (mode==='thinker'&&a.type==='thinker'&&b.type==='thinker')||
+   (mode==='concept'&&(a.type==='concept'||b.type==='concept'));
   const relationPass=relationMode==='all'||edge.kind===relationMode;
   const queryPass=!query||[a.name,a.summary,a.area,b.name,b.summary,b.area,edge.label,edge.basis].join(' ').toLocaleLowerCase('pt-BR').includes(query);
   return nodePass&&relationPass&&queryPass;
@@ -134,7 +156,20 @@ function initConstellation(){
   svg.setAttribute('viewBox',((baseWidth-w)/2-panX)+' '+((baseHeight-h)/2-panY)+' '+w+' '+h);
  }
  function selectNode(id){
-  const item=nodeBy(id);if(!item)return;selected=id;
+  const item=nodeBy(id);if(!item)return;
+  if(!nodeVisible(item)||!queryMatches(item)){
+   selected=id;
+   if(!nodeVisible(item)){
+    mode='all';
+    $(filter).forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.graphFilter==='all')));
+   }
+   if(!queryMatches(item)){
+    query='';
+    if(search)search.value='';
+   }
+   render();return;
+  }
+  selected=id;
   $$('[data-graph-node]',svg).forEach(g=>g.classList.toggle('is-active',g.dataset.graphNode===id));
   $$('[data-graph-edge-group]',svg).forEach(g=>{const edge=graphEdges[+g.dataset.graphEdgeGroup];g.classList.toggle('is-related',edge.from===id||edge.to===id)});
   const links=graphEdges.map((edge,index)=>({edge,index})).filter(x=>x.edge.from===id||x.edge.to===id);
@@ -183,9 +218,12 @@ function initConstellation(){
   });
   graphEdges.forEach((edge,i)=>{
    const a=nodeBy(edge.from),b=nodeBy(edge.to);if(!a||!b)return;
-   const dx=b.x-a.x,dy=b.y-a.y,len=Math.max(1,Math.hypot(dx,dy)),bend=(i%2===0?1:-1)*Math.min(34,len*.12);
+   const dx=b.x-a.x,dy=b.y-a.y,len=Math.max(1,Math.hypot(dx,dy)),ux=dx/len,uy=dy/len,bend=(i%2===0?1:-1)*Math.min(34,len*.12);
+   const inset=(node)=>node.type==='thinker'?22:Math.min(45/(Math.abs(ux)||1e-6),18/(Math.abs(uy)||1e-6));
+   const startInset=inset(a),endInset=inset(b);
+   const sx=a.x+ux*startInset,sy=a.y+uy*startInset,ex=b.x-ux*endInset,ey=b.y-uy*endInset;
    const cx=(a.x+b.x)/2-(dy/len)*bend,cy=(a.y+b.y)/2+(dx/len)*bend;
-   const d='M '+a.x+' '+a.y+' Q '+cx+' '+cy+' '+b.x+' '+b.y;
+   const d='M '+sx+' '+sy+' Q '+cx+' '+cy+' '+ex+' '+ey;
    const group=ns('g',{class:'av-graph-edge-group '+edge.kind+(edgeVisible(edge)?'':' is-muted'),'data-graph-edge-group':i});
    const path=ns('path',{d,class:'av-graph-edge'+(edge.kind==='documented'?' is-directed':'')+(edgeVisible(edge)?'':' is-muted'),'marker-end':edge.kind==='documented'?'url(#av-graph-arrow)':'none'});
    group.append(path);
@@ -193,8 +231,9 @@ function initConstellation(){
    const t=ns('text',{x:cx,y:cy-5,class:'av-graph-edge-label'});t.textContent=edge.label;group.append(t);
    svg.append(group);
   });
+  if(!nodeVisible(nodeBy(selected))||!queryMatches(nodeBy(selected)))selected=(graphNodes.find(node=>nodeVisible(node)&&queryMatches(node))||{}).id||selected;
   graphNodes.forEach(n=>{
-   const visible=(mode==='all'||n.type===mode)&&(!query||[n.name,n.summary,n.area].join(' ').toLocaleLowerCase('pt-BR').includes(query));
+   const visible=nodeVisible(n)&&queryMatches(n);
    const g=ns('g',{class:'av-graph-node '+n.type+(visible?'':' is-filtered')+(n.id===selected?' is-active':''),'data-graph-node':n.id,role:'button',tabindex:visible?'0':'-1','aria-label':n.name+', '+(n.type==='thinker'?'pensador':'conceito')+', '+n.area});
    if(n.type==='thinker'){
     g.append(ns('circle',{cx:n.x,cy:n.y,r:29,class:'av-graph-node-halo'}));
@@ -478,7 +517,7 @@ const systemsData = {"institutions":{"title":"Instituições e desenvolvimento",
 function initSystems(){
  const root=$('[data-av-experience="systems-causality"]');if(!root)return;
  const one=id=>$('#'+id,root),svg=one('av-system-graph'),select=one('av-system-model'),detail=one('av-system-detail'),reset=one('av-system-reset'),shock=one('av-system-shock'),trace=one('av-system-trace'),scenario=one('av-system-scenario-output'),newInput=one('av-system-new-variable'),relationLabel=one('av-system-relation-label'),relationSign=one('av-system-relation-sign'),addButton=one('av-system-add'),saveButton=one('av-system-save'),saveStatus=one('av-system-save-status'),links=one('av-system-links');
- const storeKey='avanty.systems.custom.v2',width=1200,height=650;
+ const storeKey='avanty.systems.custom.v2',legacyStoreKey='avanty.systems.custom.v1',width=1200,height=650;
  if(!svg||!select||!detail||!reset||!shock||!trace||!scenario||!newInput||!relationLabel||!relationSign||!addButton||!saveButton||!saveStatus||!links)return;
  const baseData=JSON.parse(JSON.stringify(systemsData));
  let activeNode='institutions',activeEdge=-1,visibleTypes=new Set(['mechanism','hypothesis','association']),highlight=[],zoom=1,panX=0,panY=0,drag=null;
@@ -491,10 +530,20 @@ function initSystems(){
  function loadCustom(model){
   resetModelData(model);
   try{
-   const all=JSON.parse(localStorage.getItem(storeKey)||'{}'),saved=all[model]||{},data=systemsData[model];
+   const all=JSON.parse(localStorage.getItem(storeKey)||'{}')||{},data=systemsData[model];
+   let saved=all[model]||{};
+   if((!Array.isArray(saved.nodes)||!saved.nodes.length)&&(!Array.isArray(saved.edges)||!saved.edges.length)){
+    const legacyAll=JSON.parse(localStorage.getItem(legacyStoreKey)||'{}')||{},legacy=legacyAll[model];
+    if(legacy&&((Array.isArray(legacy.nodes)&&legacy.nodes.length)||(Array.isArray(legacy.edges)&&legacy.edges.length))){
+     saved={nodes:Array.isArray(legacy.nodes)?legacy.nodes:[],edges:Array.isArray(legacy.edges)?legacy.edges:[]};
+     all[model]=saved;
+     localStorage.setItem(storeKey,JSON.stringify(all));
+     saveStatus.textContent='Configurações de relações da versão anterior recuperadas neste dispositivo.';
+    }
+   }
    (saved.nodes||[]).forEach(n=>{if(Array.isArray(n)&&String(n[0]).startsWith('custom-')&&!data.nodes.some(x=>x[0]===n[0]))data.nodes.push(n)});
    (saved.edges||[]).forEach(e=>{if(Array.isArray(e)&&data.nodes.some(x=>x[0]===e[0])&&data.nodes.some(x=>x[0]===e[1]))data.edges.push(e)});
-  }catch(e){saveStatus.textContent='Não foi possível ler a configuração local anterior.';}
+  }catch(e){saveStatus.textContent='Não foi possível ler ou migrar a configuração local anterior.';}
  }
  function updateContext(){
   const data=current(),img=one('av-system-art-image'),caption=one('av-system-art-caption'),source=one('av-system-art-source'),question=one('av-system-question'),overview=one('av-system-overview'),overviewSource=one('av-system-overview-source');
@@ -511,9 +560,11 @@ function initSystems(){
   svg.setAttribute('viewBox',((width-w)/2-panX)+' '+((height-h)/2-panY)+' '+w+' '+h);
  }
  function relationPath(a,b,index){
-  const dx=b[2]-a[2],dy=b[3]-a[3],len=Math.max(1,Math.hypot(dx,dy)),bend=(index%2===0?1:-1)*Math.min(48,len*.13);
+  const dx=b[2]-a[2],dy=b[3]-a[3],len=Math.max(1,Math.hypot(dx,dy)),ux=dx/len,uy=dy/len,bend=(index%2===0?1:-1)*Math.min(48,len*.13);
+  const inset=Math.min(83/(Math.abs(ux)||1e-6),31/(Math.abs(uy)||1e-6));
+  const sx=a[2]+ux*inset,sy=a[3]+uy*inset,ex=b[2]-ux*inset,ey=b[3]-uy*inset;
   const cx=(a[2]+b[2])/2-(dy/len)*bend,cy=(a[3]+b[3])/2+(dx/len)*bend;
-  return {d:'M '+a[2]+' '+a[3]+' Q '+cx+' '+cy+' '+b[2]+' '+b[3],cx,cy};
+  return {d:'M '+sx+' '+sy+' Q '+cx+' '+cy+' '+ex+' '+ey,cx,cy};
  }
  function sourceLink(url,label){
   return url&&label?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>':'';
