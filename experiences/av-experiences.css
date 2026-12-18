@@ -413,6 +413,12 @@
 }
 
 
+
+.av-system-edge-group.is-hidden{opacity:.04;pointer-events:none}
+.av-system-edge-group.is-hidden .av-system-edge-label{opacity:0}
+.av-system-edge-group.is-traced .av-system-edge-label,
+.av-system-edge-group.is-selected .av-system-edge-label{fill:#ead4b2}
+
 /* Academy trilogy map */
 .av-academy-map-section{padding:83px 0 76px;background:linear-gradient(180deg,#160d12,#1a1116);border-bottom:1px solid rgba(213,181,139,.18)}
 .av-academy-feature-head{margin-bottom:32px}
