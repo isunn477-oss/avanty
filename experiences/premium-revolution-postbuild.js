@@ -10,6 +10,13 @@ fs.copyFileSync(cssSource,path.join(assets,'avanty-premium.css'));
 fs.copyFileSync(jsSource,path.join(assets,'avanty-premium.js'));
 execFileSync(process.execPath,['--check',jsSource],{stdio:'inherit'});
 console.log('AVANTY_PREMIUM_JS_SYNTAX=OK');
+const finaleJsPath=path.join(assets,'avanty-finale.js');
+if(!fs.existsSync(finaleJsPath))throw new Error('AVANTY finale runtime bundle is missing.');
+execFileSync(process.execPath,['--check',finaleJsPath],{stdio:'inherit'});
+const finaleJs=fs.readFileSync(finaleJsPath,'utf8');
+for(const marker of ['AVANTY_CURSOR_SPOTLIGHT_DISABLED','AVANTY_THEME_NO_INLINE_COLOR_LOCK'])
+  if(!finaleJs.includes(marker))throw new Error('AVANTY finale runtime check missing '+marker);
+console.log('AVANTY_FINALE_JS_SYNTAX=OK cursor_spotlight=off theme_colors=css');
 let pages=0,headers=0,missing=[];
 const routeMeta={
 '/':{id:'home',title:'AVANTY — Ideias para compreender o mundo',h1:'Compreender o mundo começa pelas ideias.',desc:'Uma instituição intelectual independente para investigar política, filosofia, economia, história e as ideias que moldam a vida coletiva.'},
@@ -70,6 +77,6 @@ if(pages<18)throw new Error('AVANTY premium layer expected on at least 18 HTML r
 if(missing.length)throw new Error('AVANTY premium assets missing from: '+missing.join(', '));
 const css=fs.readFileSync(path.join(assets,'avanty-premium.css'),'utf8');
 const js=fs.readFileSync(path.join(assets,'avanty-premium.js'),'utf8');
-for(const marker of ['data-av-theme="light"','fn-hero-plate','@media(max-width:390px)','prefers-reduced-motion'])if(!css.includes(marker))throw new Error('Premium CSS check missing '+marker);
+for(const marker of ['data-av-theme="light"','fn-hero-plate','@media(max-width:390px)','prefers-reduced-motion','--fn-ink:#28221f','.av-era-events article'])if(!css.includes(marker))throw new Error('Premium CSS check missing '+marker);
 for(const marker of ['avanty-visual-theme','fn-theme-toggle','data-av-page','AVANTY'])if(!js.includes(marker))throw new Error('Premium JS check missing '+marker);
 console.log('AVANTY_PREMIUM_LAYER=OK pages='+pages+' theme=dark/light responsive=390/680/820/1100');
