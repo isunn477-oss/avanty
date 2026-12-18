@@ -44,7 +44,7 @@ AVANTY_ROOT="$ROOT" node <<'NODE'
 const fs=require('fs'),path=require('path');
 const file=path.join(process.env.AVANTY_ROOT,'build.sh');
 let source=fs.readFileSync(file,'utf8');
-const invalid=/node\\s+--check\\s+(?:"[^"\\n]*build\\.sh"|'[^'\\n]*build\\.sh'|[^\\s;&|]*build\\.sh)/g;
+const invalid=/^.*node\s+--check.*build\.sh.*$/gm;
 const matches=source.match(invalid)||[];
 if(matches.length!==1)throw new Error('Expected one invalid Node syntax check for the extracted Bash build; found '+matches.length);
 source=source.replace(invalid,'bash -n "$ROOT/build.sh"');
