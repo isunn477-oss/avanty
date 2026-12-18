@@ -145,7 +145,7 @@ const constellation = `
   <label class="av-graph-search"><span>⌕</span><input id="av-graph-search" type="search" placeholder="Encontrar pessoa ou ideia..." aria-label="Buscar na constelação"><kbd>/</kbd></label>
  </div>
  <div class="av-graph-relation-filters" role="group" aria-label="Filtrar natureza das relações">
-  <button type="button" data-graph-relation="all" aria-pressed="true">Todas as conexões</button><button type="button" data-graph-relation="documented" aria-pressed="false">Vínculos documentados</button><button type="button" data-graph-relation="dialogue" aria-pressed="false">Debates e críticas</button><button type="button" data-graph-relation="tradition" aria-pressed="false">Tradições</button><button type="button" data-graph-relation="comparison" aria-pressed="false">Comparações</button>
+  <button type="button" data-graph-relation="all" aria-pressed="true">Todas as conexões</button><button type="button" data-graph-relation="documented" aria-pressed="false">Vínculos documentados</button><button type="button" data-graph-relation="dialogue" aria-pressed="false">Debates e críticas</button><button type="button" data-graph-relation="tradition" aria-pressed="false">Tradições</button><button type="button" data-graph-relation="comparison" aria-pressed="false">Comparações</button><button type="button" data-graph-relation="concept" aria-pressed="false">Ligações conceituais</button>
  </div>
  <div class="av-constellation-layout">
   <div class="av-graph-stage">
