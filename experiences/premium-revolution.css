@@ -299,3 +299,18 @@ html[data-av-theme="light"] body .av-studio-panel textarea{background:#fffdf9!im
 }
 
 html body .av-contextual.fn-figure-relocated{grid-template-columns:minmax(0,1fr)!important;}
+
+/* Páginas editoriais de leitura longa também recebem o seletor de tema. */
+html body .academy-header{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:18px!important;padding:14px clamp(18px,5vw,64px)!important;
+  min-height:76px!important;background:var(--pr-bg)!important;border-bottom:1px solid var(--pr-line)!important;
+}
+html body .academy-header .wordmark{color:var(--pr-ink)!important}
+html body .academy-header .back{margin-left:auto!important;color:var(--pr-accent)!important;font:600 9px/1.2 var(--pr-sans)!important;letter-spacing:.1em!important}
+html[data-av-theme="light"] body .academy-header{background:#faf7f1!important}
+@media(max-width:520px){
+  html body .academy-header{gap:10px!important;padding:12px 14px!important;min-height:64px!important;flex-wrap:wrap!important}
+  html body .academy-header .back{margin-left:auto!important}
+  html body .academy-header .fn-theme-toggle{order:3;margin-left:auto}
+}
