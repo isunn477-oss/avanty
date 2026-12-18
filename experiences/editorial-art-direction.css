@@ -230,7 +230,7 @@ html body.av-home-editorial .home-hero-note {
   html body .av-editorial-hero-shell {
     grid-template-columns: minmax(0, 1fr) minmax(250px, .88fr) !important;
     gap: 28px !important;
-    width: min(100% - 40px, 1160px) !important;
+    width: calc(100% - 40px) !important; max-width: 1160px !important;
   }
   html body.av-home-editorial .home-hero-shell {
     grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr) !important;
@@ -279,4 +279,49 @@ html body.av-home-editorial .home-hero-note {
     max-height: 330px !important;
     aspect-ratio: 1.35 !important;
   }
+}
+
+
+/* Keep the restrained editorial treatment in the optional light theme as well. */
+html[data-av-theme="light"] body .av-editorial-hero {
+  background: #eee8df !important;
+  border-bottom-color: rgba(84,56,39,.18) !important;
+}
+html[data-av-theme="light"] body .av-editorial-hero-copy h1 {
+  color: #28221f !important;
+}
+html[data-av-theme="light"] body .av-editorial-hero-copy h1 em {
+  color: #783d51 !important;
+}
+html[data-av-theme="light"] body .av-editorial-hero-copy p {
+  color: #514840 !important;
+}
+html[data-av-theme="light"] body .av-editorial-hero-art figcaption {
+  color: #5e554b !important;
+  border-bottom-color: rgba(84,56,39,.18) !important;
+}
+html[data-av-theme="light"] body .av-editorial-hero-art figcaption a {
+  color: #765c3d !important;
+}
+html[data-av-theme="light"] body.av-home-editorial .home-hero {
+  background: linear-gradient(112deg,#eee7dd 0%,#e8ddd2 58%,#f1ece4 100%) !important;
+  border-bottom-color: rgba(84,56,39,.18) !important;
+}
+html[data-av-theme="light"] body.av-home-editorial .home-hero h1 {
+  color: #28221f !important;
+}
+html[data-av-theme="light"] body.av-home-editorial .home-hero h1 em {
+  color: #783d51 !important;
+  -webkit-text-fill-color: currentColor !important;
+  background: none !important;
+}
+html[data-av-theme="light"] body.av-home-editorial .home-lead,
+html[data-av-theme="light"] body.av-home-editorial .home-kicker {
+  color: #514840 !important;
+}
+html[data-av-theme="light"] body.av-home-editorial .av-home-artwork figcaption strong {
+  color: #28221f !important;
+}
+html[data-av-theme="light"] body.av-home-editorial .av-home-artwork figcaption span {
+  color: #665c52 !important;
 }
