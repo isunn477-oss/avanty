@@ -2056,3 +2056,27 @@ html[data-av-theme="light"] body main .av-trilogy-node.is-active{
   html body main .av-system-node-orbit{opacity:.12!important}
 }
 /* AVANTY_SPECTRAL_ORBIT_V1_END */
+
+
+
+/* Spectral gradients are tuned for paper mode as well as graphite. */
+html[data-av-theme="light"] #av-graph-node-fill stop:nth-child(1){stop-color:#e8d2da!important}
+html[data-av-theme="light"] #av-graph-node-fill stop:nth-child(2){stop-color:#c9b2bc!important}
+html[data-av-theme="light"] #av-graph-node-fill stop:nth-child(3){stop-color:#88717c!important}
+html[data-av-theme="light"] #av-graph-node-halo stop:first-child{stop-color:rgba(120,61,81,.23)!important}
+html[data-av-theme="light"] #av-graph-node-halo stop:last-child{stop-color:rgba(120,61,81,0)!important}
+html[data-av-theme="light"] #av-system-node-fill stop:nth-child(1){stop-color:#e5cfd8!important}
+html[data-av-theme="light"] #av-system-node-fill stop:nth-child(2){stop-color:#cbb4be!important}
+html[data-av-theme="light"] #av-system-node-fill stop:nth-child(3){stop-color:#89737d!important}
+html[data-av-theme="light"] #av-system-node-halo stop:first-child{stop-color:rgba(120,61,81,.2)!important}
+html[data-av-theme="light"] #av-system-node-halo stop:last-child{stop-color:rgba(120,61,81,0)!important}
+html[data-av-theme="light"] body main .av-graph-work small,
+html[data-av-theme="light"] body main .av-graph-rel-list>small,
+html[data-av-theme="light"] body main .av-system-links>small{color:#783d51!important}
+html[data-av-theme="light"] body main .av-timeline-range-label span,
+html[data-av-theme="light"] body main .av-timeline-context>span{color:#783d51!important}
+html[data-av-theme="light"] body main .av-studio-fields label,
+html[data-av-theme="light"] body main .av-studio-brief-grid label,
+html[data-av-theme="light"] body main .av-studio-note-label,
+html[data-av-theme="light"] body main .av-studio-collection-toolbar label,
+html[data-av-theme="light"] body main .av-studio-collection-create label{color:#783d51!important}
