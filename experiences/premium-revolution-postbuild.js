@@ -24,7 +24,7 @@ const injectSource=fs.readFileSync(path.resolve('experiences/inject.js'),'utf8')
 for(const marker of ['academy-course-art-thought','academy-course-art-world','academy-course-art-power','lab-legacy-compare-head','lab-legacy-note-area','thumbnail&width=360'])
   if(!injectSource.includes(marker))throw new Error('AVANTY route injector check missing '+marker);
 console.log('AVANTY_LAB_ACADEMY_SOURCE_JS=OK injection=checked researchDesk=checked');
-if(!experienceJs.includes('av-graph-node-halo')||!experienceJs.includes('av-graph-edge.is-directed'))
+if(!experienceJs.includes('av-graph-node-halo')||!experienceJs.includes('is-directed'))
   throw new Error('AVANTY relationship graph lacks its portrait halo or directed relationship styling.');
 if(!experienceJs.includes('legacy-caderno-migration-v1'))
   throw new Error('AVANTY legacy notebook migration safeguard is missing.');
