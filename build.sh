@@ -33,11 +33,11 @@ const line=source.slice(start,end<0?source.length:end);
 if(!line.includes('av-economy-export'))throw new Error('Legacy Observatory assertion did not match the expected export control.');
 const replacement='if (lab.includes(\'id="av-economy-export"\') || lab.includes(\'av-economy-observatory\') || lab.includes(\'initEconomy\')) throw new Error(\'Retired Economic Observatory must remain absent\');';
 source=source.slice(0,start)+replacement+source.slice(end<0?source.length:end);
+// Normalize archived line endings so Bash recognizes every heredoc terminator.
+source=source.replace(/\r\n/g,'\n').replace(/\r/g,'\n');
 fs.writeFileSync(file,source);
 console.log('AVANTY_LEGACY_OBSERVATORY_GUARD=UPDATED');
 NODE
-# Diagnostic context for the extracted legacy shell around its parser failure.
-sed -n '496,508p' "$ROOT/build.sh"
 bash -n "$ROOT/build.sh"
 
 # The extracted legacy build can pass a Bash file to "node --check".
