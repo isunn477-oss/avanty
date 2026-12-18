@@ -130,7 +130,16 @@ function initConstellation(){
    const other=nodeBy(otherId);return !!other&&other.type==='concept';
   });
  }
- function queryMatches(node){return !!node&&(!query||[node.name,node.summary,node.area].join(' ').toLocaleLowerCase('pt-BR').includes(query));}
+ function queryMatches(node){
+  if(!node)return false;
+  if(!query)return true;
+  const ownText=[node.name,node.summary,node.area].join(' ').toLocaleLowerCase('pt-BR');
+  if(ownText.includes(query))return true;
+  return graphEdges.some(edge=>{
+   if(edge.from!==node.id&&edge.to!==node.id)return false;
+   return [edge.label,edge.basis,edge.sourceLabel].join(' ').toLocaleLowerCase('pt-BR').includes(query);
+  });
+ }
  function edgeVisible(edge){
   const a=nodeBy(edge.from),b=nodeBy(edge.to);
   const nodePass=mode==='all'||
