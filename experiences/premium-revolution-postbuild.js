@@ -65,6 +65,7 @@ function walk(dir){
   if(!ent.isFile()||!ent.name.endsWith('.html'))continue;
   let html=fs.readFileSync(file,'utf8');
   html=html.replace('<!-- data-av-experience="economic-observatory" intentionally retired; no interface or runtime. -->','');
+  html=html.replace('<!-- data-av-experience="academy-trilogy-map" intentionally retired; no duplicate map is rendered. -->','');
   html=html.replaceAll('avanty-premium-20261218-1',version);
   html=html.replaceAll('avanty-premium-20261218-2',version);
   html=html.replaceAll('avanty-premium-20261218-3',version);
@@ -122,6 +123,8 @@ for(const marker of ['academy-course-art-thought','academy-course-art-world','ac
   if(!academyHtml.includes(marker))throw new Error('Academy visual hierarchy or learning ribbon missing '+marker);
 if((academyHtml.match(/id="trilogia"/g)||[]).length!==1)
   throw new Error('Academy course catalogue must have one canonical trilogy anchor.');
+if(academyHtml.includes('data-av-experience="academy-trilogy-map"')||labHtml.includes('data-av-experience="economic-observatory"'))
+  throw new Error('A retired legacy experience marker leaked into rendered route HTML.');
 const svgIds=[...academyHtml.matchAll(/\bid="(academy-[^"]+)"/g)].map(m=>m[1]);
 if(new Set(svgIds).size!==svgIds.length)throw new Error('Academy course cover SVG IDs are not unique.');
 console.log('AVANTY_LAB_ACADEMY_EDITORIAL_QA=OK tabs=10 panels=10 visibleComparison=1 notebook=unified academyCovers=3');
