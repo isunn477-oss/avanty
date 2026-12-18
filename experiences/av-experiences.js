@@ -130,6 +130,7 @@ function initConstellation(){
    const other=nodeBy(otherId);return !!other&&other.type==='concept';
   });
  }
+ function queryMatches(node){return !!node&&(!query||[node.name,node.summary,node.area].join(' ').toLocaleLowerCase('pt-BR').includes(query));}
  function edgeVisible(edge){
   const a=nodeBy(edge.from),b=nodeBy(edge.to);
   const nodePass=mode==='all'||
@@ -208,9 +209,9 @@ function initConstellation(){
    const t=ns('text',{x:cx,y:cy-5,class:'av-graph-edge-label'});t.textContent=edge.label;group.append(t);
    svg.append(group);
   });
-  if(!nodeVisible(nodeBy(selected)))selected=(graphNodes.find(nodeVisible)||{}).id||selected;
+  if(!nodeVisible(nodeBy(selected))||!queryMatches(nodeBy(selected)))selected=(graphNodes.find(node=>nodeVisible(node)&&queryMatches(node))||{}).id||selected;
   graphNodes.forEach(n=>{
-   const visible=nodeVisible(n)&&(!query||[n.name,n.summary,n.area].join(' ').toLocaleLowerCase('pt-BR').includes(query));
+   const visible=nodeVisible(n)&&queryMatches(n);
    const g=ns('g',{class:'av-graph-node '+n.type+(visible?'':' is-filtered')+(n.id===selected?' is-active':''),'data-graph-node':n.id,role:'button',tabindex:visible?'0':'-1','aria-label':n.name+', '+(n.type==='thinker'?'pensador':'conceito')+', '+n.area});
    if(n.type==='thinker'){
     g.append(ns('circle',{cx:n.x,cy:n.y,r:29,class:'av-graph-node-halo'}));
