@@ -404,14 +404,14 @@ html body .fn-hero-plate{display:none!important}
 }
 html body main :is(.av-contextual,.av-lab-feature,.av-timeline-section,.av-home-atlas){
   box-sizing:border-box!important;
-  width:min(var(--av-editorial-width),calc(100vw - (var(--av-editorial-gutter) * 2)))!important;
+  width:min(var(--av-editorial-width),calc(100vw - var(--av-editorial-gutter) - var(--av-editorial-gutter)))!important;
   max-width:var(--av-editorial-width)!important;
   margin-inline:auto!important;
 }
 html body main :is(.av-constellation-section,.av-archive-section,#pensadores-na-biblioteca,#obras-e-documentos,.source-section)>.wrap,
 html body main .av-library-head + .section>.wrap,
 html body main .lab-content>.wrap{
-  width:min(var(--av-editorial-width),calc(100vw - (var(--av-editorial-gutter) * 2)))!important;
+  width:min(var(--av-editorial-width),calc(100vw - var(--av-editorial-gutter) - var(--av-editorial-gutter)))!important;
   max-width:none!important;
   margin-inline:auto!important;
 }
@@ -420,7 +420,7 @@ html body main .lab-content{
   padding-inline:0!important;
 }
 html body main .lab-content>.lab-section-head{
-  width:min(var(--av-editorial-width),calc(100vw - (var(--av-editorial-gutter) * 2)))!important;
+  width:min(var(--av-editorial-width),calc(100vw - var(--av-editorial-gutter) - var(--av-editorial-gutter)))!important;
   max-width:none!important;margin:0 auto 32px!important;
 }
 
@@ -597,7 +597,7 @@ html body main .av-constellation-section{
   background:transparent!important;box-shadow:none!important;
 }
 html body main .av-constellation-section>.wrap{
-  width:min(var(--av-editorial-width),calc(100vw - (var(--av-editorial-gutter) * 2)))!important;
+  width:min(var(--av-editorial-width),calc(100vw - var(--av-editorial-gutter) - var(--av-editorial-gutter)))!important;
   max-width:none!important;margin-inline:auto!important;
 }
 html body main .av-constellation-toolbar{margin:22px 0 18px!important}
@@ -723,7 +723,7 @@ html body main .av-library-head + .section{
   background:var(--pr-bg-soft)!important;color:var(--pr-ink)!important;
 }
 html body main .av-library-head + .section>.wrap{
-  width:min(var(--av-editorial-width),calc(100vw - (var(--av-editorial-gutter) * 2)))!important;
+  width:min(var(--av-editorial-width),calc(100vw - var(--av-editorial-gutter) - var(--av-editorial-gutter)))!important;
   max-width:none!important;margin-inline:auto!important;
 }
 html body main .av-library-head + .section .grid{gap:0 30px!important}
@@ -743,7 +743,7 @@ html body main #obras-e-documentos{
   border:0!important;border-top:1px solid var(--av-editorial-rule)!important;
 }
 html body main #obras-e-documentos>.wrap{
-  width:min(var(--av-editorial-width),calc(100vw - (var(--av-editorial-gutter) * 2)))!important;
+  width:min(var(--av-editorial-width),calc(100vw - var(--av-editorial-gutter) - var(--av-editorial-gutter)))!important;
   max-width:none!important;margin-inline:auto!important;
 }
 html body main #obras-e-documentos :is(.card,.source,.article){
@@ -755,7 +755,7 @@ html body main #pensadores-na-biblioteca{
   background:transparent!important;box-shadow:none!important;
 }
 html body main #pensadores-na-biblioteca>.wrap{
-  width:min(var(--av-editorial-width),calc(100vw - (var(--av-editorial-gutter) * 2)))!important;
+  width:min(var(--av-editorial-width),calc(100vw - var(--av-editorial-gutter) - var(--av-editorial-gutter)))!important;
   max-width:none!important;margin-inline:auto!important;
 }
 html body main #pensadores-na-biblioteca .portrait-card{
@@ -769,7 +769,7 @@ html body main .av-archive-section{
   background:transparent!important;box-shadow:none!important;
 }
 html body main .av-archive-section>.wrap{
-  width:min(var(--av-editorial-width),calc(100vw - (var(--av-editorial-gutter) * 2)))!important;
+  width:min(var(--av-editorial-width),calc(100vw - var(--av-editorial-gutter) - var(--av-editorial-gutter)))!important;
   max-width:none!important;margin-inline:auto!important;
 }
 html body main .av-archive-figure .av-image-trigger{
@@ -779,7 +779,7 @@ html body main .av-archive-figure .av-image-trigger{
 html body main .av-archive-figure img{width:100%!important;border:0!important;box-shadow:none!important}
 html body main .av-political-archive,
 html body main .av-source-desk{
-  width:min(var(--av-editorial-width),calc(100vw - (var(--av-editorial-gutter) * 2)))!important;
+  width:min(var(--av-editorial-width),calc(100vw - var(--av-editorial-gutter) - var(--av-editorial-gutter)))!important;
   max-width:var(--av-editorial-width)!important;margin:clamp(42px,6vw,76px) auto!important;
   padding:clamp(24px,3vw,38px) 0!important;
   border:0!important;border-block:1px solid var(--av-editorial-rule)!important;
