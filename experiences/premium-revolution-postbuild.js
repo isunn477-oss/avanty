@@ -34,6 +34,9 @@ if(!experienceJs.includes('const inset=(node)=>')||!experienceJs.includes('const
   throw new Error('AVANTY research graph arrow paths must terminate at node boundaries.');
 console.log('AVANTY_SYSTEMS_MIGRATION=OK legacy=v1 target=v2');
 console.log('AVANTY_RESEARCH_ARROW_GEOMETRY=OK thinker=circles/concepts systems=rectangles');
+if(!experienceJs.includes("(mode==='concept'&&(a.type==='concept'||b.type==='concept'))")||!experienceJs.includes('function queryMatches(node)'))
+ throw new Error('AVANTY concept filter must retain linked thinker context and visible search selection.');
+console.log('AVANTY_CONSTELLATION_FILTERS=OK concepts=linked-thinkers search=selection-safe');
 const vm=require('vm');
 function readArrayAfter(marker){
  const markerAt=experienceJs.indexOf(marker);
