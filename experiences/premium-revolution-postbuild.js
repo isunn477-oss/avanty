@@ -37,6 +37,8 @@ console.log('AVANTY_RESEARCH_ARROW_GEOMETRY=OK thinker=circles/concepts systems=
 if(!experienceJs.includes("(mode==='concept'&&(a.type==='concept'||b.type==='concept'))")||!experienceJs.includes('function queryMatches(node)'))
  throw new Error('AVANTY concept filter must retain linked thinker context and visible search selection.');
 console.log('AVANTY_CONSTELLATION_FILTERS=OK concepts=linked-thinkers search=selection-safe');
+if(!experienceJs.includes('if(!nodeVisible(item)||!queryMatches(item))'))throw new Error('AVANTY relation navigation must reveal filtered destinations.');
+console.log('AVANTY_CONSTELLATION_RELATION_NAV=OK');
 const vm=require('vm');
 function readArrayAfter(marker){
  const markerAt=experienceJs.indexOf(marker);
