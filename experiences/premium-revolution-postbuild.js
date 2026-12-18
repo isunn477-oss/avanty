@@ -28,6 +28,12 @@ if(!experienceJs.includes('av-graph-node-halo')||!experienceJs.includes('is-dire
   throw new Error('AVANTY relationship graph lacks its portrait halo or directed relationship styling.');
 if(!experienceJs.includes('legacy-caderno-migration-v1'))
   throw new Error('AVANTY legacy notebook migration safeguard is missing.');
+if(!experienceJs.includes('avanty.systems.custom.v1')||!experienceJs.includes('Configurações de relações da versão anterior recuperadas'))
+  throw new Error('AVANTY saved systems hypotheses migration safeguard is missing.');
+if(!experienceJs.includes('const inset=(node)=>')||!experienceJs.includes('const inset=Math.min(83/'))
+  throw new Error('AVANTY research graph arrow paths must terminate at node boundaries.');
+console.log('AVANTY_SYSTEMS_MIGRATION=OK legacy=v1 target=v2');
+console.log('AVANTY_RESEARCH_ARROW_GEOMETRY=OK thinker=circles/concepts systems=rectangles');
 const vm=require('vm');
 function readArrayAfter(marker){
  const markerAt=experienceJs.indexOf(marker);
