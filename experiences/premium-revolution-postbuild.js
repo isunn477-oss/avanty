@@ -50,6 +50,7 @@ function walk(dir){
     html=html.replace(/<html\b([^>]*)>/i,(_m,attrs)=>'<html'+attrs.replace(/\sdata-av-page=["'][^"']*["']/,'')+' data-av-page="'+meta.id+'">');
     html=html.replace(/<h1\b([^>]*)>[\s\S]*?<\/h1>/i,(_m,attrs)=>'<h1'+attrs+'>'+esc(meta.h1)+'</h1>');
     for(const [from,to] of [['<span>Início</span>','<span>Visão geral</span>'],['<span>Biblioteca</span>','<span>Acervo</span>'],['<span>Academia</span>','<span>Formação</span>'],['<span>Laboratório</span>','<span>Pesquisa</span>']])html=html.replace(from,to);
+    html=html.replace('VOLTAR À ACADEMY','VOLTAR À FORMAÇÃO');
 
   }
   if(!html.includes('avanty-premium.css')){
