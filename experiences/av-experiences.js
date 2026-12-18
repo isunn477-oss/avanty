@@ -443,6 +443,23 @@ function initMethod(){
 /* 10 — Research desk tools for structured study and personal notes. */
 function initStudyStudio(){
  const root=$('[data-av-experience="study-studio"]');if(!root)return;
+ // Export the legacy reading queue only; research notes live in the canonical Research Desk notebook.
+ if(!document.documentElement.dataset.avReadingQueueExportBound){
+  document.documentElement.dataset.avReadingQueueExportBound='true';
+  document.addEventListener('click',function(event){
+   const button=event.target&&event.target.closest?event.target.closest('#export-notes'):null;
+   if(!button)return;
+   event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();
+   let saved={items:[]};
+   try{saved=JSON.parse(localStorage.getItem('avanty.study.v1')||'{}')}catch(error){}
+   const items=Array.isArray(saved.items)?saved.items:[];
+   const body='AVANTY — LISTA DE LEITURAS\\n\\n'+(items.length?items.map(item=>'- '+String(item.title||'Leitura')+' ('+String(item.kind||'Referência')+')').join('\\n'):'Nenhuma leitura guardada.');
+   const blob=new Blob(['\\uFEFF'+body],{type:'text/plain;charset=utf-8'});
+   const url=URL.createObjectURL(blob),link=document.createElement('a');
+   link.href=url;link.download='avanty-lista-de-leituras.txt';
+   document.body.append(link);link.click();link.remove();URL.revokeObjectURL(url);
+  },true);
+ }
  const one=s=>$(s,root),all=s=>Array.from(root.querySelectorAll(s));
  const tabs=all('[data-studio-tab]'),panels=all('[data-studio-panel]');
  const activate=(button,focus=false)=>{
