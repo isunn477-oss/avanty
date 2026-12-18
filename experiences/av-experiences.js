@@ -186,7 +186,7 @@ function initConstellation(){
    const dx=b.x-a.x,dy=b.y-a.y,len=Math.max(1,Math.hypot(dx,dy)),bend=(i%2===0?1:-1)*Math.min(34,len*.12);
    const cx=(a.x+b.x)/2-(dy/len)*bend,cy=(a.y+b.y)/2+(dx/len)*bend;
    const d='M '+a.x+' '+a.y+' Q '+cx+' '+cy+' '+b.x+' '+b.y;
-   const group=ns('g',{class:'av-graph-edge-group '+edge.kind,'data-graph-edge-group':i});
+   const group=ns('g',{class:'av-graph-edge-group '+edge.kind+(edgeVisible(edge)?'':' is-muted'),'data-graph-edge-group':i});
    const path=ns('path',{d,class:'av-graph-edge'+(edge.kind==='documented'?' is-directed':'')+(edgeVisible(edge)?'':' is-muted'),'marker-end':edge.kind==='documented'?'url(#av-graph-arrow)':'none'});
    group.append(path);
    const title=ns('title');title.textContent=edge.label+' — '+edge.basis;group.append(title);
