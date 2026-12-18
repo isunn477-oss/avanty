@@ -147,7 +147,7 @@ if(!lab.html.includes('<div class="compare-panel">'))throw new Error('Legacy com
 lab.html=lab.html.replace('<div class="compare-panel">','<div class="compare-panel lab-legacy-compare-panel">');
 lab.html=lab.html.replace('05 / Instrumentos de investigação','CENTRO DE INVESTIGAÇÃO');
 lab.html=lab.html.replace('06 / Método e investigação','MÉTODO VISUAL · ANÁLISE DE EVIDÊNCIAS');
-lab.html=lab.html.replace('thumbnail?width=360','thumbnail&width=360');
+lab.html=lab.html.replaceAll('thumbnail?width=360','thumbnail&width=360');
 lab.html=lab.html.replace('Seu caderno de <em>estudo.</em>','Sua fila de <em>leituras.</em>');
 lab.html=lab.html.replace('Guarde referências e notas neste dispositivo. Seu caderno permanece privado e não é enviado a um servidor.','Reúna livros, artigos, documentos e aulas para consultar depois. Suas anotações de pesquisa ficam em um único caderno, na Oficina de Investigação.');
 lab.html=lab.html.replace('<h3>Biblioteca pessoal</h3><p>Adicione leituras à sua lista e registre perguntas para retomar depois.</p>','<h3>Leituras guardadas</h3><p>Uma fila de materiais para consultar. Hipóteses e notas de pesquisa ficam na aba Caderno da Oficina.</p>');
