@@ -7,8 +7,8 @@ fs.copyFileSync(path.resolve('experiences/finale.js'),path.join(root,'assets/ava
 const font='<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">';
 const css='<link rel="stylesheet" href="/assets/avanty-finale.css?v='+ver+'">';
 const js='<script src="/assets/avanty-finale.js?v='+ver+'" defer></script>';
-const premiumCss='<link rel="stylesheet" href="/assets/avanty-premium.css?v=avanty-premium-20261218-2">';
-const premiumJs='<script src="/assets/avanty-premium.js?v=avanty-premium-20261218-2" defer></script>';
+const premiumCss='<link rel="stylesheet" href="/assets/avanty-premium.css?v=avanty-premium-20261218-3">';
+const premiumJs='<script src="/assets/avanty-premium.js?v=avanty-premium-20261218-3" defer></script>';
 let n=0;
 (function walk(dir){
  for(const ent of fs.readdirSync(dir,{withFileTypes:true})){
