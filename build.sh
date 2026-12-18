@@ -8,7 +8,7 @@ mkdir -p "$PARTS"
 # Preserve the reviewed Laboratory sources before the legacy overlay is extracted.
 # The overlay contains an older site snapshot and may replace these working files.
 OVERRIDE_DIR="$(mktemp -d "${TMPDIR:-/tmp}/avanty-lab-overrides.XXXXXX")"
-for file in experiences/inject.js experiences/av-experiences.js experiences/av-experiences.css experiences/research-desk.js experiences/political-catalog.json; do
+for file in experiences/inject.js experiences/av-experiences.js experiences/av-experiences.css experiences/research-desk.js experiences/political-catalog.json experiences/build-theme.js experiences/editorial-theme.css experiences/visual-qa.css; do
   mkdir -p "$OVERRIDE_DIR/$(dirname "$file")"
   cp "$ROOT/$file" "$OVERRIDE_DIR/$file"
 done
@@ -48,7 +48,7 @@ NODE
 bash -n "$ROOT/build.sh"
 
 # Reapply the reviewed Laboratory sources after extraction and before the inner build.
-for file in experiences/inject.js experiences/av-experiences.js experiences/av-experiences.css experiences/research-desk.js experiences/political-catalog.json; do
+for file in experiences/inject.js experiences/av-experiences.js experiences/av-experiences.css experiences/research-desk.js experiences/political-catalog.json experiences/build-theme.js experiences/editorial-theme.css experiences/visual-qa.css; do
   mkdir -p "$ROOT/$(dirname "$file")"
   cp "$OVERRIDE_DIR/$file" "$ROOT/$file"
 done
