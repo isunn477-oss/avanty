@@ -90,13 +90,13 @@
   function addPlate(){
     if(!h1)return;
     var hero=h1.closest('.page-head,.home-hero,.academy-hero,.lab-hero,.institution-hero,.currents-hero,.course-hero')||h1.parentElement;
-    if(!hero||hero.querySelector('.fn-hero-plate,.av-home-artwork,.academy-visual,img'))return;
+    if(!hero||hero.querySelector('.fn-hero-plate,.av-home-artwork,.academy-visual')||(hero.querySelector('img')&&page.id!=='institution'&&page.id!=='lab'))return;
     var host=hero.querySelector('.wrap,.lab-wrap,.academy-wrap,.home-hero-shell')||h1.parentElement;
     if(!host)return;
     var figure=null;
     if(page.id==='lab'||page.id==='institution'){
       figure=document.querySelector('.av-context-figure');
-      if(figure){figure.classList.add('fn-hero-plate');host.appendChild(figure);var contextual=figure.closest('.av-contextual');if(contextual)contextual.classList.add('fn-figure-relocated');}
+      if(figure){var contextual=figure.closest('.av-contextual');figure.classList.add('fn-hero-plate');host.appendChild(figure);if(contextual)contextual.classList.add('fn-figure-relocated');}
     }
     if(!figure){
       var imgs=Array.prototype.slice.call(document.querySelectorAll('main img'));
