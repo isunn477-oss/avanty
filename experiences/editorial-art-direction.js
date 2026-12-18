@@ -170,6 +170,13 @@
   Array.prototype.slice.call(hero.querySelectorAll(
     '.eyebrow,.breadcrumbs,.lab-meta,.academy-kicker,.academy-overline,.av-eyebrow'
   )).forEach(function (node) { node.remove(); });
+  var repeatedLabel = /^(?:AVANTY\\s*[\\/·—-]|0?\\d{1,2}\\s*[\\/·—-])\\s*(?:LABORAT[ÓO]RIO|PESQUISA|INVESTIGA[CÇ][AÃ]O|INSTRUMENTOS DE INVESTIGA[CÇ][AÃ]O|ACERVO|FORMA[CÇ][AÃ]O|INSTITUI[CÇ][AÃ]O|MÉTODO|FONTES|CRÉDITOS)(?:\\b|\\s|$)/i;
+  Array.prototype.slice.call(hero.querySelectorAll('p,span,small,div,strong'))
+    .forEach(function (node) {
+      if (node === h1 || node.contains(h1) || node.children.length > 1) return;
+      var text = (node.textContent || '').replace(/\\s+/g, ' ').trim();
+      if (text && text.length < 100 && repeatedLabel.test(text)) node.remove();
+    });
 
   // Strip any remaining generated image/diagram block from the hero.
   Array.prototype.slice.call(contentRoot.children).forEach(function (node) {
