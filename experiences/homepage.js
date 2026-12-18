@@ -68,12 +68,12 @@
   const explorer = main.querySelector('.home-explorer');
   if (explorer) {
     setText('.home-eyebrow', '02 / EXPOSIÇÃO PERMANENTE · 07 CAMPOS', explorer);
-    setHTML('#home-explorer-title', 'O mapa de <em>leitura.</em>', explorer);
+    setHTML('#home-explorer-title', 'Sete campos.<br><em>Uma mesma realidade.</em>', explorer);
     setText('.home-section-heading > p',
-      'Os setores se cruzam. Cada percurso reúne fundamentos, debates, autores, fontes primárias e bibliografia crítica.',
+      'Política, economia, filosofia e história se atravessam. Escolha um campo para revelar perguntas, conceitos e caminhos de leitura.',
       explorer);
     setText('.av-atlas-heading .av-eyebrow', 'CARTOGRAFIA DAS IDEIAS · EXPOSIÇÃO INTERATIVA', explorer);
-    setHTML('.av-atlas-heading h3', 'O mapa de <em>leitura.</em>', explorer);
+    setHTML('.av-atlas-heading h3', 'Um mapa para <em>ler o mundo.</em>', explorer);
   }
 
   // 04 — The existing Rio visual archive becomes the featured dossier.
