@@ -35,6 +35,7 @@ const replacement='if (lab.includes(\'id="av-economy-export"\') || lab.includes(
 source=source.slice(0,start)+replacement+source.slice(end<0?source.length:end);
 // Normalize archived line endings so Bash recognizes every heredoc terminator.
 source=source.replace(/\r\n/g,'\n').replace(/\r/g,'\n');
+source=source.replace(/^[ \\t]*NODE[ \\t]*$/gm,'NODE');
 fs.writeFileSync(file,source);
 console.log('AVANTY_LEGACY_OBSERVATORY_GUARD=UPDATED');
 NODE
