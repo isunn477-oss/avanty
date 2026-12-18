@@ -5,7 +5,7 @@ const cssSource=path.resolve('experiences/premium-revolution.css');
 const jsSource=path.resolve('experiences/premium-revolution.js');
 if(!fs.existsSync(cssSource)||!fs.existsSync(jsSource))throw new Error('AVANTY premium design sources are missing.');
 fs.mkdirSync(assets,{recursive:true});
-const version='avanty-premium-20261218-1';
+const version='avanty-premium-20261218-2';
 fs.copyFileSync(cssSource,path.join(assets,'avanty-premium.css'));
 fs.copyFileSync(jsSource,path.join(assets,'avanty-premium.js'));
 execFileSync(process.execPath,['--check',jsSource],{stdio:'inherit'});
@@ -40,6 +40,7 @@ function walk(dir){
   if(ent.isDirectory()){walk(file);continue;}
   if(!ent.isFile()||!ent.name.endsWith('.html'))continue;
   let html=fs.readFileSync(file,'utf8');
+  html=html.replaceAll('avanty-premium-20261218-1',version);
   if(!html.includes('<html'))continue;
   const rel=path.relative(root,file).split(path.sep).join('/');
   const route=rel==='index.html'?'/':('/'+rel.replace(/index\.html$/,''));
