@@ -38,16 +38,20 @@ console.log('AVANTY_LEGACY_OBSERVATORY_GUARD=UPDATED');
 NODE
 bash -n "$ROOT/build.sh"
 
-# The extracted legacy build mistakenly asks Node to syntax-check a Bash file.
-# Convert only that invalid command to Bash's own parser before invoking it.
-AVANTY_ROOT="$ROOT" node <<'NODE'
-const fs=require('fs'),path=require('path');
-const file=path.join(process.env.AVANTY_ROOT,'build.sh');
-let source=fs.readFileSync(file,'utf8');
-const invalid=/^.*node\s+--check.*build\.sh.*$/gm;
-const matches=source.match(invalid)||[];
-if(matches.length!==1)throw new Error('Expected one invalid Node syntax check for the extracted Bash build; found '+matches.length);
-source=source.replace(invalid,'bash -n "$ROOT/build.sh"');
+# The extracted legacy build can pass a Bash file to "node --check".
+# Intercept only that case; preserve all normal Node execution and JS checks.
+node() {
+  if [[ "${1:-}" == "--check" ]]; then
+    shift
+    case "${1:-}" in
+      *.sh) bash -n "$1" ;;
+      *) command node --check "$@" ;;
+    esac
+  else
+    command node "$@"
+  fi
+}
+export -f node');
 fs.writeFileSync(file,source);
 console.log('AVANTY_LEGACY_SHELL_SYNTAX_CHECK=FIXED');
 NODE
