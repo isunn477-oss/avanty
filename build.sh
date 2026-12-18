@@ -21,7 +21,7 @@ tar -xzf "$ARCHIVE" --strip-components=1 -C "$ROOT"
 # Reconcile the extracted legacy build with the intentionally retired Observatory.
 # The historical assertion required an export button that no longer exists.
 AVANTY_ROOT="$ROOT" node <<'NODE'
-const fs=require('fs'),path=require('path'),crypto=require('crypto');
+const fs=require('fs'),path=require('path');
 const file=path.join(process.env.AVANTY_ROOT,'build.sh');
 let source=fs.readFileSync(file,'utf8');
 const marker='Economic Observatory export control missing';
@@ -471,7 +471,7 @@ NODE
 
 # Replace redirect-based Commons image paths with verified direct CDN URLs.
 node <<'NODE'
-const fs=require('fs'),path=require('path');
+const fs=require('fs'),path=require('path'),crypto=require('crypto');
 const root=path.resolve('public');
 const manifestPath=path.join(root,'assets/avanty-image-credits.json');
 const manifest=JSON.parse(fs.readFileSync(manifestPath,'utf8'));
