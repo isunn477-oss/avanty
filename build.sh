@@ -39,8 +39,8 @@ source=source.replace(/^[ \\t]*NODE[ \\t]*$/gm,'NODE');
 fs.writeFileSync(file,source);
 console.log('AVANTY_LEGACY_OBSERVATORY_GUARD=UPDATED');
 NODE
-nl -ba "$ROOT/build.sh" | sed -n '498,512p'
-sed -n '498,512l' "$ROOT/build.sh"
+nl -ba "$ROOT/build.sh" | sed -n '460,512p'
+sed -n '460,512l' "$ROOT/build.sh"
 bash -n "$ROOT/build.sh"
 
 # The extracted legacy build can pass a Bash file to "node --check".
