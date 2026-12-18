@@ -46,6 +46,13 @@ const retiredEconomyChecks=source.match(/^.*throw new Error\((['"])Economic Obse
 if(!retiredEconomyChecks.length)throw new Error('Expected retired Economic Observatory assertions were not found.');
 source=source.replace(/^.*throw new Error\((['"])Economic Observatory[^'"\n]*\1\);.*$/gm,
  '// Retired Economic Observatory assertion; the current Laboratory profile is validated by the outer build.');
+const oldRouteBundleVersion='avanty-route-bundles-20261216-1';
+const currentRouteBundleVersion='avanty-research-maps-20261218-1';
+let updatedRouteBundleAssertions=0;
+source=source.replace(/(read\\('[^']+\\.html'\\)\\.includes\\(['"]\\/assets\\/[^'"]+\\.js\\?v=)avanty-route-bundles-20261216-1/g,
+ (_match,prefix)=>{updatedRouteBundleAssertions++;return prefix+currentRouteBundleVersion;});
+if(updatedRouteBundleAssertions===0)throw new Error('No archived route JavaScript cache assertions were updated.');
+console.log('AVANTY_LEGACY_ROUTE_BUNDLE_GUARD=UPDATED assertions='+updatedRouteBundleAssertions);
 fs.writeFileSync(file,source);
 console.log('AVANTY_LEGACY_OBSERVATORY_GUARD=UPDATED');
 NODE
@@ -605,8 +612,20 @@ if(fs.existsSync(jsPath)){
  let js=fs.readFileSync(jsPath,'utf8');
  const old="function applyView(){\n  const w=900/zoom,h=550/zoom,x=(900-w)/2-panX,y=(550-h)/2-panY;\n  svg.setAttribute('viewBox',x+' '+y+' '+w+' '+h);\n }";
  const fixed="function applyView(){\n  const w=900/zoom,h=550/zoom;\n  const maxPanX=Math.max(0,(900-w)/2),maxPanY=Math.max(0,(550-h)/2);\n  panX=Math.max(-maxPanX,Math.min(maxPanX,panX));\n  panY=Math.max(-maxPanY,Math.min(maxPanY,panY));\n  const x=(900-w)/2-panX,y=(550-h)/2-panY;\n  svg.setAttribute('viewBox',x+' '+y+' '+w+' '+h);\n }";
- if(js.includes(old))js=js.replace(old,fixed);
- else if(!js.includes('const maxPanX=Math.max(0,(900-w)/2)'))throw new Error('Could not locate thinker graph pan handler');
+ if(js.includes(old)){
+  js=js.replace(old,fixed);
+ }else{
+  const currentSpectralGraph=
+   js.includes('const baseWidth=1200,baseHeight=760;')&&
+   js.includes('const w=baseWidth/zoom,h=baseHeight/zoom;')&&
+   js.includes('const maxPanX=Math.max(0,(baseWidth-w)/2),maxPanY=Math.max(0,(baseHeight-h)/2);')&&
+   js.includes('panX=Math.max(-maxPanX,Math.min(maxPanX,panX));')&&
+   js.includes('panY=Math.max(-maxPanY,Math.min(maxPanY,panY));')&&
+   js.includes('svg.setAttribute(\'viewBox\',((baseWidth-w)/2-panX)+\' \'+((baseHeight-h)/2-panY)+\' \'+w+\' \'+h);');
+  const previouslyGuardedLegacyGraph=js.includes('const maxPanX=Math.max(0,(900-w)/2)')&&js.includes('const maxPanY=Math.max(0,(550-h)/2)');
+  if(!currentSpectralGraph&&!previouslyGuardedLegacyGraph)
+   throw new Error('Thinker graph pan bounds are missing or do not match a supported graph layout.');
+ }
  fs.writeFileSync(jsPath,js);
 }
 const redirects=[];
