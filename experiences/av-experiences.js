@@ -110,7 +110,8 @@ const graphEdges=[
  {from:'marx',to:'class',label:'classes e relações de produção',kind:'concept',basis:'A análise de classe é relacionada às relações de produção, propriedade e apropriação do excedente.',source:'https://www.marxists.org/archive/marx/works/1867-c1/',sourceLabel:'Karl Marx · O capital'},
  {from:'gramsci',to:'hegemony',label:'hegemonia e sociedade civil',kind:'concept',basis:'Hegemonia descreve direção política e cultural, combinando consentimento, organização e relações de força.',source:'https://www.marxists.org/archive/gramsci/prison_notebooks/',sourceLabel:'Antonio Gramsci · Cadernos do cárcere'},
  {from:'arendt',to:'democracy',label:'ação, pluralidade e espaço público',kind:'concept',basis:'A liberdade política é associada à ação entre pessoas plurais e à existência de espaços públicos.',source:'https://www.loc.gov/exhibits/archives/arendt.html',sourceLabel:'Library of Congress · Hannah Arendt'},
- {from:'dahl',to:'democracy',label:'pluralismo e competição',kind:'concept',basis:'Dahl identifica garantias institucionais de participação, competição e fontes alternativas de informação.',source:'https://yalebooks.yale.edu/book/9780300204636/on-democracy/',sourceLabel:'Robert Dahl · On Democracy'}
+ {from:'dahl',to:'democracy',label:'pluralismo e competição',kind:'concept',basis:'Dahl identifica garantias institucionais de participação, competição e fontes alternativas de informação.',source:'https://yalebooks.yale.edu/book/9780300204636/on-democracy/',sourceLabel:'Robert Dahl · On Democracy'},
+ {from:'machiavelli',to:'state',label:'stato, fundação e conservação da ordem política',kind:'concept',basis:'Machiavel analisa a fundação, aquisição e conservação dos domínios políticos e a relação entre força, conflito e instituições. A ligação aponta para seu vocabulário de stato e para a formação da reflexão moderna sobre o Estado, sem atribuir a ele sozinho a criação do conceito.',source:'https://plato.stanford.edu/entries/machiavelli/',sourceLabel:'Stanford Encyclopedia of Philosophy · Niccolò Machiavelli'}
 ];
 function initConstellation(){
  const svg=$('#av-knowledge-graph');if(!svg)return;
@@ -478,7 +479,7 @@ const systemsData = {"institutions":{"title":"Instituições e desenvolvimento",
 function initSystems(){
  const root=$('[data-av-experience="systems-causality"]');if(!root)return;
  const one=id=>$('#'+id,root),svg=one('av-system-graph'),select=one('av-system-model'),detail=one('av-system-detail'),reset=one('av-system-reset'),shock=one('av-system-shock'),trace=one('av-system-trace'),scenario=one('av-system-scenario-output'),newInput=one('av-system-new-variable'),relationLabel=one('av-system-relation-label'),relationSign=one('av-system-relation-sign'),addButton=one('av-system-add'),saveButton=one('av-system-save'),saveStatus=one('av-system-save-status'),links=one('av-system-links');
- const storeKey='avanty.systems.custom.v2',width=1200,height=650;
+ const storeKey='avanty.systems.custom.v2',legacyStoreKey='avanty.systems.custom.v1',width=1200,height=650;
  if(!svg||!select||!detail||!reset||!shock||!trace||!scenario||!newInput||!relationLabel||!relationSign||!addButton||!saveButton||!saveStatus||!links)return;
  const baseData=JSON.parse(JSON.stringify(systemsData));
  let activeNode='institutions',activeEdge=-1,visibleTypes=new Set(['mechanism','hypothesis','association']),highlight=[],zoom=1,panX=0,panY=0,drag=null;
@@ -491,10 +492,20 @@ function initSystems(){
  function loadCustom(model){
   resetModelData(model);
   try{
-   const all=JSON.parse(localStorage.getItem(storeKey)||'{}'),saved=all[model]||{},data=systemsData[model];
+   const all=JSON.parse(localStorage.getItem(storeKey)||'{}')||{},data=systemsData[model];
+   let saved=all[model]||{};
+   if((!Array.isArray(saved.nodes)||!saved.nodes.length)&&(!Array.isArray(saved.edges)||!saved.edges.length)){
+    const legacyAll=JSON.parse(localStorage.getItem(legacyStoreKey)||'{}')||{},legacy=legacyAll[model];
+    if(legacy&&((Array.isArray(legacy.nodes)&&legacy.nodes.length)||(Array.isArray(legacy.edges)&&legacy.edges.length))){
+     saved={nodes:Array.isArray(legacy.nodes)?legacy.nodes:[],edges:Array.isArray(legacy.edges)?legacy.edges:[]};
+     all[model]=saved;
+     localStorage.setItem(storeKey,JSON.stringify(all));
+     saveStatus.textContent='Configurações de relações da versão anterior recuperadas neste dispositivo.';
+    }
+   }
    (saved.nodes||[]).forEach(n=>{if(Array.isArray(n)&&String(n[0]).startsWith('custom-')&&!data.nodes.some(x=>x[0]===n[0]))data.nodes.push(n)});
    (saved.edges||[]).forEach(e=>{if(Array.isArray(e)&&data.nodes.some(x=>x[0]===e[0])&&data.nodes.some(x=>x[0]===e[1]))data.edges.push(e)});
-  }catch(e){saveStatus.textContent='Não foi possível ler a configuração local anterior.';}
+  }catch(e){saveStatus.textContent='Não foi possível ler ou migrar a configuração local anterior.';}
  }
  function updateContext(){
   const data=current(),img=one('av-system-art-image'),caption=one('av-system-art-caption'),source=one('av-system-art-source'),question=one('av-system-question'),overview=one('av-system-overview'),overviewSource=one('av-system-overview-source');
