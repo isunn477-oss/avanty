@@ -46,6 +46,12 @@ const retiredEconomyChecks=source.match(/^.*throw new Error\((['"])Economic Obse
 if(!retiredEconomyChecks.length)throw new Error('Expected retired Economic Observatory assertions were not found.');
 source=source.replace(/^.*throw new Error\((['"])Economic Observatory[^'"\n]*\1\);.*$/gm,
  '// Retired Economic Observatory assertion; the current Laboratory profile is validated by the outer build.');
+const oldRouteBundleVersion='avanty-route-bundles-20261216-1';
+const currentRouteBundleVersion='avanty-research-maps-20261218-1';
+if(source.includes(oldRouteBundleVersion)){
+ source=source.replaceAll(oldRouteBundleVersion,currentRouteBundleVersion);
+ console.log('AVANTY_LEGACY_ROUTE_BUNDLE_GUARD=UPDATED');
+}
 fs.writeFileSync(file,source);
 console.log('AVANTY_LEGACY_OBSERVATORY_GUARD=UPDATED');
 NODE
