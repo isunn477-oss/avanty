@@ -7,6 +7,8 @@ fs.copyFileSync(path.resolve('experiences/finale.js'),path.join(root,'assets/ava
 const font='<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">';
 const css='<link rel="stylesheet" href="/assets/avanty-finale.css?v='+ver+'">';
 const js='<script src="/assets/avanty-finale.js?v='+ver+'" defer></script>';
+const premiumCss='<link rel="stylesheet" href="/assets/avanty-premium.css?v=avanty-premium-20261218-1">';
+const premiumJs='<script src="/assets/avanty-premium.js?v=avanty-premium-20261218-1" defer></script>';
 let n=0;
 (function walk(dir){
  for(const ent of fs.readdirSync(dir,{withFileTypes:true})){
@@ -15,7 +17,9 @@ let n=0;
   if(!ent.name.endsWith('.html'))continue;
   let h=fs.readFileSync(f,'utf8');
   if(h.includes('avanty-finale.css')||!h.includes('</head>')||!h.includes('</body>'))continue;
-  fs.writeFileSync(f,h.replace('</head>',font+css+'</head>').replace('</body>',js+'</body>'));n++;
+  h=h.replace(/<link[^>]*avanty-premium\.css[^>]*>/gi,'');
+  h=h.replace(/<script[^>]*avanty-premium\.js[^>]*><\/script>/gi,'');
+  fs.writeFileSync(f,h.replace('</head>',font+css+premiumCss+'</head>').replace('</body>',js+premiumJs+'</body>'));n++;
  }
 })(root);
 if(n<10)throw new Error('AVANTY finale layer injected in only '+n+' pages');
