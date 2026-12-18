@@ -42,6 +42,14 @@ if(academyStart<0||academyCheck<0)throw new Error('Expected legacy Academia navi
 const academyEnd=source.indexOf('\nNODE',academyCheck);
 if(academyEnd<0)throw new Error('Legacy Academia navigation assertion terminator was not found.');
 source=source.slice(0,academyStart)+'# Academia navigation is audited from the generated page by the outer build.\n'+source.slice(academyEnd+5);
+const yearMarker='Economic Observatory still lacks a dynamic year ceiling';
+const yearAt=source.indexOf(yearMarker);
+if(yearAt<0)throw new Error('Expected legacy Observatory year-ceiling assertion was not found.');
+const yearStart=source.lastIndexOf('\\n',yearAt)+1;
+const yearEnd=source.indexOf('\\n',yearAt);
+const yearLine=source.slice(yearStart,yearEnd<0?source.length:yearEnd);
+if(!yearLine.includes('economy.includes')||!yearLine.includes('maxYear'))throw new Error('Legacy Observatory year-ceiling assertion did not match the expected check.');
+source=source.slice(0,yearStart)+'// Retired Observatory check replaced by the Laboratory country-profile year-bound audit.'+source.slice(yearEnd<0?source.length:yearEnd);
 fs.writeFileSync(file,source);
 console.log('AVANTY_LEGACY_OBSERVATORY_GUARD=UPDATED');
 NODE
@@ -66,6 +74,7 @@ for(const match of source.matchAll(/function\s+(init[A-Z]\w*)\s*\(/g))counts[mat
 const duplicates=Object.entries(counts).filter(([,count])=>count!==1);
 if(duplicates.length)throw new Error('Duplicate Laboratory initializers: '+JSON.stringify(duplicates));
 for(const marker of ['relationLabel','relationSign','profileIndicators','av-country-profile-end'])if(!source.includes(marker))throw new Error('Reviewed Laboratory capability missing: '+marker);
+for(const marker of ['profileMaxYear=new Date().getUTCFullYear()','profileStart.max=String(profileMaxYear)','profileEnd.max=String(profileMaxYear)','endYear>profileMaxYear'])if(!source.includes(marker))throw new Error('Country profile dynamic year-bound capability missing: '+marker);
 console.log('AVANTY_LAB_SOURCE_INTEGRITY=OK');
 NODE
 
