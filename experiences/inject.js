@@ -217,18 +217,26 @@ if(!academy.html.includes('academy-course-art-thought')){
  if(academyArtCount!==3)throw new Error('Academy must receive exactly three visual course covers; found '+academyArtCount+'.');
 }
 if((academy.html.match(/class="academy-course-art academy-course-art-/g)||[]).length!==3)throw new Error('Academy visual cover count must remain exactly three.');
-const ribbonPattern=/<div class="academy-ribbon-inner">[\s\S]*?<\/div>/;
-const ribbonMatch=academy.html.match(ribbonPattern);
-if(!ribbonMatch)throw new Error('Academy learning ribbon is missing.');
-const ribbonItems=(ribbonMatch[0].match(/<div class="academy-ribbon-item">/g)||[]).length;
+const ribbonStart=academy.html.indexOf('<div class="academy-ribbon-inner">');
+if(ribbonStart<0)throw new Error('Academy learning ribbon is missing.');
+const divToken=/<\\/?div\\b[^>]*>/gi;divToken.lastIndex=ribbonStart;
+let ribbonDepth=0,ribbonEnd=-1,token;
+while((token=divToken.exec(academy.html))){
+ if(/^<\\/div/i.test(token[0]))ribbonDepth--;else ribbonDepth++;
+ if(ribbonDepth===0){ribbonEnd=divToken.lastIndex;break;}
+}
+if(ribbonEnd<0)throw new Error('Academy learning ribbon has unbalanced div elements.');
+const ribbonHtml=academy.html.slice(ribbonStart,ribbonEnd);
+const ribbonItems=(ribbonHtml.match(/<div class="academy-ribbon-item">/g)||[]).length;
 if(ribbonItems!==4)throw new Error('Academy ribbon expected four items; found '+ribbonItems+'.');
-academy.html=academy.html.replace(ribbonPattern,`<div class="academy-ribbon-inner">
+const newRibbon=`<div class="academy-ribbon-inner">
  <div class="academy-ribbon-item"><b>I</b> pensamento</div>
  <div class="academy-ribbon-item"><b>II</b> mundo</div>
  <div class="academy-ribbon-item"><b>III</b> poder</div>
  <div class="academy-ribbon-item"><b>30</b> unidades formativas</div>
-</div>`);
-academy.html = academy.html.replace('</main>', '<!-- Legacy build marker only; duplicate trilogy map is intentionally not rendered: data-av-experience="academy-trilogy-map". --></main>');
+</div>`;
+academy.html=academy.html.slice(0,ribbonStart)+newRibbon+academy.html.slice(ribbonEnd);
+academy.html = academy.html.replace('</main>', '<!-- Legacy duplicate trilogy visual removed; canonical course catalogue remains singular. --></main>');
 // The original trilogy cards are the single canonical course catalogue. Do not inject a second copy.
 const simulations = `
 <section class="av-simulation-section" data-av-experience="academy-simulations" aria-labelledby="av-simulation-title"><div class="academy-wrap">
