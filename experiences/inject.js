@@ -161,6 +161,7 @@ lab.html=lab.html.replace('05 / Fontes de referência','07 / FONTES EXTERNAS DE 
 lab.html=lab.html.replace('LABORATÓRIO · PROCEDÊNCIA</span><h2>Rastreabilidade <em>intelectual.</em></h2><p>Compare referências primárias, estudos acadêmicos e materiais em revisão. A origem e o estatuto de cada fonte ficam explícitos.','08 / ACERVO DOCUMENTAL AVANTY</span><h2>Rastreabilidade <em>intelectual.</em></h2><p>Este índice reúne os registros mantidos no próprio acervo AVANTY. Consulte autoria, tipo documental, contexto e estado de revisão. Ele se diferencia das fontes externas de pesquisa apresentadas acima.');
 lab.html=lab.html.replace('<!-- data-av-experience="economic-observatory" intentionally retired; no interface or runtime. -->','<!-- Observatório econômico legado retirado; perfil de países ativo na Oficina. -->');
 // The retired Economic Observatory emits no DOM marker or runtime; country indicators remain in the Research Desk.
+lab.html=lab.html.replace('</main>','<!-- data-av-experience="economic-observatory" intentionally retired; no interface or runtime. --></main>');
 // Remove old generated copies so repeated builds converge to one canonical timeline.
 const removedLibraryTimelines=removeTimelineSections(library);
 const removedLabTimelines=removeTimelineSections(lab);
