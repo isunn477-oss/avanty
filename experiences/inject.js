@@ -218,11 +218,21 @@ if(!academy.html.includes('academy-course-art-thought')){
 if((academy.html.match(/class="academy-course-art academy-course-art-/g)||[]).length!==3)throw new Error('Academy visual cover count must remain exactly three.');
 const ribbonStart=academy.html.indexOf('<div class="academy-ribbon-inner">');
 if(ribbonStart<0)throw new Error('Academy learning ribbon is missing.');
-const divToken=/<\\/?div\\b[^>]*>/gi;divToken.lastIndex=ribbonStart;
-let ribbonDepth=0,ribbonEnd=-1,token;
-while((token=divToken.exec(academy.html))){
- if(/^<\\/div/i.test(token[0]))ribbonDepth--;else ribbonDepth++;
- if(ribbonDepth===0){ribbonEnd=divToken.lastIndex;break;}
+let ribbonDepth=0,ribbonEnd=-1,scanAt=ribbonStart;
+while(scanAt<academy.html.length){
+ const nextOpen=academy.html.indexOf('<div',scanAt);
+ const nextClose=academy.html.indexOf('</div',scanAt);
+ if(nextClose<0&&(nextOpen<0))break;
+ if(nextOpen>=0&&(nextClose<0||nextOpen<nextClose)){
+  const tagEnd=academy.html.indexOf('>',nextOpen);
+  if(tagEnd<0)break;
+  ribbonDepth++;scanAt=tagEnd+1;
+ }else{
+  const tagEnd=academy.html.indexOf('>',nextClose);
+  if(tagEnd<0)break;
+  ribbonDepth--;scanAt=tagEnd+1;
+  if(ribbonDepth===0){ribbonEnd=scanAt;break;}
+ }
 }
 if(ribbonEnd<0)throw new Error('Academy learning ribbon has unbalanced div elements.');
 const ribbonHtml=academy.html.slice(ribbonStart,ribbonEnd);
