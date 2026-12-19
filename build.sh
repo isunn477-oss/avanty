@@ -547,7 +547,8 @@ console.log('AVANTY_WIKIMEDIA_DIRECT_THUMBS='+Object.keys(commonsDirectImageUrls
 
 // The generated CSS/JS bundles were updated but their URL version was not.
 // Vercel serves /assets with a 7-day cache, so force a new cache key.
-const assetVersion='avanty-integrity-20261217-1';
+const assetVersion='avanty-integrity-20261219-2';
+const academyCoverVersion='avanty-editorial-cover-20261219-1';
 let cacheBustedPages=0;
 function bumpBundleReferences(dir){
  for(const ent of fs.readdirSync(dir,{withFileTypes:true})){
@@ -556,6 +557,28 @@ function bumpBundleReferences(dir){
   if(!ent.isFile()||!ent.name.endsWith('.html'))continue;
   let html=fs.readFileSync(file,'utf8');
   const before=html;
+  const relativePage=path.relative(root,file).replace(/\\\\/g,'/');
+  if(relativePage==='academia/index.html'){
+    // The hero's final cover rules used a descendant selector that could never
+    // match the live page, whose body had no .academy-page wrapper.
+    if(!/<style\\s+id=["']academy-cover-final["']/.test(html))throw new Error('Academy final cover stylesheet is missing.');
+    if(!/<body\\b[^>]*class=["'][^"']*\\bacademy-page\\b/.test(html)){
+      const bodyOpen=html.match(/<body\\b[^>]*>/);
+      if(!bodyOpen)throw new Error('Academy body element is missing.');
+      if(/\\bclass=["']/.test(bodyOpen[0])){
+        html=html.replace(/(<body\\b[^>]*\\bclass=["'])([^"']*)/,(_match,prefix,classes)=>prefix+(classes?classes+' ':'')+'academy-page');
+      }else html=html.replace(/<body\\b/,'<body class="academy-page"');
+    }
+    html=html.replaceAll('body .academy-page','body.academy-page');
+    html=html.replaceAll('avanty-editorial-cover-20261217-1',academyCoverVersion);
+    const coverUrl='/academia/assets/ebook-cover-editorial.svg?v='+academyCoverVersion;
+    const coverFile=path.join(root,'academia/assets/ebook-cover-editorial.svg');
+    if(!html.includes('class="academy-book-cover"')||!html.includes(coverUrl)||!html.includes('body.academy-page img.academy-book-cover'))
+      throw new Error('Academy e-book cover markup, version or visibility rules are incomplete.');
+    if(!fs.existsSync(coverFile)||fs.statSync(coverFile).size<1000)
+      throw new Error('Academy e-book cover asset is missing or unexpectedly small.');
+    console.log('AVANTY_ACADEMY_EBOOK_COVER=VISIBLE body=academy-page asset='+fs.statSync(coverFile).size);
+  }
   for (const staleVersion of [
    'avanty-route-bundles-20261216-1',
    'avanty-visual-qa-20261217-2',
