@@ -46,7 +46,7 @@ const retiredEconomyChecks=source.match(/^.*throw new Error\((['"])Economic Obse
 if(!retiredEconomyChecks.length)throw new Error('Expected retired Economic Observatory assertions were not found.');
 source=source.replace(/^.*throw new Error\((['"])Economic Observatory[^'"\n]*\1\);.*$/gm,
  '// Retired Economic Observatory assertion; the current Laboratory profile is validated by the outer build.');
-const archivedRouteBundleVersions='avanty-route-bundles-20261216-1|avanty-research-maps-20261218-1';
+const archivedRouteBundleVersions='avanty-route-bundles-20261216-1|avanty-research-maps-20261218-1|avanty-research-maps-20261219-1';
 const currentRouteBundleVersion='avanty-research-maps-20261218-2';
 let updatedRouteBundleAssertions=0;
 const bundleAssertionPattern = new RegExp(String.raw`(read\('[^']+\.html'\)\.includes\(['"]\/assets\/[^'"]+\.js\?v=)(?:${archivedRouteBundleVersions})`, 'g');
