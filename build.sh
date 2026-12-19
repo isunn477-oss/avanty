@@ -547,7 +547,8 @@ console.log('AVANTY_WIKIMEDIA_DIRECT_THUMBS='+Object.keys(commonsDirectImageUrls
 
 // The generated CSS/JS bundles were updated but their URL version was not.
 // Vercel serves /assets with a 7-day cache, so force a new cache key.
-const assetVersion='avanty-integrity-20261217-1';
+const assetVersion='avanty-integrity-20261219-2';
+const academyCoverVersion='avanty-editorial-cover-20261219-1';
 let cacheBustedPages=0;
 function bumpBundleReferences(dir){
  for(const ent of fs.readdirSync(dir,{withFileTypes:true})){
@@ -556,6 +557,27 @@ function bumpBundleReferences(dir){
   if(!ent.isFile()||!ent.name.endsWith('.html'))continue;
   let html=fs.readFileSync(file,'utf8');
   const before=html;
+  const relativePage=path.relative(root,file).replace(/\\/g,'/');
+  if(relativePage==='academia/index.html'){
+    // The live page body must satisfy the cover's final visibility selectors.
+    if(!/<style\s+id=["']academy-cover-final["']/.test(html))throw new Error('Academy final cover stylesheet is missing.');
+    if(!/<body\b[^>]*class=["'][^"']*\bacademy-page\b/.test(html)){
+      const bodyOpen=html.match(/<body\b[^>]*>/);
+      if(!bodyOpen)throw new Error('Academy body element is missing.');
+      if(/\bclass=["']/.test(bodyOpen[0])){
+        html=html.replace(/(<body\b[^>]*\bclass=["'])([^"']*)/,(_match,prefix,classes)=>prefix+(classes?classes+' ':'')+'academy-page');
+      }else html=html.replace(/<body\b/,'<body class="academy-page"');
+    }
+    html=html.replaceAll('body .academy-page','body.academy-page');
+    html=html.replaceAll('avanty-editorial-cover-20261217-1',academyCoverVersion);
+    const coverUrl='/academia/assets/ebook-cover-editorial.svg?v='+academyCoverVersion;
+    const coverFile=path.join(root,'academia/assets/ebook-cover-editorial.svg');
+    if(!html.includes('class="academy-book-cover"')||!html.includes(coverUrl)||!html.includes('body.academy-page img.academy-book-cover'))
+      throw new Error('Academy e-book cover markup, version or visibility rules are incomplete.');
+    if(!fs.existsSync(coverFile)||fs.statSync(coverFile).size<1000)
+      throw new Error('Academy e-book cover asset is missing or unexpectedly small.');
+    console.log('AVANTY_ACADEMY_EBOOK_COVER=VISIBLE body=academy-page asset='+fs.statSync(coverFile).size);
+  }
   for (const staleVersion of [
    'avanty-route-bundles-20261216-1',
    'avanty-visual-qa-20261217-2',
@@ -618,8 +640,12 @@ if(libraryTimelineCount!==1)throw new Error('The Library must contain exactly on
 if(laboratoryTimelineCount!==0)throw new Error('The Laboratory must not contain the global timeline; found '+laboratoryTimelineCount);
 const timelineCss=fs.readFileSync(path.join(root,'assets/av-experiences-library.css'),'utf8');
 if(!timelineCss.includes('AVANTY_QA: TIMELINE_PROPORTIONS_V1'))throw new Error('Timeline proportion rules missing from the Library CSS bundle.');
+if(!timelineCss.includes('AVANTY_QA: TIMELINE_FULL_WIDTH_V1'))throw new Error('Full-width timeline correction missing from the Library CSS bundle.');
+const authorCss=fs.readFileSync(path.join(root,'assets/av-experiences-lab.css'),'utf8');
+if(!authorCss.includes('AVANTY_QA: AUTHOR_COMPARISON_TABLET_V1'))throw new Error('Tablet author comparison correction missing from the Laboratory CSS bundle.');
 console.log('AVANTY_SINGLE_TIMELINE=OK library=1 laboratory=0');
 console.log('AVANTY_TIMELINE_PROPORTIONS=OK maxWidth=1160px events=2-column');
+console.log('AVANTY_RESPONSIVE_LAYOUT_FIXES=OK timeline=full-width authors=tablet');
 const darkSurfaceChecks=[
  ['editorial-atlas.css','AVANTY_QA: TIMELINE_SURFACE_DARK_V1'],
  ['editorial-library.css','AVANTY_QA: LIBRARY_SURFACE_DARK_V1'],
@@ -641,6 +667,10 @@ if((homeHtml.split('class="av-home-artwork"').length-1)!==1) throw new Error('Ho
 if(academyHtml.includes('<section class="av-academy-map-section"')) throw new Error('Duplicate Academy trilogy map remains in generated HTML.');
 if((academyHtml.split('<article class="academy-course"').length-1)!==3) throw new Error('Academy must contain exactly three course cards.');
 if((academyHtml.split('id="trilogia"').length-1)!==1) throw new Error('Academy trilogy section must exist exactly once.');
+if(!/<body\b[^>]*class=["'][^"']*\bacademy-page\b/.test(academyHtml))throw new Error('Academy body class required by cover visibility rules is missing.');
+if(!academyHtml.includes('/academia/assets/ebook-cover-editorial.svg?v='+academyCoverVersion))throw new Error('Academy e-book cover is not referenced with its refreshed asset version.');
+if(!academyHtml.includes('body.academy-page img.academy-book-cover'))throw new Error('Academy e-book cover final visibility rule is missing.');
+console.log('AVANTY_ACADEMY_COVER_VISIBILITY=OK');
 console.log('AVANTY_HOMEPAGE_INITIAL_LAYOUT=OK');
 console.log('AVANTY_HOMEPAGE_SINGLE_HERO_IMAGE=OK');
 console.log('AVANTY_ACADEMY_SINGLE_TRILOGY=OK courses=3');
