@@ -557,17 +557,16 @@ function bumpBundleReferences(dir){
   if(!ent.isFile()||!ent.name.endsWith('.html'))continue;
   let html=fs.readFileSync(file,'utf8');
   const before=html;
-  const relativePage=path.relative(root,file).replace(/\\\\/g,'/');
+  const relativePage=path.relative(root,file).replace(/\\/g,'/');
   if(relativePage==='academia/index.html'){
-    // The hero's final cover rules used a descendant selector that could never
-    // match the live page, whose body had no .academy-page wrapper.
-    if(!/<style\\s+id=["']academy-cover-final["']/.test(html))throw new Error('Academy final cover stylesheet is missing.');
-    if(!/<body\\b[^>]*class=["'][^"']*\\bacademy-page\\b/.test(html)){
-      const bodyOpen=html.match(/<body\\b[^>]*>/);
+    // The live page body must satisfy the cover's final visibility selectors.
+    if(!/<style\s+id=["']academy-cover-final["']/.test(html))throw new Error('Academy final cover stylesheet is missing.');
+    if(!/<body\b[^>]*class=["'][^"']*\bacademy-page\b/.test(html)){
+      const bodyOpen=html.match(/<body\b[^>]*>/);
       if(!bodyOpen)throw new Error('Academy body element is missing.');
-      if(/\\bclass=["']/.test(bodyOpen[0])){
-        html=html.replace(/(<body\\b[^>]*\\bclass=["'])([^"']*)/,(_match,prefix,classes)=>prefix+(classes?classes+' ':'')+'academy-page');
-      }else html=html.replace(/<body\\b/,'<body class="academy-page"');
+      if(/\bclass=["']/.test(bodyOpen[0])){
+        html=html.replace(/(<body\b[^>]*\bclass=["'])([^"']*)/,(_match,prefix,classes)=>prefix+(classes?classes+' ':'')+'academy-page');
+      }else html=html.replace(/<body\b/,'<body class="academy-page"');
     }
     html=html.replaceAll('body .academy-page','body.academy-page');
     html=html.replaceAll('avanty-editorial-cover-20261217-1',academyCoverVersion);
