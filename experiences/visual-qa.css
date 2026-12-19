@@ -91,3 +91,46 @@
  .av-era-events article{grid-template-columns:64px minmax(0,1fr);gap:10px}
  #av-knowledge-graph{max-height:none}
 }
+
+/* AVANTY_QA: TIMELINE_FULL_WIDTH_V1 — a single active period must use the whole timeline row. */
+.av-timeline-events{
+ display:block!important;
+ width:100%!important;
+ min-width:0!important;
+ box-sizing:border-box!important;
+}
+.av-timeline-events>.av-era-block{
+ display:block!important;
+ width:100%!important;
+ max-width:none!important;
+ min-width:0!important;
+ box-sizing:border-box!important;
+}
+.av-timeline-events .av-era-events{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ min-width:0!important;
+}
+.av-timeline-events .av-era-events article{min-width:0!important}
+.av-timeline-events .av-era-events article>div:last-child{min-width:0!important}
+@media(max-width:680px){
+ .av-timeline-events .av-era-events{grid-template-columns:minmax(0,1fr)!important}
+}
+
+/* AVANTY_QA: AUTHOR_COMPARISON_TABLET_V1 — preserve readable author cards and give the comparison full width. */
+@media(min-width:681px) and (max-width:820px){
+ .av-author-pair{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:12px!important;
+ }
+ .av-author-pair>article:first-child{grid-column:1!important;grid-row:1!important}
+ .av-author-pair>article:last-child{grid-column:2!important;grid-row:1!important}
+ .av-author-pair>.av-author-axis{grid-column:1/-1!important;grid-row:2!important;min-width:0!important}
+ .av-author-pair>article{min-width:0!important;padding:16px!important}
+ .av-author-pair>article h3{font-size:clamp(22px,3vw,27px)!important}
+ .av-author-axis section{
+  grid-template-columns:minmax(110px,.6fr) minmax(0,1.4fr)!important;
+  gap:7px 14px!important;
+ }
+ .av-author-axis section span,.av-author-axis section p{min-width:0!important;overflow-wrap:anywhere}
+}
