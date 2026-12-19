@@ -640,8 +640,12 @@ if(libraryTimelineCount!==1)throw new Error('The Library must contain exactly on
 if(laboratoryTimelineCount!==0)throw new Error('The Laboratory must not contain the global timeline; found '+laboratoryTimelineCount);
 const timelineCss=fs.readFileSync(path.join(root,'assets/av-experiences-library.css'),'utf8');
 if(!timelineCss.includes('AVANTY_QA: TIMELINE_PROPORTIONS_V1'))throw new Error('Timeline proportion rules missing from the Library CSS bundle.');
+if(!timelineCss.includes('AVANTY_QA: TIMELINE_FULL_WIDTH_V1'))throw new Error('Full-width timeline correction missing from the Library CSS bundle.');
+const authorCss=fs.readFileSync(path.join(root,'assets/av-experiences-lab.css'),'utf8');
+if(!authorCss.includes('AVANTY_QA: AUTHOR_COMPARISON_TABLET_V1'))throw new Error('Tablet author comparison correction missing from the Laboratory CSS bundle.');
 console.log('AVANTY_SINGLE_TIMELINE=OK library=1 laboratory=0');
 console.log('AVANTY_TIMELINE_PROPORTIONS=OK maxWidth=1160px events=2-column');
+console.log('AVANTY_RESPONSIVE_LAYOUT_FIXES=OK timeline=full-width authors=tablet');
 const darkSurfaceChecks=[
  ['editorial-atlas.css','AVANTY_QA: TIMELINE_SURFACE_DARK_V1'],
  ['editorial-library.css','AVANTY_QA: LIBRARY_SURFACE_DARK_V1'],
@@ -663,6 +667,10 @@ if((homeHtml.split('class="av-home-artwork"').length-1)!==1) throw new Error('Ho
 if(academyHtml.includes('<section class="av-academy-map-section"')) throw new Error('Duplicate Academy trilogy map remains in generated HTML.');
 if((academyHtml.split('<article class="academy-course"').length-1)!==3) throw new Error('Academy must contain exactly three course cards.');
 if((academyHtml.split('id="trilogia"').length-1)!==1) throw new Error('Academy trilogy section must exist exactly once.');
+if(!/<body\b[^>]*class=["'][^"']*\bacademy-page\b/.test(academyHtml))throw new Error('Academy body class required by cover visibility rules is missing.');
+if(!academyHtml.includes('/academia/assets/ebook-cover-editorial.svg?v='+academyCoverVersion))throw new Error('Academy e-book cover is not referenced with its refreshed asset version.');
+if(!academyHtml.includes('body.academy-page img.academy-book-cover'))throw new Error('Academy e-book cover final visibility rule is missing.');
+console.log('AVANTY_ACADEMY_COVER_VISIBILITY=OK');
 console.log('AVANTY_HOMEPAGE_INITIAL_LAYOUT=OK');
 console.log('AVANTY_HOMEPAGE_SINGLE_HERO_IMAGE=OK');
 console.log('AVANTY_ACADEMY_SINGLE_TRILOGY=OK courses=3');
