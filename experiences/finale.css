@@ -275,3 +275,78 @@ html[data-av-theme="light"] body :is(.library-tools,.library-filters,.home-disco
 html[data-av-theme="light"] body :is(.library-filter,.av-reset,.av-graph-view-controls button,.av-studio-actions button:not(.av-studio-button),.av-system-layers button,.av-author-modes button,.av-timeline-controls button:not([aria-pressed="true"])){background:#f9f2e6!important;color:#3a2a2e!important;border:1px solid rgba(122,86,52,.35)!important;box-shadow:none!important}
 html[data-av-theme="light"] body :is(.library-filter,.av-system-layers button,.av-author-modes button,.av-timeline-controls button):is(.active,.is-active,[aria-pressed="true"],[aria-selected="true"]){background:linear-gradient(180deg,#7a3450,#5a2236)!important;color:#fff4ea!important;border-color:#5a2236!important}
 html[data-av-theme="light"][data-av-theme="light"] body :is(input.search,.library-tools input,.library-tools .search,input[type="search"]){background-color:#fbf6ec!important;background-image:none!important;color:#2a2024!important;border:1px solid rgba(122,86,52,.4)!important}
+
+/* =========================================================
+   FINALE III — vinho profundo, estrutura em bandas e índice lateral
+   ========================================================= */
+:root{
+  --fn-bg:#13090f;
+  --fn-panel-a:#2a1320;--fn-panel-b:#170b11;
+  --fn-wine:#7a2742;--fn-wine-d:#4a1428;--fn-wine-l:#a8506d;
+  --fn-wline:rgba(168,80,109,.30);
+  --fn-hair:rgba(246,208,218,.09);
+  --fn-soft:#d0bfb8;--fn-mute:#a39089;
+}
+html:not([data-av-theme="light"]):not(#fn) body{background:radial-gradient(80% 45% at 88% -8%,rgba(122,39,66,.50),transparent 62%),radial-gradient(60% 40% at 0% 100%,rgba(74,20,40,.55),transparent 65%),#13090f!important;background-attachment:fixed}
+html:not([data-av-theme="light"]):not(#fn) body :is(main,.academy-page,.institution-page,.lab-content,.source-section){background:transparent!important}
+
+/* Cabeçalho e rodapé em vinho */
+html:not([data-av-theme="light"]):not(#fn) body .header{background:linear-gradient(180deg,rgba(30,10,19,.95),rgba(20,8,14,.84))!important;border-bottom:1px solid var(--fn-wline)!important}
+html:not([data-av-theme="light"]):not(#fn) body .footer{background:linear-gradient(180deg,#1f0d17,#0f060a)!important;border-top:1px solid var(--fn-wline)!important}
+html:not([data-av-theme="light"]):not(#fn) body .page-head{background:radial-gradient(70% 120% at 85% 0%,rgba(122,39,66,.55),transparent 65%),linear-gradient(180deg,#26101b,#13090f)!important;box-shadow:inset 0 -1px 0 var(--fn-wline)}
+
+/* Bandas de seção alternadas: ritmo vertical e hierarquia */
+html:not([data-av-theme="light"]):not(#fn) body main>section:not([class*="hero"]):not(.lab-hero):nth-of-type(even){background:linear-gradient(180deg,rgba(90,24,46,.34),rgba(52,14,30,.14) 70%,transparent)!important;box-shadow:inset 0 1px 0 var(--fn-wline),inset 0 -1px 0 rgba(168,80,109,.12)}
+html:not([data-av-theme="light"]):not(#fn) body main>section:not([class*="hero"]):not(.lab-hero):nth-of-type(odd){box-shadow:inset 0 1px 0 rgba(168,80,109,.12)}
+
+/* Superfícies: cartões com filete vinho no topo */
+html:not([data-av-theme="light"]):not(#fn) body :is(.glossary-item,.thinker-group,.card,.path-card,.academy-course,.av-era-event,.av-contextual,.av-home-atlas,.av-atlas-detail,.av-graph-detail,.av-system-detail,.av-library-plate,.shelf-panel,.av-method-detail,.av-simulation-stage,.concept-card,.compare-panel,main article){background-color:#190b12!important;background-image:linear-gradient(180deg,#2a1320,#170b11)!important;border:1px solid var(--fn-wline)!important;box-shadow:inset 0 2px 0 var(--fn-wine),0 30px 60px -46px #000!important}
+html:not([data-av-theme="light"]):not(#fn) body :is(.glossary-item,.thinker-group,.card,.path-card,.academy-course,.av-era-event,.concept-card,main article):hover{box-shadow:inset 0 2px 0 var(--fn-bronze),0 34px 60px -36px #000!important;border-color:rgba(208,175,134,.45)!important}
+/* Palcos e ferramentas */
+html:not([data-av-theme="light"]):not(#fn) body :is(.av-atlas-map,.av-graph-stage,.home-discovery-bar,.library-tools,.av-timeline-section,.av-system-context,.av-simulation-section,.av-method-section){background-color:#150a10!important;background-image:linear-gradient(180deg,rgba(74,20,40,.35),rgba(20,8,14,.3))!important;border-color:var(--fn-wline)!important}
+html:not([data-av-theme="light"]):not(#fn) body .av-system-stage{background-color:#14090f!important}
+html:not([data-av-theme="light"]):not(#fn) body :is(select,input[type="text"],input[type="search"],input:not([type]),textarea){background-color:#12070c!important;border-color:rgba(168,80,109,.42)!important}
+html:not([data-av-theme="light"]):not(#fn) body :is(.library-tools,.home-discovery-bar) input{background-color:#12070c!important}
+
+/* Faixas creme viram bandas vinho profundo */
+html:not([data-av-theme="light"]):not(#fn) body :is(.academy-section,.av-editorial-standard){background:radial-gradient(70% 90% at 90% 0%,rgba(168,80,109,.22),transparent 65%),linear-gradient(160deg,#341424,#180b12)!important;color:var(--fn-ink)!important;box-shadow:inset 0 1px 0 var(--fn-wline),inset 0 -1px 0 var(--fn-wline)}
+html:not([data-av-theme="light"]):not(#fn) body :is(.academy-section,.av-editorial-standard) :is(h2,h3):not(.academy-course *){color:var(--fn-ink)!important}
+html:not([data-av-theme="light"]):not(#fn) body :is(.academy-section,.av-editorial-standard)>*>p,html:not([data-av-theme="light"]):not(#fn) body :is(.academy-section,.av-editorial-standard) .academy-section-intro{color:var(--fn-soft)!important}
+
+/* Marcadores, divisores e detalhes vinho */
+html:not([data-av-theme="light"]):not(#fn) body :is(.eyebrow,.home-eyebrow,.av-eyebrow,.av-academy-eyebrow)::before{width:46px;height:2px;background:linear-gradient(90deg,var(--fn-wine-l),var(--fn-bronze));opacity:1}
+html:not([data-av-theme="light"]):not(#fn) body hr{background:linear-gradient(90deg,transparent,var(--fn-wline),var(--fn-bronze) 50%,var(--fn-wline),transparent)}
+html:not([data-av-theme="light"]):not(#fn) body tbody tr:hover{background:rgba(122,39,66,.2)}
+html:not([data-av-theme="light"]):not(#fn) body table th{background:rgba(90,24,46,.5)}
+html{scrollbar-color:#6b2340 #13090f}
+::-webkit-scrollbar-track{background:#13090f}::-webkit-scrollbar-thumb{background:#5a1d33;border-color:#13090f}::-webkit-scrollbar-thumb:hover{background:var(--fn-wine-l)}
+html:not([data-av-theme="light"]):not(#fn) body :is(.library-filter,.home-filter-row button):is(.active,.is-active,[aria-pressed="true"]){background:linear-gradient(180deg,#8a2e4c,#5a1d33)!important;border-color:var(--fn-wine-l)!important}
+
+/* ----- Índice lateral de seções (páginas longas) ----- */
+.fn-rail{position:fixed;right:clamp(10px,1.4vw,26px);top:50%;transform:translateY(-50%);z-index:60;display:none;flex-direction:column;gap:2px;padding:12px 4px}
+.fn-rail a{position:relative;display:flex;align-items:center;justify-content:flex-end;height:22px;text-decoration:none}
+.fn-rail a i{display:block;width:8px;height:8px;border:1px solid var(--fn-wine-l);border-radius:50%;background:transparent;transition:all .4s var(--fn-ease)}
+.fn-rail a span{position:absolute;right:22px;white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis;padding:.45em .8em;font:500 11px var(--fn-sans);letter-spacing:.08em;color:var(--fn-ink);background:rgba(24,9,16,.96);border:1px solid var(--fn-wline);opacity:0;transform:translateX(6px);pointer-events:none;transition:opacity .3s,transform .4s var(--fn-ease)}
+.fn-rail a:hover span,.fn-rail a:focus-visible span{opacity:1;transform:none}
+.fn-rail a:hover i{background:var(--fn-wine-l)}
+.fn-rail a.on i{width:10px;height:22px;border-radius:5px;background:linear-gradient(180deg,var(--fn-bronze),var(--fn-wine-l));border-color:var(--fn-bronze);box-shadow:0 0 14px rgba(208,175,134,.45)}
+@media(min-width:1280px){.fn-rail.show{display:flex}}
+@media(max-width:1279px){.fn-rail{display:none!important}}
+
+html:not([data-av-theme="light"]):not(#fn) body main>section:not([class*="hero"]):not([class*="closing"]):not([class*="final"]):not(.lab-hero):nth-of-type(odd){background:transparent!important}
+
+/* ----- Ritmo de grade e legendas: sem órfãos, sem textos colados ----- */
+main .grid>:last-child:nth-child(3n+1),main .av-era-events>:last-child:nth-child(odd),main .av-archive-grid>:last-child:nth-child(odd),main .av-studio-brief-grid>:last-child:nth-child(3n+1){grid-column:1/-1}
+figure[class*="av-"] figcaption{display:flex!important;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.2rem .9rem}
+.av-atlas-artwork figcaption{flex-direction:column;align-items:flex-start;justify-content:flex-start}
+.av-atlas-artwork figcaption>*{display:block}
+.fn-dup{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+
+/* Homepage nova e listas de fontes: mesma paleta vinho */
+html:not([data-av-theme="light"]):not(#fn) body :is(.source-list,.av-source-list){background:rgba(168,80,109,.20)!important;border-color:var(--fn-wline)!important}
+html:not([data-av-theme="light"]):not(#fn) body :is(a.source,.source-list>*){background:linear-gradient(180deg,#2a1320,#170b11)!important;box-shadow:inset 0 2px 0 var(--fn-wine)}
+html:not([data-av-theme="light"]):not(#fn) body :is(a.source,.source-list>*):hover{box-shadow:inset 0 2px 0 var(--fn-bronze)}
+html:not([data-av-theme="light"]):not(#fn) body :is(.atlas,.fr,.pn,.glossary,.av-author-comparison,.av-simulation-layout,.academy-hero,.hd){background-color:#190b12!important;background-image:linear-gradient(180deg,#2a1320,#170b11)!important;border-color:var(--fn-wline)!important}
+html:not([data-av-theme="light"]):not(#fn) body :is(.hd){background-image:linear-gradient(180deg,rgba(30,10,19,.96),rgba(20,8,14,.88))!important}
+html:not([data-av-theme="light"]):not(#fn) body :is(section.section){background-color:transparent!important}
+html:not([data-av-theme="light"]):not(#fn) body :is(.academy-hero){background-image:radial-gradient(70% 120% at 85% 0%,rgba(122,39,66,.55),transparent 65%),linear-gradient(180deg,#26101b,#13090f)!important}

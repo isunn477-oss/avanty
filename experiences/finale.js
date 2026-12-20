@@ -24,6 +24,49 @@
   onScroll();
 
 
+
+
+  /* ---- títulos duplicados (mesmo texto repetido num painel interno) ---- */
+  function dedupeHeads() {
+    var seen = {};
+    Array.prototype.forEach.call(d.querySelectorAll('main h2'), function (h) {
+      var t = h.textContent.replace(/\s+/g, ' ').trim().toLowerCase();
+      if (!t) return;
+      if (seen[t]) h.classList.add('fn-dup'); else seen[t] = 1;
+    });
+    // h3 que repete literalmente o h2 imediatamente anterior (painel interno)
+    var prev = null;
+    Array.prototype.forEach.call(d.querySelectorAll('main h2, main h3'), function (h) {
+      var t = h.textContent.replace(/\s+/g, ' ').trim().toLowerCase();
+      if (h.tagName === 'H2') { prev = t; return; }
+      if (prev && t === prev) h.classList.add('fn-dup');
+    });
+  }
+  dedupeHeads();
+  /* ---- índice lateral de seções (scrollspy) ---- */
+  (function () {
+    var hs = Array.prototype.filter.call(d.querySelectorAll('main h2'), function (h) { return h.textContent.trim().length > 2 && h.getBoundingClientRect().width > 0; });
+    if (hs.length < 4) return;
+    var nav = d.createElement('nav'); nav.className = 'fn-rail'; nav.setAttribute('aria-label', 'Seções desta página');
+    var links = [], used = {};
+    hs.forEach(function (h, i) {
+      var id = h.id || h.closest('section[id]') && h.closest('section[id]').id;
+      if (!id) { id = 'secao-' + (i + 1); while (used[id] || d.getElementById(id)) id += '-x'; h.id = id; }
+      used[id] = 1;
+      var a = d.createElement('a'); a.href = '#' + id; a.innerHTML = '<span></span><i></i>'; a.firstChild.textContent = h.textContent.replace(/\s+/g, ' ').trim();
+      a.setAttribute('aria-label', a.firstChild.textContent); nav.appendChild(a); links.push([h, a]);
+    });
+    d.body.appendChild(nav); nav.classList.add('show');
+    var ticking2 = false;
+    function spy() {
+      var mid = window.innerHeight * 0.38, cur = 0;
+      links.forEach(function (p, i) { if (p[0].getBoundingClientRect().top < mid) cur = i; });
+      links.forEach(function (p, i) { p[1].classList.toggle('on', i === cur); });
+      ticking2 = false;
+    }
+    window.addEventListener('scroll', function () { if (!ticking2) { ticking2 = true; requestAnimationFrame(spy); } }, { passive: true });
+    window.addEventListener('resize', spy); spy();
+  })();
   /* AVANTY_CURSOR_SPOTLIGHT_DISABLED: sem foco luminoso seguindo o ponteiro. */
 
   /* ---- botões primários com leve magnetismo ---- */
@@ -68,6 +111,7 @@
     Array.prototype.forEach.call(d.querySelectorAll('[data-fn-tc]'), function (n) { n.removeAttribute('data-fn-tc'); n.style.removeProperty('color'); });
   }
   function guard(scope) {
+    dedupeHeads();
     var nodes = (scope || d.body).querySelectorAll('*');
     for (var i = 0; i < nodes.length; i++) {
       var n = nodes[i], tag = n.tagName;
