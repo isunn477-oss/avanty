@@ -7,7 +7,7 @@ fs.copyFileSync(path.resolve('experiences/finale.css'),path.join(root,'assets/av
 fs.copyFileSync(path.resolve('experiences/finale.js'),path.join(root,'assets/avanty-finale.js'));
 fs.copyFileSync(path.resolve('experiences/editorial-art-direction.css'),path.join(root,'assets/avanty-editorial-art.css'));
 fs.copyFileSync(path.resolve('experiences/editorial-art-direction.js'),path.join(root,'assets/avanty-editorial-art.js'));
-const font='<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">';
+const font='<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap">';
 const css='<link rel="stylesheet" href="/assets/avanty-finale.css?v='+ver+'">';
 const js='<script src="/assets/avanty-finale.js?v='+ver+'" defer></script>';
 const premiumCss='<link rel="stylesheet" href="/assets/avanty-premium.css?v=avanty-premium-20261218-7">';

@@ -23,19 +23,6 @@
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
 
-  /* ---- revelação editorial de títulos e figuras ---- */
-  var targets = d.querySelectorAll('main h2, main figure, .home-pillar, .academy-course, .path-card, .concept-card');
-  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('fn-in'); io.unobserve(e.target); } });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }) : null;
-  Array.prototype.forEach.call(targets, function (t, i) {
-    if (t.closest('.av-home-reveal') || t.classList.contains('av-home-reveal') || t.closest('.av-lightbox,.av-overlay') || t.closest('.home-hero')) return;
-    var r = t.getBoundingClientRect();
-    if (r.top < window.innerHeight * 0.9 && r.bottom > 0) return; // já visível: não esconder
-    t.classList.add('fn-r'); t.style.setProperty('--fn-d', ((i % 4) * 0.07).toFixed(2) + 's');
-    if (io) io.observe(t); else t.classList.add('fn-in');
-  });
-  setTimeout(function () { Array.prototype.forEach.call(d.querySelectorAll('.fn-r:not(.fn-in)'), function (n) { var r = n.getBoundingClientRect(); if (r.top < window.innerHeight) n.classList.add('fn-in'); }); }, 2600);
 
   /* AVANTY_CURSOR_SPOTLIGHT_DISABLED: sem foco luminoso seguindo o ponteiro. */
 
@@ -51,8 +38,35 @@
   }
 
   /* AVANTY_THEME_NO_INLINE_COLOR_LOCK:
-     A rotina mantém apenas o piso tipográfico. Cores ficam sob controle do tema CSS,
-     evitando estilos inline persistentes ao alternar entre claro e escuro. */
+     O reparo de contraste é aplicado por elemento (data-fn-tc) e SEMPRE limpo e
+     recalculado a cada troca de tema claro/escuro, então nunca fica preso a um tema. */
+  function parse(s) { var m = s && s.match(/rgba?\(([^)]+)\)/); if (!m) return null; var p = m[1].split(',').map(parseFloat); return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 }; }
+  function lum(c) { var a = [c.r, c.g, c.b].map(function (v) { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * a[0] + .7152 * a[1] + .0722 * a[2]; }
+  function ratio(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); }
+  function gradAvg(bi) { // camada mais baixa do background-image: média dos tons (sem url)
+    var layers = [], depth = 0, cur = '';
+    for (var i = 0; i < bi.length; i++) { var ch = bi[i]; if (ch === '(') depth++; else if (ch === ')') depth--; if (ch === ',' && depth === 0) { layers.push(cur); cur = ''; } else cur += ch; }
+    layers.push(cur);
+    var base = layers[layers.length - 1], re = /rgba?\([^)]+\)/g, m, n = 0, r = 0, g = 0, b = 0;
+    while ((m = re.exec(base))) { var c = parse(m[0]); if (c && c.a > .15) { r += c.r; g += c.g; b += c.b; n++; } }
+    return n ? { r: r / n, g: g / n, b: b / n, a: 1 } : null;
+  }
+  function solidBg(n) {
+    var layers = [];
+    while (n && n.nodeType === 1) {
+      var cs = getComputedStyle(n), bi = cs.backgroundImage;
+      if (bi && bi !== 'none') { if (/url\(/.test(bi)) return null; var ga = gradAvg(bi); if (ga) { layers.push(ga); break; } }
+      var c = parse(cs.backgroundColor);
+      if (c && c.a > 0) { layers.push(c); if (c.a >= .98) break; }
+      n = n.parentElement;
+    }
+    var light = root.getAttribute('data-av-theme') === 'light', base = light ? { r: 244, g: 238, b: 228 } : { r: 17, g: 13, b: 17 };
+    for (var i = layers.length - 1; i >= 0; i--) { var l = layers[i]; base = { r: base.r * (1 - l.a) + l.r * l.a, g: base.g * (1 - l.a) + l.g * l.a, b: base.b * (1 - l.a) + l.b * l.a }; }
+    return base;
+  }
+  function clearFixes() {
+    Array.prototype.forEach.call(d.querySelectorAll('[data-fn-tc]'), function (n) { n.removeAttribute('data-fn-tc'); n.style.removeProperty('color'); });
+  }
   function guard(scope) {
     var nodes = (scope || d.body).querySelectorAll('*');
     for (var i = 0; i < nodes.length; i++) {
@@ -65,13 +79,24 @@
       if (own.trim().length < 2) continue;
       var cs = getComputedStyle(n);
       if (cs.display === 'none' || cs.visibility === 'hidden') continue;
-      if (parseFloat(cs.fontSize) < 11) n.style.setProperty('font-size', '11px');
+      var fs = parseFloat(cs.fontSize);
+      if (fs < 11) n.style.setProperty('font-size', '11px');
+      if (cs.webkitTextFillColor === 'rgba(0, 0, 0, 0)' || n.closest('figure,.av-lightbox,.av-overlay')) continue;
+      var fg = parse(cs.color), bg = solidBg(n);
+      if (!fg || !bg) continue;
+      if (ratio(fg, bg) >= (fs >= 24 ? 3 : 4.5)) continue;
+      var dark = lum(bg) < .3, target = dark ? { r: 232, g: 222, b: 208 } : { r: 30, g: 22, b: 27 }, out = fg;
+      for (var t = .15; t <= 1.001; t += .1) { out = { r: fg.r + (target.r - fg.r) * t, g: fg.g + (target.g - fg.g) * t, b: fg.b + (target.b - fg.b) * t }; if (ratio(out, bg) >= 4.6) break; }
+      n.setAttribute('data-fn-tc', '1'); n.style.setProperty('color', 'rgb(' + Math.round(out.r) + ',' + Math.round(out.g) + ',' + Math.round(out.b) + ')', 'important');
     }
   }
   var pend = null;
-  function schedule(scope) { clearTimeout(pend); pend = setTimeout(function () { guard(); }, 350); }
+  function schedule() { clearTimeout(pend); pend = setTimeout(function () { guard(); }, 350); }
   if (d.readyState === 'complete') setTimeout(guard, 300); else window.addEventListener('load', function () { setTimeout(guard, 300); });
-  if ('MutationObserver' in window) new MutationObserver(function (m) {
-    for (var i = 0; i < m.length; i++) if (m[i].addedNodes.length) { schedule(); return; }
-  }).observe(d.querySelector('main') || d.body, { childList: true, subtree: true });
+  if ('MutationObserver' in window) {
+    new MutationObserver(function (m) {
+      for (var i = 0; i < m.length; i++) if (m[i].addedNodes.length) { schedule(); return; }
+    }).observe(d.querySelector('main') || d.body, { childList: true, subtree: true });
+    new MutationObserver(function () { clearFixes(); setTimeout(guard, 120); }).observe(root, { attributes: true, attributeFilter: ['data-av-theme'] });
+  }
 })();
