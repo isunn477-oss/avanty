@@ -1,0 +1,10 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),zlib=require('node:zlib');
+const source=path.join(__dirname,'avanty-visual-overlay.js.gz.b64');
+const runtime=path.join(__dirname,'.avanty-visual-overlay-runtime.cjs');
+let script=zlib.gunzipSync(Buffer.from(fs.readFileSync(source,'utf8').trim(),'base64')).toString('utf8');
+const academyCondition=script.split('\n').find(line=>line.includes("type === 'academy'")&&line.includes('test(relative)'));
+if(!academyCondition)throw new Error('AVANTY: regra de identificação da página principal da Academy não encontrada.');
+script=script.replace(academyCondition,"  if (type === 'academy' && relative.split(path.sep).join('/') === 'academia/index.html') {");
+fs.writeFileSync(runtime,script);
+require(runtime);
