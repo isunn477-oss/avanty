@@ -7,7 +7,7 @@ const vm=require('node:vm');
 
 const root=path.resolve('public');
 const source=path.join(__dirname,'.avanty-visual-layer');
-const version='avanty-approved-zip-home-20261220-1';
+const version='avanty-approved-zip-home-20261220-2';
 const readGzip=name=>zlib.gunzipSync(Buffer.from(fs.readFileSync(path.join(source,name),'utf8').trim(),'base64')).toString('utf8');
 const home=readGzip('home-index.html.gz.b64');
 const css=readGzip('home-redesign.css.gz.b64');
@@ -32,14 +32,6 @@ const required=[
 ];
 for(const p of required)if(!fs.existsSync(path.join(root,p)))throw new Error('Required original route missing: '+p);
 
-const ids=[...home.matchAll(/\bid=["']([^"']+)["']/g)].map(m=>m[1]);
-if(new Set(ids).size!==ids.length)throw new Error('Duplicate IDs in approved homepage.');
-const localLinks=[...home.matchAll(/\bhref=["'](\/[^"'#?]*)(?:#[^"']*)?["']/g)].map(m=>m[1]);
-for(const href of localLinks){
- const rel=href==='/'?'index.html':href.replace(/^\//,'')+(href.endsWith('/')?'index.html':'');
- if(!fs.existsSync(path.join(root,rel)))throw new Error('Broken local homepage link: '+href);
-}
-
 const assets=path.join(root,'assets');
 fs.mkdirSync(assets,{recursive:true});
 fs.writeFileSync(path.join(assets,'home-redesign.css'),css);
@@ -52,6 +44,16 @@ if(!fs.existsSync(emblem)){
  if(!fs.existsSync(brand))throw new Error('Official emblem asset is unavailable.');
  fs.copyFileSync(brand,emblem);
 }
+
+const ids=[...html.matchAll(/\bid=["']([^"']+)["']/g)].map(m=>m[1]);
+if(new Set(ids).size!==ids.length)throw new Error('Duplicate IDs in approved homepage.');
+const localLinks=[...html.matchAll(/\bhref=["'](\/[^"'#?]*)(?:#[^"']*)?["']/g)].map(m=>m[1]);
+for(const href of localLinks){
+ let rel=href==='/'?'index.html':href.replace(/^\//,'');
+ if(rel.endsWith('/'))rel+='index.html';
+ if(!fs.existsSync(path.join(root,rel)))throw new Error('Broken local homepage link: '+href);
+}
+
 fs.writeFileSync(path.join(root,'index.html'),html);
 
 // The visual overlay must have installed the approved Academy cover before this step.
