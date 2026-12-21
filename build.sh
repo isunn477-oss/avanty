@@ -553,7 +553,6 @@ function replaceLibraryFormationFunction(name){
 replaceLibraryFormationFunction('initFormationMap');
 replaceLibraryFormationFunction('initFormationSequence');
 const studioStart=formationSource.indexOf('function initFormationStudio(){');
-const studioStart=formationSource.indexOf('function initFormationStudio(){');
 const studioEnd=formationSource.indexOf('function initAll(){',studioStart);
 if(studioStart<0||studioEnd<0)throw new Error('Formation interaction source functions are missing.');
 const formationInteractions=formationSource.slice(studioStart,studioEnd);
