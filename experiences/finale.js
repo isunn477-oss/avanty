@@ -43,6 +43,12 @@
     });
   }
   dedupeHeads();
+
+  /* ---- blocos contextuais que repetiam o cabeçalho (título + segunda imagem logo após o hero) ---- */
+  function dropContextBanners() {
+    Array.prototype.forEach.call(d.querySelectorAll('main aside.av-contextual'), function (n) { n.remove(); });
+  }
+  dropContextBanners();
   /* ---- índice lateral de seções (scrollspy) ---- */
   (function () {
     var hs = Array.prototype.filter.call(d.querySelectorAll('main h2'), function (h) { return h.textContent.trim().length > 2 && h.getBoundingClientRect().width > 0; });
@@ -111,6 +117,7 @@
     Array.prototype.forEach.call(d.querySelectorAll('[data-fn-tc]'), function (n) { n.removeAttribute('data-fn-tc'); n.style.removeProperty('color'); });
   }
   function guard(scope) {
+    dropContextBanners();
     dedupeHeads();
     var nodes = (scope || d.body).querySelectorAll('*');
     for (var i = 0; i < nodes.length; i++) {
