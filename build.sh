@@ -8,7 +8,7 @@ mkdir -p "$PARTS"
 # Preserve the reviewed Laboratory sources before the legacy overlay is extracted.
 # The overlay contains an older site snapshot and may replace these working files.
 OVERRIDE_DIR="$(mktemp -d "${TMPDIR:-/tmp}/avanty-lab-overrides.XXXXXX")"
-for file in experiences/inject.js experiences/av-experiences.js experiences/av-experiences.css experiences/research-desk.js experiences/political-catalog.json experiences/build-theme.js experiences/editorial-theme.css experiences/visual-qa.css experiences/finale-inject.js; do
+for file in experiences/inject.js experiences/av-experiences.js experiences/av-experiences.css experiences/research-desk.js experiences/political-catalog.json experiences/build-theme.js experiences/editorial-theme.css experiences/visual-qa.css experiences/finale-inject.js experiences/editorial-art-direction.js experiences/premium-revolution.css experiences/premium-revolution-postbuild.js; do
   mkdir -p "$OVERRIDE_DIR/$(dirname "$file")"
   cp "$ROOT/$file" "$OVERRIDE_DIR/$file"
 done
@@ -47,7 +47,7 @@ if(!retiredEconomyChecks.length)throw new Error('Expected retired Economic Obser
 source=source.replace(/^.*throw new Error\((['"])Economic Observatory[^'"\n]*\1\);.*$/gm,
  '// Retired Economic Observatory assertion; the current Laboratory profile is validated by the outer build.');
 const archivedRouteBundleVersions='avanty-route-bundles-20261216-1|avanty-research-maps-20261218-1|avanty-research-maps-20261218-2';
-const currentRouteBundleVersion='avanty-formation-20261221-1';
+const currentRouteBundleVersion='avanty-formation-20261221-2';
 let updatedRouteBundleAssertions=0;
 const bundleAssertionPattern = new RegExp(String.raw`(read\('[^']+\.html'\)\.includes\(['"]\/assets\/[^'"]+\.js\?v=)(?:${archivedRouteBundleVersions})`, 'g');
 source=source.replace(bundleAssertionPattern, (_match,prefix)=>{updatedRouteBundleAssertions++;return prefix+currentRouteBundleVersion;});
@@ -59,10 +59,23 @@ NODE
 bash -n "$ROOT/build.sh"
 
 # Reapply the reviewed Laboratory sources after extraction and before the inner build.
-for file in experiences/inject.js experiences/av-experiences.js experiences/av-experiences.css experiences/research-desk.js experiences/political-catalog.json experiences/build-theme.js experiences/editorial-theme.css experiences/visual-qa.css experiences/finale-inject.js; do
+for file in experiences/inject.js experiences/av-experiences.js experiences/av-experiences.css experiences/research-desk.js experiences/political-catalog.json experiences/build-theme.js experiences/editorial-theme.css experiences/visual-qa.css experiences/finale-inject.js experiences/editorial-art-direction.js experiences/premium-revolution.css experiences/premium-revolution-postbuild.js; do
   mkdir -p "$ROOT/$(dirname "$file")"
   cp "$OVERRIDE_DIR/$file" "$ROOT/$file"
 done
+
+# Keep the generated inner build aligned with reviewed UI fixes.
+AVANTY_ROOT="$ROOT" node <<'NODE'
+const fs=require('fs'),path=require('path');
+const file=path.join(process.env.AVANTY_ROOT,'build.sh');
+let source=fs.readFileSync(file,'utf8');
+const oldInsert="input.insertAdjacentElement('afterend',bar);";
+const newInsert="const toolbar=input.closest('.formation-map-toolbar');if(toolbar)toolbar.insertAdjacentElement('afterend',bar);else input.insertAdjacentElement('afterend',bar);";
+if(source.includes(oldInsert))source=source.replace(oldInsert,newInsert);
+else if(!source.includes(newInsert))throw new Error('Library filter insertion anchor not found.');
+source=source.replaceAll('avanty-formation-20261221-1','avanty-formation-20261221-2');
+fs.writeFileSync(file,source);
+NODE
 
 # Fail fast on malformed scripts or shadowed Laboratory initializers.
 for file in experiences/inject.js experiences/av-experiences.js experiences/research-desk.js; do

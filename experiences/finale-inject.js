@@ -2,7 +2,7 @@
 const fs=require('fs'),path=require('path');
 const root=path.resolve('public');
 const ver='avanty-finale-20261221-2';
-const artVer='avanty-editorial-art-20261218-1';
+const artVer='avanty-editorial-art-20261221-1';
 fs.copyFileSync(path.resolve('experiences/finale.css'),path.join(root,'assets/avanty-finale.css'));
 fs.copyFileSync(path.resolve('experiences/finale.js'),path.join(root,'assets/avanty-finale.js'));
 fs.copyFileSync(path.resolve('experiences/editorial-art-direction.css'),path.join(root,'assets/avanty-editorial-art.css'));
@@ -10,8 +10,8 @@ fs.copyFileSync(path.resolve('experiences/editorial-art-direction.js'),path.join
 const font='<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap">';
 const css='<link rel="stylesheet" href="/assets/avanty-finale.css?v='+ver+'">';
 const js='<script src="/assets/avanty-finale.js?v='+ver+'" defer></script>';
-const premiumCss='<link rel="stylesheet" href="/assets/avanty-premium.css?v=avanty-premium-20261218-7">';
-const premiumJs='<script src="/assets/avanty-premium.js?v=avanty-premium-20261218-7" defer></script>';
+const premiumCss='<link rel="stylesheet" href="/assets/avanty-premium.css?v=avanty-premium-20261221-1">';
+const premiumJs='<script src="/assets/avanty-premium.js?v=avanty-premium-20261221-1" defer></script>';
 const editorialCss='<link rel="stylesheet" href="/assets/avanty-editorial-art.css?v='+artVer+'">';
 const editorialJs='<script src="/assets/avanty-editorial-art.js?v='+artVer+'" defer></script>';
 let n=0;
