@@ -47,7 +47,7 @@ if(!retiredEconomyChecks.length)throw new Error('Expected retired Economic Obser
 source=source.replace(/^.*throw new Error\((['"])Economic Observatory[^'"\n]*\1\);.*$/gm,
  '// Retired Economic Observatory assertion; the current Laboratory profile is validated by the outer build.');
 const archivedRouteBundleVersions='avanty-route-bundles-20261216-1|avanty-research-maps-20261218-1|avanty-research-maps-20261218-2';
-const currentRouteBundleVersion='avanty-research-maps-20261220-3';
+const currentRouteBundleVersion='avanty-formation-20261220-3';
 let updatedRouteBundleAssertions=0;
 const bundleAssertionPattern = new RegExp(String.raw`(read\('[^']+\.html'\)\.includes\(['"]\/assets\/[^'"]+\.js\?v=)(?:${archivedRouteBundleVersions})`, 'g');
 source=source.replace(bundleAssertionPattern, (_match,prefix)=>{updatedRouteBundleAssertions++;return prefix+currentRouteBundleVersion;});
@@ -136,7 +136,7 @@ const countTimelines=html=>(html.match(sectionPattern)||[]).length;
 const removedLibrary=countTimelines(library),removedLaboratory=countTimelines(laboratory);
 library=library.replace(sectionPattern,'');
 laboratory=laboratory.replace(sectionPattern,'');
-const anchor='<section class="section"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Sequência de estudo';
+const anchor='<section class="section formation-sequence-section"';
 const insertion=library.indexOf(anchor);
 if(insertion<0)throw new Error('Library chronology insertion anchor missing.');
 library=library.slice(0,insertion)+canonicalTimeline+library.slice(insertion);
@@ -533,6 +533,21 @@ homeJs=homeJs.replaceAll(worldRedirect,commonsDirectUrl('16th century Portuguese
 if(homeJs.includes('Special:FilePath'))throw new Error('Wikimedia redirect remains in homepage JavaScript bundle.');
 fs.writeFileSync(homeJsPath,homeJs);
 let libraryJs=fs.readFileSync(libraryJsPath,'utf8');
+const formationSource=fs.readFileSync(path.join(process.cwd(),'experiences/av-experiences.js'),'utf8');
+const studioStart=formationSource.indexOf('function initFormationStudio(){');
+const studioEnd=formationSource.indexOf('function initAll(){',studioStart);
+if(studioStart<0||studioEnd<0)throw new Error('Formation interaction source functions are missing.');
+const formationInteractions=formationSource.slice(studioStart,studioEnd);
+const routeInit='function initRoute(){initConstellation();initTimeline();initFormationMap();initFormationSequence();}';
+const routeInitEnhanced='function initRoute(){initConstellation();initTimeline();initFormationMap();initFormationSequence();initFormationStudio();initFormationNotebook();}';
+if(!libraryJs.includes(routeInitEnhanced)){
+ if(!libraryJs.includes(routeInit))throw new Error('Library route initializer anchor missing.');
+ libraryJs=libraryJs.replace(routeInit,formationInteractions+'\n'+routeInitEnhanced);
+}
+if(!libraryJs.includes('function initFormationStudio')||!libraryJs.includes('function initFormationNotebook')||!libraryJs.includes('initFormationNotebook();'))
+ throw new Error('Formation interaction functions were not included in the Library bundle.');
+fs.writeFileSync(libraryJsPath,libraryJs);
+console.log('AVANTY_FORMATION_INTERACTIONS=OK method=4-steps notebook=local-save');
 const commonsVisualMarker="const commonsVisual=(file,alt,credit,license='Licença conforme ficha de origem')=>({";
 const commonsVisualRedirect="src:'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(file)+'?width=1280',";
 const commonsFallback="function imageURL(art){return art?.src||(art?.file?'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(art.file)+'?width=1280':'');}";
@@ -547,7 +562,7 @@ console.log('AVANTY_WIKIMEDIA_DIRECT_THUMBS='+Object.keys(commonsDirectImageUrls
 
 // The generated CSS/JS bundles were updated but their URL version was not.
 // Vercel serves /assets with a 7-day cache, so force a new cache key.
-const assetVersion='avanty-integrity-20261219-2';
+const assetVersion='avanty-integrity-20261220-3';
 const academyCoverVersion='avanty-editorial-cover-20261219-1';
 let cacheBustedPages=0;
 function bumpBundleReferences(dir){

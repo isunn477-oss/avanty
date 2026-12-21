@@ -426,6 +426,85 @@ function initTimeline(){
  render();
 }
 
+
+/* 03B — Formation map filters and accessible, non-linear reading route. */
+function initFormationMap(){
+ const root=$('[data-formation-map]');if(!root)return;
+ const cards=$('[data-formation-field]',root),filters=$('[data-formation-filter]',root);
+ const search=$('[data-search]',root),count=$('#formation-map-count',root),empty=$('#formation-map-empty',root);
+ let active='all';
+ function visibleCount(){
+  return cards.filter(card=>!card.classList.contains('is-domain-filtered')&&!card.classList.contains('hidden')).length;
+ }
+ function update(){
+  cards.forEach(card=>card.classList.toggle('is-domain-filtered',active!=='all'&&card.dataset.fieldDomain!==active));
+  const shown=visibleCount();
+  if(count)count.textContent=String(shown).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0')+' CAMPOS VISÍVEIS';
+  if(empty)empty.hidden=shown!==0;
+  filters.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.formationFilter===active)));
+ }
+ filters.forEach(button=>button.addEventListener('click',()=>{active=button.dataset.formationFilter||'all';update()}));
+ if(search)search.addEventListener('input',update);
+ update();
+}
+
+function initFormationSequence(){
+ const root=$('[data-formation-sequence]');if(!root)return;
+ const steps=$('[data-formation-step]',root),number=$('#formation-sequence-number',root),
+  period=$('#formation-sequence-period',root),era=$('#formation-sequence-era',root),
+  name=$('#formation-sequence-name',root),description=$('#formation-sequence-description',root),
+  question=$('#formation-sequence-question',root),link=$('#formation-sequence-link',root),
+  count=$('#formation-sequence-count',root),fill=$('#formation-sequence-progress-fill',root),
+  progress=root.querySelector('[role="progressbar"]'),prev=$('[data-formation-prev]',root),next=$('[data-formation-next]',root);
+ const route=[
+  {period:'ANTIGUIDADE · SÉC. V A.C. A SÉC. V',era:'A CIDADE COMO PRIMEIRO LABORATÓRIO POLÍTICO',name:'Polis, cidadania e virtude',description:'Platão e Aristóteles investigam justiça, regimes, constituição, cidadania e finalidade da comunidade política. A vida coletiva torna-se uma pergunta filosófica sobre o que é uma cidade justa.',question:'O que faz de uma comunidade uma comunidade justa?',href:'#filosofia',cta:'Abrir Filosofia política'},
+  {period:'RENASCIMENTO · SÉC. XV–XVI',era:'O PODER VISTO POR DENTRO DA HISTÓRIA',name:'Estado, conflito e razão de Estado',description:'Maquiavel desloca a análise para a ação política, os conflitos, a fundação e a conservação do poder. A política passa a ser examinada também por suas circunstâncias, instituições e relações de força.',question:'Como uma ordem política nasce, se conserva e se transforma?',href:'#estado',cta:'Investigar Estado e instituições'},
+  {period:'MODERNIDADE · SÉC. XVII–XVIII',era:'SOBERANIA, DIREITOS E CONTRATO',name:'Soberania, direitos e contrato',description:'Hobbes, Locke, Montesquieu e Rousseau discutem autoridade, consentimento, liberdade e limites institucionais. A pergunta passa a incluir como o poder pode ser constituído e contido.',question:'Como obedecer às leis sem entregar a liberdade?',href:'#direito',cta:'Explorar direito e constituição'},
+  {period:'SÉCULO XIX · INDUSTRIALIZAÇÃO E NAÇÃO',era:'A SOCIEDADE, O TRABALHO E A DESIGUALDADE',name:'Capital, classe, nação e democracia',description:'Marx, Tocqueville, Mill e outros autores examinam industrialização, representação, igualdade social, trabalho e conflito. A economia e as novas formas de participação entram no centro da análise política.',question:'Como a economia transforma a sociedade e as instituições?',href:'#economia',cta:'Investigar economia política'},
+  {period:'SÉCULOS XX–XXI · ORDEM CONTEMPORÂNEA',era:'BUROCRACIA, HEGEMONIA E ORDEM GLOBAL',name:'Burocracia, hegemonia e ordem global',description:'Weber, Gramsci, Arendt, Dahl, Foucault e teorias contemporâneas ampliam os objetos e métodos. Poder, cultura, democracia, instituições e relações internacionais passam a ser lidos em escalas conectadas.',question:'Como as estruturas de poder se reproduzem — e como podem mudar?',href:'#ri',cta:'Abrir relações internacionais'}
+ ];
+ let active=0;
+ function select(index,focus){
+  active=Math.max(0,Math.min(route.length-1,index));
+  const item=route[active];
+  steps.forEach((button,i)=>{
+   const selected=i===active;
+   button.setAttribute('aria-pressed',String(selected));
+   button.classList.toggle('is-active',selected);
+   button.tabIndex=selected?0:-1;
+  });
+  number.textContent=String(active+1).padStart(2,'0');
+  period.textContent=item.period;
+  era.textContent=item.era;
+  name.textContent=item.name;
+  description.textContent=item.description;
+  question.textContent=item.question;
+  link.href=item.href;
+  link.innerHTML=esc(item.cta)+' <span aria-hidden="true">↗</span>';
+  count.textContent=String(active+1).padStart(2,'0')+' / '+String(route.length).padStart(2,'0');
+  if(fill)fill.style.width=(active/(route.length-1)*100)+'%';
+  if(progress)progress.setAttribute('aria-valuenow',String(active+1));
+  if(prev)prev.disabled=active===0;
+  if(next)next.disabled=active===route.length-1;
+  if(focus)steps[active].focus();
+ }
+ steps.forEach((button,i)=>{
+  button.addEventListener('click',()=>select(i,false));
+  button.addEventListener('keydown',event=>{
+   let target=i;
+   if(event.key==='ArrowRight')target=(i+1)%steps.length;
+   else if(event.key==='ArrowLeft')target=(i-1+steps.length)%steps.length;
+   else if(event.key==='Home')target=0;
+   else if(event.key==='End')target=steps.length-1;
+   else return;
+   event.preventDefault();select(target,true);
+  });
+ });
+ prev?.addEventListener('click',()=>select(active-1,false));
+ next?.addEventListener('click',()=>select(active+1,false));
+ select(0,false);
+}
+
 /* 04 — Academy trilogy map */
 const trilogy=[
  {id:'thought',index:'FORMAÇÃO I / PENSAMENTO',name:'Matrizes do Pensamento Humano',desc:'Investigue as tradições filosóficas e as ideias que moldaram a civilização, compreendendo suas origens, disputas e transformações.',tags:['Filosofia','História das ideias','Tradições intelectuais'],url:'/academia/formacoes/pensamento/'},
@@ -1205,6 +1284,37 @@ async function initPoliticalArchive(){
  }
 }
 
-function initAll(){initHomeAtlas();initConstellation();initTimeline();initPoliticalArchive();initTrilogy();initDilemmas();initAuthorCompare();initSystems();initMethod();initStudyStudio();}
+
+function initFormationStudio(){
+ const root=$('[data-formation-studio]');if(!root)return;
+ const tabs=$('[data-method-step]',root),kicker=$('#formation-method-kicker',root),title=$('#formation-method-title',root),
+  desc=$('#formation-method-description',root),question=$('#formation-method-question',root),
+  count=$('#formation-method-count',root),next=$('[data-method-next]',root);
+ const steps=[
+  {label:'OBSERVAÇÃO',symbol:'⌖',title:'Separe a tese da evidência.',description:'Identifique a afirmação central do autor. Depois, procure os argumentos, os dados e os exemplos usados para sustentá-la.',question:'O que o autor quer que eu aceite como verdadeiro?'},
+  {label:'CONTEXTO',symbol:'◷',title:'Devolva a ideia ao seu tempo.',description:'Localize o autor, o problema histórico, as instituições e as circunstâncias em que a ideia surgiu. Evite ler o passado como se fosse o presente.',question:'Que condições históricas tornaram essa ideia possível?'},
+  {label:'CONFRONTO',symbol:'⇄',title:'Coloque interpretações em diálogo.',description:'Compare uma fonte primária com uma interpretação acadêmica e procure uma objeção consistente. Uma ideia fica mais nítida quando encontra resistência.',question:'Qual é o melhor argumento contra essa posição?'},
+  {label:'SÍNTESE',symbol:'✳',title:'Formule uma conclusão provisória.',description:'Escreva com suas palavras o que mudou no seu entendimento. Separe o que sabe, o que infere e o que ainda precisa investigar.',question:'Que conclusão consigo defender com as evidências disponíveis?'}
+ ];
+ const symbol=$('.formation-method-symbol',root);let active=0;
+ function select(i){active=(i+steps.length)%steps.length;const s=steps[active];tabs.forEach((t,j)=>{t.setAttribute('aria-selected',String(j===active));t.tabIndex=j===active?0:-1});kicker.textContent='ETAPA 0'+(active+1)+' · '+s.label;symbol.textContent=s.symbol;title.textContent=s.title;desc.textContent=s.description;question.textContent=s.question;count.textContent='0'+(active+1)+' / 04';}
+ tabs.forEach((t,i)=>t.addEventListener('click',()=>select(i)));
+ if(next)next.addEventListener('click',()=>select(active+1));
+ select(0);
+}
+function initFormationNotebook(){
+ const root=$('[data-formation-notebook]');if(!root)return;
+ const q=$('#formation-notebook-question',root),notes=$('#formation-notebook-notes',root),
+  status=$('#formation-notebook-status',root),clear=$('[data-notebook-clear]',root);
+ const key='avanty-formation-notebook-v1';
+ function updateStatus(saved){const empty=!q.value.trim()&&!notes.value.trim();status.textContent=empty?'Rascunho local · ainda vazio':(saved?'Salvo neste navegador · '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'Alterações ainda não salvas');}
+ try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved){q.value=saved.question||'';notes.value=saved.notes||'';updateStatus(true)}}catch(_){status.textContent='Rascunho disponível apenas nesta sessão';}
+ function save(){try{localStorage.setItem(key,JSON.stringify({question:q.value,notes:notes.value,updatedAt:Date.now()}));updateStatus(true)}catch(_){updateStatus(false)}}
+ q.addEventListener('input',()=>updateStatus(false));notes.addEventListener('input',()=>updateStatus(false));
+ q.addEventListener('change',save);notes.addEventListener('change',save);
+ if(clear)clear.addEventListener('click',()=>{q.value='';notes.value='';try{localStorage.removeItem(key)}catch(_){}updateStatus(true);q.focus()});
+}
+
+function initAll(){initFormationMap();initFormationSequence();initFormationStudio();initFormationNotebook();initHomeAtlas();initConstellation();initTimeline();initPoliticalArchive();initTrilogy();initDilemmas();initAuthorCompare();initSystems();initMethod();initStudyStudio();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initAll,{once:true});else initAll();
 })();

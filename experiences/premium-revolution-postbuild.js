@@ -5,7 +5,7 @@ const cssSource=path.resolve('experiences/premium-revolution.css');
 const jsSource=path.resolve('experiences/premium-revolution.js');
 if(!fs.existsSync(cssSource)||!fs.existsSync(jsSource))throw new Error('AVANTY premium design sources are missing.');
 fs.mkdirSync(assets,{recursive:true});
-const version='avanty-premium-20261218-7';
+const version='avanty-premium-20261220-9';
 fs.copyFileSync(cssSource,path.join(assets,'avanty-premium.css'));
 fs.copyFileSync(jsSource,path.join(assets,'avanty-premium.js'));
 execFileSync(process.execPath,['--check',jsSource],{stdio:'inherit'});
@@ -14,7 +14,7 @@ const experienceJsSource=path.resolve('experiences/av-experiences.js');
 if(!fs.existsSync(experienceJsSource))throw new Error('AVANTY interactive graph source is missing.');
 execFileSync(process.execPath,['--check',experienceJsSource],{stdio:'inherit'});
 const experienceJs=fs.readFileSync(experienceJsSource,'utf8');
-const graphRendererMarkers=['av-graph-flow','av-graph-node-glow','av-graph-edge-label','av-graph-edge-group','av-graph-node-image'];
+const graphRendererMarkers=['av-graph-flow','av-graph-node-glow','av-graph-edge-label','av-graph-edge-group','av-graph-node-image','function initFormationMap','function initFormationSequence'];
 for(const marker of graphRendererMarkers)if(!experienceJs.includes(marker))throw new Error('AVANTY thinker graph renderer check missing '+marker);
 const systemRendererMarkers=['av-system-grid','av-system-arrow','av-system-edge-group','av-system-edge-label','av-system-node-core','av-system-node-beacon'];
 for(const marker of systemRendererMarkers)if(!experienceJs.includes(marker))throw new Error('AVANTY systems renderer check missing '+marker);
@@ -103,7 +103,7 @@ console.log('AVANTY_FINALE_JS_SYNTAX=OK cursor_spotlight=off theme_colors=css');
 let pages=0,headers=0,missing=[];
 const routeMeta={
 '/':{id:'home',title:'AVANTY — Ideias para compreender o mundo',h1:'Compreender o mundo começa pelas ideias.',desc:'Uma instituição intelectual independente para investigar política, filosofia, economia, história e as ideias que moldam a vida coletiva.'},
-'/biblioteca/':{id:'library',title:'Acervo intelectual — AVANTY',h1:'Um atlas para compreender as ideias.',desc:'Pensadores, correntes, conceitos, documentos e cronologias organizados para explorar as relações entre poder, economia, instituições e sociedade.'},
+'/biblioteca/':{id:'library',title:'Formação intelectual — AVANTY',h1:'Formar repertório. Relacionar ideias. Compreender o mundo.',desc:'Um ambiente de estudos para explorar campos do conhecimento, percursos históricos, pensadores, tradições, documentos e relações entre poder, economia, instituições e sociedade.'},
 '/academia/':{id:'academy',title:'Academia AVANTY — Formação intelectual',h1:'Formação intelectual para ler o mundo.',desc:'Três percursos de formação para compreender as matrizes do pensamento, a ordem mundial e as instituições.'},
 '/laboratorio/':{id:'lab',title:'Pesquisa e investigação — AVANTY',h1:'Investigar ideias. Compreender estruturas.',desc:'Um espaço de pesquisa para comparar tradições, formular problemas, organizar fontes, construir hipóteses e produzir análises.'},
 '/sobre/':{id:'institution',title:'A instituição — AVANTY',h1:'Uma instituição dedicada ao pensamento.',desc:'A AVANTY organiza conhecimento, aproxima tradições intelectuais e promove uma leitura rigorosa e plural da vida coletiva.'},
@@ -121,7 +121,18 @@ const routeMeta={
 '/academia/materiais/ordem-mundial/':{id:'material-world',title:'Caderno — Ordem Mundial | AVANTY',h1:'Ordem Mundial'},
 '/academia/materiais/estado-poder-e-estrategia/':{id:'material-power',title:'Caderno — Estado, Poder e Estratégia | AVANTY',h1:'Estado, Poder e Estratégia'}
 };
-const navLabels={home:'Visão geral',library:'Acervo',academy:'Formação',lab:'Pesquisa',institution:'Instituição'};
+const navLabels={home:'Visão geral',library:'Formação',academy:'Academia',lab:'Pesquisa',institution:'Instituição'};
+const formationNotebookIcon='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3.5h13v17H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2z"/><path d="M5 7H3.5M5 12H3.5M5 17H3.5M10 8h7M10 12h7M10 16h5"/></svg>';
+function updateNavigation(html){
+ const libraryLink=/<a\b(?=[^>]*\bdata-nav=["']library["'])[^>]*>[\s\S]*?<\/a>/i;
+ const academyLink=/<a\b(?=[^>]*\bdata-nav=["']academy["'])[^>]*>[\s\S]*?<\/a>/i;
+ html=html.replace(libraryLink,link=>{
+  link=link.replace(/<span class=["']nav-icon["']>[\s\S]*?<\/span>/i,'<span class="nav-icon">'+formationNotebookIcon+'</span>');
+  return link.replace(/<span>[^<]*<\/span>(?=\s*<\/a>)/i,'<span>Formação</span>');
+ });
+ html=html.replace(academyLink,link=>link.replace(/<span>[^<]*<\/span>(?=\s*<\/a>)/i,'<span>Academia</span>'));
+ return html;
+}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 
 function walk(dir){
@@ -138,7 +149,10 @@ function walk(dir){
   html=html.replaceAll('avanty-premium-20261218-3',version);
   html=html.replaceAll('avanty-premium-20261218-4',version);
   html=html.replaceAll('avanty-premium-20261218-5',version);
+  html=html.replaceAll('avanty-premium-20261218-7',version);
+  html=html.replaceAll('avanty-premium-20261218-7',version);
   if(!html.includes('<html'))continue;
+  html=updateNavigation(html);
   const rel=path.relative(root,file).split(path.sep).join('/');
   const route=rel==='index.html'?'/':('/'+rel.replace(/index\.html$/,''));
   const meta=routeMeta[route];
@@ -147,8 +161,20 @@ function walk(dir){
     html=html.replace(/<meta\s+name=["']description["'][^>]*>/i,'<meta name="description" content="'+esc(meta.desc||meta.title)+'">');
     html=html.replace(/<html\b([^>]*)>/i,(_m,attrs)=>'<html'+attrs.replace(/\sdata-av-page=["'][^"']*["']/,'')+' data-av-page="'+meta.id+'">');
     html=html.replace(/<h1\b([^>]*)>[\s\S]*?<\/h1>/i,(_m,attrs)=>'<h1'+attrs+'>'+esc(meta.h1)+'</h1>');
-    for(const [from,to] of [['<span>Início</span>','<span>Visão geral</span>'],['<span>Biblioteca</span>','<span>Acervo</span>'],['<span>Academia</span>','<span>Formação</span>'],['<span>Laboratório</span>','<span>Pesquisa</span>']])html=html.replace(from,to);
-    html=html.replace('VOLTAR À ACADEMY','VOLTAR À FORMAÇÃO');
+    for(const [from,to] of [['<span>Início</span>','<span>Visão geral</span>'],['<span>Biblioteca</span>','<span>Formação</span>'],['<span>Acervo</span>','<span>Formação</span>'],['<span>Laboratório</span>','<span>Pesquisa</span>']])html=html.replace(from,to);
+    html=html.replace('VOLTAR À ACADEMY','VOLTAR À ACADEMIA');
+    if(route==='/biblioteca/'){
+      html=html.replace(' / Biblioteca',' / Formação');
+      html=html.replace(' / Acervo',' / Formação');
+      html=html.replace('AVANTY · BIBLIOTECA INTELECTUAL','AVANTY · FORMAÇÃO INTELECTUAL');
+      html=html.replace('Acervo integrado / fontes e referências','FORMAÇÃO · REPERTÓRIO E PESQUISA');
+      html=html.replace('O antigo Acervo passa a fazer parte da Biblioteca. As referências, fontes e caminhos de pesquisa permanecem acessíveis em continuidade com os temas e autores.','A Formação reúne campos de estudo, autores, tradições, documentos e caminhos de pesquisa em um percurso integrado.');
+      html=html.replace('O antigo Acervo passa a fazer parte da Biblioteca.','A Formação integra repertório, fontes e caminhos de pesquisa.');
+      html=html.replace('Acervo integrado / fontes e referências','FORMAÇÃO · FONTES E REFERÊNCIAS');
+      html=html.replace('Acervo intelectual','Formação intelectual');
+      html=html.replace('Caderno de autores · Biblioteca','CADERNO DE AUTORES · FORMAÇÃO');
+      html=html.replace('Continuar na Biblioteca ↗','Continuar na Formação ↗');
+    }
 
   }
   if(!html.includes('avanty-premium.css')){
@@ -165,6 +191,15 @@ function walk(dir){
 walk(root);
 if(pages<18)throw new Error('AVANTY premium layer expected on at least 18 HTML routes; found '+pages);
 if(missing.length)throw new Error('AVANTY premium assets missing from: '+missing.join(', '));
+const libraryHtmlPath=path.join(root,'biblioteca','index.html');
+const libraryHtml=fs.readFileSync(libraryHtmlPath,'utf8');
+const formationFieldCount=(libraryHtml.match(/data-formation-field/g)||[]).length;
+if(formationFieldCount!==9)throw new Error('Formation map must contain exactly nine study fields; found '+formationFieldCount);
+for(const marker of ['data-formation-map','data-formation-sequence','data-formation-filter="all"','id="historia"','id="direito"','id="formation-sequence-progress-fill"','<span>Formação</span>','<span>Academia</span>'])
+ if(!libraryHtml.includes(marker))throw new Error('Formation experience marker missing '+marker);
+if(libraryHtml.includes('Sete setores essenciais')||libraryHtml.includes('<span>Acervo</span>'))
+ throw new Error('Legacy Acervo labels remain in the Formation route.');
+console.log('AVANTY_FORMATION_EDITORIAL_QA=OK fields=9 sequence=5 filters=5 notebook=1');
 const labHtmlPath=path.join(root,'laboratorio','index.html');
 const academyHtmlPath=path.join(root,'academia','index.html');
 if(!fs.existsSync(labHtmlPath)||!fs.existsSync(academyHtmlPath))throw new Error('AVANTY Laboratory or Academy route missing after build.');
@@ -198,10 +233,11 @@ console.log('AVANTY_LAB_ACADEMY_EDITORIAL_QA=OK tabs=10 panels=10 visibleCompari
 
 const css=fs.readFileSync(path.join(assets,'avanty-premium.css'),'utf8');
 const js=fs.readFileSync(path.join(assets,'avanty-premium.js'),'utf8');
-for(const marker of ['data-av-theme="light"','fn-hero-plate','@media(max-width:390px)','prefers-reduced-motion','--fn-ink:#28221f','.av-era-events article','AVANTY_EDITORIAL_COMPOSITION_V1','.av-era-block','.av-constellation-section>.wrap','AVANTY_PANEL_CRAFT_V2_END','--av-editorial-wine:#71364c','AVANTY_SPECTRAL_ORBIT_V1_END','--av-spectral-wine:#71364c','AVANTY_SPECTRAL_ORBIT_V2_END','.academy-course-art','.lab-legacy-compare-head'])if(!css.includes(marker))throw new Error('Premium CSS check missing '+marker);
+for(const marker of ['data-av-theme="light"','fn-hero-plate','@media(max-width:390px)','prefers-reduced-motion','--fn-ink:#28221f','.av-era-events article','AVANTY_EDITORIAL_COMPOSITION_V1','.av-era-block','.av-constellation-section>.wrap','AVANTY_PANEL_CRAFT_V2_END','--av-editorial-wine:#71364c','AVANTY_SPECTRAL_ORBIT_V1_END','--av-spectral-wine:#71364c','AVANTY_SPECTRAL_ORBIT_V2_END','.academy-course-art','.lab-legacy-compare-head','AVANTY_FORMATION_STUDY_ROOM_V1','.formation-map-section','.formation-sequence-section'])if(!css.includes(marker))throw new Error('Premium CSS check missing '+marker);
 const libraryCss=fs.readFileSync(path.join(assets,'av-experiences-library.css'),'utf8');
 const labCss=fs.readFileSync(path.join(assets,'av-experiences-lab.css'),'utf8');
-for(const marker of ['.av-graph-node-halo','.av-graph-node-image','.av-graph-edge-group','.av-graph-edge-label'])if(!libraryCss.includes(marker))throw new Error('Library relationship graph CSS missing '+marker);
+for(const marker of ['.formation-study-studio','.formation-notebook-card','.formation-method-panel','.formation-field:hover','AVANTY_FORMATION_STUDY_ROOM_V1'])if(!libraryCss.includes(marker))throw new Error('Formation editorial stylesheet check missing '+marker);
+ for(const marker of ['.av-graph-node-halo','.av-graph-node-image','.av-graph-edge-group','.av-graph-edge-label'])if(!libraryCss.includes(marker))throw new Error('Library relationship graph CSS missing '+marker);
 for(const marker of ['.av-system-node-core','.av-system-node-beacon','.av-system-edge-group','.av-system-edge-label'])if(!labCss.includes(marker))throw new Error('Laboratory systems graph CSS missing '+marker);
 for(const marker of ['avanty-visual-theme','fn-theme-toggle','data-av-page','AVANTY'])if(!js.includes(marker))throw new Error('Premium JS check missing '+marker);
 console.log('AVANTY_PREMIUM_LAYER=OK pages='+pages+' theme=dark/light responsive=390/680/820/1100');
