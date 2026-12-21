@@ -562,7 +562,7 @@ console.log('AVANTY_WIKIMEDIA_DIRECT_THUMBS='+Object.keys(commonsDirectImageUrls
 
 // The generated CSS/JS bundles were updated but their URL version was not.
 // Vercel serves /assets with a 7-day cache, so force a new cache key.
-const assetVersion='avanty-integrity-20261219-2';
+const assetVersion='avanty-integrity-20261220-3';
 const academyCoverVersion='avanty-editorial-cover-20261219-1';
 let cacheBustedPages=0;
 function bumpBundleReferences(dir){
