@@ -552,6 +552,9 @@ function replaceLibraryFormationFunction(name){
 }
 replaceLibraryFormationFunction('initFormationMap');
 replaceLibraryFormationFunction('initFormationSequence');
+// Keep already-present method/notebook handlers synchronized on incremental builds too.
+if(libraryJs.includes('function initFormationStudio(){'))replaceLibraryFormationFunction('initFormationStudio');
+if(libraryJs.includes('function initFormationNotebook(){'))replaceLibraryFormationFunction('initFormationNotebook');
 const studioStart=formationSource.indexOf('function initFormationStudio(){');
 const studioEnd=formationSource.indexOf('function initAll(){',studioStart);
 if(studioStart<0||studioEnd<0)throw new Error('Formation interaction source functions are missing.');
