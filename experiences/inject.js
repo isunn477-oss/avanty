@@ -252,7 +252,7 @@ const ribbonItems=(ribbonHtml.match(/<div class="academy-ribbon-item">/g)||[]).l
 if(ribbonItems!==4)throw new Error('Academy ribbon expected four items; found '+ribbonItems+'.');
 const newRibbon=`<div class="academy-wrap academy-ribbon-inner">
  <div class="academy-ribbon-item"><b>03</b> cursos completos</div>
- <div class="academy-ribbon-item"><b>30</b> unidades de estudo</div>
+ <div class="academy-ribbon-item"><b>30</b> unidades formativas</div>
  <div class="academy-ribbon-item"><b>01</b> e-book autoral</div>
  <div class="academy-ribbon-item"><b>∞</b> acesso vitalício</div>
 </div>`;
