@@ -534,6 +534,25 @@ if(homeJs.includes('Special:FilePath'))throw new Error('Wikimedia redirect remai
 fs.writeFileSync(homeJsPath,homeJs);
 let libraryJs=fs.readFileSync(libraryJsPath,'utf8');
 const formationSource=fs.readFileSync(path.join(process.cwd(),'experiences/av-experiences.js'),'utf8');
+// The base bundle is reconstructed from the legacy site archive; replace these
+// route functions from the reviewed source before adding the newer interactions.
+function extractFormationFunction(source,name){
+ const marker='function '+name+'(){';
+ const start=source.indexOf(marker);
+ const close=start<0?-1:source.indexOf('\n}\n',start);
+ if(start<0||close<0)throw new Error('Formation function source is missing or unterminated: '+name);
+ return source.slice(start,close+2);
+}
+function replaceLibraryFormationFunction(name){
+ const marker='function '+name+'(){';
+ const start=libraryJs.indexOf(marker);
+ const close=start<0?-1:libraryJs.indexOf('\n}\n',start);
+ if(start<0||close<0)throw new Error('Legacy Library bundle function is missing or unterminated: '+name);
+ libraryJs=libraryJs.slice(0,start)+extractFormationFunction(formationSource,name)+libraryJs.slice(close+2);
+}
+replaceLibraryFormationFunction('initFormationMap');
+replaceLibraryFormationFunction('initFormationSequence');
+const studioStart=formationSource.indexOf('function initFormationStudio(){');
 const studioStart=formationSource.indexOf('function initFormationStudio(){');
 const studioEnd=formationSource.indexOf('function initAll(){',studioStart);
 if(studioStart<0||studioEnd<0)throw new Error('Formation interaction source functions are missing.');
