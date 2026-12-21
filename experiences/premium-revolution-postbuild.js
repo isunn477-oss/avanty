@@ -150,6 +150,7 @@ function walk(dir){
   html=html.replaceAll('avanty-premium-20261218-4',version);
   html=html.replaceAll('avanty-premium-20261218-5',version);
   html=html.replaceAll('avanty-premium-20261218-7',version);
+  html=html.replaceAll('avanty-premium-20261218-7',version);
   if(!html.includes('<html'))continue;
   html=updateNavigation(html);
   const rel=path.relative(root,file).split(path.sep).join('/');
@@ -166,6 +167,9 @@ function walk(dir){
       html=html.replace(' / Biblioteca',' / Formação');
       html=html.replace(' / Acervo',' / Formação');
       html=html.replace('AVANTY · BIBLIOTECA INTELECTUAL','AVANTY · FORMAÇÃO INTELECTUAL');
+      html=html.replace('Acervo integrado / fontes e referências','FORMAÇÃO · REPERTÓRIO E PESQUISA');
+      html=html.replace('O antigo Acervo passa a fazer parte da Biblioteca. As referências, fontes e caminhos de pesquisa permanecem acessíveis em continuidade com os temas e autores.','A Formação reúne campos de estudo, autores, tradições, documentos e caminhos de pesquisa em um percurso integrado.');
+      html=html.replace('Caderno de autores · Biblioteca','CADERNO DE AUTORES · FORMAÇÃO');
       html=html.replace('Continuar na Biblioteca ↗','Continuar na Formação ↗');
     }
 
