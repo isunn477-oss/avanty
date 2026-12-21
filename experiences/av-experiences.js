@@ -1310,8 +1310,7 @@ function initFormationNotebook(){
  function updateStatus(saved){const empty=!q.value.trim()&&!notes.value.trim();status.textContent=empty?'Rascunho local · ainda vazio':(saved?'Salvo neste navegador · '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'Alterações ainda não salvas');}
  try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved){q.value=saved.question||'';notes.value=saved.notes||'';updateStatus(true)}}catch(_){status.textContent='Rascunho disponível apenas nesta sessão';}
  function save(){try{localStorage.setItem(key,JSON.stringify({question:q.value,notes:notes.value,updatedAt:Date.now()}));updateStatus(true)}catch(_){updateStatus(false)}}
- q.addEventListener('input',()=>updateStatus(false));notes.addEventListener('input',()=>updateStatus(false));
- q.addEventListener('change',save);notes.addEventListener('change',save);
+ q.addEventListener('input',save);notes.addEventListener('input',save);
  if(clear)clear.addEventListener('click',()=>{q.value='';notes.value='';try{localStorage.removeItem(key)}catch(_){}updateStatus(true);q.focus()});
 }
 
