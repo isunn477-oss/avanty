@@ -136,7 +136,7 @@ const countTimelines=html=>(html.match(sectionPattern)||[]).length;
 const removedLibrary=countTimelines(library),removedLaboratory=countTimelines(laboratory);
 library=library.replace(sectionPattern,'');
 laboratory=laboratory.replace(sectionPattern,'');
-const anchor='<section class="section"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Sequência de estudo';
+const anchor='<section class="section formation-sequence-section"';
 const insertion=library.indexOf(anchor);
 if(insertion<0)throw new Error('Library chronology insertion anchor missing.');
 library=library.slice(0,insertion)+canonicalTimeline+library.slice(insertion);
