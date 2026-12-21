@@ -164,6 +164,10 @@ const sequenceStart=library.html.lastIndexOf('<section',sequenceHeadingAt);
 const constellationStart=library.html.indexOf('<section class="section thinkers-library"',sequenceHeadingAt);
 if(sequenceStart<0||constellationStart<0)throw new Error('Study sequence section boundaries not found.');
 library.html=library.html.slice(0,sequenceStart)+formationSequenceMarkup+library.html.slice(constellationStart);
+library.html=library.html.replace(' / Acervo',' / Formação');
+library.html=library.html.replace('Acervo integrado / fontes e referências','Formação / fontes e referências');
+library.html=library.html.replace('Caderno de autores · Biblioteca','Caderno de autores · Formação');
+library.html=library.html.replace('O antigo Acervo passa a fazer parte da Biblioteca. As referências, fontes e caminhos de pesquisa permanecem acessíveis em continuidade com os temas e autores.','A Formação reúne campos de estudo, autores, tradições, documentos e caminhos de pesquisa em um percurso integrado.');
 
 const constellation = `
 <section class="av-constellation-section section" data-av-experience="thinker-constellation" id="constelacao-intelectual" aria-labelledby="av-constellation-title"><div class="wrap">
@@ -181,7 +185,7 @@ const constellation = `
    <div class="av-graph-view-controls"><button type="button" data-graph-zoom="-1" aria-label="Diminuir zoom">−</button><button type="button" data-graph-reset aria-label="Centralizar mapa">100%</button><button type="button" data-graph-zoom="1" aria-label="Aumentar zoom">＋</button><span>ARRASTE PARA EXPLORAR · SELECIONE UM NÓ PARA VER AS FONTES</span></div>
    <div class="av-graph-legend"><span><i class="av-legend-dot thinker"></i>Pensador · retrato de acervo</span><span><i class="av-legend-dot concept"></i>Conceito</span><span><i class="av-legend-line av-edge-documented"></i>Contato ou leitura documentada</span><span><i class="av-legend-line av-edge-dialogue"></i>Debate / tradição</span><span><i class="av-legend-line av-edge-comparison"></i>Comparação temática</span><span><i class="av-legend-line av-edge-concept"></i>Ligação conceitual</span></div>
   </div>
-  <aside class="av-graph-detail" id="av-graph-detail" aria-live="polite"><small>MAPA DE RELAÇÕES · SELECIONE UM REGISTRO</small><h3>Uma ideia nunca está isolada.</h3><p>Os vínculos são classificados e acompanhados de justificativa e referência. Comparação temática não significa influência histórica.</p><div class="av-graph-detail-relations" id="av-graph-relations"></div><a id="av-graph-open" href="#pensadores-na-biblioteca">Continuar na Biblioteca ↗</a></aside>
+  <aside class="av-graph-detail" id="av-graph-detail" aria-live="polite"><small>MAPA DE RELAÇÕES · SELECIONE UM REGISTRO</small><h3>Uma ideia nunca está isolada.</h3><p>Os vínculos são classificados e acompanhados de justificativa e referência. Comparação temática não significa influência histórica.</p><div class="av-graph-detail-relations" id="av-graph-relations"></div><a id="av-graph-open" href="#pensadores-na-biblioteca">Continuar na Formação ↗</a></aside>
  </div>
  <div class="av-graph-foot"><span>RECORTE CURATORIAL · CONEXÕES TEMÁTICAS</span><span>O MAPA PODE SER AMPLIADO À MEDIDA QUE O ACERVO CRESCE</span></div>
 </div></section>`;
