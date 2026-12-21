@@ -1284,6 +1284,37 @@ async function initPoliticalArchive(){
  }
 }
 
-function initAll(){initHomeAtlas();initConstellation();initTimeline();initPoliticalArchive();initTrilogy();initDilemmas();initAuthorCompare();initSystems();initMethod();initStudyStudio();}
+
+function initFormationStudio(){
+ const root=$('[data-formation-studio]');if(!root)return;
+ const tabs=$('[data-method-step]',root),kicker=$('#formation-method-kicker',root),title=$('#formation-method-title',root),
+  desc=$('#formation-method-description',root),question=$('#formation-method-question',root),
+  count=$('#formation-method-count',root),next=$('[data-method-next]',root);
+ const steps=[
+  {label:'OBSERVAÇÃO',symbol:'⌖',title:'Separe a tese da evidência.',description:'Identifique a afirmação central do autor. Depois, procure os argumentos, os dados e os exemplos usados para sustentá-la.',question:'O que o autor quer que eu aceite como verdadeiro?'},
+  {label:'CONTEXTO',symbol:'◷',title:'Devolva a ideia ao seu tempo.',description:'Localize o autor, o problema histórico, as instituições e as circunstâncias em que a ideia surgiu. Evite ler o passado como se fosse o presente.',question:'Que condições históricas tornaram essa ideia possível?'},
+  {label:'CONFRONTO',symbol:'⇄',title:'Coloque interpretações em diálogo.',description:'Compare uma fonte primária com uma interpretação acadêmica e procure uma objeção consistente. Uma ideia fica mais nítida quando encontra resistência.',question:'Qual é o melhor argumento contra essa posição?'},
+  {label:'SÍNTESE',symbol:'✳',title:'Formule uma conclusão provisória.',description:'Escreva com suas palavras o que mudou no seu entendimento. Separe o que sabe, o que infere e o que ainda precisa investigar.',question:'Que conclusão consigo defender com as evidências disponíveis?'}
+ ];
+ const symbol=$('.formation-method-symbol',root);let active=0;
+ function select(i){active=(i+steps.length)%steps.length;const s=steps[active];tabs.forEach((t,j)=>{t.setAttribute('aria-selected',String(j===active));t.tabIndex=j===active?0:-1});kicker.textContent='ETAPA 0'+(active+1)+' · '+s.label;symbol.textContent=s.symbol;title.textContent=s.title;desc.textContent=s.description;question.textContent=s.question;count.textContent='0'+(active+1)+' / 04';}
+ tabs.forEach((t,i)=>t.addEventListener('click',()=>select(i)));
+ if(next)next.addEventListener('click',()=>select(active+1));
+ select(0);
+}
+function initFormationNotebook(){
+ const root=$('[data-formation-notebook]');if(!root)return;
+ const q=$('#formation-notebook-question',root),notes=$('#formation-notebook-notes',root),
+  status=$('#formation-notebook-status',root),clear=$('[data-notebook-clear]',root);
+ const key='avanty-formation-notebook-v1';
+ function updateStatus(saved){const empty=!q.value.trim()&&!notes.value.trim();status.textContent=empty?'Rascunho local · ainda vazio':(saved?'Salvo neste navegador · '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'Alterações ainda não salvas');}
+ try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved){q.value=saved.question||'';notes.value=saved.notes||'';updateStatus(true)}}catch(_){status.textContent='Rascunho disponível apenas nesta sessão';}
+ function save(){try{localStorage.setItem(key,JSON.stringify({question:q.value,notes:notes.value,updatedAt:Date.now()}));updateStatus(true)}catch(_){updateStatus(false)}}
+ q.addEventListener('input',()=>updateStatus(false));notes.addEventListener('input',()=>updateStatus(false));
+ q.addEventListener('change',save);notes.addEventListener('change',save);
+ if(clear)clear.addEventListener('click',()=>{q.value='';notes.value='';try{localStorage.removeItem(key)}catch(_){}updateStatus(true);q.focus()});
+}
+
+function initAll(){initFormationMap();initFormationSequence();initFormationStudio();initFormationNotebook();initHomeAtlas();initConstellation();initTimeline();initPoliticalArchive();initTrilogy();initDilemmas();initAuthorCompare();initSystems();initMethod();initStudyStudio();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initAll,{once:true});else initAll();
 })();
