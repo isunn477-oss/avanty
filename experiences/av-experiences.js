@@ -430,7 +430,7 @@ function initTimeline(){
 /* 03B — Formation map filters and accessible, non-linear reading route. */
 function initFormationMap(){
  const root=$('[data-formation-map]');if(!root)return;
- const cards=$('[data-formation-field]',root),filters=$('[data-formation-filter]',root);
+ const cards=$$('[data-formation-field]',root),filters=$$('[data-formation-filter]',root);
  const search=$('[data-search]',root),count=$('#formation-map-count',root),empty=$('#formation-map-empty',root);
  let active='all';
  function visibleCount(){
@@ -450,7 +450,7 @@ function initFormationMap(){
 
 function initFormationSequence(){
  const root=$('[data-formation-sequence]');if(!root)return;
- const steps=$('[data-formation-step]',root),number=$('#formation-sequence-number',root),
+ const steps=$$('[data-formation-step]',root),number=$('#formation-sequence-number',root),
   period=$('#formation-sequence-period',root),era=$('#formation-sequence-era',root),
   name=$('#formation-sequence-name',root),description=$('#formation-sequence-description',root),
   question=$('#formation-sequence-question',root),link=$('#formation-sequence-link',root),
@@ -1287,7 +1287,7 @@ async function initPoliticalArchive(){
 
 function initFormationStudio(){
  const root=$('[data-formation-studio]');if(!root)return;
- const tabs=$('[data-method-step]',root),kicker=$('#formation-method-kicker',root),title=$('#formation-method-title',root),
+ const tabs=$$('[data-method-step]',root),kicker=$('#formation-method-kicker',root),title=$('#formation-method-title',root),
   desc=$('#formation-method-description',root),question=$('#formation-method-question',root),
   count=$('#formation-method-count',root),next=$('[data-method-next]',root);
  const steps=[
@@ -1310,8 +1310,7 @@ function initFormationNotebook(){
  function updateStatus(saved){const empty=!q.value.trim()&&!notes.value.trim();status.textContent=empty?'Rascunho local · ainda vazio':(saved?'Salvo neste navegador · '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'Alterações ainda não salvas');}
  try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved){q.value=saved.question||'';notes.value=saved.notes||'';updateStatus(true)}}catch(_){status.textContent='Rascunho disponível apenas nesta sessão';}
  function save(){try{localStorage.setItem(key,JSON.stringify({question:q.value,notes:notes.value,updatedAt:Date.now()}));updateStatus(true)}catch(_){updateStatus(false)}}
- q.addEventListener('input',()=>updateStatus(false));notes.addEventListener('input',()=>updateStatus(false));
- q.addEventListener('change',save);notes.addEventListener('change',save);
+ q.addEventListener('input',save);notes.addEventListener('input',save);
  if(clear)clear.addEventListener('click',()=>{q.value='';notes.value='';try{localStorage.removeItem(key)}catch(_){}updateStatus(true);q.focus()});
 }
 

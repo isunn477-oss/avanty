@@ -47,7 +47,7 @@ if(!retiredEconomyChecks.length)throw new Error('Expected retired Economic Obser
 source=source.replace(/^.*throw new Error\((['"])Economic Observatory[^'"\n]*\1\);.*$/gm,
  '// Retired Economic Observatory assertion; the current Laboratory profile is validated by the outer build.');
 const archivedRouteBundleVersions='avanty-route-bundles-20261216-1|avanty-research-maps-20261218-1|avanty-research-maps-20261218-2';
-const currentRouteBundleVersion='avanty-formation-20261220-3';
+const currentRouteBundleVersion='avanty-formation-20261221-1';
 let updatedRouteBundleAssertions=0;
 const bundleAssertionPattern = new RegExp(String.raw`(read\('[^']+\.html'\)\.includes\(['"]\/assets\/[^'"]+\.js\?v=)(?:${archivedRouteBundleVersions})`, 'g');
 source=source.replace(bundleAssertionPattern, (_match,prefix)=>{updatedRouteBundleAssertions++;return prefix+currentRouteBundleVersion;});
@@ -470,7 +470,7 @@ console.log('AVANTY_HEADER_COMPACT=OK desktop=66px mobile=60px');
 NODE
 
 # Replace redirect-based Commons image paths with verified direct CDN URLs.
-node <<'NODE'
+AVANTY_SOURCE_OVERRIDE="$OVERRIDE_DIR" node <<'NODE'
 const fs=require('fs'),path=require('path'),crypto=require('crypto');
 const root=path.resolve('public');
 const manifestPath=path.join(root,'assets/avanty-image-credits.json');
@@ -511,7 +511,9 @@ walk(root);
 
 // Resolve timeline artwork to direct Wikimedia thumbnail URLs at build time.
 // This keeps the browser bundles free of Special:FilePath redirects.
-const commonsSource=fs.readFileSync(path.resolve('experiences/av-experiences.js'),'utf8');
+const reviewedExperienceSource=path.join(process.env.AVANTY_SOURCE_OVERRIDE||'','experiences/av-experiences.js');
+if(!process.env.AVANTY_SOURCE_OVERRIDE||!fs.existsSync(reviewedExperienceSource))throw new Error('Reviewed Formation source override is missing.');
+const commonsSource=fs.readFileSync(reviewedExperienceSource,'utf8');
 const commonsFiles=[...commonsSource.matchAll(/commonsVisual\((["'])(.*?)\1/g)].map(match=>match[2]);
 if(commonsFiles.length<25)throw new Error('Expected timeline Commons filename inventory is incomplete: '+commonsFiles.length);
 function commonsDirectUrl(filename){
@@ -533,7 +535,28 @@ homeJs=homeJs.replaceAll(worldRedirect,commonsDirectUrl('16th century Portuguese
 if(homeJs.includes('Special:FilePath'))throw new Error('Wikimedia redirect remains in homepage JavaScript bundle.');
 fs.writeFileSync(homeJsPath,homeJs);
 let libraryJs=fs.readFileSync(libraryJsPath,'utf8');
-const formationSource=fs.readFileSync(path.join(process.cwd(),'experiences/av-experiences.js'),'utf8');
+const formationSource=fs.readFileSync(reviewedExperienceSource,'utf8');
+// The base bundle is reconstructed from the legacy site archive; replace these
+// route functions from the reviewed source before adding the newer interactions.
+function extractFormationFunction(source,name){
+ const marker='function '+name+'(){';
+ const start=source.indexOf(marker);
+ const close=start<0?-1:source.indexOf('\n}\n',start);
+ if(start<0||close<0)throw new Error('Formation function source is missing or unterminated: '+name);
+ return source.slice(start,close+2);
+}
+function replaceLibraryFormationFunction(name){
+ const marker='function '+name+'(){';
+ const start=libraryJs.indexOf(marker);
+ const close=start<0?-1:libraryJs.indexOf('\n}\n',start);
+ if(start<0||close<0)throw new Error('Legacy Library bundle function is missing or unterminated: '+name);
+ libraryJs=libraryJs.slice(0,start)+extractFormationFunction(formationSource,name)+libraryJs.slice(close+2);
+}
+replaceLibraryFormationFunction('initFormationMap');
+replaceLibraryFormationFunction('initFormationSequence');
+// Keep already-present method/notebook handlers synchronized on incremental builds too.
+if(libraryJs.includes('function initFormationStudio(){'))replaceLibraryFormationFunction('initFormationStudio');
+if(libraryJs.includes('function initFormationNotebook(){'))replaceLibraryFormationFunction('initFormationNotebook');
 const studioStart=formationSource.indexOf('function initFormationStudio(){');
 const studioEnd=formationSource.indexOf('function initAll(){',studioStart);
 if(studioStart<0||studioEnd<0)throw new Error('Formation interaction source functions are missing.');
@@ -544,6 +567,27 @@ if(!libraryJs.includes(routeInitEnhanced)){
  if(!libraryJs.includes(routeInit))throw new Error('Library route initializer anchor missing.');
  libraryJs=libraryJs.replace(routeInit,formationInteractions+'\n'+routeInitEnhanced);
 }
+// Apply collection-selector corrections directly to the generated route bundle.
+const selectorFixes=[
+ ["const cards=$('[data-formation-field]'","const cards=$$('[data-formation-field]'"],
+ ["filters=$('[data-formation-filter]'","filters=$$('[data-formation-filter]'"],
+ ["const steps=$('[data-formation-step]'","const steps=$$('[data-formation-step]'"],
+ ["const tabs=$('[data-method-step]'","const tabs=$$('[data-method-step]'"]
+];
+for(const [before,after] of selectorFixes){
+ const count=libraryJs.split(before).length-1;
+ libraryJs=libraryJs.split(before).join(after);
+ if(!libraryJs.includes(after))throw new Error('Could not apply Formation selector fix: '+before);
+ console.log('FORMATION_SELECTOR_PATCH '+JSON.stringify({before,count,afterPresent:libraryJs.includes(after)}));
+}
+const formationBundleChecks=[
+ ["map collections","const cards=$$('[data-formation-field]',root),filters=$$('[data-formation-filter]',root);"],
+ ["sequence collections","const steps=$$('[data-formation-step]',root),number="],
+ ["method collections","const tabs=$$('[data-method-step]',root),kicker="],
+ ["notebook autosave","q.addEventListener('input',save);notes.addEventListener('input',save);"]
+];
+for(const [label,needle] of formationBundleChecks)if(!libraryJs.includes(needle))throw new Error('Formation bundle regression: '+label);
+if(!libraryJs.includes('initFormationMap();initFormationSequence();initFormationStudio();initFormationNotebook();'))throw new Error('Formation route initializers are incomplete.');
 if(!libraryJs.includes('function initFormationStudio')||!libraryJs.includes('function initFormationNotebook')||!libraryJs.includes('initFormationNotebook();'))
  throw new Error('Formation interaction functions were not included in the Library bundle.');
 fs.writeFileSync(libraryJsPath,libraryJs);
