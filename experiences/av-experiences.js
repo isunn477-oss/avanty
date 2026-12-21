@@ -206,6 +206,18 @@ function initConstellation(){
    const clip=ns('clipPath',{id:'clip-graph-'+n.id});clip.append(ns('circle',{cx:n.x,cy:n.y,r:22}));defs.append(clip);
   });
   svg.append(defs);
+  const chronology=ns('g',{class:'av-graph-chronology','aria-hidden':'true'});
+  chronology.append(ns('path',{d:'M 42 726 H 1158',class:'av-graph-chronology-line'}));
+  const chronologyTicks=[
+   [105,'ANTIGUIDADE'],[325,'SÉC. XIV–XVII'],[535,'SÉCS. XVII–XVIII'],
+   [755,'SÉCS. XVIII–XX'],[975,'SÉCS. XIX–XX'],[1120,'SÉC. XX']
+  ];
+  chronologyTicks.forEach(([x,label])=>{
+   chronology.append(ns('line',{x1:x,y1:720,x2:x,y2:732,class:'av-graph-chronology-tick'}));
+   const tick=ns('text',{x,y:746,'text-anchor':'middle',class:'av-graph-chronology-label'});tick.textContent=label;chronology.append(tick);
+  });
+  const chronologyNote=ns('text',{x:42,y:711,class:'av-graph-chronology-note'});chronologyNote.textContent='EIXO CRONOLÓGICO APROXIMADO · AS LIGAÇÕES IDENTIFICAM DIÁLOGOS DOCUMENTADOS, TRADIÇÕES OU COMPARAÇÕES';chronology.append(chronologyNote);
+  svg.append(chronology);
   const clusters=[
    {x:18,y:38,w:185,h:675,title:'TRADIÇÕES ANTIGAS'},
    {x:230,y:38,w:420,h:675,title:'ESTADO · SOBERANIA · LEIS'},
@@ -224,11 +236,13 @@ function initConstellation(){
    const sx=a.x+ux*startInset,sy=a.y+uy*startInset,ex=b.x-ux*endInset,ey=b.y-uy*endInset;
    const cx=(a.x+b.x)/2-(dy/len)*bend,cy=(a.y+b.y)/2+(dx/len)*bend;
    const d='M '+sx+' '+sy+' Q '+cx+' '+cy+' '+ex+' '+ey;
-   const group=ns('g',{class:'av-graph-edge-group '+edge.kind+(edgeVisible(edge)?'':' is-muted'),'data-graph-edge-group':i});
+   const group=ns('g',{class:'av-graph-edge-group '+edge.kind+(edgeVisible(edge)?'':' is-muted'),'data-graph-edge-group':i,role:'button',tabindex:edgeVisible(edge)?'0':'-1','aria-label':a.name+' — '+edge.label+' — '+b.name});
    const path=ns('path',{d,class:'av-graph-edge'+(edge.kind==='documented'?' is-directed':'')+(edgeVisible(edge)?'':' is-muted'),'marker-end':edge.kind==='documented'?'url(#av-graph-arrow)':'none'});
    group.append(path);
    const title=ns('title');title.textContent=edge.label+' — '+edge.basis;group.append(title);
    const t=ns('text',{x:cx,y:cy-5,class:'av-graph-edge-label'});t.textContent=edge.label;group.append(t);
+   group.addEventListener('click',()=>selectNode(edge.from));
+   group.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectNode(edge.from)}});
    svg.append(group);
   });
   if(!nodeVisible(nodeBy(selected))||!queryMatches(nodeBy(selected)))selected=(graphNodes.find(node=>nodeVisible(node)&&queryMatches(node))||{}).id||selected;
@@ -626,6 +640,12 @@ function initSystems(){
   marker.append(ns('path',{d:'M 0 0 L 10 5 L 0 10 z',fill:'#c8a77e'}));defs.append(marker);
   const grid=ns('pattern',{id:'av-system-grid',width:'38',height:'38',patternUnits:'userSpaceOnUse'});
   grid.append(ns('path',{d:'M 38 0 L 0 0 0 38',fill:'none',stroke:'rgba(191,160,126,.075)','stroke-width':'1'}));defs.append(grid);
+  const spectrum=ns('linearGradient',{id:'av-system-spectrum',x1:'0%',y1:'0%',x2:'100%',y2:'0%'});
+  [['0%','#8b526b'],['48%','#d7b68c'],['100%','#7fa49d']].forEach(stop=>spectrum.append(ns('stop',{offset:stop[0],'stop-color':stop[1]})));
+  defs.append(spectrum);
+  const glow=ns('filter',{id:'av-system-glow',x:'-80%',y:'-80%',width:'260%',height:'260%'});
+  glow.append(ns('feGaussianBlur',{stdDeviation:'2.4',result:'blur'}));
+  const merge=ns('feMerge');merge.append(ns('feMergeNode',{in:'blur'}));merge.append(ns('feMergeNode',{in:'SourceGraphic'}));glow.append(merge);defs.append(glow);
   svg.append(defs,ns('rect',{x:0,y:0,width:width,height:height,fill:'url(#av-system-grid)'}));
   const clusters=[
    {x:22,y:32,w:252,h:586,title:'REGRAS / CAPACIDADE'},
