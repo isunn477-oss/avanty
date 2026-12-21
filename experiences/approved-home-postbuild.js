@@ -38,6 +38,15 @@ fs.writeFileSync(path.join(assets,'home-redesign.css'),css);
 fs.writeFileSync(path.join(assets,'home-redesign.js'),js);
 let html=home.replace('/assets/home-redesign.css','/assets/home-redesign.css?v='+version)
              .replace('/assets/home-redesign.js','/assets/home-redesign.js?v='+version);
+
+// The Academy keeps its e-book as part of the trilogy offer. Remove only the
+// standalone e-book promotion from the homepage, where it duplicated that offer.
+const homepageEbookPattern=/<section class="sec lanc"[\s\S]*?<\/section>/i;
+const homepageEbookWasPresent=homepageEbookPattern.test(html);
+html=html.replace(homepageEbookPattern,'');
+if(/id=["']lanc-t["']|class=["'][^"']*\blanc-cover\b|ebook-cover-approved/.test(html))
+ throw new Error('Standalone e-book promotion remains on the homepage.');
+if(homepageEbookWasPresent)console.log('AVANTY_HOME_EBOOK_PROMO=REMOVED');
 const emblem=path.join(assets,'avanty-emblem.svg');
 if(!fs.existsSync(emblem)){
  const brand=path.resolve('brand/avanty-emblem.svg');

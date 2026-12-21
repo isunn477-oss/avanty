@@ -76,7 +76,7 @@ avSizes['av-experiences-core.css'] = writeBundle('av-experiences-core.css', [av.
 avSizes['av-experiences-home.css'] = writeBundle('av-experiences-home.css', [av.home]);
 avSizes['av-experiences-library.css'] = writeBundle('av-experiences-library.css', [av.library, av.timeline, visualQaCss]);
 avSizes['av-experiences-lab.css'] = writeBundle('av-experiences-lab.css', [av.authors, av.systems, av.controls, av.study, visualQaCss]);
-avSizes['av-experiences-academy.css'] = writeBundle('av-experiences-academy.css', [av.trilogy, av.simulations]);
+avSizes['av-experiences-academy.css'] = writeBundle('av-experiences-academy.css', [av.trilogy, av.simulations, visualQaCss]);
 avSizes['av-experiences-institution.css'] = writeBundle('av-experiences-institution.css', [av.institution]);
 
 const ed = {
@@ -148,7 +148,7 @@ jsSizes['av-experiences-academy.js'] = writeJsBundle('av-experiences-academy.js'
 jsSizes['av-experiences-institution.js'] = writeJsBundle('av-experiences-institution.js', [8], ['initMethod();']);
 
 
-const cache = 'avanty-research-maps-20261219-1';
+const cache = 'avanty-research-maps-20261220-3';
 const asset = name => '/assets/' + name + '?v=' + cache;
 const common = ['av-experiences-core.css', 'editorial-core.css'];
 function routeScript(relative) {
