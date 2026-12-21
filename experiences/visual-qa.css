@@ -563,3 +563,50 @@ html body main .formation-study-studio button:focus-visible,html body main .form
 @media(prefers-reduced-motion:reduce){
  html body main .formation-field,html body main .formation-reading-routes a,html body main .formation-method-tabs button{transition:none!important}
 }
+
+
+/* AVANTY_FORMATION_EDITORIAL_ARCHIVE_V1 */
+html body main .thinkers-library{padding:clamp(52px,7vw,88px) 0!important;background:linear-gradient(180deg,#f7f3ec,#ece5dc)!important}
+html body main .thinkers-library .section-head h2,html body main .archive-integrated .section-head h2{font-family:Georgia,serif!important;font-size:clamp(36px,4.7vw,58px)!important;line-height:1!important;letter-spacing:-.04em!important;color:#292528!important}
+html body main .thinkers-library .section-head h2 em,html body main .archive-integrated .section-head h2 em{color:#71364c!important}
+html body main .thinker-groups{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important;margin-top:28px!important}
+html body main .thinker-group{position:relative!important;min-height:220px!important;padding:22px!important;background:linear-gradient(145deg,#fffdfa,#f0eae1)!important;border:1px solid rgba(112,83,67,.2)!important;box-shadow:0 10px 24px rgba(46,35,29,.055)!important;transition:transform .2s,border-color .2s,box-shadow .2s!important}
+html body main .thinker-group:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(#c8a77d,#71364c)}
+html body main .thinker-group:hover{transform:translateY(-4px)!important;border-color:rgba(113,54,76,.45)!important;box-shadow:0 17px 34px rgba(46,35,29,.11)!important}
+html body main .thinker-group .group-index{color:#916d54!important;font-size:9px!important;letter-spacing:.13em!important}
+html body main .thinker-group h3{font-family:Georgia,serif!important;font-size:23px!important;line-height:1.12!important;color:#292528!important}
+html body main .thinker-group>p{color:#796e64!important;font-size:11px!important}
+html body main .thinker-group>a{display:flex!important;justify-content:space-between!important;align-items:center!important;padding:8px 0!important;border-top:1px solid rgba(103,82,67,.13)!important;color:#71364c!important;font-size:12px!important;font-weight:650!important}
+html body main .thinker-group>a span{width:20px!important;height:20px!important;border:1px solid rgba(113,54,76,.32)!important;border-radius:50%!important}
+html body main .archive-integrated{padding:clamp(50px,6vw,78px) 0 24px!important;background:#f4efe7!important}
+html body main .archive-integrated .section-head{margin-bottom:24px!important}
+html body main .archive-integrated .section-head>p{max-width:520px!important;color:#645b53!important;line-height:1.85!important}
+html body main .av-library-archive-title{font-family:Georgia,serif!important;font-size:clamp(38px,5vw,62px)!important;line-height:.98!important;letter-spacing:-.04em!important;color:#292528!important}
+html body main .av-library-archive-title em{color:#71364c!important}
+html body main .source-list{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+html body main .source-list .source{position:relative!important;display:grid!important;gap:9px!important;min-height:132px!important;padding:19px!important;background:#fffdfa!important;border:1px solid rgba(112,83,67,.2)!important;box-shadow:0 7px 19px rgba(46,35,29,.045)!important;transition:transform .2s,border-color .2s,box-shadow .2s!important}
+html body main .source-list .source:hover{transform:translateY(-3px)!important;border-color:#a47d61!important;box-shadow:0 13px 25px rgba(46,35,29,.1)!important}
+html body main .source-list .source b{font-family:Georgia,serif!important;font-size:20px!important;color:#71364c!important}
+html body main .source-list .source span{color:#675f57!important;font-size:12px!important;line-height:1.65!important}
+html body main .av-archive-section{padding:clamp(48px,6vw,76px) 0!important;background:linear-gradient(145deg,#252326,#171b1c)!important;color:#f1e7da!important}
+html body main .av-archive-head h2{font-family:Georgia,serif!important;font-size:clamp(34px,4vw,50px)!important;color:#f4eadc!important}
+html body main .av-archive-head>p{color:#c7bdb2!important;line-height:1.8!important}
+html body main .av-archive-figure{overflow:hidden!important;border:1px solid rgba(205,173,132,.28)!important;background:#1b1e20!important;box-shadow:0 15px 36px rgba(0,0,0,.22)!important}
+html body main .av-archive-figure img{transition:transform .5s,filter .5s!important;filter:saturate(.88) contrast(1.04)!important}
+html body main .av-archive-figure:hover img{transform:scale(1.025)!important;filter:saturate(1.04) contrast(1.06)!important}
+html body main .av-archive-figure figcaption{padding:13px 15px!important;color:#eee2d2!important}
+html body main .av-archive-figure figcaption small{color:#c2b4a5!important}
+html body main .av-political-archive{padding:clamp(54px,7vw,88px) max(22px,calc((100% - 1160px)/2))!important;background:radial-gradient(ellipse at 90% 0%,rgba(113,54,76,.2),transparent 38%),linear-gradient(145deg,#191d1f,#111516)!important;border-top:1px solid rgba(202,166,124,.28)!important;color:#eee6db!important}
+html body main .av-political-archive-head h2{font-family:Georgia,serif!important;font-size:clamp(38px,4.7vw,60px)!important;line-height:1!important;color:#f3e9dc!important}
+html body main .av-political-archive-head h2 em{color:#d7b58b!important}
+html body main .av-political-archive-head>p,html body main .av-political-method{color:#c4b9ad!important;line-height:1.8!important}
+html body main .av-political-tools{padding:18px!important;border:1px solid rgba(205,173,132,.25)!important;background:rgba(255,255,255,.045)!important}
+html body main .av-political-tools label{color:#d8b88e!important;font-size:9px!important;letter-spacing:.12em!important}
+html body main .av-political-tools input,html body main .av-political-tools select{min-height:44px!important;background:#f6f0e7!important;color:#292528!important;border:1px solid #bda88e!important}
+html body main .av-political-summary{color:#d8b88e!important}
+html body main .av-political-results .av-political-card{background:rgba(255,255,255,.055)!important;border:1px solid rgba(205,173,132,.22)!important}
+html body main .av-political-results .av-political-card h3{color:#f4e8d8!important;font-family:Georgia,serif!important}
+html body main .av-political-results .av-political-card p{color:#c9c0b7!important}
+html body main .av-political-method{margin-top:24px!important;padding:16px 18px!important;border-left:2px solid #c9a77c!important;background:rgba(255,255,255,.04)!important}
+@media(max-width:900px){html body main .thinker-groups,html body main .source-list{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:620px){html body main .thinker-groups,html body main .source-list{grid-template-columns:1fr!important}html body main .thinker-group{min-height:0!important}html body main .av-political-archive{padding-left:16px!important;padding-right:16px!important}}
