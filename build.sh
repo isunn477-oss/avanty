@@ -567,14 +567,6 @@ if(!libraryJs.includes(routeInitEnhanced)){
  if(!libraryJs.includes(routeInit))throw new Error('Library route initializer anchor missing.');
  libraryJs=libraryJs.replace(routeInit,formationInteractions+'\n'+routeInitEnhanced);
 }
-const formationBundleChecks=[
- ["map collections","const cards=$('[data-formation-field]',root),filters=$('[data-formation-filter]',root);"],
- ["sequence collections","const steps=$('[data-formation-step]',root),number="],
- ["method collections","const tabs=$('[data-method-step]',root),kicker="],
- ["notebook autosave","q.addEventListener('input',save);notes.addEventListener('input',save);"]
-];
-for(const [label,needle] of formationBundleChecks)if(!libraryJs.includes(needle))throw new Error('Formation bundle regression: '+label);
-if(!libraryJs.includes('initFormationMap();initFormationSequence();initFormationStudio();initFormationNotebook();'))throw new Error('Formation route initializers are incomplete.');
 // Apply collection-selector corrections directly to the generated route bundle.
 const selectorFixes=[
  ["const cards=$('[data-formation-field]'","const cards=$$('[data-formation-field]'"],
@@ -588,6 +580,14 @@ for(const [before,after] of selectorFixes){
  if(!libraryJs.includes(after))throw new Error('Could not apply Formation selector fix: '+before);
  console.log('FORMATION_SELECTOR_PATCH '+JSON.stringify({before,count,afterPresent:libraryJs.includes(after)}));
 }
+const formationBundleChecks=[
+ ["map collections","const cards=$$('[data-formation-field]',root),filters=$$('[data-formation-filter]',root);"],
+ ["sequence collections","const steps=$$('[data-formation-step]',root),number="],
+ ["method collections","const tabs=$$('[data-method-step]',root),kicker="],
+ ["notebook autosave","q.addEventListener('input',save);notes.addEventListener('input',save);"]
+];
+for(const [label,needle] of formationBundleChecks)if(!libraryJs.includes(needle))throw new Error('Formation bundle regression: '+label);
+if(!libraryJs.includes('initFormationMap();initFormationSequence();initFormationStudio();initFormationNotebook();'))throw new Error('Formation route initializers are incomplete.');
 if(!libraryJs.includes('function initFormationStudio')||!libraryJs.includes('function initFormationNotebook')||!libraryJs.includes('initFormationNotebook();'))
  throw new Error('Formation interaction functions were not included in the Library bundle.');
 fs.writeFileSync(libraryJsPath,libraryJs);
