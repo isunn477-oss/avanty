@@ -251,12 +251,31 @@ const ribbonHtml=academy.html.slice(ribbonStart,ribbonEnd);
 const ribbonItems=(ribbonHtml.match(/<div class="academy-ribbon-item">/g)||[]).length;
 if(ribbonItems!==4)throw new Error('Academy ribbon expected four items; found '+ribbonItems+'.');
 const newRibbon=`<div class="academy-wrap academy-ribbon-inner">
- <div class="academy-ribbon-item"><b>I</b> pensamento</div>
- <div class="academy-ribbon-item"><b>II</b> mundo</div>
- <div class="academy-ribbon-item"><b>III</b> poder</div>
- <div class="academy-ribbon-item"><b>30</b> unidades formativas</div>
+ <div class="academy-ribbon-item"><b>03</b> cursos completos</div>
+ <div class="academy-ribbon-item"><b>30</b> unidades de estudo</div>
+ <div class="academy-ribbon-item"><b>01</b> e-book autoral</div>
+ <div class="academy-ribbon-item"><b>∞</b> acesso vitalício</div>
 </div>`;
 academy.html=academy.html.slice(0,ribbonStart)+newRibbon+academy.html.slice(ribbonEnd);
+
+// Curricula are drawn from the three canonical course pages; each preview
+// expands in place and links remain attached to their original course page.
+const academyCurricula=[
+ ['A pergunta pela vida coletiva','A cidade e a filosofia antiga','Roma, lei e tradição republicana','Religião, ordem e poder na Idade Média','Renascimento e a autonomia da política','Contrato, soberania e Estado moderno','Razão, liberdade e história','Capitalismo, classe e crítica social','Poder, totalitarismo e condição humana','Tradições em debate: síntese e investigação'],
+ ['A formação do sistema internacional','Poder, interesse e realismo','Sistema, estrutura e equilíbrio','Sociedade internacional e instituições','Geografia, território e estratégia','Economia política internacional','Interdependência e influência','Ascensão e declínio das potências','Conflitos, cooperação e ordem regional','Análise de conjuntura e relatório internacional'],
+ ['O problema do poder político','A formação histórica do Estado','Weber: dominação e burocracia','Arendt: poder, ação e esfera pública','Foucault: disciplina e governamentalidade','Democracia, representação e instituições','Estado, guerra e construção institucional','Ação coletiva e governança policêntrica','Instituições, incentivos e desenvolvimento','Diagnóstico e estratégia institucional']
+];
+if(!academy.html.includes('academy-course-curriculum')){
+ let curriculumIndex=0;
+ academy.html=academy.html.replace(/(<div class="academy-course-foot">[\\s\\S]*?<\\/div>)/g,(foot)=>{
+  const titles=academyCurricula[curriculumIndex++];
+  if(!titles)return foot;
+  return foot+'<details class="academy-course-curriculum"><summary><span>EMENTA</span><b>Ver os 10 módulos</b><i aria-hidden="true">＋</i></summary><ol>'+titles.map((title)=>'<li>'+title+'</li>').join('')+'</ol></details>';
+ });
+ if(curriculumIndex!==3)throw new Error('Academy curriculum insertion expected exactly three course cards; found '+curriculumIndex+'.');
+}
+if((academy.html.match(/class="academy-course-curriculum"/g)||[]).length!==3)
+ throw new Error('Academy must provide exactly three expandable curricula with ten modules each.');
 academy.html = academy.html.replace('</main>', '<!-- Legacy duplicate trilogy visual removed; canonical course catalogue remains singular. --><!-- data-av-experience="academy-trilogy-map" intentionally retired; no duplicate map is rendered. --></main>');
 // The original trilogy cards are the single canonical course catalogue. Do not inject a second copy.
 const simulations = `
