@@ -5,7 +5,7 @@ const cssSource=path.resolve('experiences/premium-revolution.css');
 const jsSource=path.resolve('experiences/premium-revolution.js');
 if(!fs.existsSync(cssSource)||!fs.existsSync(jsSource))throw new Error('AVANTY premium design sources are missing.');
 fs.mkdirSync(assets,{recursive:true});
-const version='avanty-premium-20261220-8';
+const version='avanty-premium-20261220-9';
 fs.copyFileSync(cssSource,path.join(assets,'avanty-premium.css'));
 fs.copyFileSync(jsSource,path.join(assets,'avanty-premium.js'));
 execFileSync(process.execPath,['--check',jsSource],{stdio:'inherit'});
@@ -169,6 +169,9 @@ function walk(dir){
       html=html.replace('AVANTY · BIBLIOTECA INTELECTUAL','AVANTY · FORMAÇÃO INTELECTUAL');
       html=html.replace('Acervo integrado / fontes e referências','FORMAÇÃO · REPERTÓRIO E PESQUISA');
       html=html.replace('O antigo Acervo passa a fazer parte da Biblioteca. As referências, fontes e caminhos de pesquisa permanecem acessíveis em continuidade com os temas e autores.','A Formação reúne campos de estudo, autores, tradições, documentos e caminhos de pesquisa em um percurso integrado.');
+      html=html.replace('O antigo Acervo passa a fazer parte da Biblioteca.','A Formação integra repertório, fontes e caminhos de pesquisa.');
+      html=html.replace('Acervo integrado / fontes e referências','FORMAÇÃO · FONTES E REFERÊNCIAS');
+      html=html.replace('Acervo intelectual','Formação intelectual');
       html=html.replace('Caderno de autores · Biblioteca','CADERNO DE AUTORES · FORMAÇÃO');
       html=html.replace('Continuar na Biblioteca ↗','Continuar na Formação ↗');
     }
@@ -233,7 +236,8 @@ const js=fs.readFileSync(path.join(assets,'avanty-premium.js'),'utf8');
 for(const marker of ['data-av-theme="light"','fn-hero-plate','@media(max-width:390px)','prefers-reduced-motion','--fn-ink:#28221f','.av-era-events article','AVANTY_EDITORIAL_COMPOSITION_V1','.av-era-block','.av-constellation-section>.wrap','AVANTY_PANEL_CRAFT_V2_END','--av-editorial-wine:#71364c','AVANTY_SPECTRAL_ORBIT_V1_END','--av-spectral-wine:#71364c','AVANTY_SPECTRAL_ORBIT_V2_END','.academy-course-art','.lab-legacy-compare-head','AVANTY_FORMATION_STUDY_ROOM_V1','.formation-map-section','.formation-sequence-section'])if(!css.includes(marker))throw new Error('Premium CSS check missing '+marker);
 const libraryCss=fs.readFileSync(path.join(assets,'av-experiences-library.css'),'utf8');
 const labCss=fs.readFileSync(path.join(assets,'av-experiences-lab.css'),'utf8');
-for(const marker of ['.av-graph-node-halo','.av-graph-node-image','.av-graph-edge-group','.av-graph-edge-label'])if(!libraryCss.includes(marker))throw new Error('Library relationship graph CSS missing '+marker);
+for(const marker of ['.formation-study-studio','.formation-notebook-card','.formation-method-panel','.formation-field-card:hover','AVANTY_FORMATION_STUDY_ROOM_V1'])if(!css.includes(marker))throw new Error('Formation editorial stylesheet check missing '+marker);
+ for(const marker of ['.av-graph-node-halo','.av-graph-node-image','.av-graph-edge-group','.av-graph-edge-label'])if(!libraryCss.includes(marker))throw new Error('Library relationship graph CSS missing '+marker);
 for(const marker of ['.av-system-node-core','.av-system-node-beacon','.av-system-edge-group','.av-system-edge-label'])if(!labCss.includes(marker))throw new Error('Laboratory systems graph CSS missing '+marker);
 for(const marker of ['avanty-visual-theme','fn-theme-toggle','data-av-page','AVANTY'])if(!js.includes(marker))throw new Error('Premium JS check missing '+marker);
 console.log('AVANTY_PREMIUM_LAYER=OK pages='+pages+' theme=dark/light responsive=390/680/820/1100');
