@@ -161,7 +161,7 @@ library.html=library.html.slice(0,mapStart)+formationMapMarkup+library.html.slic
 const sequenceHeadingAt=library.html.indexOf('Sequência de estudo');
 if(sequenceHeadingAt<0)throw new Error('Study sequence heading not found.');
 const sequenceStart=library.html.lastIndexOf('<section',sequenceHeadingAt);
-const constellationStart=library.html.indexOf('<section class="av-constellation-section',sequenceHeadingAt);
+const constellationStart=library.html.indexOf('<section class="section thinkers-library"',sequenceHeadingAt);
 if(sequenceStart<0||constellationStart<0)throw new Error('Study sequence section boundaries not found.');
 library.html=library.html.slice(0,sequenceStart)+formationSequenceMarkup+library.html.slice(constellationStart);
 
