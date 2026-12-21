@@ -390,3 +390,47 @@ html:not(#fn) body .av-editorial-hero-art[data-fit="contain"] img{background:tra
 /* Botões secundários: texto sempre legível no tema escuro */
 html:not([data-av-theme="light"]):not(#fn) body :is(.btn.ghost,.btn.secondary,.lab-button.secondary,a.ghost){color:var(--fn-ink)!important;border-color:rgba(208,175,134,.55)!important}
 html:not([data-av-theme="light"]):not(#fn) body :is(.btn.ghost,.btn.secondary,.lab-button.secondary,a.ghost):hover{color:var(--fn-bronze)!important}
+
+/* =========================================================
+   FINALE IV — arquitetura de livro-instituição
+   Pesquisa: transições entre documentos e animações por rolagem (Baseline),
+   identidade institucional derivada de moldura/material (Pentagram: Hood, Folger, Barnes),
+   serifa de display + monoespaçada (Awwwards, Typography Honors).
+   ========================================================= */
+
+/* 1. Transições suaves entre páginas (cross-document View Transitions) */
+@view-transition{navigation:auto}
+.header{view-transition-name:site-header}
+::view-transition-group(site-header){animation-duration:0s}
+::view-transition-old(root){animation:fnVtOut .45s cubic-bezier(.4,0,.6,1) both}
+::view-transition-new(root){animation:fnVtIn .7s cubic-bezier(.2,.75,.1,1) both}
+@keyframes fnVtOut{to{opacity:0;transform:translateY(-8px);filter:blur(3px)}}
+@keyframes fnVtIn{from{opacity:0;transform:translateY(16px);filter:blur(4px)}}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+
+/* 2. Revelação guiada pela rolagem (CSS puro, sem JavaScript) */
+@supports (animation-timeline: view()){
+  @media(prefers-reduced-motion:no-preference){
+    main :is(h2,figure,.av-lab-feature,.card,.path-card,.glossary-item,.thinker-group,.av-era-event){animation:fnReveal linear backwards;animation-timeline:view();animation-range:entry 0% entry 42%}
+    .fn-folio{animation:fnFolio linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+  }
+}
+@keyframes fnReveal{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@keyframes fnFolio{from{transform:translateY(46px)}to{transform:translateY(-46px)}}
+
+/* 3. Fólios: numeração de seções como num livro */
+main>section{position:relative;isolation:isolate}
+.fn-folio{position:absolute;right:clamp(8px,3.2vw,60px);top:clamp(6px,2vw,34px);z-index:-1;pointer-events:none;user-select:none;font:italic 400 clamp(5.5rem,13vw,12rem)/.8 var(--fn-display);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(168,80,109,.30)}
+@media(max-width:760px){.fn-folio{font-size:5rem;opacity:.7}}
+
+/* 4. Cabeçalho corrente (running head) vertical, como numa revista */
+.fn-runhead{position:fixed;left:clamp(6px,.9vw,16px);top:50%;z-index:55;display:none;pointer-events:none;writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg);font:500 10.5px var(--fn-mono);letter-spacing:.32em;text-transform:uppercase;color:var(--fn-mute);white-space:nowrap;max-height:70vh;overflow:hidden;text-overflow:ellipsis}
+.fn-runhead b{color:var(--fn-bronze);font-weight:500}
+@media(min-width:1280px){.fn-runhead.show{display:block}}
+
+/* 5. Moldura: o motivo gráfico da AVANTY (passe-partout bronze + vinho) em todas as imagens editoriais */
+html:not([data-av-theme="light"]):not(#fn) body main figure:not([data-kind="ebook"]):not(.av-author-portrait) img{filter:sepia(.2) saturate(.9) contrast(1.05) brightness(.97);box-shadow:0 0 0 1px rgba(208,175,134,.45),0 0 0 7px rgba(74,20,40,.6);transition:filter .9s var(--fn-ease)}
+html:not([data-av-theme="light"]):not(#fn) body main figure:not([data-kind="ebook"]):not(.av-author-portrait):hover img{filter:sepia(.06) saturate(1) contrast(1.05)}
+
+/* Molduras de imagem em creme viram passe-partout vinho no tema escuro */
+html:not([data-av-theme="light"]):not(#fn) body :is(.av-image-trigger,.av-figure-mat){background:radial-gradient(90% 90% at 50% 0%,#3a1627,#170b11)!important;border-color:var(--fn-wline)!important}

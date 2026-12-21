@@ -73,6 +73,35 @@
     window.addEventListener('scroll', function () { if (!ticking2) { ticking2 = true; requestAnimationFrame(spy); } }, { passive: true });
     window.addEventListener('resize', spy); spy();
   })();
+
+  /* ---- fólios, cabeçalho corrente e vínculo com o índice lateral ---- */
+  (function () {
+    var secs = Array.prototype.filter.call(d.querySelectorAll('main > section'), function (s) {
+      return !/hero|closing|final/.test(s.className) && s.querySelector('h2') && s.getBoundingClientRect().height > 240;
+    });
+    secs.forEach(function (s, i) {
+      if (s.querySelector(':scope > .fn-folio')) return;
+      var f = d.createElement('span'); f.className = 'fn-folio'; f.setAttribute('aria-hidden', 'true');
+      f.textContent = (i + 1 < 10 ? '0' : '') + (i + 1); s.insertBefore(f, s.firstChild);
+    });
+    var names = { biblioteca: 'Biblioteca', acervo: 'Acervo', laboratorio: 'Laboratório', academia: 'Academia', sobre: 'Instituição', metodo: 'Método', creditos: 'Créditos', pensadores: 'Pensadores', academy: 'Academia' };
+    var seg = (location.pathname.split('/').filter(Boolean)[0] || '').toLowerCase();
+    var page = names[seg] || (d.title.split(/[|·—-]/)[0] || 'AVANTY').replace(/\s+/g, ' ').trim();
+    var rh = d.createElement('div'); rh.className = 'fn-runhead'; rh.setAttribute('aria-hidden', 'true');
+    d.body.appendChild(rh);
+    var hs = Array.prototype.filter.call(d.querySelectorAll('main h2:not(.fn-dup)'), function (h) { return h.getBoundingClientRect().width > 0; });
+    if (!hs.length) return;
+    var t2 = false;
+    function upd() {
+      var mid = window.innerHeight * 0.38, cur = hs[0];
+      hs.forEach(function (h) { if (h.getBoundingClientRect().top < mid) cur = h; });
+      rh.innerHTML = '<b>AVANTY</b> · ' + page.toUpperCase() + ' — ';
+      rh.appendChild(d.createTextNode(cur.textContent.replace(/\s+/g, ' ').trim().toUpperCase()));
+      rh.classList.add('show'); t2 = false;
+    }
+    window.addEventListener('scroll', function () { if (!t2) { t2 = true; requestAnimationFrame(upd); } }, { passive: true });
+    upd();
+  })();
   /* AVANTY_CURSOR_SPOTLIGHT_DISABLED: sem foco luminoso seguindo o ponteiro. */
 
   /* ---- botões primários com leve magnetismo ---- */
