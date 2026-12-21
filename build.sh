@@ -470,7 +470,7 @@ console.log('AVANTY_HEADER_COMPACT=OK desktop=66px mobile=60px');
 NODE
 
 # Replace redirect-based Commons image paths with verified direct CDN URLs.
-node <<'NODE'
+AVANTY_SOURCE_OVERRIDE="$OVERRIDE_DIR" node <<'NODE'
 const fs=require('fs'),path=require('path'),crypto=require('crypto');
 const root=path.resolve('public');
 const manifestPath=path.join(root,'assets/avanty-image-credits.json');
@@ -511,7 +511,9 @@ walk(root);
 
 // Resolve timeline artwork to direct Wikimedia thumbnail URLs at build time.
 // This keeps the browser bundles free of Special:FilePath redirects.
-const commonsSource=fs.readFileSync(path.resolve('experiences/av-experiences.js'),'utf8');
+const reviewedExperienceSource=path.join(process.env.AVANTY_SOURCE_OVERRIDE||'','experiences/av-experiences.js');
+if(!process.env.AVANTY_SOURCE_OVERRIDE||!fs.existsSync(reviewedExperienceSource))throw new Error('Reviewed Formation source override is missing.');
+const commonsSource=fs.readFileSync(reviewedExperienceSource,'utf8');
 const commonsFiles=[...commonsSource.matchAll(/commonsVisual\((["'])(.*?)\1/g)].map(match=>match[2]);
 if(commonsFiles.length<25)throw new Error('Expected timeline Commons filename inventory is incomplete: '+commonsFiles.length);
 function commonsDirectUrl(filename){
@@ -533,7 +535,7 @@ homeJs=homeJs.replaceAll(worldRedirect,commonsDirectUrl('16th century Portuguese
 if(homeJs.includes('Special:FilePath'))throw new Error('Wikimedia redirect remains in homepage JavaScript bundle.');
 fs.writeFileSync(homeJsPath,homeJs);
 let libraryJs=fs.readFileSync(libraryJsPath,'utf8');
-const formationSource=fs.readFileSync(path.join(process.cwd(),'experiences/av-experiences.js'),'utf8');
+const formationSource=fs.readFileSync(reviewedExperienceSource,'utf8');
 // The base bundle is reconstructed from the legacy site archive; replace these
 // route functions from the reviewed source before adding the newer interactions.
 function extractFormationFunction(source,name){
