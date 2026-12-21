@@ -47,7 +47,7 @@ if(!retiredEconomyChecks.length)throw new Error('Expected retired Economic Obser
 source=source.replace(/^.*throw new Error\((['"])Economic Observatory[^'"\n]*\1\);.*$/gm,
  '// Retired Economic Observatory assertion; the current Laboratory profile is validated by the outer build.');
 const archivedRouteBundleVersions='avanty-route-bundles-20261216-1|avanty-research-maps-20261218-1|avanty-research-maps-20261218-2';
-const currentRouteBundleVersion='avanty-formation-20261220-3';
+const currentRouteBundleVersion='avanty-formation-20261221-1';
 let updatedRouteBundleAssertions=0;
 const bundleAssertionPattern = new RegExp(String.raw`(read\('[^']+\.html'\)\.includes\(['"]\/assets\/[^'"]+\.js\?v=)(?:${archivedRouteBundleVersions})`, 'g');
 source=source.replace(bundleAssertionPattern, (_match,prefix)=>{updatedRouteBundleAssertions++;return prefix+currentRouteBundleVersion;});
@@ -565,6 +565,14 @@ if(!libraryJs.includes(routeInitEnhanced)){
  if(!libraryJs.includes(routeInit))throw new Error('Library route initializer anchor missing.');
  libraryJs=libraryJs.replace(routeInit,formationInteractions+'\n'+routeInitEnhanced);
 }
+const formationBundleChecks=[
+ ["map collections","const cards=$('[data-formation-field]',root),filters=$('[data-formation-filter]',root);"],
+ ["sequence collections","const steps=$('[data-formation-step]',root),number="],
+ ["method collections","const tabs=$('[data-method-step]',root),kicker="],
+ ["notebook autosave","q.addEventListener('input',save);notes.addEventListener('input',save);"]
+];
+for(const [label,needle] of formationBundleChecks)if(!libraryJs.includes(needle))throw new Error('Formation bundle regression: '+label);
+if(!libraryJs.includes('initFormationMap();initFormationSequence();initFormationStudio();initFormationNotebook();'))throw new Error('Formation route initializers are incomplete.');
 if(!libraryJs.includes('function initFormationStudio')||!libraryJs.includes('function initFormationNotebook')||!libraryJs.includes('initFormationNotebook();'))
  throw new Error('Formation interaction functions were not included in the Library bundle.');
 fs.writeFileSync(libraryJsPath,libraryJs);
