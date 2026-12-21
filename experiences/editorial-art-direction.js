@@ -32,7 +32,7 @@
       fit: 'wide'
     },
     institution: {
-      src: 'https://upload.wikimedia.org/wikipedia/commons/5/5c/1911_Britannica-Architecture-Palace-of-Westminster.png',
+      src: 'https://upload.wikimedia.org/wikipedia/commons/5/5c/1911_Britannica-Architecture-Palace_of_Westminster.png',
       alt: 'Gravura histórica do Palácio de Westminster publicada na Encyclopaedia Britannica.',
       caption: 'Palácio de Westminster · Encyclopaedia Britannica · 1911',
       source: 'https://commons.wikimedia.org/wiki/File:1911_Britannica-Architecture-Palace_of_Westminster.png',
@@ -56,7 +56,7 @@
       fit: 'contain'
     },
     state: {
-      src: 'https://upload.wikimedia.org/wikipedia/commons/5/5c/1911_Britannica-Architecture-Palace-of-Westminster.png',
+      src: 'https://upload.wikimedia.org/wikipedia/commons/5/5c/1911_Britannica-Architecture-Palace_of_Westminster.png',
       alt: 'Gravura do Palácio de Westminster, símbolo histórico do parlamento britânico.',
       caption: 'Palácio de Westminster · 1911',
       source: 'https://commons.wikimedia.org/wiki/File:1911_Britannica-Architecture-Palace_of_Westminster.png',
@@ -88,7 +88,7 @@
       fit: 'contain'
     },
     'course-power': {
-      src: 'https://upload.wikimedia.org/wikipedia/commons/5/5c/1911_Britannica-Architecture-Palace-of-Westminster.png',
+      src: 'https://upload.wikimedia.org/wikipedia/commons/5/5c/1911_Britannica-Architecture-Palace_of_Westminster.png',
       alt: 'Gravura histórica do Palácio de Westminster.',
       caption: 'Palácio de Westminster · 1911',
       source: 'https://commons.wikimedia.org/wiki/File:1911_Britannica-Architecture-Palace_of_Westminster.png',
@@ -128,10 +128,10 @@
       fit: 'contain'
     },
     'material-power': {
-      src: 'https://upload.wikimedia.org/wikipedia/commons/5/5c/1911_Britannica-Architecture-Palace-of-Westminster.png',
+      src: 'https://upload.wikimedia.org/wikipedia/commons/5/5c/1911_Britannica-Architecture-Palace_of_Westminster.png',
       alt: 'Gravura histórica do Palácio de Westminster.',
       caption: 'Palácio de Westminster · 1911',
-      source: 'https://commons.wikimedia.org/wiki/File:1911_Britannica-Architecture-Palace-of-Westminster.png',
+      source: 'https://commons.wikimedia.org/wiki/File:1911_Britannica-Architecture-Palace_of_Westminster.png',
       sourceLabel: 'Ver gravura',
       fit: 'cover'
     }

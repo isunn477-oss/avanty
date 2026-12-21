@@ -3011,3 +3011,18 @@ html[data-av-theme="light"] body main .av-political-tools{background:rgba(255,25
  html[data-av-page="library"] body main .av-political-archive{padding:18px 13px!important}
  html[data-av-page="library"] body main .av-political-tools{grid-template-columns:minmax(0,1fr)!important}
 }
+
+
+/* AVANTY_UI_REGRESSION_FIXES_V2 - library search and saved-field controls. */
+html[data-av-page="library"] body main .formation-map-toolbar{display:block!important;min-width:0!important}
+html[data-av-page="library"] body main .formation-map-controls{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(250px,340px)!important;align-items:start!important;gap:14px!important;min-width:0!important}
+html[data-av-page="library"] body main .formation-map-search{display:flex!important;align-items:center!important;gap:9px!important;width:100%!important;max-width:none!important;min-width:0!important;min-height:42px!important}
+html[data-av-page="library"] body main .formation-map-search input{display:block!important;min-width:0!important;width:100%!important;max-width:100%!important}
+html[data-av-page="library"] body main .library-tools{display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:wrap!important;gap:10px 16px!important;min-width:0!important;width:100%!important;margin:10px 0 18px!important;padding:10px 12px!important;border:1px solid rgba(195,163,124,.22)!important;background:linear-gradient(110deg,rgba(84,37,54,.2),rgba(255,255,255,.018))!important}
+html[data-av-page="library"] body main .library-tools .library-filters{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:6px!important;width:auto!important;min-width:0!important;max-width:100%!important}
+html[data-av-page="library"] body main .library-tools .library-filter{flex:0 1 auto!important;min-width:0!important;min-height:31px!important;padding:6px 10px!important;white-space:normal!important}
+html[data-av-page="library"] body main .library-tools .library-status{display:block!important;margin-left:auto!important;white-space:nowrap!important}
+@media(max-width:1240px){html[data-av-page="library"] body main .formation-sequence-steps{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:1000px){html[data-av-page="library"] body main .formation-map-controls{grid-template-columns:minmax(0,1fr)!important}html[data-av-page="library"] body main .formation-map-search{max-width:none!important}html[data-av-page="library"] body main .formation-sequence-steps{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:760px){html[data-av-page="library"] body main .library-tools{display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-items:start!important;padding:10px!important}html[data-av-page="library"] body main .library-tools .library-filters{display:flex!important;flex-wrap:wrap!important;width:100%!important}html[data-av-page="library"] body main .library-tools .library-status{margin-left:0!important}html[data-av-page="library"] body main .formation-sequence-steps{grid-template-columns:repeat(2,minmax(0,1fr))!important}html[data-av-page="library"] body main .formation-sequence-steps button:last-child{grid-column:1/-1!important}}
+@media(max-width:420px){html[data-av-page="library"] body main .formation-map-toolbar{padding:14px!important}html[data-av-page="library"] body main .formation-map-filters{gap:6px!important}html[data-av-page="library"] body main .formation-map-filters button{padding-inline:10px!important}html[data-av-page="library"] body main .library-tools .library-filter{font-size:8px!important}html[data-av-page="library"] body main .formation-sequence-steps{gap:6px!important}}
