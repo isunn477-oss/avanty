@@ -7,10 +7,12 @@ const vm=require('node:vm');
 
 const root=path.resolve('public');
 const source=path.join(__dirname,'.avanty-visual-layer');
-const version='avanty-approved-zip-home-20261220-2';
+const version='avanty-approved-zip-home-20261220-3';
 const readGzip=name=>zlib.gunzipSync(Buffer.from(fs.readFileSync(path.join(source,name),'utf8').trim(),'base64')).toString('utf8');
 const home=readGzip('home-index.html.gz.b64');
 const css=readGzip('home-redesign.css.gz.b64');
+const formationHomeCss=String.raw`\n/* AVANTY_FORMATION_HOME_NAV_V1 */\n.nav .formation-nav-link{display:inline-flex;align-items:center;gap:7px}\n.nav .formation-nav-icon{display:inline-block;width:15px;height:15px;flex:0 0 15px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;opacity:.92}\n@media(max-width:760px){.nav .formation-nav-link{justify-content:flex-start}.nav .formation-nav-icon{width:16px;height:16px;flex-basis:16px}}\n`;
+const enhancedCss=css+formationHomeCss;
 const js=readGzip('home-redesign.js.gz.b64');
 
 if(!fs.existsSync(root))throw new Error('Public build output is missing.');
@@ -34,10 +36,17 @@ for(const p of required)if(!fs.existsSync(path.join(root,p)))throw new Error('Re
 
 const assets=path.join(root,'assets');
 fs.mkdirSync(assets,{recursive:true});
-fs.writeFileSync(path.join(assets,'home-redesign.css'),css);
+fs.writeFileSync(path.join(assets,'home-redesign.css'),enhancedCss);
 fs.writeFileSync(path.join(assets,'home-redesign.js'),js);
 let html=home.replace('/assets/home-redesign.css','/assets/home-redesign.css?v='+version)
              .replace('/assets/home-redesign.js','/assets/home-redesign.js?v='+version);
+const formationBook='<svg class="formation-nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3.5h13v17H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2z"/><path d="M5 7H3.5M5 12H3.5M5 17H3.5M10 8h7M10 12h7M10 16h5"/></svg>';
+if(!html.includes('<a href="/biblioteca/">Acervo</a>'))throw new Error('Homepage Formation navigation anchor missing.');
+html=html.replace('<a href="/biblioteca/">Acervo</a>','<a class="formation-nav-link" href="/biblioteca/">'+formationBook+'<span>Formação</span></a>');
+html=html.replace('<a href="/academia/">Formação</a>','<a href="/academia/">Academia</a>');
+html=html.replaceAll('SETE CAMPOS DE INVESTIGAÇÃO','NOVE CAMPOS DE ESTUDO');
+if(!html.includes('NOVE CAMPOS DE ESTUDO')||html.includes('<a href="/biblioteca/">Acervo</a>'))
+ throw new Error('Homepage Formation navigation or nine-field ticker update failed.');
 
 // The Academy keeps its e-book as part of the trilogy offer. Remove only the
 // standalone e-book promotion from the homepage, where it duplicated that offer.
