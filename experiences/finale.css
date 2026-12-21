@@ -434,3 +434,60 @@ html:not([data-av-theme="light"]):not(#fn) body main figure:not([data-kind="eboo
 
 /* Molduras de imagem em creme viram passe-partout vinho no tema escuro */
 html:not([data-av-theme="light"]):not(#fn) body :is(.av-image-trigger,.av-figure-mat){background:radial-gradient(90% 90% at 50% 0%,#3a1627,#170b11)!important;border-color:var(--fn-wline)!important}
+
+
+/* =========================================================
+   AVANTY_AUTHOR_COMPARISON_SPATIAL_BALANCE_V1
+   Continuidade visual nas colunas laterais da comparação entre autores.
+   Preenche o espaço sem conteúdo com uma textura arquitetônica discreta.
+   ========================================================= */
+html[data-av-page="currents"] body .av-author-comparison{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  border-color:rgba(208,175,134,.24)!important;
+  background:
+    radial-gradient(ellipse 29% 48% at 12% 88%,rgba(109,46,68,.20),transparent 76%),
+    radial-gradient(ellipse 29% 48% at 88% 88%,rgba(109,46,68,.18),transparent 76%),
+    linear-gradient(180deg,#1b151a 0%,#131014 100%)!important;
+}
+html[data-av-page="currents"] body .av-author-comparison::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  opacity:.72;
+  background:
+    radial-gradient(ellipse 17% 31% at 15% 105%,transparent 67%,rgba(208,175,134,.17) 68%,transparent 69.2%),
+    radial-gradient(ellipse 17% 31% at 85% 105%,transparent 67%,rgba(208,175,134,.15) 68%,transparent 69.2%),
+    linear-gradient(90deg,transparent 0 5.8%,rgba(208,175,134,.12) 5.9% 6.05%,transparent 6.2% 93.8%,rgba(208,175,134,.12) 93.95% 94.1%,transparent 94.2%),
+    repeating-linear-gradient(90deg,transparent 0 76px,rgba(208,175,134,.035) 77px 78px,transparent 79px 152px),
+    linear-gradient(0deg,rgba(208,175,134,.055) 1px,transparent 1px) 0 0/100% 48px;
+  mask-image:linear-gradient(180deg,transparent 25%,#000 58%);
+}
+html[data-av-page="currents"] body .av-author-comparison>*{
+  z-index:1;
+}
+html[data-av-page="currents"][data-av-theme="light"] body .av-author-comparison{
+  background:
+    radial-gradient(ellipse 29% 48% at 12% 88%,rgba(113,54,76,.08),transparent 76%),
+    radial-gradient(ellipse 29% 48% at 88% 88%,rgba(113,54,76,.07),transparent 76%),
+    linear-gradient(180deg,#eee6da 0%,#e5dbcf 100%)!important;
+}
+html[data-av-page="currents"][data-av-theme="light"] body .av-author-comparison::before{
+  opacity:.42;
+  background:
+    radial-gradient(ellipse 17% 31% at 15% 105%,transparent 67%,rgba(103,76,54,.18) 68%,transparent 69.2%),
+    radial-gradient(ellipse 17% 31% at 85% 105%,transparent 67%,rgba(103,76,54,.16) 68%,transparent 69.2%),
+    linear-gradient(90deg,transparent 0 5.8%,rgba(103,76,54,.12) 5.9% 6.05%,transparent 6.2% 93.8%,rgba(103,76,54,.12) 93.95% 94.1%,transparent 94.2%),
+    repeating-linear-gradient(90deg,transparent 0 76px,rgba(103,76,54,.035) 77px 78px,transparent 79px 152px),
+    linear-gradient(0deg,rgba(103,76,54,.06) 1px,transparent 1px) 0 0/100% 48px;
+}
+@media(max-width:760px){
+  html[data-av-page="currents"] body .av-author-comparison::before{
+    opacity:.25;
+    mask-image:linear-gradient(180deg,transparent 15%,#000 55%);
+  }
+}
+/* END AVANTY_AUTHOR_COMPARISON_SPATIAL_BALANCE_V1 */

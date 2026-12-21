@@ -1,7 +1,7 @@
 // AVANTY — FINALE: injeta a camada final de direção de arte em todas as rotas após o build.
 const fs=require('fs'),path=require('path');
 const root=path.resolve('public');
-const ver='avanty-finale-20261217-1';
+const ver='avanty-finale-20261221-2';
 const artVer='avanty-editorial-art-20261218-1';
 fs.copyFileSync(path.resolve('experiences/finale.css'),path.join(root,'assets/avanty-finale.css'));
 fs.copyFileSync(path.resolve('experiences/finale.js'),path.join(root,'assets/avanty-finale.js'));
