@@ -430,7 +430,7 @@ function initTimeline(){
 /* 03B — Formation map filters and accessible, non-linear reading route. */
 function initFormationMap(){
  const root=$('[data-formation-map]');if(!root)return;
- const cards=$('[data-formation-field]',root),filters=$('[data-formation-filter]',root);
+ const cards=$$('[data-formation-field]',root),filters=$$('[data-formation-filter]',root);
  const search=$('[data-search]',root),count=$('#formation-map-count',root),empty=$('#formation-map-empty',root);
  let active='all';
  function visibleCount(){
@@ -450,7 +450,7 @@ function initFormationMap(){
 
 function initFormationSequence(){
  const root=$('[data-formation-sequence]');if(!root)return;
- const steps=$('[data-formation-step]',root),number=$('#formation-sequence-number',root),
+ const steps=$$('[data-formation-step]',root),number=$('#formation-sequence-number',root),
   period=$('#formation-sequence-period',root),era=$('#formation-sequence-era',root),
   name=$('#formation-sequence-name',root),description=$('#formation-sequence-description',root),
   question=$('#formation-sequence-question',root),link=$('#formation-sequence-link',root),
@@ -1287,7 +1287,7 @@ async function initPoliticalArchive(){
 
 function initFormationStudio(){
  const root=$('[data-formation-studio]');if(!root)return;
- const tabs=$('[data-method-step]',root),kicker=$('#formation-method-kicker',root),title=$('#formation-method-title',root),
+ const tabs=$$('[data-method-step]',root),kicker=$('#formation-method-kicker',root),title=$('#formation-method-title',root),
   desc=$('#formation-method-description',root),question=$('#formation-method-question',root),
   count=$('#formation-method-count',root),next=$('[data-method-next]',root);
  const steps=[
