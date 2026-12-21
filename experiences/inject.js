@@ -267,7 +267,7 @@ const academyCurricula=[
 ];
 if(!academy.html.includes('academy-course-curriculum')){
  let curriculumIndex=0;
- academy.html=academy.html.replace(/(<div class="academy-course-foot">[\\s\\S]*?<\\/div>)/g,(foot)=>{
+ academy.html=academy.html.replace(/(<div class="academy-course-foot">[\s\S]*?<\/div>)/g,(foot)=>{
   const titles=academyCurricula[curriculumIndex++];
   if(!titles)return foot;
   return foot+'<details class="academy-course-curriculum"><summary><span>EMENTA</span><b>Ver os 10 módulos</b><i aria-hidden="true">＋</i></summary><ol>'+titles.map((title)=>'<li>'+title+'</li>').join('')+'</ol></details>';
