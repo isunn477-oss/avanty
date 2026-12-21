@@ -149,6 +149,7 @@ function walk(dir){
   html=html.replaceAll('avanty-premium-20261218-3',version);
   html=html.replaceAll('avanty-premium-20261218-4',version);
   html=html.replaceAll('avanty-premium-20261218-5',version);
+  html=html.replaceAll('avanty-premium-20261218-7',version);
   if(!html.includes('<html'))continue;
   html=updateNavigation(html);
   const rel=path.relative(root,file).split(path.sep).join('/');
@@ -163,6 +164,7 @@ function walk(dir){
     html=html.replace('VOLTAR À ACADEMY','VOLTAR À ACADEMIA');
     if(route==='/biblioteca/'){
       html=html.replace(' / Biblioteca',' / Formação');
+      html=html.replace(' / Acervo',' / Formação');
       html=html.replace('AVANTY · BIBLIOTECA INTELECTUAL','AVANTY · FORMAÇÃO INTELECTUAL');
       html=html.replace('Continuar na Biblioteca ↗','Continuar na Formação ↗');
     }
