@@ -73,8 +73,18 @@ const oldInsert="input.insertAdjacentElement('afterend',bar);";
 const newInsert="const toolbar=input.closest('.formation-map-toolbar');if(toolbar)toolbar.insertAdjacentElement('afterend',bar);else input.insertAdjacentElement('afterend',bar);";
 if(source.includes(oldInsert))source=source.replace(oldInsert,newInsert);
 else if(!source.includes(newInsert))throw new Error('Library filter insertion anchor not found.');
-source=source.replaceAll('avanty-formation-20261221-1','avanty-formation-20261221-3');
-source=source.replaceAll('avanty-formation-20261221-2','avanty-formation-20261221-3');
+const oldSearchGuard="if(!input||!grid)return;";
+const newSearchGuard="if(!input||!grid||input.closest('[data-formation-map]'))return;";
+if(source.includes(oldSearchGuard))source=source.replace(oldSearchGuard,newSearchGuard);
+else if(!source.includes(newSearchGuard))throw new Error('Legacy library enhancer guard anchor not found.');
+const oldAsset='/assets/library-enhancements.js';
+const firstAsset=source.indexOf(oldAsset),lastAsset=source.lastIndexOf(oldAsset);
+if(firstAsset<0||lastAsset===firstAsset)throw new Error('Legacy library enhancement script URL anchor not found.');
+const assetQuery='?v=avanty-library-atlas-20261221-1';
+if(!source.slice(lastAsset,lastAsset+oldAsset.length+assetQuery.length).includes(assetQuery))source=source.slice(0,lastAsset+oldAsset.length)+assetQuery+source.slice(lastAsset+oldAsset.length);
+source=source.replaceAll('avanty-formation-20261221-1','avanty-formation-20261221-4');
+source=source.replaceAll('avanty-formation-20261221-2','avanty-formation-20261221-4');
+source=source.replaceAll('avanty-formation-20261221-3','avanty-formation-20261221-4');
 fs.writeFileSync(file,source);
 NODE
 

@@ -433,15 +433,14 @@ function initFormationMap(){
  const cards=$$('[data-formation-field]',root),filters=$$('[data-formation-filter]',root);
  const search=$('[data-search]',root),count=$('#formation-map-count',root),empty=$('#formation-map-empty',root);
  let active='all';
- function visibleCount(){
-  return cards.filter(card=>!card.classList.contains('is-domain-filtered')&&!card.classList.contains('hidden')).length;
- }
+ const normalizeText=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR');
  function update(){
-  cards.forEach(card=>card.classList.toggle('is-domain-filtered',active!=='all'&&card.dataset.fieldDomain!==active));
-  const shown=visibleCount();
+  const query=normalizeText(search?search.value.trim():'');
+  cards.forEach(card=>{const domainMatch=active==='all'||card.dataset.fieldDomain===active;const textMatch=!query||normalizeText(card.textContent||'').includes(query);card.classList.toggle('is-domain-filtered',!(domainMatch&&textMatch))});
+  const shown=cards.filter(card=>!card.classList.contains('is-domain-filtered')).length;
   if(count)count.textContent=String(shown).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0')+' CAMPOS VISÍVEIS';
   if(empty)empty.hidden=shown!==0;
-  filters.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.formationFilter===active)));
+  filters.forEach(button=>{const selected=button.dataset.formationFilter===active;button.setAttribute('aria-pressed',String(selected));button.classList.toggle('is-active',selected)});
  }
  filters.forEach(button=>button.addEventListener('click',()=>{active=button.dataset.formationFilter||'all';update()}));
  if(search)search.addEventListener('input',update);
