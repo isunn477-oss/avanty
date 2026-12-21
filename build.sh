@@ -846,3 +846,4 @@ NODE
 
 # AVANTY_PREMIUM_REVOLUTION_POSTBUILD
 node "$ROOT/experiences/premium-revolution-postbuild.js"
+AVANTY_ROOT="$ROOT" node "$ROOT/experiences/fix-thinker-index.js"
