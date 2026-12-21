@@ -11,7 +11,7 @@ const version='avanty-approved-zip-home-20261220-3';
 const readGzip=name=>zlib.gunzipSync(Buffer.from(fs.readFileSync(path.join(source,name),'utf8').trim(),'base64')).toString('utf8');
 const home=readGzip('home-index.html.gz.b64');
 const css=readGzip('home-redesign.css.gz.b64');
-const formationHomeCss=String.raw`\n/* AVANTY_FORMATION_HOME_NAV_V1 */\n.nav .formation-nav-link{display:inline-flex;align-items:center;gap:7px}\n.nav .formation-nav-icon{display:inline-block;width:15px;height:15px;flex:0 0 15px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;opacity:.92}\n@media(max-width:760px){.nav .formation-nav-link{justify-content:flex-start}.nav .formation-nav-icon{width:16px;height:16px;flex-basis:16px}}\n`;
+const formationHomeCss=['/* AVANTY_FORMATION_HOME_NAV_V1 */','.nav .formation-nav-link{display:inline-flex;align-items:center;gap:7px}','.nav .formation-nav-icon{display:inline-block;width:15px;height:15px;flex:0 0 15px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;opacity:.92}','@media(max-width:760px){.nav .formation-nav-link{justify-content:flex-start}.nav .formation-nav-icon{width:16px;height:16px;flex-basis:16px}}'].join('\n');
 const enhancedCss=css+formationHomeCss;
 const js=readGzip('home-redesign.js.gz.b64');
 
