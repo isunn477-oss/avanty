@@ -533,6 +533,21 @@ homeJs=homeJs.replaceAll(worldRedirect,commonsDirectUrl('16th century Portuguese
 if(homeJs.includes('Special:FilePath'))throw new Error('Wikimedia redirect remains in homepage JavaScript bundle.');
 fs.writeFileSync(homeJsPath,homeJs);
 let libraryJs=fs.readFileSync(libraryJsPath,'utf8');
+const formationSource=fs.readFileSync(path.join(process.cwd(),'experiences/av-experiences.js'),'utf8');
+const studioStart=formationSource.indexOf('function initFormationStudio(){');
+const studioEnd=formationSource.indexOf('function initAll(){',studioStart);
+if(studioStart<0||studioEnd<0)throw new Error('Formation interaction source functions are missing.');
+const formationInteractions=formationSource.slice(studioStart,studioEnd);
+const routeInit='function initRoute(){initConstellation();initTimeline();initFormationMap();initFormationSequence();}';
+const routeInitEnhanced='function initRoute(){initConstellation();initTimeline();initFormationMap();initFormationSequence();initFormationStudio();initFormationNotebook();}';
+if(!libraryJs.includes(routeInitEnhanced)){
+ if(!libraryJs.includes(routeInit))throw new Error('Library route initializer anchor missing.');
+ libraryJs=libraryJs.replace(routeInit,formationInteractions+'\n'+routeInitEnhanced);
+}
+if(!libraryJs.includes('function initFormationStudio')||!libraryJs.includes('function initFormationNotebook')||!libraryJs.includes('initFormationNotebook();'))
+ throw new Error('Formation interaction functions were not included in the Library bundle.');
+fs.writeFileSync(libraryJsPath,libraryJs);
+console.log('AVANTY_FORMATION_INTERACTIONS=OK method=4-steps notebook=local-save');
 const commonsVisualMarker="const commonsVisual=(file,alt,credit,license='Licença conforme ficha de origem')=>({";
 const commonsVisualRedirect="src:'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(file)+'?width=1280',";
 const commonsFallback="function imageURL(art){return art?.src||(art?.file?'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(art.file)+'?width=1280':'');}";
