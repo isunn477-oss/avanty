@@ -61,7 +61,7 @@ const cover=path.join(root,'academia/assets/ebook-cover-approved.webp');
 if(!fs.existsSync(cover))throw new Error('Approved Academy cover was not emitted by the visual overlay.');
 const coverBytes=fs.readFileSync(cover);
 const coverSha=crypto.createHash('sha1').update(coverBytes).digest('hex');
-if(coverSha!=='04b2a6bab378bcce71d671b31de30ac8ae1ac3a5'||coverBytes.length<20000)
+if(coverSha!=='80c05a2e697662bcda052ba7a862a1a5eff315e4'||coverBytes.length<20000)
  throw new Error('Academy cover checksum/size mismatch: '+coverSha+'/'+coverBytes.length);
 const academyPath=path.join(root,'academia/index.html');
 let academy=fs.readFileSync(academyPath,'utf8');

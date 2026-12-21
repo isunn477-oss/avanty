@@ -350,3 +350,33 @@ html:not([data-av-theme="light"]):not(#fn) body :is(.atlas,.fr,.pn,.glossary,.av
 html:not([data-av-theme="light"]):not(#fn) body :is(.hd){background-image:linear-gradient(180deg,rgba(30,10,19,.96),rgba(20,8,14,.88))!important}
 html:not([data-av-theme="light"]):not(#fn) body :is(section.section){background-color:transparent!important}
 html:not([data-av-theme="light"]):not(#fn) body :is(.academy-hero){background-image:radial-gradient(70% 120% at 85% 0%,rgba(122,39,66,.55),transparent 65%),linear-gradient(180deg,#26101b,#13090f)!important}
+
+/* =========================================================
+   Autores em perspectiva — retratos em passe-partout editorial
+   ========================================================= */
+html:not(#fn) body .av-author-portrait{position:relative!important;display:block!important;width:100%!important;max-width:320px!important;aspect-ratio:auto!important;min-height:0!important;max-height:none!important;margin:1rem 0 1.1rem!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;overflow:visible!important}
+html:not(#fn) body .av-author-portrait .av-portrait-mat{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;padding:0;background:radial-gradient(90% 70% at 50% 0%,#3a1627,#1a0b12);border:1px solid rgba(208,175,134,.55);box-shadow:0 0 0 6px #1d0d15,0 0 0 7px rgba(168,80,109,.45),0 28px 46px -28px #000}
+html:not(#fn) body .av-author-portrait .av-portrait-monogram{position:absolute;inset:0;display:grid;place-items:center;font:400 clamp(3rem,6vw,4.4rem)/1 var(--fn-display);font-style:italic;color:rgba(208,175,134,.55);letter-spacing:.04em}
+html:not(#fn) body .av-author-portrait img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:50% 16%!important;transform:none!important;filter:sepia(.28) saturate(.82) contrast(1.06) brightness(.97)!important;transition:filter .8s var(--fn-ease),transform 1.4s var(--fn-ease)!important}
+html:not(#fn) body .av-author-portrait .av-portrait-mat::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(122,39,66,.14),transparent 30%,rgba(19,9,15,.55));mix-blend-mode:multiply}
+html:not(#fn) body .av-author-portrait:hover img{filter:sepia(.1) saturate(.95) contrast(1.06)!important;transform:scale(1.03)!important}
+html:not(#fn) body .av-author-portrait .av-author-portrait-shade{display:none!important}
+html:not(#fn) body .av-author-portrait figcaption{position:static!important;display:flex!important;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.2rem .8rem!important;margin:1rem 0 0!important;padding:0!important;background:none!important}
+html:not(#fn) body .av-author-portrait figcaption span{max-width:none!important;font:500 11px var(--fn-mono)!important;letter-spacing:.08em!important;text-transform:uppercase;color:var(--fn-mute)!important}
+html:not(#fn) body .av-author-portrait figcaption a{font:600 11px var(--fn-sans)!important;letter-spacing:.1em!important;text-transform:uppercase;color:var(--fn-bronze)!important}
+html:not(#fn) body .av-author-portrait figcaption a:hover{color:var(--fn-ink)!important}
+html:not(#fn) body .av-author-portrait-missing .av-portrait-mat img{display:none}
+html:not(#fn) body .av-author-pair>article:is(:first-child,:last-child) h3{margin-top:.2rem}
+html:not(#fn) body :is(.av-author-analysis,.av-author-sources) .av-author-portrait{max-width:240px!important}
+
+/* Amostrador da Academia: moldura em bronze e vinho para a capa do e-book */
+html:not(#fn) body.academy-page .academy-book-wrap{background:linear-gradient(135deg,#d9bf98,#8c6a45)!important;padding:8px!important;border:1px solid rgba(255,230,190,.55)!important;box-shadow:0 40px 70px -26px rgba(0,0,0,.75),0 0 0 10px rgba(122,39,66,.28),0 0 90px -10px rgba(168,80,109,.45)!important}
+html:not(#fn) body.academy-page img.academy-book-cover{background:#2a1320!important}
+
+/* Academia: amostrador do e-book no hero */
+html:not(#fn) body .av-editorial-hero-art[data-kind="ebook"]{position:relative!important;justify-self:center!important;width:min(100%,360px)!important;max-width:360px!important;height:auto!important;min-height:0!important;aspect-ratio:auto!important;margin:0 auto!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;overflow:visible!important}
+html:not(#fn) body .av-editorial-hero-art[data-kind="ebook"] img{display:block!important;width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:800/1140!important;object-fit:cover!important;padding:8px!important;background:linear-gradient(135deg,#d9bf98,#8c6a45)!important;border:1px solid rgba(255,230,190,.5)!important;box-shadow:0 44px 80px -30px #000,0 0 0 12px rgba(122,39,66,.28),0 0 100px -10px rgba(168,80,109,.5)!important;filter:none!important;transform:none!important;transition:transform .8s var(--fn-ease)}
+html:not(#fn) body .av-editorial-hero-art[data-kind="ebook"]:hover img{transform:translateY(-8px) rotate(-.8deg)!important}
+html:not(#fn) body .av-editorial-hero-art[data-kind="ebook"]::after{content:"E-BOOK\A INCLUÍDO\A NA OFERTA";white-space:pre;position:absolute;right:-26px;top:7%;width:86px;height:86px;display:grid;place-items:center;text-align:center;border-radius:50%;background:#211219;border:1px solid rgba(224,192,153,.7);font:600 9.5px/1.3 var(--fn-sans);letter-spacing:.12em;color:var(--fn-bronze);box-shadow:0 12px 30px -8px #000;z-index:3}
+html:not(#fn) body .av-editorial-hero-art[data-kind="ebook"] figcaption{margin-top:1.6rem!important}
+@media(max-width:900px){html:not(#fn) body .av-editorial-hero-art[data-kind="ebook"]{width:min(70vw,270px)!important}}

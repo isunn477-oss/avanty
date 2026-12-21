@@ -15,12 +15,13 @@
       fit: 'cover'
     },
     academy: {
-      src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Rembrandt_-_The_Anatomy_Lesson_of_Dr_Nicolaes_Tulp.jpg/1280px-Rembrandt_-_The_Anatomy_Lesson_of_Dr_Nicolaes_Tulp.jpg',
-      alt: 'Rembrandt retrata o médico Nicolaes Tulp ensinando anatomia a um grupo de estudantes.',
-      caption: 'Rembrandt · A Lição de Anatomia do Dr. Tulp · 1632',
-      source: 'https://commons.wikimedia.org/wiki/File:Rembrandt_-_The_Anatomy_Lesson_of_Dr._Nicolaes_Tulp.jpg',
-      sourceLabel: 'Ver obra',
-      fit: 'cover'
+      src: '/academia/assets/ebook-cover-approved.webp?v=avanty-cover-politica-20261220',
+      alt: 'Capa do e-book A Política como Eixo Fundante, da AVANTY Academy: templo clássico em pintura editorial.',
+      caption: 'A Política como Eixo Fundante · e-book autoral incluído',
+      source: '/academia/#trilogia',
+      sourceLabel: 'Ver a trilogia',
+      fit: 'cover',
+      kind: 'ebook'
     },
     lab: {
       src: 'https://upload.wikimedia.org/wikipedia/commons/2/29/Minard.png',
@@ -200,6 +201,7 @@
   var figure = document.createElement('figure');
   figure.className = 'av-editorial-hero-art';
   figure.setAttribute('data-fit', work.fit);
+  if (work.kind) figure.setAttribute('data-kind', work.kind);
 
   var image = document.createElement('img');
   image.src = work.src;
@@ -214,8 +216,7 @@
 
   var source = document.createElement('a');
   source.href = work.source;
-  source.target = '_blank';
-  source.rel = 'noopener noreferrer';
+  if (/^https?:/.test(work.source)) { source.target = '_blank'; source.rel = 'noopener noreferrer'; }
   source.textContent = work.sourceLabel;
   source.setAttribute('aria-label', work.sourceLabel + ': ' + work.caption);
 
