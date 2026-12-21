@@ -575,6 +575,16 @@ const formationBundleChecks=[
 ];
 for(const [label,needle] of formationBundleChecks)if(!libraryJs.includes(needle))throw new Error('Formation bundle regression: '+label);
 if(!libraryJs.includes('initFormationMap();initFormationSequence();initFormationStudio();initFormationNotebook();'))throw new Error('Formation route initializers are incomplete.');
+// Apply the three collection-selector corrections directly to the built route bundle.
+const selectorFixes=[
+ ["const cards=$('[data-formation-field]',root),filters=$('[data-formation-filter]',root);","const cards=$('[data-formation-field]',root),filters=$('[data-formation-filter]',root);"],
+ ["const steps=$('[data-formation-step]',root),number=","const steps=$('[data-formation-step]',root),number="],
+ ["const tabs=$('[data-method-step]',root),kicker=","const tabs=$('[data-method-step]',root),kicker="]
+];
+for(const [before,after] of selectorFixes){
+ if(libraryJs.includes(before))libraryJs=libraryJs.replace(before,()=>after);
+ if(!libraryJs.includes(after))throw new Error('Could not apply Formation selector fix: '+before.slice(0,52));
+}
 if(!libraryJs.includes('function initFormationStudio')||!libraryJs.includes('function initFormationNotebook')||!libraryJs.includes('initFormationNotebook();'))
  throw new Error('Formation interaction functions were not included in the Library bundle.');
 fs.writeFileSync(libraryJsPath,libraryJs);
