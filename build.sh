@@ -575,15 +575,18 @@ const formationBundleChecks=[
 ];
 for(const [label,needle] of formationBundleChecks)if(!libraryJs.includes(needle))throw new Error('Formation bundle regression: '+label);
 if(!libraryJs.includes('initFormationMap();initFormationSequence();initFormationStudio();initFormationNotebook();'))throw new Error('Formation route initializers are incomplete.');
-// Apply the three collection-selector corrections directly to the built route bundle.
+// Apply collection-selector corrections directly to the generated route bundle.
 const selectorFixes=[
- ["const cards=$('[data-formation-field]',root),filters=$('[data-formation-filter]',root);","const cards=$('[data-formation-field]',root),filters=$('[data-formation-filter]',root);"],
- ["const steps=$('[data-formation-step]',root),number=","const steps=$('[data-formation-step]',root),number="],
- ["const tabs=$('[data-method-step]',root),kicker=","const tabs=$('[data-method-step]',root),kicker="]
+ ["const cards=$('[data-formation-field]'","const cards=$$('[data-formation-field]'"],
+ ["filters=$('[data-formation-filter]'","filters=$$('[data-formation-filter]'"],
+ ["const steps=$('[data-formation-step]'","const steps=$$('[data-formation-step]'"],
+ ["const tabs=$('[data-method-step]'","const tabs=$$('[data-method-step]'"]
 ];
 for(const [before,after] of selectorFixes){
- if(libraryJs.includes(before))libraryJs=libraryJs.replace(before,()=>after);
- if(!libraryJs.includes(after))throw new Error('Could not apply Formation selector fix: '+before.slice(0,52));
+ const count=libraryJs.split(before).length-1;
+ libraryJs=libraryJs.split(before).join(after);
+ if(!libraryJs.includes(after))throw new Error('Could not apply Formation selector fix: '+before);
+ console.log('FORMATION_SELECTOR_PATCH '+JSON.stringify({before,count,afterPresent:libraryJs.includes(after)}));
 }
 if(!libraryJs.includes('function initFormationStudio')||!libraryJs.includes('function initFormationNotebook')||!libraryJs.includes('initFormationNotebook();'))
  throw new Error('Formation interaction functions were not included in the Library bundle.');
