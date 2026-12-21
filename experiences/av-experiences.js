@@ -843,27 +843,26 @@ function initStudyStudio(){
   },true);
  }
  const one=s=>$(s,root),all=s=>Array.from(root.querySelectorAll(s));
- const tabs=all('[data-studio-tab]'),panels=all('[data-studio-panel]');
+ const tablist=one('.av-studio-tabs[role="tablist"]');
+ const tabs=tablist?Array.from(tablist.querySelectorAll('[role="tab"][data-studio-tab]')):[];
+ const panels=all('[role="tabpanel"][data-studio-panel]');
+ const panelByKey=new Map();
+ panels.forEach(panel=>{const key=panel.dataset.studioPanel;if(key&&!panelByKey.has(key))panelByKey.set(key,panel)});
+ const validTabs=tabs.filter(tab=>panelByKey.has(tab.dataset.studioTab));
  const activate=(button,focus=false)=>{
-  const activeId=button.dataset.studioTab;
-  tabs.forEach(tab=>{const active=tab===button;tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1});
-  panels.forEach(panel=>{panel.hidden=panel.dataset.studioPanel!==activeId});
-  if(focus)button.focus();
+  if(!button||!validTabs.includes(button))return false;
+  const activePanel=panelByKey.get(button.dataset.studioTab);if(!activePanel)return false;
+  validTabs.forEach(tab=>{const active=tab===button;tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;tab.classList.toggle('is-active',active);const panel=panelByKey.get(tab.dataset.studioTab);if(panel){if(tab.id)panel.setAttribute('aria-labelledby',tab.id);if(panel.id)tab.setAttribute('aria-controls',panel.id)}});
+  panels.forEach(panel=>{const active=panel===activePanel;panel.hidden=!active;panel.setAttribute('aria-hidden',String(!active));panel.inert=!active});
+  root.dataset.studioActiveTab=button.dataset.studioTab;if(focus)button.focus();return true;
  };
- tabs.forEach((button,index)=>{
-  button.addEventListener('click',()=>activate(button));
-  button.addEventListener('keydown',event=>{
-   let next=index;
-   if(event.key==='ArrowRight')next=(index+1)%tabs.length;
-   else if(event.key==='ArrowLeft')next=(index-1+tabs.length)%tabs.length;
-   else if(event.key==='Home')next=0;
-   else if(event.key==='End')next=tabs.length-1;
-   else return;
-   event.preventDefault();
-   activate(tabs[next],true);
-  });
- });
- if(tabs[0])activate(tabs[0]);
+ if(tablist&&root.dataset.studioTabsBound!=='true'){
+  tablist.addEventListener('click',event=>{const button=event.target&&event.target.closest?event.target.closest('[role="tab"][data-studio-tab]'):null;if(!button||!tablist.contains(button))return;if(activate(button))event.preventDefault()});
+  tablist.addEventListener('keydown',event=>{const current=event.target&&event.target.closest?event.target.closest('[role="tab"][data-studio-tab]'):null;const index=validTabs.indexOf(current);if(index<0)return;let next=index;if(event.key==='ArrowRight')next=(index+1)%validTabs.length;else if(event.key==='ArrowLeft')next=(index-1+validTabs.length)%validTabs.length;else if(event.key==='Home')next=0;else if(event.key==='End')next=validTabs.length-1;else return;event.preventDefault();activate(validTabs[next],true)});
+  root.dataset.studioTabsBound='true';
+ }
+ const initial=validTabs.find(tab=>tab.getAttribute('aria-selected')==='true')||validTabs[0];if(initial)activate(initial);
+
  const data={
  liberalismo:{name:'Liberalismo',rows:['Direitos individuais, liberdade e limitação do poder.','Instituições constitucionais, garantias e limites jurídicos; correntes divergem sobre o alcance da ação estatal.','Liberdade como proteção de direitos e espaço para escolhas individuais.','Em geral, reconhece a propriedade privada; diverge sobre regulação e distribuição.','Pode subestimar desigualdades estruturais ou condições materiais de liberdade.','John Locke, John Stuart Mill; tradições liberais distintas.']},
  conservadorismo:{name:'Conservadorismo',rows:['Continuidade institucional, prudência e valor das tradições.','Preservação da ordem e reforma gradual; posições variam conforme o contexto.','Associada a deveres, costumes, instituições e limites à mudança abrupta.','Frequentemente vinculada à propriedade e à continuidade social, com variações.','Pode proteger hierarquias existentes ou resistir a reformas necessárias.','Edmund Burke, Michael Oakeshott; tradições conservadoras distintas.']},
