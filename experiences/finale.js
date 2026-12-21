@@ -104,7 +104,7 @@
     var layers = [];
     while (n && n.nodeType === 1) {
       var cs = getComputedStyle(n), bi = cs.backgroundImage;
-      if (bi && bi !== 'none') { if (/url\(/.test(bi)) return null; var ga = gradAvg(bi); if (ga) { layers.push(ga); break; } }
+      if (bi && bi !== 'none' && !/\b[0-3]px\b|^0%/.test(cs.backgroundSize)) { if (/url\(/.test(bi)) return null; var ga = gradAvg(bi); if (ga) { layers.push(ga); break; } }
       var c = parse(cs.backgroundColor);
       if (c && c.a > 0) { layers.push(c); if (c.a >= .98) break; }
       n = n.parentElement;
@@ -131,7 +131,7 @@
       var cs = getComputedStyle(n);
       if (cs.display === 'none' || cs.visibility === 'hidden') continue;
       var fs = parseFloat(cs.fontSize);
-      if (fs < 11) n.style.setProperty('font-size', '11px');
+      if (fs < 11) n.style.setProperty('font-size', '11px', 'important');
       if (cs.webkitTextFillColor === 'rgba(0, 0, 0, 0)' || n.closest('figure,.av-lightbox,.av-overlay')) continue;
       var fg = parse(cs.color), bg = solidBg(n);
       if (!fg || !bg) continue;
