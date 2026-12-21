@@ -386,3 +386,7 @@ main aside.av-contextual{display:none!important}
 @media(max-width:760px){main table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}}
 html:not(#fn) body .av-editorial-hero-art[data-fit="contain"]{background:radial-gradient(90% 90% at 50% 0%,#3a1627,#170b11)!important}
 html:not(#fn) body .av-editorial-hero-art[data-fit="contain"] img{background:transparent!important}
+
+/* Botões secundários: texto sempre legível no tema escuro */
+html:not([data-av-theme="light"]):not(#fn) body :is(.btn.ghost,.btn.secondary,.lab-button.secondary,a.ghost){color:var(--fn-ink)!important;border-color:rgba(208,175,134,.55)!important}
+html:not([data-av-theme="light"]):not(#fn) body :is(.btn.ghost,.btn.secondary,.lab-button.secondary,a.ghost):hover{color:var(--fn-bronze)!important}
