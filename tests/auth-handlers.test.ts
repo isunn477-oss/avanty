@@ -211,6 +211,7 @@ describe("server-managed Supabase authentication", () => {
       email: "reader@example.com",
       displayName: "Leitor de teste",
       role: "reader",
+      mfaFactors: [],
     });
     expect(cookie).toContain("HttpOnly");
     expect(cookie).toContain("SameSite=Lax");
