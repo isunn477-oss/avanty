@@ -55,7 +55,7 @@ const portalMain = `<main id="main-content">
 <form id="avanty-auth-form" novalidate>
 <label for="auth-name" data-field="name" hidden>Nome de exibição</label>
 <input id="auth-name" name="name" autocomplete="name" placeholder="Nome de exibição" data-field="name" hidden>
-<label for="auth-email">E-mail</label>
+<label id="auth-email-label" for="auth-email">E-mail</label>
 <input id="auth-email" name="email" type="email" autocomplete="email" placeholder="seu@email.com" required>
 <label for="auth-password" data-field="password">Senha</label>
 <input id="auth-password" name="password" type="password" autocomplete="current-password" minlength="8" placeholder="Mínimo de 8 caracteres" data-field="password" required>
@@ -93,4 +93,8 @@ fs.writeFileSync(path.join(accessDir, 'index.html'), portal);
 const builtPortal = fs.readFileSync(path.join(accessDir, 'index.html'), 'utf8');
 if (!builtPortal.includes('id="avanty-auth-form"') || !builtPortal.includes('data-av-page="access"') || !builtPortal.includes('/assets/avanty-access.js?v=avanty-auth-20261222-2')) throw new Error('AVANTY_ACCESS: login form, route identity, or auth runtime missing.');
 if (!fs.existsSync(path.join(assetsDir, 'avanty-access.css')) || !fs.existsSync(path.join(assetsDir, 'avanty-access.js'))) throw new Error('AVANTY_ACCESS: portal assets were not emitted.');
+const authClientSource = fs.readFileSync(path.join(assetsDir, 'avanty-access.js'), 'utf8');
+if (/sessionStorage|localStorage|access_token|refresh_token|supabase\\.co|AVANTY_AUTH_CONFIG/i.test(authClientSource) || builtPortal.includes('avanty-auth-config.js')) {
+  throw new Error('AVANTY_ACCESS: browser-side auth secrets or token storage detected.');
+}
 console.log('AVANTY_ACCESS_PORTAL=OK page=/acesso/ linked_pages=' + linkedPages + ' auth_transport=same-origin-server-cookie fake_auth=none');
