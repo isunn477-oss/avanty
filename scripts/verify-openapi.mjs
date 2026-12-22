@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { stdout } from "node:process";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const specPath = resolve(root, "openapi.json");
@@ -146,3 +147,5 @@ if (!spec.components?.securitySchemes?.sessionCookie) {
   fail("sessionCookie security scheme is required");
 }
 if (!spec.components?.schemas?.Problem) fail("Problem schema is required");
+
+stdout.write(`AVANTY_OPENAPI=OK paths=${documentedPaths.length} operations=${operationCount} authRoutes=${declaredAuthRoutes.size}\n`);
