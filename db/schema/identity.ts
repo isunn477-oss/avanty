@@ -14,12 +14,8 @@ export const profiles = pgTable("profiles", {
   id: uuid("id").primaryKey(),
   displayName: text("display_name").notNull().default(""),
   avatarUrl: text("avatar_url"),
-  createdAt: timestamp("created_at", { withTimezone: true, mode: "date" })
-    .notNull()
-    .defaultNow(),
-  updatedAt: timestamp("updated_at", { withTimezone: true, mode: "date" })
-    .notNull()
-    .defaultNow(),
+  createdAt: timestamp("created_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
 });
 
 export const roles = pgTable(
@@ -81,9 +77,7 @@ export const userRoles = pgTable(
     grantedBy: uuid("granted_by").references(() => profiles.id, {
       onDelete: "set null",
     }),
-    grantedAt: timestamp("granted_at", { withTimezone: true, mode: "date" })
-      .notNull()
-      .defaultNow(),
+    grantedAt: timestamp("granted_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
   },
   (table) => [
     primaryKey({ columns: [table.userId, table.roleId] }),
