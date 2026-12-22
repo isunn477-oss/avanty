@@ -5,7 +5,7 @@ import { PGlite } from "@electric-sql/pglite";
 
 const migrationPath = resolve(
   process.cwd(),
-  "supabase/migrations/202612220001_identity_rbac.sql",
+  "supabase/migrations/20261222000100_identity_rbac.sql",
 );
 const migrationSql = await readFile(migrationPath, "utf8");
 
