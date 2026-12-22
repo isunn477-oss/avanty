@@ -1,0 +1,115 @@
+import { z } from "zod";
+
+const SupabaseConfigSchema = z.object({
+  url: z.string().url(),
+  anonKey: z.string().min(1),
+});
+
+export interface SupabaseConfig {
+  url: string;
+  anonKey: string;
+}
+
+export class SupabaseConfigurationError extends Error {
+  constructor() {
+    super("Supabase authentication is not configured.");
+    this.name = "SupabaseConfigurationError";
+  }
+}
+
+export class SupabaseRequestError extends Error {
+  constructor(
+    readonly status: number,
+    readonly providerCode: string | undefined,
+  ) {
+    super("The identity provider rejected or could not complete the request.");
+    this.name = "SupabaseRequestError";
+  }
+}
+
+export function getSupabaseConfig(
+  source: Record<string, string | undefined> = process.env,
+): SupabaseConfig {
+  const parsed = SupabaseConfigSchema.safeParse({
+    url: source.AVANTY_SUPABASE_URL,
+    anonKey: source.AVANTY_SUPABASE_ANON_KEY,
+  });
+
+  if (!parsed.success) throw new SupabaseConfigurationError();
+  return parsed.data;
+}
+
+async function parseProviderResponse(response: Response): Promise<unknown> {
+  const payload = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const object =
+      payload && typeof payload === "object"
+        ? (payload as Record<string, unknown>)
+        : {};
+    const code =
+      typeof object.code === "string"
+        ? object.code
+        : typeof object.error_code === "string"
+          ? object.error_code
+          : undefined;
+    throw new SupabaseRequestError(response.status, code);
+  }
+  return payload;
+}
+
+export async function supabaseAuthRequest<T>(
+  config: SupabaseConfig,
+  path: string,
+  options: {
+    method?: "GET" | "POST";
+    body?: unknown;
+    accessToken?: string;
+  } = {},
+): Promise<T> {
+  const headers = new Headers({
+    apikey: config.anonKey,
+    Accept: "application/json",
+  });
+
+  if (options.body !== undefined) headers.set("Content-Type", "application/json");
+  if (options.accessToken) {
+    headers.set("Authorization", `Bearer ${options.accessToken}`);
+  }
+
+  let response: Response;
+  try {
+    response = await fetch(new URL(`/auth/v1/${path}`, config.url), {
+      method: options.method ?? "POST",
+      headers,
+      ...(options.body !== undefined ? { body: JSON.stringify(options.body) } : {}),
+      signal: AbortSignal.timeout(8_000),
+    });
+  } catch {
+    throw new SupabaseRequestError(503, "provider_unavailable");
+  }
+
+  return (await parseProviderResponse(response)) as T;
+}
+
+export async function supabaseRestRequest<T>(
+  config: SupabaseConfig,
+  path: string,
+  accessToken: string,
+): Promise<T> {
+  let response: Response;
+  try {
+    response = await fetch(new URL(`/rest/v1/${path}`, config.url), {
+      method: "GET",
+      headers: {
+        apikey: config.anonKey,
+        Authorization: `Bearer ${accessToken}`,
+        Accept: "application/json",
+      },
+      signal: AbortSignal.timeout(8_000),
+    });
+  } catch {
+    throw new SupabaseRequestError(503, "provider_unavailable");
+  }
+
+  return (await parseProviderResponse(response)) as T;
+}
