@@ -45,9 +45,7 @@ async function parseProviderResponse(response: Response): Promise<unknown> {
   const payload = await response.json().catch(() => ({}));
   if (!response.ok) {
     const object =
-      payload && typeof payload === "object"
-        ? (payload as Record<string, unknown>)
-        : {};
+      payload && typeof payload === "object" ? (payload as Record<string, unknown>) : {};
     const code =
       typeof object.code === "string"
         ? object.code
