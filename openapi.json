@@ -1156,7 +1156,8 @@
           "capabilities",
           "configurationValid",
           "timestamp",
-          "requestId"
+          "requestId",
+          "serviceIssues"
         ],
         "properties": {
           "service": {
