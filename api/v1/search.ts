@@ -18,7 +18,12 @@ const ContentTypeSchema = z.enum([
 const SearchParamsSchema = z.object({
   query: z.string().trim().min(2).max(100),
   type: ContentTypeSchema.optional(),
-  locale: z.string().trim().regex(/^[a-z]{2}(-[A-Z]{2})?$/).max(12).optional(),
+  locale: z
+    .string()
+    .trim()
+    .regex(/^[a-z]{2}(-[A-Z]{2})?$/)
+    .max(12)
+    .optional(),
   limit: z.number().int().min(1).max(50),
   offset: z.number().int().min(0).max(5_000),
 });
@@ -111,9 +116,7 @@ export async function handleSearch(request: Request): Promise<Response> {
       title: row.title,
       summary: row.summary,
       publishedAt:
-        row.published_at instanceof Date
-          ? row.published_at.toISOString()
-          : row.published_at,
+        row.published_at instanceof Date ? row.published_at.toISOString() : row.published_at,
       relevance: Number(row.relevance),
     }));
 

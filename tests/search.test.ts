@@ -113,10 +113,9 @@ describe("editorial full-text search", () => {
     await resetUser();
 
     await assumeUser(ADMIN);
-    await database.query(
-      "update public.editorial_content set status = 'published' where id = $1",
-      [id],
-    );
+    await database.query("update public.editorial_content set status = 'published' where id = $1", [
+      id,
+    ]);
     await resetUser();
 
     const indexed = await database.query<{ search_document: string }>(
@@ -143,10 +142,9 @@ describe("editorial full-text search", () => {
     await resetUser();
 
     await assumeUser(ADMIN);
-    await database.query(
-      "update public.editorial_content set status = 'published' where id = $1",
-      [publishedId],
-    );
+    await database.query("update public.editorial_content set status = 'published' where id = $1", [
+      publishedId,
+    ]);
     await resetUser();
 
     await assumeAnonymous();

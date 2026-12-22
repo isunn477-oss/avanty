@@ -1,8 +1,5 @@
 import { withAuthenticatedTransaction } from "../../db/client.js";
-import {
-  createProfileRepository,
-  ProfileUpdateSchema,
-} from "../../db/repositories/profiles.js";
+import { createProfileRepository, ProfileUpdateSchema } from "../../db/repositories/profiles.js";
 import type { ProfileUpdateInput } from "../../db/repositories/profiles.js";
 import {
   resolveVerifiedPrincipal,
@@ -31,12 +28,7 @@ function jsonResponse(
   });
 }
 
-function errorResponse(
-  request: Request,
-  title: string,
-  status: number,
-  code: string,
-): Response {
+function errorResponse(request: Request, title: string, status: number, code: string): Response {
   return problemResponse({
     title,
     status,
@@ -115,12 +107,7 @@ export async function handleProfile(request: Request): Promise<Response> {
     if (error instanceof AuthPrincipalUnavailableError) {
       return errorResponse(request, "Authentication unavailable", error.status, error.code);
     }
-    return errorResponse(
-      request,
-      "Authentication unavailable",
-      503,
-      "AUTH_PROVIDER_UNAVAILABLE",
-    );
+    return errorResponse(request, "Authentication unavailable", 503, "AUTH_PROVIDER_UNAVAILABLE");
   }
 
   if (!principal) {

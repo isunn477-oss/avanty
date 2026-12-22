@@ -1,27 +1,28 @@
 import { z } from "zod";
 
-const SupabaseUrlSchema = z.string().url().superRefine((value, context) => {
-  const parsed = new URL(value);
-  const localHost = ["localhost", "127.0.0.1", "[::1]"].includes(parsed.hostname);
-  const localDevelopmentHttp =
-    process.env.NODE_ENV !== "production" &&
-    localHost &&
-    parsed.protocol === "http:";
+const SupabaseUrlSchema = z
+  .string()
+  .url()
+  .superRefine((value, context) => {
+    const parsed = new URL(value);
+    const localHost = ["localhost", "127.0.0.1", "[::1]"].includes(parsed.hostname);
+    const localDevelopmentHttp =
+      process.env.NODE_ENV !== "production" && localHost && parsed.protocol === "http:";
 
-  if (parsed.protocol !== "https:" && !localDevelopmentHttp) {
-    context.addIssue({
-      code: "custom",
-      message: "Supabase must use HTTPS outside local development.",
-    });
-  }
+    if (parsed.protocol !== "https:" && !localDevelopmentHttp) {
+      context.addIssue({
+        code: "custom",
+        message: "Supabase must use HTTPS outside local development.",
+      });
+    }
 
-  if (parsed.username || parsed.password || parsed.search || parsed.hash) {
-    context.addIssue({
-      code: "custom",
-      message: "Supabase URL cannot contain credentials, query parameters or fragments.",
-    });
-  }
-});
+    if (parsed.username || parsed.password || parsed.search || parsed.hash) {
+      context.addIssue({
+        code: "custom",
+        message: "Supabase URL cannot contain credentials, query parameters or fragments.",
+      });
+    }
+  });
 
 const SupabaseConfigSchema = z.object({
   url: SupabaseUrlSchema,
@@ -68,9 +69,7 @@ async function parseProviderResponse(response: Response): Promise<unknown> {
   const payload = await response.json().catch(() => ({}));
   if (!response.ok) {
     const object =
-      payload && typeof payload === "object"
-        ? (payload as Record<string, unknown>)
-        : {};
+      payload && typeof payload === "object" ? (payload as Record<string, unknown>) : {};
     const code =
       typeof object.code === "string"
         ? object.code
