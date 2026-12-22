@@ -129,7 +129,10 @@ alter table public.editorial_content_tags force row level security;
 grant select on public.editorial_content to anon, authenticated;
 grant insert, update on public.editorial_content to authenticated;
 grant select on public.editorial_content_versions to anon, authenticated;
-grant select, insert, update, delete on public.editorial_categories, public.editorial_tags to authenticated;
+grant select, insert, delete on public.editorial_categories, public.editorial_tags to authenticated;
+revoke update on public.editorial_categories, public.editorial_tags from authenticated;
+grant update (slug, name, description) on public.editorial_categories to authenticated;
+grant update (slug, name) on public.editorial_tags to authenticated;
 grant select, insert, update, delete on public.editorial_content_categories, public.editorial_content_tags to authenticated;
 grant select on public.editorial_categories, public.editorial_tags to anon;
 
