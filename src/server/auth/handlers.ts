@@ -3,10 +3,13 @@ import { z } from "zod";
 import { problemResponse } from "../http/problem.js";
 import {
   clearOAuthAttemptCookie,
+  clearPendingMfaCookie,
   clearSessionCookie,
   createOAuthAttemptCookie,
+  createPendingMfaCookie,
   createSessionCookie,
   readOAuthAttemptCookie,
+  readPendingMfaCookie,
   readSessionCookie,
   type AuthSession,
 } from "./session.js";
@@ -43,6 +46,39 @@ const RecoverySchema = z.object({
   email: z.string().trim().email().max(254),
 });
 
+const MfaVerifySchema = z.object({
+  factorId: z.string().uuid(),
+  code: z.string().regex(/^\\d{6}$/),
+});
+
+const MfaEnrollSchema = z.object({
+  friendlyName: z.string().trim().min(1).max(80).default("AVANTY Authenticator"),
+});
+
+const MfaFactorSchema = z.object({
+  id: z.string().uuid(),
+  factor_type: z.enum(["totp", "phone", "webauthn"]),
+  status: z.enum(["verified", "unverified"]),
+  friendly_name: z.string().max(80).nullable().optional(),
+});
+
+const MfaFactorsSchema = z.array(MfaFactorSchema);
+
+const MfaChallengeSchema = z.object({
+  id: z.string().uuid(),
+});
+
+const MfaEnrollResponseSchema = z.object({
+  id: z.string().uuid(),
+  type: z.literal("totp"),
+  friendly_name: z.string().nullable().optional(),
+  totp: z.object({
+    qr_code: z.string().min(1),
+    secret: z.string().min(1),
+    uri: z.string().min(1),
+  }),
+});
+
 const ProviderSessionSchema = z.object({
   access_token: z.string().min(1),
   refresh_token: z.string().min(1),
@@ -52,6 +88,12 @@ const ProviderSessionSchema = z.object({
 const ProviderUserSchema = z.object({
   id: z.string().uuid(),
   email: z.string().email().optional(),
+  factors: z.array(z.object({
+    id: z.string().uuid(),
+    factor_type: z.enum(["totp", "phone", "webauthn"]),
+    status: z.enum(["verified", "unverified"]),
+    friendly_name: z.string().max(80).nullable().optional(),
+  })).optional().default([]),
 });
 
 const ProfileSchema = z.array(
@@ -76,6 +118,7 @@ interface PublicUser {
   email: string;
   displayName: string;
   role: z.infer<typeof AllowedRoleSchema>;
+  mfaFactors: Array<{ id: string; type: string; status: string; friendlyName: string | null }>;
 }
 
 function requestId(request: Request): string {
@@ -185,6 +228,12 @@ function toPublicUser(
     email: user.email ?? "",
     displayName,
     role: AllowedRoleSchema.parse(role),
+    mfaFactors: user.factors.map((factor) => ({
+      id: factor.id,
+      type: factor.factor_type,
+      status: factor.status,
+      friendlyName: factor.friendly_name ?? null,
+    })),
   };
 }
 
@@ -303,6 +352,27 @@ async function createAuthenticatedResponse(
 ): Promise<Response> {
   const session = toAuthSession(providerPayload);
   const user = await getPublicUser(config, session.accessToken);
+  const verifiedTotpFactors = user.mfaFactors
+    .filter((factor) => factor.type === "totp" && factor.status === "verified")
+    .map((factor) => ({ id: factor.id, friendlyName: factor.friendlyName }));
+
+  if (verifiedTotpFactors.length > 0) {
+    const response = jsonResponse(
+      { authenticated: false, mfaRequired: true, factors: verifiedTotpFactors },
+      202,
+    );
+    response.headers.append(
+      "Set-Cookie",
+      createPendingMfaCookie({
+        session,
+        factors: verifiedTotpFactors,
+        expiresAt: Date.now() + 5 * 60_000,
+      }),
+    );
+    response.headers.append("Set-Cookie", clearSessionCookie());
+    return response;
+  }
+
   return jsonResponse({ authenticated: true, user }, 200, {
     "Set-Cookie": createSessionCookie(session),
   });
@@ -726,7 +796,17 @@ export async function handleSession(request: Request): Promise<Response> {
     session = null;
   }
   if (!session) {
-    return withClearedCookie(jsonResponse({ authenticated: false }, 200));
+    const pending = readPendingMfaCookie(request);
+    if (pending) {
+      return jsonResponse(
+        { authenticated: false, mfaRequired: true, factors: pending.factors },
+        200,
+      );
+    }
+    return withCookies(jsonResponse({ authenticated: false }, 200), [
+      clearSessionCookie(),
+      clearPendingMfaCookie(),
+    ]);
   }
 
   let config: SupabaseConfig;
@@ -765,6 +845,314 @@ export async function handleSession(request: Request): Promise<Response> {
   }
 }
 
+
+async function readActiveSession(
+  request: Request,
+  config: SupabaseConfig,
+): Promise<{ session: AuthSession; user: PublicUser } | null> {
+  let session = readSessionCookie(request);
+  if (!session) return null;
+
+  if (session.expiresAt <= Date.now() + SESSION_REFRESH_SKEW_MS) {
+    session = await refreshSession(config, session);
+  }
+
+  try {
+    const user = await getPublicUser(config, session.accessToken);
+    return { session, user };
+  } catch (error) {
+    if (!(error instanceof SupabaseRequestError) || error.status !== 401) throw error;
+    session = await refreshSession(config, session);
+    const user = await getPublicUser(config, session.accessToken);
+    return { session, user };
+  }
+}
+
+async function requestMfaChallenge(
+  config: SupabaseConfig,
+  session: AuthSession,
+  factorId: string,
+): Promise<string> {
+  const payload = await supabaseAuthRequest<unknown>(
+    config,
+    `factors/${encodeURIComponent(factorId)}/challenge`,
+    {
+      method: "POST",
+      accessToken: session.accessToken,
+      body: { factorId },
+    },
+  );
+  return MfaChallengeSchema.parse(payload).id;
+}
+
+async function verifyMfaChallenge(
+  config: SupabaseConfig,
+  session: AuthSession,
+  factorId: string,
+  code: string,
+): Promise<AuthSession> {
+  const challengeId = await requestMfaChallenge(config, session, factorId);
+  const payload = await supabaseAuthRequest<unknown>(
+    config,
+    `factors/${encodeURIComponent(factorId)}/verify`,
+    {
+      method: "POST",
+      accessToken: session.accessToken,
+      body: { challenge_id: challengeId, code },
+    },
+  );
+  return toAuthSession(payload);
+}
+
+function withCookies(response: Response, cookies: string[]): Response {
+  for (const cookie of cookies) response.headers.append("Set-Cookie", cookie);
+  return response;
+}
+
+export async function handleMfaVerify(request: Request): Promise<Response> {
+  const methodError = requirePost(request);
+  if (methodError) return methodError;
+  const originError = checkSameOrigin(request);
+  if (originError) return originError;
+
+  const body = await readJson(request);
+  const input = MfaVerifySchema.safeParse(body);
+  if (!input.success) {
+    return errorResponse(request, "Invalid verification code", 400, "MFA_CODE_INVALID");
+  }
+
+  const pending = readPendingMfaCookie(request);
+  if (!pending) {
+    return withClearedCookie(
+      errorResponse(request, "MFA verification expired", 401, "MFA_CHALLENGE_EXPIRED"),
+    );
+  }
+
+  if (!pending.factors.some((factor) => factor.id === input.data.factorId)) {
+    return errorResponse(request, "Factor not available", 403, "MFA_FACTOR_NOT_ALLOWED");
+  }
+
+  try {
+    const config = getSupabaseConfig();
+    const activeSession =
+      pending.session.expiresAt <= Date.now() + SESSION_REFRESH_SKEW_MS
+        ? await refreshSession(config, pending.session)
+        : pending.session;
+    const verifiedSession = await verifyMfaChallenge(
+      config,
+      activeSession,
+      input.data.factorId,
+      input.data.code,
+    );
+    const user = await getPublicUser(config, verifiedSession.accessToken);
+    return withCookies(
+      jsonResponse({ authenticated: true, user }, 200, {
+        "Set-Cookie": createSessionCookie(verifiedSession),
+      }),
+      [clearPendingMfaCookie()],
+    );
+  } catch (error) {
+    if (error instanceof SupabaseRequestError && [400, 401, 422].includes(error.status)) {
+      return errorResponse(
+        request,
+        "Verification code rejected",
+        401,
+        "MFA_CODE_REJECTED",
+        "Check the current code in your authenticator and try again.",
+      );
+    }
+    return providerFailure(request, error);
+  }
+}
+
+export async function handleMfaFactors(request: Request): Promise<Response> {
+  if (request.method !== "GET") {
+    return errorResponse(request, "Method not allowed", 405, "METHOD_NOT_ALLOWED");
+  }
+
+  try {
+    const config = getSupabaseConfig();
+    const active = await readActiveSession(request, config);
+    if (!active) {
+      return withClearedCookie(
+        errorResponse(request, "Session required", 401, "AUTHENTICATION_REQUIRED"),
+      );
+    }
+
+    return jsonResponse({
+      factors: active.user.mfaFactors.map((factor) => ({
+        id: factor.id,
+        type: factor.type,
+        status: factor.status,
+        friendlyName: factor.friendlyName,
+      })),
+    }, 200, { "Set-Cookie": createSessionCookie(active.session) });
+  } catch (error) {
+    return providerFailure(request, error);
+  }
+}
+
+export async function handleMfaEnroll(request: Request): Promise<Response> {
+  const methodError = requirePost(request);
+  if (methodError) return methodError;
+  const originError = checkSameOrigin(request);
+  if (originError) return originError;
+
+  const input = MfaEnrollSchema.safeParse(await readJson(request));
+  if (!input.success) {
+    return errorResponse(request, "Invalid factor name", 400, "VALIDATION_ERROR");
+  }
+
+  try {
+    const config = getSupabaseConfig();
+    const active = await readActiveSession(request, config);
+    if (!active) {
+      return withClearedCookie(
+        errorResponse(request, "Session required", 401, "AUTHENTICATION_REQUIRED"),
+      );
+    }
+
+    const payload = await supabaseAuthRequest<unknown>(config, "factors", {
+      method: "POST",
+      accessToken: active.session.accessToken,
+      body: {
+        factor_type: "totp",
+        friendly_name: input.data.friendlyName,
+        issuer: "AVANTY",
+      },
+    });
+    const factor = MfaEnrollResponseSchema.parse(payload);
+    const qrCode = factor.totp.qr_code.startsWith("data:")
+      ? factor.totp.qr_code
+      : `data:image/svg+xml;utf-8,${encodeURIComponent(factor.totp.qr_code)}`;
+
+    return jsonResponse({
+      factor: {
+        id: factor.id,
+        type: factor.type,
+        friendlyName: factor.friendly_name ?? input.data.friendlyName,
+        qrCode,
+        secret: factor.totp.secret,
+        uri: factor.totp.uri,
+        status: "unverified",
+      },
+    }, 201, { "Set-Cookie": createSessionCookie(active.session) });
+  } catch (error) {
+    return providerFailure(request, error);
+  }
+}
+
+export async function handleMfaEnrollVerify(request: Request): Promise<Response> {
+  const methodError = requirePost(request);
+  if (methodError) return methodError;
+  const originError = checkSameOrigin(request);
+  if (originError) return originError;
+
+  const input = MfaVerifySchema.safeParse(await readJson(request));
+  if (!input.success) {
+    return errorResponse(request, "Invalid verification code", 400, "MFA_CODE_INVALID");
+  }
+
+  try {
+    const config = getSupabaseConfig();
+    const active = await readActiveSession(request, config);
+    if (!active) {
+      return withClearedCookie(
+        errorResponse(request, "Session required", 401, "AUTHENTICATION_REQUIRED"),
+      );
+    }
+
+    const factor = active.user.mfaFactors.find(
+      (item) => item.id === input.data.factorId && item.type === "totp" && item.status === "unverified",
+    );
+    if (!factor) {
+      return errorResponse(request, "Unverified factor not found", 404, "MFA_FACTOR_NOT_FOUND");
+    }
+
+    const verifiedSession = await verifyMfaChallenge(
+      config,
+      active.session,
+      input.data.factorId,
+      input.data.code,
+    );
+    const user = await getPublicUser(config, verifiedSession.accessToken);
+    return jsonResponse({ enrolled: true, user }, 200, {
+      "Set-Cookie": createSessionCookie(verifiedSession),
+    });
+  } catch (error) {
+    if (error instanceof SupabaseRequestError && [400, 401, 422].includes(error.status)) {
+      return errorResponse(
+        request,
+        "Verification code rejected",
+        401,
+        "MFA_CODE_REJECTED",
+        "Check the current code in your authenticator and try again.",
+      );
+    }
+    return providerFailure(request, error);
+  }
+}
+
+export async function handleMfaRemove(request: Request): Promise<Response> {
+  const methodError = requirePost(request);
+  if (methodError) return methodError;
+  const originError = checkSameOrigin(request);
+  if (originError) return originError;
+
+  const input = MfaVerifySchema.safeParse(await readJson(request));
+  if (!input.success) {
+    return errorResponse(request, "Invalid verification payload", 400, "VALIDATION_ERROR");
+  }
+
+  try {
+    const config = getSupabaseConfig();
+    const active = await readActiveSession(request, config);
+    if (!active) {
+      return withClearedCookie(
+        errorResponse(request, "Session required", 401, "AUTHENTICATION_REQUIRED"),
+      );
+    }
+
+    const factor = active.user.mfaFactors.find(
+      (item) => item.id === input.data.factorId && item.type === "totp" && item.status === "verified",
+    );
+    if (!factor) {
+      return errorResponse(request, "Verified factor not found", 404, "MFA_FACTOR_NOT_FOUND");
+    }
+
+    const aal2Session = await verifyMfaChallenge(
+      config,
+      active.session,
+      input.data.factorId,
+      input.data.code,
+    );
+    await supabaseAuthRequest<unknown>(
+      config,
+      `factors/${encodeURIComponent(input.data.factorId)}`,
+      {
+        method: "DELETE",
+        accessToken: aal2Session.accessToken,
+      },
+    );
+
+    const user = await getPublicUser(config, aal2Session.accessToken);
+    return jsonResponse({ removed: true, user }, 200, {
+      "Set-Cookie": createSessionCookie(aal2Session),
+    });
+  } catch (error) {
+    if (error instanceof SupabaseRequestError && [400, 401, 422].includes(error.status)) {
+      return errorResponse(
+        request,
+        "Factor removal rejected",
+        401,
+        "MFA_STEP_UP_REQUIRED",
+        "The factor could not be removed. Verify your current authenticator code and try again.",
+      );
+    }
+    return providerFailure(request, error);
+  }
+}
+
 export async function handleLogout(request: Request): Promise<Response> {
   const methodError = requirePost(request);
   if (methodError) return methodError;
@@ -790,12 +1178,14 @@ export async function handleLogout(request: Request): Promise<Response> {
     }
   }
 
-  return new Response(null, {
-    status: 204,
-    headers: {
-      "Cache-Control": "no-store, max-age=0",
-      "Set-Cookie": clearSessionCookie(),
-      "X-Content-Type-Options": "nosniff",
-    },
-  });
+  return withCookies(
+    new Response(null, {
+      status: 204,
+      headers: {
+        "Cache-Control": "no-store, max-age=0",
+        "X-Content-Type-Options": "nosniff",
+      },
+    }),
+    [clearSessionCookie(), clearPendingMfaCookie(), clearOAuthAttemptCookie()],
+  );
 }
