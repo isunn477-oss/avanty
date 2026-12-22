@@ -84,7 +84,7 @@
       var f = d.createElement('span'); f.className = 'fn-folio'; f.setAttribute('aria-hidden', 'true');
       f.textContent = (i + 1 < 10 ? '0' : '') + (i + 1); s.insertBefore(f, s.firstChild);
     });
-    var names = { biblioteca: 'Biblioteca', acervo: 'Acervo', laboratorio: 'Laboratório', academia: 'Academia', sobre: 'Instituição', metodo: 'Método', creditos: 'Créditos', pensadores: 'Pensadores', academy: 'Academia' };
+    var names = { '': 'Home', biblioteca: 'Estudos', acervo: 'Estudos', laboratorio: 'Laboratório', academia: 'University', sobre: 'Instituição', metodo: 'Instituição', creditos: 'Instituição', pensadores: 'Estudos', academy: 'University' };
     var seg = (location.pathname.split('/').filter(Boolean)[0] || '').toLowerCase();
     var page = names[seg] || (d.title.split(/[|·—-]/)[0] || 'AVANTY').replace(/\s+/g, ' ').trim();
     var rh = d.createElement('div'); rh.className = 'fn-runhead'; rh.setAttribute('aria-hidden', 'true');

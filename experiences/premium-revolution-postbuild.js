@@ -121,17 +121,44 @@ const routeMeta={
 '/academia/materiais/ordem-mundial/':{id:'material-world',title:'Caderno — Ordem Mundial | AVANTY',h1:'Ordem Mundial'},
 '/academia/materiais/estado-poder-e-estrategia/':{id:'material-power',title:'Caderno — Estado, Poder e Estratégia | AVANTY',h1:'Estado, Poder e Estratégia'}
 };
-const navLabels={home:'Visão geral',library:'Formação',academy:'Academia',lab:'Pesquisa',institution:'Instituição'};
+const navLabels={home:'Home',library:'Estudos',academy:'University',lab:'Laboratório',institution:'Instituição'};
 const formationNotebookIcon='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3.5h13v17H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2z"/><path d="M5 7H3.5M5 12H3.5M5 17H3.5M10 8h7M10 12h7M10 16h5"/></svg>';
 function updateNavigation(html){
- const libraryLink=/<a\b(?=[^>]*\bdata-nav=["']library["'])[^>]*>[\s\S]*?<\/a>/i;
- const academyLink=/<a\b(?=[^>]*\bdata-nav=["']academy["'])[^>]*>[\s\S]*?<\/a>/i;
- html=html.replace(libraryLink,link=>{
-  link=link.replace(/<span class=["']nav-icon["']>[\s\S]*?<\/span>/i,'<span class="nav-icon">'+formationNotebookIcon+'</span>');
-  return link.replace(/<span>[^<]*<\/span>(?=\s*<\/a>)/i,'<span>Formação</span>');
- });
- html=html.replace(academyLink,link=>link.replace(/<span>[^<]*<\/span>(?=\s*<\/a>)/i,'<span>Academia</span>'));
+ for(const [key,label] of Object.entries(navLabels)){
+  const marker='data-nav="'+key+'"';
+  const at=html.indexOf(marker);
+  if(at<0)throw new Error('Canonical navigation item missing: '+key);
+  const start=html.lastIndexOf('<a',at),close=html.indexOf('</a>',at);
+  if(start<0||close<0)throw new Error('Malformed navigation anchor: '+key);
+  let link=html.slice(start,close+4);
+  if(key==='library'){
+   const iconStart=link.indexOf('<span class="nav-icon">');
+   const iconClose=iconStart<0?-1:link.indexOf('</span>',iconStart);
+   if(iconStart>=0&&iconClose>=0)
+    link=link.slice(0,iconStart)+'<span class="nav-icon">'+formationNotebookIcon+'</span>'+link.slice(iconClose+7);
+  }
+  const labelClose=link.lastIndexOf('</span>');
+  const labelStart=labelClose<0?-1:link.lastIndexOf('<span>',labelClose);
+  if(labelStart<0||labelClose<0)throw new Error('Visible navigation label span missing: '+key);
+  link=link.slice(0,labelStart+6)+label+link.slice(labelClose);
+  html=html.slice(0,start)+link+html.slice(close+4);
+ }
  return html;
+}
+function auditNavigation(html,file){
+ for(const [key,label] of Object.entries(navLabels)){
+  const marker='data-nav="'+key+'"';
+  const first=html.indexOf(marker);
+  if(first<0||html.indexOf(marker,first+marker.length)>=0)
+   throw new Error('Navigation count mismatch in '+file+' for '+key);
+  const start=html.lastIndexOf('<a',first),close=html.indexOf('</a>',first);
+  if(start<0||close<0)throw new Error('Malformed navigation anchor in '+file+' for '+key);
+  const link=html.slice(start,close+4);
+  const labelClose=link.lastIndexOf('</span>');
+  const labelStart=labelClose<0?-1:link.lastIndexOf('<span>',labelClose);
+  const visible=labelStart<0||labelClose<0?'':link.slice(labelStart+6,labelClose);
+  if(visible!==label)throw new Error('Navigation label mismatch in '+file+' for '+key+': '+visible);
+ }
 }
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 
@@ -152,8 +179,9 @@ function walk(dir){
   html=html.replaceAll('avanty-premium-20261218-7',version);
   html=html.replaceAll('avanty-premium-20261218-7',version);
   if(!html.includes('<html'))continue;
-  html=updateNavigation(html);
+  if(html.includes('data-nav="home"'))html=updateNavigation(html);
   const rel=path.relative(root,file).split(path.sep).join('/');
+  if(html.includes('data-nav="home"'))auditNavigation(html,rel);
   const route=rel==='index.html'?'/':('/'+rel.replace(/index\.html$/,''));
   const meta=routeMeta[route];
   if(meta){
@@ -161,7 +189,7 @@ function walk(dir){
     html=html.replace(/<meta\s+name=["']description["'][^>]*>/i,'<meta name="description" content="'+esc(meta.desc||meta.title)+'">');
     html=html.replace(/<html\b([^>]*)>/i,(_m,attrs)=>'<html'+attrs.replace(/\sdata-av-page=["'][^"']*["']/,'')+' data-av-page="'+meta.id+'">');
     html=html.replace(/<h1\b([^>]*)>[\s\S]*?<\/h1>/i,(_m,attrs)=>'<h1'+attrs+'>'+esc(meta.h1)+'</h1>');
-    for(const [from,to] of [['<span>Início</span>','<span>Visão geral</span>'],['<span>Biblioteca</span>','<span>Formação</span>'],['<span>Acervo</span>','<span>Formação</span>'],['<span>Laboratório</span>','<span>Pesquisa</span>']])html=html.replace(from,to);
+
     html=html.replace('VOLTAR À ACADEMY','VOLTAR À ACADEMIA');
     if(route==='/biblioteca/'){
       html=html.replace(' / Biblioteca',' / Formação');
@@ -195,7 +223,7 @@ const libraryHtmlPath=path.join(root,'biblioteca','index.html');
 const libraryHtml=fs.readFileSync(libraryHtmlPath,'utf8');
 const formationFieldCount=(libraryHtml.match(/data-formation-field/g)||[]).length;
 if(formationFieldCount!==9)throw new Error('Formation map must contain exactly nine study fields; found '+formationFieldCount);
-for(const marker of ['data-formation-map','data-formation-sequence','data-formation-filter="all"','id="historia"','id="direito"','id="formation-sequence-progress-fill"','<span>Formação</span>','<span>Academia</span>'])
+for(const marker of ['data-formation-map','data-formation-sequence','data-formation-filter="all"','id="historia"','id="direito"','id="formation-sequence-progress-fill"','<span>Estudos</span>','<span>University</span>'])
  if(!libraryHtml.includes(marker))throw new Error('Formation experience marker missing '+marker);
 if(libraryHtml.includes('Sete setores essenciais')||libraryHtml.includes('<span>Acervo</span>'))
  throw new Error('Legacy Acervo labels remain in the Formation route.');

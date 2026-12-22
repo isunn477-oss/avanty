@@ -41,12 +41,30 @@ fs.writeFileSync(path.join(assets,'home-redesign.js'),js);
 let html=home.replace('/assets/home-redesign.css','/assets/home-redesign.css?v='+version)
              .replace('/assets/home-redesign.js','/assets/home-redesign.js?v='+version);
 const formationBook='<svg class="formation-nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3.5h13v17H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2z"/><path d="M5 7H3.5M5 12H3.5M5 17H3.5M10 8h7M10 12h7M10 16h5"/></svg>';
-if(!html.includes('<a href="/biblioteca/">Acervo</a>'))throw new Error('Homepage Formation navigation anchor missing.');
-html=html.replace('<a href="/biblioteca/">Acervo</a>','<a class="formation-nav-link" href="/biblioteca/">'+formationBook+'<span>Formação</span></a>');
-html=html.replace('<a href="/academia/">Formação</a>','<a href="/academia/">Academia</a>');
+const primaryNavStart=html.indexOf('<nav class="nav"');
+const primaryNavEnd=primaryNavStart<0?-1:html.indexOf('</nav>',primaryNavStart);
+if(primaryNavStart<0||primaryNavEnd<0)throw new Error('Homepage primary navigation element is missing.');
+let primaryNav=html.slice(primaryNavStart,primaryNavEnd+6);
+function setPrimaryNavLink(href,label,content){
+ const anchors=[...primaryNav.matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>[\s\S]*?<\/a>/gi)];
+ const matches=anchors.filter(match=>match[1]===href);
+ if(matches.length!==1)throw new Error('Homepage navigation link count mismatch for '+href+': '+matches.length);
+ const match=matches[0],openEnd=match[0].indexOf('>')+1;
+ const updated=match[0].slice(0,openEnd)+content+'</a>';
+ primaryNav=primaryNav.slice(0,match.index)+updated+primaryNav.slice(match.index+match[0].length);
+}
+setPrimaryNavLink('/','Home','Home');
+setPrimaryNavLink('/biblioteca/','Estudos',formationBook+'<span>Estudos</span>');
+setPrimaryNavLink('/academia/','University','University');
+setPrimaryNavLink('/laboratorio/','Laboratório','Laboratório');
+setPrimaryNavLink('/sobre/','Instituição','Instituição');
+for(const label of ['Home','Estudos','University','Laboratório','Instituição'])
+ if(!primaryNav.includes('>'+label+'</a>') && !(label==='Estudos'&&primaryNav.includes('<span>Estudos</span>')))
+  throw new Error('Homepage navigation label audit failed: '+label);
+html=html.slice(0,primaryNavStart)+primaryNav+html.slice(primaryNavEnd+6);
 html=html.replaceAll('SETE CAMPOS DE INVESTIGAÇÃO','NOVE CAMPOS DE ESTUDO');
-if(!html.includes('NOVE CAMPOS DE ESTUDO')||html.includes('<a href="/biblioteca/">Acervo</a>'))
- throw new Error('Homepage Formation navigation or nine-field ticker update failed.');
+if(!html.includes('NOVE CAMPOS DE ESTUDO')||!html.includes('<span>Estudos</span>')||!html.includes('>University</a>'))
+ throw new Error('Homepage official navigation or nine-field ticker update failed.');
 
 // The Academy keeps its e-book as part of the trilogy offer. Remove only the
 // standalone e-book promotion from the homepage, where it duplicated that offer.

@@ -12,6 +12,10 @@ Plataforma editorial independente dedicada à política, filosofia, economia pol
 
 As três URLs acima apontam para a mesma implantação de produção quando a `main` é publicada.
 
+## Navegação oficial
+
+A nomenclatura pública e definitiva das cinco abas, em todas as páginas com navegação global e em todos os dispositivos, é: **Home · Estudos · University · Laboratório · Instituição**. Os caminhos internos existentes permanecem estáveis para preservar links e integrações.
+
 ## Arquitetura e build
 
 O AVANTY é um site estático, produzido com HTML, CSS e JavaScript. Não há backend próprio nem variáveis de ambiente configuradas no projeto Vercel.
