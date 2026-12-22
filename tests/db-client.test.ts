@@ -1,8 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import {
-  DatabaseUnavailableError,
-  withAuthenticatedTransaction,
-} from "../db/client.js";
+import { DatabaseUnavailableError, withAuthenticatedTransaction } from "../db/client.js";
 
 const originalDatabaseUrl = process.env.DATABASE_URL;
 
