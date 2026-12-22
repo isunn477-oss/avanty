@@ -20,10 +20,10 @@ const ADMIN = "00000000-0000-4000-8000-000000000003";
 let database: PGlite;
 
 async function createAuthUser(id: string, displayName: string): Promise<void> {
-  await database.query(
-    "insert into auth.users (id, raw_user_meta_data) values ($1, $2::jsonb)",
-    [id, JSON.stringify({ display_name: displayName })],
-  );
+  await database.query("insert into auth.users (id, raw_user_meta_data) values ($1, $2::jsonb)", [
+    id,
+    JSON.stringify({ display_name: displayName }),
+  ]);
 }
 
 async function assumeUser(userId: string): Promise<void> {
@@ -80,9 +80,7 @@ describe("PostgreSQL identity and RLS migrations", () => {
     `);
 
     expect(profiles.rows).toHaveLength(3);
-    expect(
-      profiles.rows.find((profile) => profile.id === USER_A)?.display_name,
-    ).toBe("Leitor A");
+    expect(profiles.rows.find((profile) => profile.id === USER_A)?.display_name).toBe("Leitor A");
     expect(grants.rows).toHaveLength(3);
     expect(grants.rows.every((grant) => grant.role_key === "reader")).toBe(true);
   });
