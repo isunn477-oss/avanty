@@ -26,7 +26,8 @@ export class AuthPrincipalUnavailableError extends Error {
   }
 }
 
-export interface VerifiedPrincipal {  userId: string;
+export interface VerifiedPrincipal {
+  userId: string;
   session: AuthSession;
   sessionCookie?: string;
 }
@@ -55,6 +56,7 @@ async function verifiedUserId(config: SupabaseConfig, accessToken: string): Prom
   });
   return UserSchema.parse(payload).id;
 }
+
 export async function resolveVerifiedPrincipal(
   request: Request,
 ): Promise<VerifiedPrincipal | null> {
@@ -84,6 +86,7 @@ export async function resolveVerifiedPrincipal(
       activeSession = await refresh(config, activeSession);
       userId = await verifiedUserId(config, activeSession.accessToken);
     }
+
     return {
       userId,
       session: activeSession,
