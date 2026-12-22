@@ -27,7 +27,8 @@ export const editorialContent = pgTable(
   "editorial_content",
   {
     id: uuid("id").defaultRandom().primaryKey(),
-    slug: varchar("slug", { length: 180 }).notNull(),    contentType: varchar("content_type", { length: 32 }).$type<EditorialContentType>().notNull(),
+    slug: varchar("slug", { length: 180 }).notNull(),
+    contentType: varchar("content_type", { length: 32 }).$type<EditorialContentType>().notNull(),
     locale: varchar("locale", { length: 12 }).notNull().default("pt-BR"),
     title: text("title").notNull(),
     summary: text("summary").notNull().default(""),
@@ -56,7 +57,8 @@ export const editorialContent = pgTable(
 );
 
 export const editorialContentVersions = pgTable(
-  "editorial_content_versions",  {
+  "editorial_content_versions",
+  {
     id: uuid("id").defaultRandom().primaryKey(),
     contentId: uuid("content_id")
       .notNull()
@@ -85,7 +87,8 @@ export const editorialCategories = pgTable(
   "editorial_categories",
   {
     id: uuid("id").defaultRandom().primaryKey(),
-    slug: varchar("slug", { length: 120 }).notNull(),    name: text("name").notNull(),
+    slug: varchar("slug", { length: 120 }).notNull(),
+    name: text("name").notNull(),
     description: text("description").notNull().default(""),
     createdBy: uuid("created_by")
       .notNull()
@@ -114,7 +117,8 @@ export const editorialTags = pgTable(
       .notNull()
       .defaultNow(),
   },
-  (table) => [    uniqueIndex("editorial_tags_slug_unique").on(table.slug),
+  (table) => [
+    uniqueIndex("editorial_tags_slug_unique").on(table.slug),
     uniqueIndex("editorial_tags_name_unique").on(table.name),
     index("editorial_tags_name_idx").on(table.name),
   ],
@@ -144,3 +148,4 @@ export const editorialContentTags = pgTable(
       .references(() => editorialTags.id, { onDelete: "cascade" }),
   },
   (table) => [primaryKey({ columns: [table.contentId, table.tagId] })],
+);
