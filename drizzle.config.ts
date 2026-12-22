@@ -6,9 +6,9 @@ loadEnvironment({ path: ".env.local" });
 export default defineConfig({
   dialect: "postgresql",
   schema: "./db/schema/index.ts",
-  out: "./drizzle/generated",
+  out: "./drizzle/migrations",
   dbCredentials: {
-    url: process.env.DATABASE_URL ?? "",
+    url: process.env.DATABASE_MIGRATION_URL ?? "",
   },
   strict: true,
   verbose: true,
