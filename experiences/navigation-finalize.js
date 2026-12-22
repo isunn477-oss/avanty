@@ -21,9 +21,10 @@ const css = [
 '.nav .avanty-tab-label{display:inline-block;line-height:1.2}',
 '@media(max-width:760px){.nav a.avanty-tab-link{justify-content:flex-start;gap:9px}.nav .avanty-tab-icon{width:16px;height:16px;flex-basis:16px}}',
 '/* Academy route: restore document scrolling and avoid nested/fixed scroll traps. */',
-'html.avanty-academy-scroll{height:auto!important;min-height:100%!important;overflow-y:auto!important;overflow-x:hidden!important;scroll-behavior:smooth!important}',
-'body.academy-page{height:auto!important;min-height:100%!important;overflow-y:auto!important;overflow-x:hidden!important;position:static!important}',
-'body.academy-page main{height:auto!important;min-height:0!important;overflow:visible!important}'
+'html.avanty-academy-scroll,html[data-av-page="academy"]{height:auto!important;min-height:100%!important;max-height:none!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:auto!important;touch-action:pan-y!important}',
+'html.avanty-academy-scroll body,html[data-av-page="academy"] body,body.academy-page{display:block!important;height:auto!important;min-height:100%!important;max-height:none!important;overflow:visible!important;position:static!important;overscroll-behavior-y:auto!important;touch-action:pan-y!important}',
+'html.avanty-academy-scroll body main,html[data-av-page="academy"] body main,body.academy-page main{display:block!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;position:relative!important;contain:none!important;transform:none!important}',
+'html.avanty-academy-scroll body main>section,html[data-av-page="academy"] body main>section,body.academy-page main>section{max-height:none!important;scroll-margin-top:90px!important}'
 ].join('\n');
 
 function walk(dir, files = []) {
@@ -89,6 +90,8 @@ for (const file of walk(root)) {
     if (!opening) throw new Error('AVANTY_NAV_FINAL: Academy html element missing.');
     if (!opening[0].includes('avanty-academy-scroll')) html = html.replace(opening[0], addClass(opening[0], 'avanty-academy-scroll'));
     html = html.replace(/<\/head>/i, '<style id="avanty-academy-scroll-fix">' + css + '</style></head>');
+    const scrollGuard = '<script id="avanty-academy-scroll-guard">(()=>{const root=document.documentElement;const unlock=()=>{if(!document.body)return;root.style.setProperty("height","auto","important");root.style.setProperty("min-height","100%","important");root.style.setProperty("max-height","none","important");root.style.setProperty("overflow-y","auto","important");root.style.setProperty("overflow-x","hidden","important");root.style.setProperty("touch-action","pan-y","important");const body=document.body;body.style.setProperty("height","auto","important");body.style.setProperty("min-height","100%","important");body.style.setProperty("max-height","none","important");body.style.setProperty("overflow","visible","important");body.style.setProperty("position","static","important");body.style.setProperty("touch-action","pan-y","important");const main=body.querySelector("main");if(main){main.style.setProperty("height","auto","important");main.style.setProperty("min-height","0","important");main.style.setProperty("max-height","none","important");main.style.setProperty("overflow","visible","important");main.style.setProperty("contain","none","important");main.style.setProperty("transform","none","important")}};unlock();document.addEventListener("DOMContentLoaded",unlock,{once:true});window.addEventListener("pageshow",unlock)})();</script>';
+    if (!html.includes('avanty-academy-scroll-guard')) html = html.replace(/<\/body>/i, scrollGuard + '</body>');
   } else if (nav.changed) {
     html = html.replace(/<\/head>/i, '<style id="avanty-navigation-final">' + css + '</style></head>');
   }
@@ -106,7 +109,7 @@ for (const [href, item] of routes) {
 const academy = path.join(root, 'academia/index.html');
 if (!fs.existsSync(academy)) throw new Error('AVANTY_NAV_FINAL: Academy route missing.');
 const academyHtml = fs.readFileSync(academy, 'utf8');
-if (!academyHtml.includes('avanty-academy-scroll') || !academyHtml.includes('avanty-academy-scroll-fix'))
+if (!academyHtml.includes('avanty-academy-scroll') || !academyHtml.includes('avanty-academy-scroll-fix') || !academyHtml.includes('avanty-academy-scroll-guard') || !academyHtml.includes('html[data-av-page="academy"]'))
   throw new Error('AVANTY_NAV_FINAL: Academy scroll repair did not apply.');
 console.log('AVANTY_NAV_FINAL=OK labels=5 icons=5 pages=' + navPages + ' links=' + navLinks + ' html=' + htmlPages);
-console.log('AVANTY_ACADEMY_SCROLL=OK route=/academia/ overflow=auto nested-scroll=disabled');
+console.log('AVANTY_ACADEMY_SCROLL=OK route=/academia/ viewport=scrollable body=unlocked main=content-height');
