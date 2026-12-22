@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { PGlite } from "@electric-sql/pglite";
@@ -7,7 +7,11 @@ const migrationPath = resolve(
   process.cwd(),
   "supabase/migrations/20261222000100_identity_rbac.sql",
 );
-const migrationSql = await readFile(migrationPath, "utf8");
+let migrationSql: string;
+
+beforeAll(async () => {
+  migrationSql = await readFile(migrationPath, "utf8");
+});
 
 const USER_A = "00000000-0000-4000-8000-000000000001";
 const USER_B = "00000000-0000-4000-8000-000000000002";
