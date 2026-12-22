@@ -8,17 +8,15 @@
   },
   "scripts": {
     "verify": "npm run format:check && npm run lint && npm run typecheck && npm run test",
-    "format:check": "prettier --check \"api/**/*.ts\" \"src/**/*.ts\" \"tests/**/*.ts\" \"vitest.config.ts\" \"eslint.config.mjs\" \"tsconfig.json\" \"package.json\" \"vercel.json\"",
-    "lint": "eslint api src tests vitest.config.ts",
+    "format:check": "prettier --check \"api/**/*.ts\" \"db/**/*.ts\" \"scripts/migrate-database.mjs\" \"src/**/*.ts\" \"tests/**/*.ts\" \"vitest.config.ts\" \"eslint.config.mjs\" \"tsconfig.json\" \"package.json\" \"vercel.json\"",
+    "lint": "eslint api db src tests vitest.config.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "build:site": "bash scripts/site-build.sh",
     "build": "npm run verify && npm run build:site",
     "vercel-build": "npm run build",
-    "db:migrate": "drizzle-kit migrate --config=drizzle.config.ts",
-    "db:status": "node scripts/migrate-database.mjs --status",
-    "db:generate": "drizzle-kit generate --config=drizzle.config.ts",
-    "db:check": "drizzle-kit check --config=drizzle.config.ts"
+    "db:migrate": "node scripts/migrate-database.mjs",
+    "db:status": "node scripts/migrate-database.mjs --status"
   },
   "dependencies": {
     "zod": "^4.1.12",
