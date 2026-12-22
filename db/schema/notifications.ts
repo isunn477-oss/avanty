@@ -1,5 +1,6 @@
 import { sql } from "drizzle-orm";
 import {
+  desc,
   index,
   jsonb,
   pgTable,
@@ -28,9 +29,9 @@ export const notifications = pgTable(
       .defaultNow(),
   },
   (table) => [
-    index("notifications_user_created_idx").on(table.userId, table.createdAt),
+    index("notifications_user_created_idx").on(table.userId, desc(table.createdAt)),
     index("notifications_user_unread_idx")
-      .on(table.userId, table.createdAt)
+      .on(table.userId, desc(table.createdAt))
       .where(sql`${table.readAt} is null`),
   ],
 );
