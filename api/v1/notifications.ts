@@ -235,7 +235,7 @@ export async function handleNotifications(request: Request): Promise<Response> {
     );
 
     return jsonResponse(
-      { updated: updated.length, read: update.read },
+      { updated: updated.length, read: update!.read },
       200,
       principal.sessionCookie ? { "Set-Cookie": principal.sessionCookie } : {},
     );
