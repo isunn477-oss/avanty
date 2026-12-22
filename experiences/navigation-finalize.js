@@ -224,14 +224,15 @@ for (const file of htmlFiles) {
   html = html.replace(/<script\b[^>]*src=["'][^"']*avanty-navigation-runtime\.js(?:\?[^"']*)?["'][^>]*>\s*<\/script>/gi, '');
   html = html.replace(/<script\b[^>]*src=["'][^"']*avanty-theme-init\.js(?:\?[^"']*)?["'][^>]*>\s*<\/script>/gi, '');
   if (!/<head\b[^>]*>/i.test(html)) throw new Error('AVANTY_NAV_FINAL: HTML head missing in ' + file);
-  html = html.replace(/<head\b[^>]*>/i, opening => opening + themeInitTag + navigationRuntimeTag);
+  html = html.replace(/<head\b[^>]*>/i, opening => opening + themeInitTag);
   themeInitPages++;
-  navigationRuntimePages++;
   html = html.replace(/(<style\b[^>]*>)([\s\S]*?)(<\/style>)/gi, (_match, opening, styles, closing) => opening + stripLegacyNavigationTransitions(styles) + closing);
   const nav = rewriteNavigation(html);
   html = nav.html;
   if (nav.navCount) {
     navPages++;
+    navigationRuntimePages++;
+    html = html.replace(themeInitTag, themeInitTag + navigationRuntimeTag);
     navLinks += auditNavigation(html, file);
   }
   html = html.replace(/<style\b[^>]*id=["'](?:avanty-academy-scroll-fix|avanty-navigation-final)["'][^>]*>[\s\S]*?<\/style>/gi, '');
@@ -275,8 +276,8 @@ if (!fs.existsSync(themeInitAssetPath) || fs.statSync(themeInitAssetPath).size =
 if (themeInitPages !== htmlFiles.length)
   throw new Error('AVANTY_NAV_FINAL: theme bootstrap missing from one or more HTML routes.');
 console.log('AVANTY_THEME_BOOTSTRAP=OK pages=' + themeInitPages + ' before_stylesheets=yes csp_safe=yes');
-if (navigationRuntimePages !== htmlFiles.length || !fs.existsSync(navigationRuntimeAssetPath) || fs.statSync(navigationRuntimeAssetPath).size === 0)
-  throw new Error('AVANTY_NAV_FINAL: navigation prefetch runtime is missing from one or more routes.');
+if (navigationRuntimePages !== navPages || !fs.existsSync(navigationRuntimeAssetPath) || fs.statSync(navigationRuntimeAssetPath).size === 0)
+  throw new Error('AVANTY_NAV_FINAL: navigation prefetch runtime is missing from one or more primary-navigation routes.');
 console.log('AVANTY_NAV_PREFETCH_RUNTIME=OK pages=' + navigationRuntimePages + ' trigger=pointer-focus-touch csp_safe=yes');
 console.log('AVANTY_CROSS_DOCUMENT_TRANSITIONS=REMOVED stylesheets=' + transitionStylesheetsAudited + ' changed=' + transitionStylesheetsChanged);
 
