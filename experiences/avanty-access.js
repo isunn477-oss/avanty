@@ -20,6 +20,7 @@
   var mfaFactor = document.getElementById('auth-mfa-factor');
   var mfaCode = document.getElementById('auth-mfa-code');
   var sessionPanel = document.getElementById('auth-session');
+  var cmsLink = document.getElementById('auth-cms-link');
   var mfaSettings = document.getElementById('auth-mfa-settings');
   var mfaSettingsStatus = document.getElementById('mfa-settings-status');
   var mfaFactorsList = document.getElementById('mfa-factors-list');
@@ -182,6 +183,7 @@
       (user.displayName && user.email ? ' · ' + user.email : '');
     document.getElementById('auth-role').textContent =
       'Perfil: ' + user.role + ' · permissões verificadas pelo servidor';
+    if (cmsLink) cmsLink.hidden = user.role !== 'editor' && user.role !== 'admin';
     loadMfaFactors();
   }
 
