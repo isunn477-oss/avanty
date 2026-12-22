@@ -27,7 +27,8 @@ const CreateSchema = z.object({
   slug: SlugSchema,
   contentType: ContentTypeSchema,
   locale: z.string().trim().regex(/^[a-z]{2}(-[A-Z]{2})?$/).max(12).default("pt-BR"),
-  title: z.string().trim().min(1).max(240),  summary: z.string().trim().max(1_200).default(""),
+  title: z.string().trim().min(1).max(240),
+  summary: z.string().trim().max(1_200).default(""),
   bodyMarkdown: z.string().max(250_000).default(""),
 });
 
@@ -57,6 +58,7 @@ function jsonResponse(body: unknown, status = 200, headers: Record<string, strin
     },
   });
 }
+
 function errorResponse(request: Request, title: string, status: number, code: string, detail?: string): Response {
   return problemResponse({
     title,
@@ -85,7 +87,8 @@ async function readJson(request: Request): Promise<unknown | null> {
   const length = Number(request.headers.get("content-length") ?? "0");
   if (Number.isFinite(length) && length > MAX_BODY_BYTES) return null;
 
-  const reader = request.body?.getReader();  if (!reader) return null;
+  const reader = request.body?.getReader();
+  if (!reader) return null;
 
   const chunks: Uint8Array[] = [];
   let total = 0;
@@ -114,7 +117,8 @@ async function readJson(request: Request): Promise<unknown | null> {
 
   try {
     return JSON.parse(new TextDecoder().decode(bytes)) as unknown;
-  } catch {    return null;
+  } catch {
+    return null;
   }
 }
 
@@ -143,7 +147,8 @@ function databaseFailure(request: Request, error: unknown): Response {
     }
     if (code === "42501") {
       return errorResponse(request, "Permission denied", 403, "CONTENT_PERMISSION_DENIED");
-    }  }
+    }
+  }
 
   return errorResponse(
     request,
@@ -172,7 +177,8 @@ export async function handleContent(request: Request): Promise<Response> {
     });
     const requestedStatus = url.searchParams.get("status");
     if (requestedStatus && !StatusSchema.safeParse(requestedStatus).success) {
-      return errorResponse(request, "Invalid content status", 400, "VALIDATION_ERROR");    }
+      return errorResponse(request, "Invalid content status", 400, "VALIDATION_ERROR");
+    }
 
     const type = url.searchParams.get("type");
     if (type && !ContentTypeSchema.safeParse(type).success) {
@@ -202,6 +208,7 @@ export async function handleContent(request: Request): Promise<Response> {
             ? eq(editorialContent.slug, url.searchParams.get("slug")!)
             : undefined,
         ].filter(Boolean);
+
         if (url.searchParams.has("slug")) {
           const rows = await transaction
             .select()
@@ -230,7 +237,8 @@ export async function handleContent(request: Request): Promise<Response> {
           .limit(limitValue)
           .offset(offsetValue);
 
-        return jsonResponse(          { data: rows, pagination: { limit: limitValue, offset: offsetValue, returned: rows.length } },
+        return jsonResponse(
+          { data: rows, pagination: { limit: limitValue, offset: offsetValue, returned: rows.length } },
           200,
           principal?.sessionCookie ? { "Set-Cookie": principal.sessionCookie } : {},
         );
@@ -260,6 +268,7 @@ export async function handleContent(request: Request): Promise<Response> {
   if (!principal) {
     return errorResponse(request, "Session required", 401, "AUTHENTICATION_REQUIRED");
   }
+
   const body = await readJson(request);
   if (!body) {
     return errorResponse(request, "Invalid JSON payload", 400, "INVALID_JSON");
@@ -288,7 +297,8 @@ export async function handleContent(request: Request): Promise<Response> {
 
       if (!created) return errorResponse(request, "Permission denied", 403, "CONTENT_PERMISSION_DENIED");
       return jsonResponse({ data: created }, 201, principal.sessionCookie ? { "Set-Cookie": principal.sessionCookie } : {});
-    } catch (error) {      return databaseFailure(request, error);
+    } catch (error) {
+      return databaseFailure(request, error);
     }
   }
 
@@ -317,7 +327,8 @@ export async function handleContent(request: Request): Promise<Response> {
         .set({ ...fields, ...(status ? { status } : {}), updatedBy: principal.userId })
         .where(eq(editorialContent.id, id))
         .returning();
-      return rows[0] ?? null;    });
+      return rows[0] ?? null;
+    });
 
     if (!updated) return errorResponse(request, "Content not found or permission denied", 404, "CONTENT_NOT_FOUND_OR_FORBIDDEN");
     return jsonResponse({ data: updated }, 200, principal.sessionCookie ? { "Set-Cookie": principal.sessionCookie } : {});
