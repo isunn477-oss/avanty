@@ -22,6 +22,15 @@ fs.mkdirSync(path.dirname(themeInitAssetPath), { recursive: true });
 fs.copyFileSync(themeInitSourcePath, themeInitAssetPath);
 const themeInitTag = '<script src="/assets/avanty-theme-init.js?v=' + themeInitVersion + '"></script>';
 
+const navigationRuntimeSourcePath = path.resolve('experiences/navigation-runtime.js');
+if (!fs.existsSync(navigationRuntimeSourcePath)) throw new Error('AVANTY_NAV_FINAL: navigation prefetch runtime source missing.');
+const navigationRuntimeSource = fs.readFileSync(navigationRuntimeSourcePath, 'utf8');
+if (!navigationRuntimeSource.includes('AVANTY_NAV_PREFETCH_V1')) throw new Error('AVANTY_NAV_FINAL: navigation prefetch runtime marker missing.');
+const navigationRuntimeVersion = 'avanty-navigation-runtime-20261222-1';
+const navigationRuntimeAssetPath = path.join(root, 'assets', 'avanty-navigation-runtime.js');
+fs.copyFileSync(navigationRuntimeSourcePath, navigationRuntimeAssetPath);
+const navigationRuntimeTag = '<script defer src="/assets/avanty-navigation-runtime.js?v=' + navigationRuntimeVersion + '"></script>';
+
 
 const routePageIds = new Map([
   ['index.html', 'home'],
@@ -60,14 +69,48 @@ const css = [
 '.nav .avanty-tab-icon svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}',
 '.nav .avanty-tab-label{display:inline-block;font-family:\'DM Sans\',sans-serif!important;font-size:11px!important;font-weight:500!important;line-height:1.2!important;text-transform:none!important;letter-spacing:.015em!important;font-variant:normal!important;white-space:nowrap!important}',
 '@media(max-width:760px){.nav a.avanty-tab-link{justify-content:flex-start;gap:9px}.nav .avanty-tab-icon{width:16px;height:16px;flex-basis:16px}}',
-'/* Cross-document snapshots duplicated/faded the navigation during route changes. Keep page navigation deterministic. */',
-'@view-transition{navigation:none}',
+'/* Cross-document transitions are removed from emitted stylesheets and inline style blocks. */',
 '/* Academy route: restore document scrolling and avoid nested/fixed scroll traps. */',
 'html.avanty-academy-scroll,html[data-av-page="academy"]{height:auto!important;min-height:100%!important;max-height:none!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:auto!important;touch-action:pan-y!important}',
 'html.avanty-academy-scroll body,html[data-av-page="academy"] body,body.academy-page,body.avanty-academy-scroll-ready{display:block!important;height:auto!important;min-height:100%!important;max-height:none!important;overflow:visible!important;position:static!important;overscroll-behavior-y:auto!important;touch-action:pan-y!important}',
 'html.avanty-academy-scroll body main,html[data-av-page="academy"] body main,body.academy-page main{display:block!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;position:relative!important;contain:none!important;transform:none!important}',
 'html.avanty-academy-scroll body main>section,html[data-av-page="academy"] body main>section,body.academy-page main>section{max-height:none!important;scroll-margin-top:90px!important}'
 ].join('\n');
+
+function stripLegacyNavigationTransitions(source) {
+  let next = source;
+  next = next.replace(/@view-transition\\s*\\{[^{}]*\\}/gi, '');
+  next = next.replace(/::view-transition-[^{]+\\{[^{}]*\\}/gi, '');
+  next = next.replace(/\\bview-transition-name\\s*:\\s*[^;{}]+;?/gi, '');
+  next = next.replace(/@keyframes\\s+fnVt(?:Out|In)\\s*\\{(?:[^{}]|\\{[^{}]*\\})*\\}/gi, '');
+  return next;
+}
+
+function walkStylesheets(dir, files = []) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const file = path.join(dir, entry.name);
+    if (entry.isDirectory()) walkStylesheets(file, files);
+    else if (entry.isFile() && entry.name.toLowerCase().endsWith('.css')) files.push(file);
+  }
+  return files;
+}
+
+let transitionStylesheetsChanged = 0;
+for (const stylesheet of walkStylesheets(root)) {
+  const source = fs.readFileSync(stylesheet, 'utf8');
+  const cleaned = stripLegacyNavigationTransitions(source);
+  if (cleaned !== source) {
+    fs.writeFileSync(stylesheet, cleaned);
+    transitionStylesheetsChanged++;
+  }
+}
+let transitionStylesheetsAudited = 0;
+for (const stylesheet of walkStylesheets(root)) {
+  const source = fs.readFileSync(stylesheet, 'utf8');
+  if (/@view-transition\\s*\\{|::view-transition-|\\bview-transition-name\\s*:|@keyframes\\s+fnVt(?:Out|In)/i.test(source))
+    throw new Error('AVANTY_NAV_FINAL: cross-document transition rule remains in ' + path.relative(root, stylesheet));
+  transitionStylesheetsAudited++;
+}
 
 function walk(dir, files = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -151,7 +194,7 @@ function auditNavigation(html, file) {
   return total;
 }
 
-let htmlPages = 0, navPages = 0, navLinks = 0, academyPages = 0, themeInitPages = 0;
+let htmlPages = 0, navPages = 0, navLinks = 0, academyPages = 0, themeInitPages = 0, navigationRuntimePages = 0;
 const htmlFiles = walk(root);
 for (const file of htmlFiles) {
   let html = fs.readFileSync(file, 'utf8');
@@ -169,10 +212,13 @@ for (const file of htmlFiles) {
       throw new Error('AVANTY_NAV_FINAL: HTML root missing and runtime route identity not registered in ' + relativeFile);
     }
   }
+  html = html.replace(/<script\b[^>]*src=["'][^"']*avanty-navigation-runtime\.js(?:\?[^"']*)?["'][^>]*>\s*<\/script>/gi, '');
   html = html.replace(/<script\b[^>]*src=["'][^"']*avanty-theme-init\.js(?:\?[^"']*)?["'][^>]*>\s*<\/script>/gi, '');
   if (!/<head\b[^>]*>/i.test(html)) throw new Error('AVANTY_NAV_FINAL: HTML head missing in ' + file);
-  html = html.replace(/<head\b[^>]*>/i, opening => opening + themeInitTag);
+  html = html.replace(/<head\b[^>]*>/i, opening => opening + themeInitTag + navigationRuntimeTag);
   themeInitPages++;
+  navigationRuntimePages++;
+  html = html.replace(/(<style\b[^>]*>)([\s\S]*?)(<\/style>)/gi, (_match, opening, styles, closing) => opening + stripLegacyNavigationTransitions(styles) + closing);
   const nav = rewriteNavigation(html);
   html = nav.html;
   if (nav.navCount) {
@@ -220,6 +266,10 @@ if (!fs.existsSync(themeInitAssetPath) || fs.statSync(themeInitAssetPath).size =
 if (themeInitPages !== htmlFiles.length)
   throw new Error('AVANTY_NAV_FINAL: theme bootstrap missing from one or more HTML routes.');
 console.log('AVANTY_THEME_BOOTSTRAP=OK pages=' + themeInitPages + ' before_stylesheets=yes csp_safe=yes');
+if (navigationRuntimePages !== htmlFiles.length || !fs.existsSync(navigationRuntimeAssetPath) || fs.statSync(navigationRuntimeAssetPath).size === 0)
+  throw new Error('AVANTY_NAV_FINAL: navigation prefetch runtime is missing from one or more routes.');
+console.log('AVANTY_NAV_PREFETCH_RUNTIME=OK pages=' + navigationRuntimePages + ' trigger=pointer-focus-touch csp_safe=yes');
+console.log('AVANTY_CROSS_DOCUMENT_TRANSITIONS=REMOVED stylesheets=' + transitionStylesheetsAudited + ' changed=' + transitionStylesheetsChanged);
 
 const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 for (const [href, item] of routes) {
