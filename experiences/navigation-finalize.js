@@ -4,6 +4,11 @@ const path = require('node:path');
 
 const root = path.resolve('public');
 if (!fs.existsSync(root)) throw new Error('AVANTY_NAV_FINAL: public build output missing.');
+const runtimeNavigationPath = path.resolve('experiences/premium-revolution.js');
+if (!fs.existsSync(runtimeNavigationPath)) throw new Error('AVANTY_NAV_FINAL: runtime navigation source missing.');
+const runtimeNavigation = fs.readFileSync(runtimeNavigationPath, 'utf8');
+if (/\\bnavLabels\\b/.test(runtimeNavigation)) throw new Error('AVANTY_NAV_FINAL: runtime navigation must not overwrite canonical labels.');
+
 
 const routes = new Map([
   ['/', { label: 'Home', icon: '<path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/>' }],
@@ -111,5 +116,6 @@ if (!fs.existsSync(academy)) throw new Error('AVANTY_NAV_FINAL: Academy route mi
 const academyHtml = fs.readFileSync(academy, 'utf8');
 if (!academyHtml.includes('avanty-academy-scroll') || !academyHtml.includes('avanty-academy-scroll-fix') || !academyHtml.includes('avanty-academy-scroll-guard') || !academyHtml.includes('html[data-av-page="academy"]'))
   throw new Error('AVANTY_NAV_FINAL: Academy scroll repair did not apply.');
+console.log('AVANTY_NAV_RUNTIME_MUTATION=NONE');
 console.log('AVANTY_NAV_FINAL=OK labels=5 icons=5 pages=' + navPages + ' links=' + navLinks + ' html=' + htmlPages);
 console.log('AVANTY_ACADEMY_SCROLL=OK route=/academia/ viewport=scrollable body=unlocked main=content-height');
