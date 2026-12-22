@@ -1,8 +1,7 @@
 import { z } from "zod";
 
 const optionalText = z.preprocess(
-  (value: unknown) =>
-    typeof value === "string" && value.trim() === "" ? undefined : value,
+  (value: unknown) => (typeof value === "string" && value.trim() === "" ? undefined : value),
   z.string().trim().min(1).optional(),
 );
 
@@ -54,9 +53,7 @@ function isPublicSecretKey(key: string): boolean {
   return PUBLIC_PREFIXES.test(key) && PRIVATE_MARKERS.test(key);
 }
 
-export function inspectEnvironment(
-  source: Record<string, string | undefined>,
-): EnvironmentReport {
+export function inspectEnvironment(source: Record<string, string | undefined>): EnvironmentReport {
   const parsed = EnvironmentSchema.safeParse(source);
   const issues: EnvironmentIssue[] = [];
 
@@ -113,9 +110,10 @@ export function inspectEnvironment(
   };
 }
 
-export function publicAuthConfiguration(
-  source: Record<string, string | undefined>,
-): { supabaseUrl: string; anonKey: string } {
+export function publicAuthConfiguration(source: Record<string, string | undefined>): {
+  supabaseUrl: string;
+  anonKey: string;
+} {
   const parsed = EnvironmentSchema.safeParse(source);
   if (!parsed.success) {
     return { supabaseUrl: "", anonKey: "" };
