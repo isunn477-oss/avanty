@@ -43,9 +43,10 @@ function serializeParsedBody(body: unknown): string | undefined {
 
 function requestUrl(request: IncomingMessage): URL {
   const rawUrl = request.url ?? "/";
-  const safePath = rawUrl.startsWith("/") && !rawUrl.startsWith("//")
-    ? rawUrl
-    : `/${rawUrl.replace(/^\\/+/, "")}`;
+  let strippedPath = rawUrl;
+  while (strippedPath.startsWith("/")) strippedPath = strippedPath.slice(1);
+  const safePath =
+    rawUrl.startsWith("/") && !rawUrl.startsWith("//") ? rawUrl : `/${strippedPath}`;
   const host = headerValue(request.headers.host) ?? "localhost";
   const forwardedProto = headerValue(request.headers["x-forwarded-proto"])
     ?.split(",")[0]
@@ -58,7 +59,6 @@ function requestUrl(request: IncomingMessage): URL {
         : "http";
   return new URL(safePath, `${protocol}://${host}`);
 }
-
 async function toWebRequest(request: VercelRequest): Promise<Request> {
   const url = requestUrl(request);
   const method = (request.method ?? "GET").toUpperCase();
