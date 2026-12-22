@@ -43,15 +43,14 @@ create or replace function public.prevent_notification_recipient_change()
 returns trigger
 language plpgsql
 set search_path = ''
-as $
+as $immutable$
 begin
   if new.user_id is distinct from old.user_id then
     raise exception 'notification recipient is immutable' using errcode = '42501';
   end if;
   return new;
 end;
-$;
-
+$immutable$;
 revoke all on function public.prevent_notification_recipient_change() from public, anon, authenticated;
 
 create trigger notifications_recipient_immutable
