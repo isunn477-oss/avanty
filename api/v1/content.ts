@@ -1,12 +1,12 @@
 import { and, asc, desc, eq } from "drizzle-orm";
 import { sql } from "drizzle-orm";
 import { z } from "zod";
-import {
-  withAnonymousTransaction,
-  withAuthenticatedTransaction,
-} from "../../db/client.js";
+import { withAnonymousTransaction, withAuthenticatedTransaction } from "../../db/client.js";
 import { editorialContent } from "../../db/schema/editorial.js";
-import { resolveVerifiedPrincipal, AuthPrincipalUnavailableError } from "../../src/server/auth/principal.js";
+import {
+  resolveVerifiedPrincipal,
+  AuthPrincipalUnavailableError,
+} from "../../src/server/auth/principal.js";
 import { problemResponse } from "../../src/server/http/problem.js";
 import { createVercelNodeHandler } from "../../src/server/http/vercel-node.js";
 
@@ -21,12 +21,22 @@ const ContentTypeSchema = z.enum([
   "relation",
 ]);
 const StatusSchema = z.enum(["draft", "review", "published", "archived"]);
-const SlugSchema = z.string().trim().min(1).max(180).regex(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+const SlugSchema = z
+  .string()
+  .trim()
+  .min(1)
+  .max(180)
+  .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/);
 
 const CreateSchema = z.object({
   slug: SlugSchema,
   contentType: ContentTypeSchema,
-  locale: z.string().trim().regex(/^[a-z]{2}(-[A-Z]{2})?$/).max(12).default("pt-BR"),
+  locale: z
+    .string()
+    .trim()
+    .regex(/^[a-z]{2}(-[A-Z]{2})?$/)
+    .max(12)
+    .default("pt-BR"),
   title: z.string().trim().min(1).max(240),
   summary: z.string().trim().max(1_200).default(""),
   bodyMarkdown: z.string().max(250_000).default(""),
@@ -36,7 +46,12 @@ const UpdateSchema = z.object({
   id: z.string().uuid(),
   slug: SlugSchema.optional(),
   contentType: ContentTypeSchema.optional(),
-  locale: z.string().trim().regex(/^[a-z]{2}(-[A-Z]{2})?$/).max(12).optional(),
+  locale: z
+    .string()
+    .trim()
+    .regex(/^[a-z]{2}(-[A-Z]{2})?$/)
+    .max(12)
+    .optional(),
   title: z.string().trim().min(1).max(240).optional(),
   summary: z.string().trim().max(1_200).optional(),
   bodyMarkdown: z.string().max(250_000).optional(),
@@ -59,7 +74,13 @@ function jsonResponse(body: unknown, status = 200, headers: Record<string, strin
   });
 }
 
-function errorResponse(request: Request, title: string, status: number, code: string, detail?: string): Response {
+function errorResponse(
+  request: Request,
+  title: string,
+  status: number,
+  code: string,
+  detail?: string,
+): Response {
   return problemResponse({
     title,
     status,
@@ -195,7 +216,9 @@ export async function handleContent(request: Request): Promise<Response> {
     }
 
     try {
-      const query = async (transaction: Parameters<Parameters<typeof withAuthenticatedTransaction>[1]>[0]) => {
+      const query = async (
+        transaction: Parameters<Parameters<typeof withAuthenticatedTransaction>[1]>[0],
+      ) => {
         const conditions = [
           requestedStatus
             ? eq(editorialContent.status, StatusSchema.parse(requestedStatus))
@@ -215,8 +238,13 @@ export async function handleContent(request: Request): Promise<Response> {
             .from(editorialContent)
             .where(and(...conditions))
             .limit(1);
-          if (!rows[0]) return errorResponse(request, "Content not found", 404, "CONTENT_NOT_FOUND");
-          return jsonResponse({ data: rows[0] }, 200, principal?.sessionCookie ? { "Set-Cookie": principal.sessionCookie } : {});
+          if (!rows[0])
+            return errorResponse(request, "Content not found", 404, "CONTENT_NOT_FOUND");
+          return jsonResponse(
+            { data: rows[0] },
+            200,
+            principal?.sessionCookie ? { "Set-Cookie": principal.sessionCookie } : {},
+          );
         }
 
         const rows = await transaction
@@ -238,7 +266,10 @@ export async function handleContent(request: Request): Promise<Response> {
           .offset(offsetValue);
 
         return jsonResponse(
-          { data: rows, pagination: { limit: limitValue, offset: offsetValue, returned: rows.length } },
+          {
+            data: rows,
+            pagination: { limit: limitValue, offset: offsetValue, returned: rows.length },
+          },
           200,
           principal?.sessionCookie ? { "Set-Cookie": principal.sessionCookie } : {},
         );
@@ -281,22 +312,30 @@ export async function handleContent(request: Request): Promise<Response> {
     }
 
     try {
-      const created = await withAuthenticatedTransaction({ userId: principal.userId }, async (transaction) => {
-        if (!(await hasPermission(transaction, "content.create"))) return null;
-        const rows = await transaction
-          .insert(editorialContent)
-          .values({
-            ...input.data,
-            status: "draft",
-            createdBy: principal.userId,
-            updatedBy: principal.userId,
-          })
-          .returning();
-        return rows[0] ?? null;
-      });
+      const created = await withAuthenticatedTransaction(
+        { userId: principal.userId },
+        async (transaction) => {
+          if (!(await hasPermission(transaction, "content.create"))) return null;
+          const rows = await transaction
+            .insert(editorialContent)
+            .values({
+              ...input.data,
+              status: "draft",
+              createdBy: principal.userId,
+              updatedBy: principal.userId,
+            })
+            .returning();
+          return rows[0] ?? null;
+        },
+      );
 
-      if (!created) return errorResponse(request, "Permission denied", 403, "CONTENT_PERMISSION_DENIED");
-      return jsonResponse({ data: created }, 201, principal.sessionCookie ? { "Set-Cookie": principal.sessionCookie } : {});
+      if (!created)
+        return errorResponse(request, "Permission denied", 403, "CONTENT_PERMISSION_DENIED");
+      return jsonResponse(
+        { data: created },
+        201,
+        principal.sessionCookie ? { "Set-Cookie": principal.sessionCookie } : {},
+      );
     } catch (error) {
       return databaseFailure(request, error);
     }
@@ -312,26 +351,41 @@ export async function handleContent(request: Request): Promise<Response> {
   }
 
   try {
-    const updated = await withAuthenticatedTransaction({ userId: principal.userId }, async (transaction) => {
-      if (!(await hasPermission(transaction, "content.update"))) return null;
-      if (changeNote) {
-        await transaction.execute(
-          sql`select set_config('avanty.editorial_change_note', ${changeNote}, true)`,
-        );
-      }
-      if (status === "published" && !(await hasPermission(transaction, "content.publish"))) return null;
-      if (status === "archived" && !(await hasPermission(transaction, "content.delete"))) return null;
+    const updated = await withAuthenticatedTransaction(
+      { userId: principal.userId },
+      async (transaction) => {
+        if (!(await hasPermission(transaction, "content.update"))) return null;
+        if (changeNote) {
+          await transaction.execute(
+            sql`select set_config('avanty.editorial_change_note', ${changeNote}, true)`,
+          );
+        }
+        if (status === "published" && !(await hasPermission(transaction, "content.publish")))
+          return null;
+        if (status === "archived" && !(await hasPermission(transaction, "content.delete")))
+          return null;
 
-      const rows = await transaction
-        .update(editorialContent)
-        .set({ ...fields, ...(status ? { status } : {}), updatedBy: principal.userId })
-        .where(eq(editorialContent.id, id))
-        .returning();
-      return rows[0] ?? null;
-    });
+        const rows = await transaction
+          .update(editorialContent)
+          .set({ ...fields, ...(status ? { status } : {}), updatedBy: principal.userId })
+          .where(eq(editorialContent.id, id))
+          .returning();
+        return rows[0] ?? null;
+      },
+    );
 
-    if (!updated) return errorResponse(request, "Content not found or permission denied", 404, "CONTENT_NOT_FOUND_OR_FORBIDDEN");
-    return jsonResponse({ data: updated }, 200, principal.sessionCookie ? { "Set-Cookie": principal.sessionCookie } : {});
+    if (!updated)
+      return errorResponse(
+        request,
+        "Content not found or permission denied",
+        404,
+        "CONTENT_NOT_FOUND_OR_FORBIDDEN",
+      );
+    return jsonResponse(
+      { data: updated },
+      200,
+      principal.sessionCookie ? { "Set-Cookie": principal.sessionCookie } : {},
+    );
   } catch (error) {
     return databaseFailure(request, error);
   }

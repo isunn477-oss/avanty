@@ -1,9 +1,4 @@
-import {
-  createCipheriv,
-  createDecipheriv,
-  createHash,
-  randomBytes,
-} from "node:crypto";
+import { createCipheriv, createDecipheriv, createHash, randomBytes } from "node:crypto";
 import { z } from "zod";
 
 const COOKIE_MAX_AGE_SECONDS = 60 * 60 * 24 * 30;
@@ -67,10 +62,7 @@ function sealPayload(payload: unknown, secret?: string): string {
   const key = getEncryptionKey(getCookieSecret(secret));
   const iv = randomBytes(12);
   const cipher = createCipheriv("aes-256-gcm", key, iv);
-  const encrypted = Buffer.concat([
-    cipher.update(JSON.stringify(payload), "utf8"),
-    cipher.final(),
-  ]);
+  const encrypted = Buffer.concat([cipher.update(JSON.stringify(payload), "utf8"), cipher.final()]);
   const tag = cipher.getAuthTag();
 
   return [
@@ -81,11 +73,7 @@ function sealPayload(payload: unknown, secret?: string): string {
   ].join(".");
 }
 
-function openPayload<T>(
-  token: string,
-  schema: z.ZodType<T>,
-  secret?: string,
-): T | null {
+function openPayload<T>(token: string, schema: z.ZodType<T>, secret?: string): T | null {
   try {
     const parts = token.split(".");
     if (parts.length !== 4 || parts[0] !== "v1") return null;

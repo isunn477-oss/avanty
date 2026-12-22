@@ -12,14 +12,7 @@ import {
 import { profiles } from "./identity.js";
 
 export type EditorialContentType =
-  | "essay"
-  | "thinker"
-  | "theory"
-  | "concept"
-  | "event"
-  | "institution"
-  | "document"
-  | "relation";
+  "essay" | "thinker" | "theory" | "concept" | "event" | "institution" | "document" | "relation";
 
 export type EditorialStatus = "draft" | "review" | "published" | "archived";
 
@@ -28,17 +21,12 @@ export const editorialContent = pgTable(
   {
     id: uuid("id").defaultRandom().primaryKey(),
     slug: varchar("slug", { length: 180 }).notNull(),
-    contentType: varchar("content_type", { length: 32 })
-      .$type<EditorialContentType>()
-      .notNull(),
+    contentType: varchar("content_type", { length: 32 }).$type<EditorialContentType>().notNull(),
     locale: varchar("locale", { length: 12 }).notNull().default("pt-BR"),
     title: text("title").notNull(),
     summary: text("summary").notNull().default(""),
     bodyMarkdown: text("body_markdown").notNull().default(""),
-    status: varchar("status", { length: 16 })
-      .$type<EditorialStatus>()
-      .notNull()
-      .default("draft"),
+    status: varchar("status", { length: 16 }).$type<EditorialStatus>().notNull().default("draft"),
     createdBy: uuid("created_by")
       .notNull()
       .references(() => profiles.id, { onDelete: "restrict" }),
@@ -46,12 +34,8 @@ export const editorialContent = pgTable(
       .notNull()
       .references(() => profiles.id, { onDelete: "restrict" }),
     publishedAt: timestamp("published_at", { withTimezone: true, mode: "date" }),
-    createdAt: timestamp("created_at", { withTimezone: true, mode: "date" })
-      .notNull()
-      .defaultNow(),
-    updatedAt: timestamp("updated_at", { withTimezone: true, mode: "date" })
-      .notNull()
-      .defaultNow(),
+    createdAt: timestamp("created_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
   },
   (table) => [
     uniqueIndex("editorial_content_slug_unique").on(table.slug),
@@ -75,19 +59,11 @@ export const editorialContentVersions = pgTable(
     status: varchar("status", { length: 16 }).$type<EditorialStatus>().notNull(),
     changedBy: uuid("changed_by").references(() => profiles.id, { onDelete: "set null" }),
     changeNote: text("change_note").notNull().default(""),
-    createdAt: timestamp("created_at", { withTimezone: true, mode: "date" })
-      .notNull()
-      .defaultNow(),
+    createdAt: timestamp("created_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
   },
   (table) => [
-    uniqueIndex("editorial_content_versions_revision_unique").on(
-      table.contentId,
-      table.revision,
-    ),
-    index("editorial_content_versions_content_created_idx").on(
-      table.contentId,
-      table.createdAt,
-    ),
+    uniqueIndex("editorial_content_versions_revision_unique").on(table.contentId, table.revision),
+    index("editorial_content_versions_content_created_idx").on(table.contentId, table.createdAt),
   ],
 );
 
@@ -101,9 +77,7 @@ export const editorialCategories = pgTable(
     createdBy: uuid("created_by")
       .notNull()
       .references(() => profiles.id, { onDelete: "restrict" }),
-    createdAt: timestamp("created_at", { withTimezone: true, mode: "date" })
-      .notNull()
-      .defaultNow(),
+    createdAt: timestamp("created_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
   },
   (table) => [
     uniqueIndex("editorial_categories_slug_unique").on(table.slug),
@@ -121,9 +95,7 @@ export const editorialTags = pgTable(
     createdBy: uuid("created_by")
       .notNull()
       .references(() => profiles.id, { onDelete: "restrict" }),
-    createdAt: timestamp("created_at", { withTimezone: true, mode: "date" })
-      .notNull()
-      .defaultNow(),
+    createdAt: timestamp("created_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
   },
   (table) => [
     uniqueIndex("editorial_tags_slug_unique").on(table.slug),

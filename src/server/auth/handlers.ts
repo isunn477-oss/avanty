@@ -79,12 +79,17 @@ const ProviderSessionSchema = z.object({
 const ProviderUserSchema = z.object({
   id: z.string().uuid(),
   email: z.string().email().optional(),
-  factors: z.array(z.object({
-    id: z.string().uuid(),
-    factor_type: z.enum(["totp", "phone", "webauthn"]),
-    status: z.enum(["verified", "unverified"]),
-    friendly_name: z.string().max(80).nullable().optional(),
-  })).optional().default([]),
+  factors: z
+    .array(
+      z.object({
+        id: z.string().uuid(),
+        factor_type: z.enum(["totp", "phone", "webauthn"]),
+        status: z.enum(["verified", "unverified"]),
+        friendly_name: z.string().max(80).nullable().optional(),
+      }),
+    )
+    .optional()
+    .default([]),
 });
 
 const ProfileSchema = z.array(
@@ -383,7 +388,6 @@ async function createAuthenticatedResponse(
   );
 }
 
-
 const OAuthProviderSchema = z.enum(["google", "github"]);
 
 function getPublicOrigin(request: Request): string {
@@ -401,10 +405,7 @@ function getPublicOrigin(request: Request): string {
   return new URL(request.url).origin;
 }
 
-function redirectWithCookies(
-  location: string,
-  cookies: string[],
-): Response {
+function redirectWithCookies(location: string, cookies: string[]): Response {
   const headers = new Headers({
     Location: location,
     "Cache-Control": "no-store, max-age=0",
@@ -498,46 +499,35 @@ export async function handleOAuthCallback(request: Request): Promise<Response> {
     receivedState.length !== attempt.state.length ||
     !timingSafeEqual(Buffer.from(receivedState), Buffer.from(attempt.state))
   ) {
-    return redirectWithCookies(
-      new URL("/acesso/?oauth=invalid", publicOrigin).toString(),
-      [clearOAuthAttemptCookie()],
-    );
+    return redirectWithCookies(new URL("/acesso/?oauth=invalid", publicOrigin).toString(), [
+      clearOAuthAttemptCookie(),
+    ]);
   }
 
   try {
     const config = getSupabaseConfig();
-    const providerPayload = await supabaseAuthRequest<unknown>(
-      config,
-      "token?grant_type=pkce",
-      {
-        body: {
-          auth_code: code,
-          code_verifier: attempt.verifier,
-        },
+    const providerPayload = await supabaseAuthRequest<unknown>(config, "token?grant_type=pkce", {
+      body: {
+        auth_code: code,
+        code_verifier: attempt.verifier,
       },
-    );
-    const sessionResponse = await createAuthenticatedResponse(
-      request,
-      config,
-      providerPayload,
-    );
+    });
+    const sessionResponse = await createAuthenticatedResponse(request, config, providerPayload);
 
     if (!sessionResponse.ok) {
-      return redirectWithCookies(
-        new URL("/acesso/?oauth=error", publicOrigin).toString(),
-        [clearOAuthAttemptCookie()],
-      );
+      return redirectWithCookies(new URL("/acesso/?oauth=error", publicOrigin).toString(), [
+        clearOAuthAttemptCookie(),
+      ]);
     }
 
-    return redirectWithCookies(
-      new URL("/acesso/?oauth=success", publicOrigin).toString(),
-      [...responseCookies(sessionResponse), clearOAuthAttemptCookie()],
-    );
+    return redirectWithCookies(new URL("/acesso/?oauth=success", publicOrigin).toString(), [
+      ...responseCookies(sessionResponse),
+      clearOAuthAttemptCookie(),
+    ]);
   } catch {
-    return redirectWithCookies(
-      new URL("/acesso/?oauth=error", publicOrigin).toString(),
-      [clearOAuthAttemptCookie()],
-    );
+    return redirectWithCookies(new URL("/acesso/?oauth=error", publicOrigin).toString(), [
+      clearOAuthAttemptCookie(),
+    ]);
   }
 }
 
@@ -854,7 +844,6 @@ export async function handleSession(request: Request): Promise<Response> {
   }
 }
 
-
 async function readActiveSession(
   request: Request,
   config: SupabaseConfig,
@@ -994,14 +983,18 @@ export async function handleMfaFactors(request: Request): Promise<Response> {
       );
     }
 
-    return jsonResponse({
-      factors: active.user.mfaFactors.map((factor) => ({
-        id: factor.id,
-        type: factor.type,
-        status: factor.status,
-        friendlyName: factor.friendlyName,
-      })),
-    }, 200, { "Set-Cookie": createSessionCookie(active.session) });
+    return jsonResponse(
+      {
+        factors: active.user.mfaFactors.map((factor) => ({
+          id: factor.id,
+          type: factor.type,
+          status: factor.status,
+          friendlyName: factor.friendlyName,
+        })),
+      },
+      200,
+      { "Set-Cookie": createSessionCookie(active.session) },
+    );
   } catch (error) {
     return providerFailure(request, error);
   }
@@ -1041,17 +1034,21 @@ export async function handleMfaEnroll(request: Request): Promise<Response> {
       ? factor.totp.qr_code
       : `data:image/svg+xml;utf-8,${encodeURIComponent(factor.totp.qr_code)}`;
 
-    return jsonResponse({
-      factor: {
-        id: factor.id,
-        type: factor.type,
-        friendlyName: factor.friendly_name ?? input.data.friendlyName,
-        qrCode,
-        secret: factor.totp.secret,
-        uri: factor.totp.uri,
-        status: "unverified",
+    return jsonResponse(
+      {
+        factor: {
+          id: factor.id,
+          type: factor.type,
+          friendlyName: factor.friendly_name ?? input.data.friendlyName,
+          qrCode,
+          secret: factor.totp.secret,
+          uri: factor.totp.uri,
+          status: "unverified",
+        },
       },
-    }, 201, { "Set-Cookie": createSessionCookie(active.session) });
+      201,
+      { "Set-Cookie": createSessionCookie(active.session) },
+    );
   } catch (error) {
     return providerFailure(request, error);
   }
@@ -1078,7 +1075,8 @@ export async function handleMfaEnrollVerify(request: Request): Promise<Response>
     }
 
     const factor = active.user.mfaFactors.find(
-      (item) => item.id === input.data.factorId && item.type === "totp" && item.status === "unverified",
+      (item) =>
+        item.id === input.data.factorId && item.type === "totp" && item.status === "unverified",
     );
     if (!factor) {
       return errorResponse(request, "Unverified factor not found", 404, "MFA_FACTOR_NOT_FOUND");
@@ -1129,7 +1127,8 @@ export async function handleMfaRemove(request: Request): Promise<Response> {
     }
 
     const factor = active.user.mfaFactors.find(
-      (item) => item.id === input.data.factorId && item.type === "totp" && item.status === "verified",
+      (item) =>
+        item.id === input.data.factorId && item.type === "totp" && item.status === "verified",
     );
     if (!factor) {
       return errorResponse(request, "Verified factor not found", 404, "MFA_FACTOR_NOT_FOUND");

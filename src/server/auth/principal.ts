@@ -1,9 +1,5 @@
 import { z } from "zod";
-import {
-  createSessionCookie,
-  readSessionCookie,
-  type AuthSession,
-} from "./session.js";
+import { createSessionCookie, readSessionCookie, type AuthSession } from "./session.js";
 import {
   getSupabaseConfig,
   SupabaseRequestError,
@@ -20,8 +16,15 @@ const SessionSchema = z.object({
 const REFRESH_SKEW_MS = 30_000;
 
 export class AuthPrincipalUnavailableError extends Error {
-  constructor(readonly status: 401 | 503, readonly code: string) {
-    super(status === 401 ? "A valid AVANTY account session is required." : "Identity provider is unavailable.");
+  constructor(
+    readonly status: 401 | 503,
+    readonly code: string,
+  ) {
+    super(
+      status === 401
+        ? "A valid AVANTY account session is required."
+        : "Identity provider is unavailable.",
+    );
     this.name = "AuthPrincipalUnavailableError";
   }
 }

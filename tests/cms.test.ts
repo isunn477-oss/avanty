@@ -108,10 +108,9 @@ describe("Editorial CMS migration, workflow and RLS", () => {
     await createDraft("public-draft");
     const publishedId = await createDraft("public-essay");
     await assumeUser(ADMIN);
-    await database.query(
-      "update public.editorial_content set status = 'published' where id = $1",
-      [publishedId],
-    );
+    await database.query("update public.editorial_content set status = 'published' where id = $1", [
+      publishedId,
+    ]);
     await resetUser();
 
     await assumeAnonymous();
@@ -168,17 +167,15 @@ describe("Editorial CMS migration, workflow and RLS", () => {
     const draftId = await createDraft("editor-cannot-publish");
 
     await expect(
-      database.query(
-        "update public.editorial_content set status = 'published' where id = $1",
-        [draftId],
-      ),
+      database.query("update public.editorial_content set status = 'published' where id = $1", [
+        draftId,
+      ]),
     ).rejects.toThrow(/publish permission|row-level security/i);
 
     await expect(
-      database.query(
-        "update public.editorial_content set status = 'archived' where id = $1",
-        [draftId],
-      ),
+      database.query("update public.editorial_content set status = 'archived' where id = $1", [
+        draftId,
+      ]),
     ).rejects.toThrow(/archive permission|row-level security/i);
 
     await resetUser();
@@ -209,10 +206,10 @@ describe("Editorial CMS migration, workflow and RLS", () => {
   it("does not let an editor rewrite the original author identity", async () => {
     await assumeUser(EDITOR);
     const draftId = await createDraft("author-is-immutable");
-    await database.query(
-      "update public.editorial_content set created_by = $1 where id = $2",
-      [READER, draftId],
-    );
+    await database.query("update public.editorial_content set created_by = $1 where id = $2", [
+      READER,
+      draftId,
+    ]);
     const row = await database.query<{ created_by: string }>(
       "select created_by from public.editorial_content where id = $1",
       [draftId],

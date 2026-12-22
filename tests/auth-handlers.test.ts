@@ -101,10 +101,7 @@ beforeEach(() => {
     if (url.pathname.endsWith("/auth/v1/verify")) {
       return jsonResponse(providerSession);
     }
-    if (
-      url.pathname.endsWith("/auth/v1/token") &&
-      url.searchParams.get("grant_type") === "pkce"
-    ) {
+    if (url.pathname.endsWith("/auth/v1/token") && url.searchParams.get("grant_type") === "pkce") {
       return jsonResponse(providerSession);
     }
     if (/\/auth\/v1\/factors\/[^/]+\/challenge$/.test(url.pathname)) {
@@ -115,12 +112,14 @@ beforeEach(() => {
       return jsonResponse(providerSession);
     }
     if (url.pathname.endsWith("/auth/v1/factors") && method === "POST") {
-      mockFactors = [{
-        id: MFA_FACTOR_ID,
-        factor_type: "totp",
-        status: "unverified",
-        friendly_name: "AVANTY Authenticator",
-      }];
+      mockFactors = [
+        {
+          id: MFA_FACTOR_ID,
+          factor_type: "totp",
+          status: "unverified",
+          friendly_name: "AVANTY Authenticator",
+        },
+      ];
       return jsonResponse({
         id: MFA_FACTOR_ID,
         type: "totp",
@@ -369,13 +368,18 @@ describe("server-managed Supabase authentication", () => {
     const cookiePair = stateCookie.split(";")[0] ?? "";
 
     const response = await handleOAuthCallback(
-      new Request("https://avanty.test/api/v1/auth/oauth/callback?state=wrong-state&code=one-time-code", {
-        headers: { cookie: cookiePair },
-      }),
+      new Request(
+        "https://avanty.test/api/v1/auth/oauth/callback?state=wrong-state&code=one-time-code",
+        {
+          headers: { cookie: cookiePair },
+        },
+      ),
     );
 
     expect(response.status).toBe(302);
-    expect(new URL(response.headers.get("location") ?? "https://invalid.test").searchParams.get("oauth")).toBe("invalid");
+    expect(
+      new URL(response.headers.get("location") ?? "https://invalid.test").searchParams.get("oauth"),
+    ).toBe("invalid");
     expect(fetchMock).toHaveBeenCalledTimes(0);
   });
 
@@ -396,31 +400,41 @@ describe("server-managed Supabase authentication", () => {
         { headers: { cookie: stateCookie.split(";")[0] ?? "" } },
       ),
     );
-    const allCookies = response.headers.getSetCookie?.() ?? [response.headers.get("set-cookie") ?? ""];
+    const allCookies = response.headers.getSetCookie?.() ?? [
+      response.headers.get("set-cookie") ?? "",
+    ];
 
     expect(response.status).toBe(302);
-    expect(new URL(response.headers.get("location") ?? "https://invalid.test").searchParams.get("oauth")).toBe("success");
+    expect(
+      new URL(response.headers.get("location") ?? "https://invalid.test").searchParams.get("oauth"),
+    ).toBe("success");
     expect(allCookies.some((cookie) => cookie.startsWith("avanty_session="))).toBe(true);
-    expect(fetchMock.mock.calls.some(([input]) => {
-      const url = new URL(input instanceof Request ? input.url : String(input));
-      return url.searchParams.get("grant_type") === "pkce";
-    })).toBe(true);
+    expect(
+      fetchMock.mock.calls.some(([input]) => {
+        const url = new URL(input instanceof Request ? input.url : String(input));
+        return url.searchParams.get("grant_type") === "pkce";
+      }),
+    ).toBe(true);
     expect(JSON.stringify(allCookies)).not.toContain(ACCESS_TOKEN);
     expect(JSON.stringify(allCookies)).not.toContain(REFRESH_TOKEN);
   });
 
   it("holds a TOTP-protected login in a short pending cookie until verification", async () => {
-    mockFactors = [{
-      id: MFA_FACTOR_ID,
-      factor_type: "totp",
-      status: "verified",
-      friendly_name: "Meu autenticador",
-    }];
+    mockFactors = [
+      {
+        id: MFA_FACTOR_ID,
+        factor_type: "totp",
+        status: "verified",
+        friendly_name: "Meu autenticador",
+      },
+    ];
 
-    const login = await handleLogin(authenticatedRequest("/api/v1/auth/login", {
-      email: "reader@example.com",
-      password: "long-enough-password",
-    }));
+    const login = await handleLogin(
+      authenticatedRequest("/api/v1/auth/login", {
+        email: "reader@example.com",
+        password: "long-enough-password",
+      }),
+    );
     const payload = (await login.json()) as { authenticated: boolean; mfaRequired: boolean };
     const cookies = login.headers.getSetCookie?.() ?? [login.headers.get("set-cookie") ?? ""];
     const pendingCookie = cookies.find((cookie) => cookie.startsWith("avanty_mfa_pending=")) ?? "";
@@ -442,17 +456,21 @@ describe("server-managed Supabase authentication", () => {
   });
 
   it("promotes a pending login to a normal session only after TOTP challenge verification", async () => {
-    mockFactors = [{
-      id: MFA_FACTOR_ID,
-      factor_type: "totp",
-      status: "verified",
-      friendly_name: "Meu autenticador",
-    }];
+    mockFactors = [
+      {
+        id: MFA_FACTOR_ID,
+        factor_type: "totp",
+        status: "verified",
+        friendly_name: "Meu autenticador",
+      },
+    ];
 
-    const login = await handleLogin(authenticatedRequest("/api/v1/auth/login", {
-      email: "reader@example.com",
-      password: "long-enough-password",
-    }));
+    const login = await handleLogin(
+      authenticatedRequest("/api/v1/auth/login", {
+        email: "reader@example.com",
+        password: "long-enough-password",
+      }),
+    );
     const cookies = login.headers.getSetCookie?.() ?? [login.headers.get("set-cookie") ?? ""];
     const pendingCookie = cookies.find((cookie) => cookie.startsWith("avanty_mfa_pending=")) ?? "";
 
@@ -464,22 +482,34 @@ describe("server-managed Supabase authentication", () => {
       ),
     );
     const payload = (await response.json()) as { authenticated: boolean; user: { role: string } };
-    const setCookies = response.headers.getSetCookie?.() ?? [response.headers.get("set-cookie") ?? ""];
+    const setCookies = response.headers.getSetCookie?.() ?? [
+      response.headers.get("set-cookie") ?? "",
+    ];
 
     expect(response.status).toBe(200);
     expect(payload.authenticated).toBe(true);
     expect(payload.user.role).toBe("reader");
-    expect(setCookies.some((cookie) => cookie.startsWith("avanty_session=") && !cookie.includes("Max-Age=0"))).toBe(true);
-    expect(setCookies.some((cookie) => cookie.startsWith("avanty_mfa_pending=") && cookie.includes("Max-Age=0"))).toBe(true);
+    expect(
+      setCookies.some(
+        (cookie) => cookie.startsWith("avanty_session=") && !cookie.includes("Max-Age=0"),
+      ),
+    ).toBe(true);
+    expect(
+      setCookies.some(
+        (cookie) => cookie.startsWith("avanty_mfa_pending=") && cookie.includes("Max-Age=0"),
+      ),
+    ).toBe(true);
   });
 
   it("requires TOTP before issuing a recovery session for MFA-protected accounts", async () => {
-    mockFactors = [{
-      id: MFA_FACTOR_ID,
-      factor_type: "totp",
-      status: "verified",
-      friendly_name: "Meu autenticador",
-    }];
+    mockFactors = [
+      {
+        id: MFA_FACTOR_ID,
+        factor_type: "totp",
+        status: "verified",
+        friendly_name: "Meu autenticador",
+      },
+    ];
 
     const verification = await handleVerify(
       authenticatedRequest("/api/v1/auth/verify", {
@@ -488,7 +518,9 @@ describe("server-managed Supabase authentication", () => {
       }),
     );
     const payload = (await verification.json()) as { authenticated: boolean; mfaRequired: boolean };
-    const cookies = verification.headers.getSetCookie?.() ?? [verification.headers.get("set-cookie") ?? ""];
+    const cookies = verification.headers.getSetCookie?.() ?? [
+      verification.headers.get("set-cookie") ?? "",
+    ];
     const pending = cookies.find((cookie) => cookie.startsWith("avanty_mfa_pending=")) ?? "";
 
     expect(verification.status).toBe(202);
@@ -496,10 +528,14 @@ describe("server-managed Supabase authentication", () => {
     expect(payload.mfaRequired).toBe(true);
 
     const mfa = await handleMfaVerify(
-      authenticatedRequest("/api/v1/auth/mfa/verify", {
-        factorId: MFA_FACTOR_ID,
-        code: "123456",
-      }, pending),
+      authenticatedRequest(
+        "/api/v1/auth/mfa/verify",
+        {
+          factorId: MFA_FACTOR_ID,
+          code: "123456",
+        },
+        pending,
+      ),
     );
     const mfaPayload = (await mfa.json()) as { passwordResetRequired: boolean };
 
@@ -508,11 +544,17 @@ describe("server-managed Supabase authentication", () => {
 
   it("enrolls a TOTP authenticator and verifies it before activation", async () => {
     const enroll = await handleMfaEnroll(
-      authenticatedRequest("/api/v1/auth/mfa/enroll", {
-        friendlyName: "Meu autenticador",
-      }, sessionCookie()),
+      authenticatedRequest(
+        "/api/v1/auth/mfa/enroll",
+        {
+          friendlyName: "Meu autenticador",
+        },
+        sessionCookie(),
+      ),
     );
-    const enrollPayload = (await enroll.json()) as { factor: { id: string; qrCode: string; secret: string } };
+    const enrollPayload = (await enroll.json()) as {
+      factor: { id: string; qrCode: string; secret: string };
+    };
 
     expect(enroll.status).toBe(201);
     expect(enrollPayload.factor.id).toBe(MFA_FACTOR_ID);
@@ -520,10 +562,14 @@ describe("server-managed Supabase authentication", () => {
     expect(enrollPayload.factor.secret).toBe("TOTP-SECRET-TEST-VALUE");
 
     const verify = await handleMfaEnrollVerify(
-      authenticatedRequest("/api/v1/auth/mfa/enroll-verify", {
-        factorId: MFA_FACTOR_ID,
-        code: "123456",
-      }, sessionCookie()),
+      authenticatedRequest(
+        "/api/v1/auth/mfa/enroll-verify",
+        {
+          factorId: MFA_FACTOR_ID,
+          code: "123456",
+        },
+        sessionCookie(),
+      ),
     );
     const verifyPayload = (await verify.json()) as { enrolled: boolean };
 
@@ -533,28 +579,37 @@ describe("server-managed Supabase authentication", () => {
   });
 
   it("requires a fresh TOTP step-up before removing a verified factor", async () => {
-    mockFactors = [{
-      id: MFA_FACTOR_ID,
-      factor_type: "totp",
-      status: "verified",
-      friendly_name: "Meu autenticador",
-    }];
+    mockFactors = [
+      {
+        id: MFA_FACTOR_ID,
+        factor_type: "totp",
+        status: "verified",
+        friendly_name: "Meu autenticador",
+      },
+    ];
 
     const response = await handleMfaRemove(
-      authenticatedRequest("/api/v1/auth/mfa/remove", {
-        factorId: MFA_FACTOR_ID,
-        code: "123456",
-      }, sessionCookie()),
+      authenticatedRequest(
+        "/api/v1/auth/mfa/remove",
+        {
+          factorId: MFA_FACTOR_ID,
+          code: "123456",
+        },
+        sessionCookie(),
+      ),
     );
     const payload = (await response.json()) as { removed: boolean };
 
     expect(response.status).toBe(200);
     expect(payload.removed).toBe(true);
     expect(mockFactors).toHaveLength(0);
-    expect(fetchMock.mock.calls.some(([input, init]) => {
-      const url = new URL(input instanceof Request ? input.url : String(input));
-      return url.pathname.endsWith("/auth/v1/factors/" + MFA_FACTOR_ID) && init?.method === "DELETE";
-    })).toBe(true);
+    expect(
+      fetchMock.mock.calls.some(([input, init]) => {
+        const url = new URL(input instanceof Request ? input.url : String(input));
+        return (
+          url.pathname.endsWith("/auth/v1/factors/" + MFA_FACTOR_ID) && init?.method === "DELETE"
+        );
+      }),
+    ).toBe(true);
   });
-
 });
