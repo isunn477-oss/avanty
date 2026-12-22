@@ -101,6 +101,16 @@
               }
             }
           },
+          "202": {
+            "description": "Verificação adicional de MFA ou confirmação assíncrona necessária.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthResult"
+                }
+              }
+            }
+          },
           "400": {
             "$ref": "#/components/responses/Problem"
           },
@@ -137,12 +147,22 @@
           }
         },
         "responses": {
-          "202": {
-            "description": "Operação concluída.",
+          "200": {
+            "description": "Conta criada e sessão inicializada quando o provedor retorna uma sessão.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/SignupResult"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Verificação adicional de MFA ou confirmação assíncrona necessária.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthResult"
                 }
               }
             }
@@ -185,6 +205,16 @@
         "responses": {
           "200": {
             "description": "Operação concluída.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthResult"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Verificação adicional de MFA ou confirmação assíncrona necessária.",
             "content": {
               "application/json": {
                 "schema": {
