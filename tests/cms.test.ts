@@ -118,9 +118,14 @@ describe("Editorial CMS migration, workflow and RLS", () => {
     const rows = await database.query<{ slug: string; status: string }>(
       "select slug, status from public.editorial_content order by slug",
     );
+    const publicVersions = await database.query<{ revision: number; status: string }>(
+      "select revision, status from public.editorial_content_versions where content_id = $1 order by revision",
+      [publishedId],
+    );
     await resetUser();
 
     expect(rows.rows).toEqual([{ slug: "public-essay", status: "published" }]);
+    expect(publicVersions.rows).toEqual([{ revision: 2, status: "published" }]);
   });
 
   it("allows editors to create and revise drafts with immutable revision snapshots", async () => {
