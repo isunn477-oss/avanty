@@ -11,12 +11,14 @@ interface MockResponse {
   end(chunk?: string | Uint8Array): this;
 }
 
-function createRequest(options: {
-  url?: string;
-  method?: string;
-  headers?: Record<string, string>;
-  body?: unknown;
-} = {}): IncomingMessage {
+function createRequest(
+  options: {
+    url?: string;
+    method?: string;
+    headers?: Record<string, string>;
+    body?: unknown;
+  } = {},
+): IncomingMessage {
   const stream = Readable.from([]) as IncomingMessage;
   Object.assign(stream, {
     url: options.url ?? "/api/test",
