@@ -77,6 +77,15 @@ export async function withAnonymousTransaction<T>(
   });
 }
 
+export async function probeDatabase(): Promise<boolean> {
+  try {
+    await getDatabase().execute(sql`select 1`);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export async function closeDatabaseConnection(): Promise<void> {
   if (connection) {
     await connection.end({ timeout: 5 });
