@@ -79,10 +79,10 @@ const css = [
 
 function stripLegacyNavigationTransitions(source) {
   let next = source;
-  next = next.replace(/@view-transition\\s*\\{[^{}]*\\}/gi, '');
-  next = next.replace(/::view-transition-[^{]+\\{[^{}]*\\}/gi, '');
-  next = next.replace(/\\bview-transition-name\\s*:\\s*[^;{}]+;?/gi, '');
-  next = next.replace(/@keyframes\\s+fnVt(?:Out|In)\\s*\\{(?:[^{}]|\\{[^{}]*\\})*\\}/gi, '');
+  next = next.replace(/@view-transition\s*\{[^{}]*\}/gi, '');
+  next = next.replace(/::view-transition-[^{]+\{[^{}]*\}/gi, '');
+  next = next.replace(/\bview-transition-name\s*:\s*[^;{}]+;?/gi, '');
+  next = next.replace(/@keyframes\s+fnVt(?:Out|In)\s*\{(?:[^{}]|\{[^{}]*\})*\}/gi, '');
   return next;
 }
 
@@ -107,7 +107,7 @@ for (const stylesheet of walkStylesheets(root)) {
 let transitionStylesheetsAudited = 0;
 for (const stylesheet of walkStylesheets(root)) {
   const source = fs.readFileSync(stylesheet, 'utf8');
-  if (/@view-transition\\s*\\{|::view-transition-|\\bview-transition-name\\s*:|@keyframes\\s+fnVt(?:Out|In)/i.test(source))
+  if (/@view-transition\s*\{|::view-transition-|\bview-transition-name\s*:|@keyframes\s+fnVt(?:Out|In)/i.test(source))
     throw new Error('AVANTY_NAV_FINAL: cross-document transition rule remains in ' + path.relative(root, stylesheet));
   transitionStylesheetsAudited++;
 }
