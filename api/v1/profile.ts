@@ -1,9 +1,9 @@
-import { z } from "zod";
 import { withAuthenticatedTransaction } from "../../db/client.js";
 import {
   createProfileRepository,
   ProfileUpdateSchema,
 } from "../../db/repositories/profiles.js";
+import type { ProfileUpdateInput } from "../../db/repositories/profiles.js";
 import {
   resolveVerifiedPrincipal,
   AuthPrincipalUnavailableError,
@@ -127,7 +127,7 @@ export async function handleProfile(request: Request): Promise<Response> {
     return errorResponse(request, "Session required", 401, "AUTHENTICATION_REQUIRED");
   }
 
-  let update: z.infer<typeof ProfileUpdateSchema> | undefined;
+  let update: ProfileUpdateInput | undefined;
   if (request.method === "PATCH") {
     const parsed = ProfileUpdateSchema.safeParse(await readJson(request));
     if (!parsed.success) {

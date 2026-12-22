@@ -20,6 +20,9 @@ async function formatSources() {
       filepath: absolutePath,
     });
     await writeFile(absolutePath, formatted, "utf8");
+    console.log("AVANTY_FORMAT_FILE_BEGIN " + relativePath);
+    process.stdout.write(formatted);
+    console.log("AVANTY_FORMAT_FILE_END " + relativePath);
   }
 }
 
