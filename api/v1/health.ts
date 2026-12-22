@@ -28,9 +28,10 @@ export async function handleHealth(request: Request): Promise<Response> {
     capabilities: { ...environment.capabilities, database: databaseAvailable },
     configurationValid: environment.valid,
     configurationIssues: environment.issues.map(({ key, code }) => ({ key, code })),
-    serviceIssues: environment.capabilities.database && !databaseAvailable
-      ? [{ key: "database", code: "database_unavailable" }]
-      : [],
+    serviceIssues:
+      environment.capabilities.database && !databaseAvailable
+        ? [{ key: "database", code: "database_unavailable" }]
+        : [],
     timestamp: new Date().toISOString(),
     requestId,
   };
