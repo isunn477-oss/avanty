@@ -7,7 +7,7 @@ on:
     branches: [main]
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: quality-check
@@ -31,14 +31,6 @@ jobs:
 
       - name: Install dependencies
         run: npm install --no-audit --no-fund
-
-      - name: Apply Prettier to platform auth and CMS sources
-        run: |
-          npx prettier --write api/v1/content.ts db/client.ts db/schema/editorial.ts src/server/auth/handlers.ts src/server/auth/principal.ts src/server/auth/session.ts tests/auth-handlers.test.ts tests/cms.test.ts
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add api/v1/content.ts db/client.ts db/schema/editorial.ts src/server/auth/handlers.ts src/server/auth/principal.ts src/server/auth/session.ts tests/auth-handlers.test.ts tests/cms.test.ts
-          if git diff --cached --quiet; then echo 'Sources already formatted'; else git commit -m 'Apply Prettier to AVANTY auth and CMS sources' && git push origin 'HEAD:${{ github.event.pull_request.head.ref }}'; fi
 
       - name: Verify formatting, lint, types and tests
         run: npm run verify
