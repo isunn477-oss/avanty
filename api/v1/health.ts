@@ -22,8 +22,7 @@ export async function handleHealth(request: Request): Promise<Response> {
     service: "avanty-api",
     apiVersion: "v1",
     status: "ok",
-    readiness:
-      environment.valid && environment.capabilities.database ? "ready" : "limited",
+    readiness: environment.valid && environment.capabilities.database ? "ready" : "limited",
     capabilities: environment.capabilities,
     configurationValid: environment.valid,
     configurationIssues: environment.issues.map(({ key, code }) => ({ key, code })),
