@@ -2,16 +2,16 @@
 
 **Atualizado:** 22/12/2026  
 **Branch:** `feat/avanty-platform-phase-2-postgres-drizzle-rls`  
-**HEAD auditado:** `e3ba8a8b10283cbea9ed7e2b78c43fb59b72e0f0`  
+**HEAD auditado:** `ff1c0a837988b71cb1e52c80d263de529430e4d0` (atualização documental posterior: ver histórico do branch)  
 **Pull request:** [#55 — plataforma AVANTY](https://github.com/isunn477-oss/avanty/pull/55)
 
 > Implementação em código, teste local, CI, Preview e integração de produção são etapas diferentes. Este relatório não confunde uma com outra.
 
 ## Resultado executivo
 
-A AVANTY preserva o projeto e sua stack existentes. O build completo no snapshot local `62b7aba`, executado com Node 26, passou com **36 arquivos de teste, 92 testes aprovados e zero falhas**, além de OpenAPI, Prettier, ESLint, TypeScript e build estático.
+A AVANTY preserva o projeto e sua stack existentes. Na sessão isolada de validação do checkout atual `ff1c0a8`, o runtime **Node 26.15.1** executou `npm ci` e `npm run build` com **exit code 0**. O relatório JSON do Vitest confirmou **36 arquivos de teste, 92 testes aprovados, zero falhas e zero pendências**. OpenAPI, Prettier, ESLint, TypeScript e build estático também passaram.
 
-O GitHub Actions **#180 passou no HEAD atual `e3ba8a8`**: instalação, verificação completa e build do site aprovados. O workflow reportou 18 arquivos de teste aprovados, OpenAPI com 20 caminhos/26 operações, Prettier e os marcadores de integridade dos builds Academy, Laboratório, CMS e perfil.
+O GitHub Actions **#180 passou no commit de código `e3ba8a8`**: instalação, verificação completa e build do site aprovados. O workflow reportou 18 test files, OpenAPI com 20 caminhos/26 operações, Prettier e os marcadores de integridade dos builds Academy, Laboratório, CMS e perfil. O branch recebeu depois dois commits somente documentais (`bc95700`, `ff1c0a8`); não havia run do Actions confirmado para o HEAD documental quando esta auditoria foi atualizada.
 
 O status Vercel permanece com falha de deployment por **`build-rate-limit`**. O último preview em `READY` continua no commit anterior `bf94d7c`, não no HEAD atual. Não houve validação visual remota das alterações recentes nem publicação em produção.
 
@@ -60,7 +60,7 @@ O status Vercel permanece com falha de deployment por **`build-rate-limit`**. O 
 |---|---|
 | GitHub Actions #180 | **Success** no HEAD `e3ba8a8` |
 | Arquivos de teste no CI | 18 aprovados |
-| Teste local completo | 36 arquivos / 92 testes / zero falhas no snapshot `62b7aba` |
+| Teste local completo | Node 26.15.1, `npm ci` + `npm run build` com exit 0; 36 arquivos / 92 testes / zero falhas no checkout `ff1c0a8` |
 | OpenAPI | `AVANTY_OPENAPI=OK paths=20 operations=26 authRoutes=14` |
 | Prettier | Aprovado |
 | ESLint | Aprovado |
@@ -73,7 +73,7 @@ O status Vercel permanece com falha de deployment por **`build-rate-limit`**. O 
 | Vercel | Build bloqueado por `build-rate-limit`; último READY em SHA anterior |
 | Produção | Não alterada |
 
-**Lockfile:** `package-lock.json` ainda não está versionado. Foi gerado localmente, mas não sincronizado para o branch; o CI ainda usa `npm install`, sem congelamento transitivo completo.
+**Lockfile:** `package-lock.json` foi gerado somente dentro do sandbox de validação; `npm ci` passou com ele, mas o arquivo **não foi versionado** no branch. Portanto, a instalação reproduzível foi comprovada em sandbox, porém ainda não está garantida a todos os clones do repositório. O CI do branch ainda usa `npm install`. **Manutenção adicional:** o lockfile resolveu ESLint 9.39.5, que está EOL desde 06/08/2026; atualizar ESLint para a linha 10 compatível com typescript-eslint e gerar/versionar um lockfile é uma pendência.
 
 ## Bloqueadores externos
 
@@ -101,7 +101,8 @@ O status Vercel permanece com falha de deployment por **`build-rate-limit`**. O 
 - [x] Fundação, CMS, perfil, busca, notificações e Storage implementados em código.
 - [x] Build local completo e 92 testes aprovados no snapshot auditado.
 - [x] GitHub Actions #180 aprovado no HEAD atual.
-- [ ] Versionar lockfile e migrar CI para `npm ci`.
+- [ ] Versionar lockfile e migrar CI para `npm ci` (prova local com lockfile transitório passou).
+- [ ] Atualizar ESLint 9.39.5 EOL para ESLint 10 compatível com `typescript-eslint`.
 - [ ] Preview Vercel do HEAD em `READY` e inspeção visual.
 - [ ] Supabase real, migrations aplicadas e RLS com contas reais.
 - [ ] Serviços externos, backups, observabilidade e segurança operacional configurados.
