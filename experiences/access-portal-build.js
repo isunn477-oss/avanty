@@ -84,7 +84,7 @@ portal = portal.replace(/<title>[\s\S]*?<\/title>/i, '<title>AVANTY · Acesso e 
 portal = portal.replace(/<meta\s+name=["']description["'][^>]*>/i, '<meta name="description" content="Acesso AVANTY: autenticação, perfil e permissões governadas.">');
 portal = portal.replace(/<link\s+rel=["']canonical["'][^>]*>/i, '<link rel="canonical" href="https://avanty-chi.vercel.app/acesso/">');
 portal = portal.replace(/<html\b[^>]*>/i, opening => opening.replace(/data-av-page=["'][^"']*["']/i, '').replace(/>$/, ' data-av-page="access">'));
-portal = portal.replace(/<\/head>/i, '<link rel="stylesheet" href="/assets/avanty-access.css?v=avanty-access-20261222-1"><script defer src="/assets/avanty-access.js?v=avanty-access-20261222-1"></script></head>');
+portal = portal.replace('</head>', accessCssTag + authConfigTag + accessJsTag + '</head>');
 const accessDir = path.join(root, 'acesso');
 fs.mkdirSync(accessDir, { recursive: true });
 fs.writeFileSync(path.join(accessDir, 'index.html'), portal);
