@@ -1,8 +1,12 @@
+import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import { z } from "zod";
 import { problemResponse } from "../http/problem.js";
 import {
+  clearOAuthAttemptCookie,
   clearSessionCookie,
+  createOAuthAttemptCookie,
   createSessionCookie,
+  readOAuthAttemptCookie,
   readSessionCookie,
   type AuthSession,
 } from "./session.js";
@@ -302,6 +306,164 @@ async function createAuthenticatedResponse(
   return jsonResponse({ authenticated: true, user }, 200, {
     "Set-Cookie": createSessionCookie(session),
   });
+}
+
+
+const OAuthProviderSchema = z.enum(["google", "github"]);
+
+function getPublicOrigin(request: Request): string {
+  const configured = process.env.AVANTY_PUBLIC_BASE_URL;
+  if (configured) {
+    const url = new URL(configured);
+    if (process.env.NODE_ENV === "production" && url.protocol !== "https:") {
+      throw new SupabaseConfigurationError();
+    }
+    return url.origin;
+  }
+  if (process.env.NODE_ENV === "production") {
+    throw new SupabaseConfigurationError();
+  }
+  return new URL(request.url).origin;
+}
+
+function redirectWithCookies(
+  location: string,
+  cookies: string[],
+): Response {
+  const headers = new Headers({
+    Location: location,
+    "Cache-Control": "no-store, max-age=0",
+    "Referrer-Policy": "no-referrer",
+    "X-Content-Type-Options": "nosniff",
+  });
+  for (const cookie of cookies) headers.append("Set-Cookie", cookie);
+  return new Response(null, { status: 302, headers });
+}
+
+function responseCookies(response: Response): string[] {
+  const headers = response.headers as Headers & { getSetCookie?: () => string[] };
+  const cookies = headers.getSetCookie?.() ?? [];
+  if (cookies.length > 0) return cookies;
+  const cookie = headers.get("set-cookie");
+  return cookie ? [cookie] : [];
+}
+
+export async function handleOAuthStart(request: Request): Promise<Response> {
+  if (request.method !== "GET") {
+    return errorResponse(request, "Method not allowed", 405, "METHOD_NOT_ALLOWED");
+  }
+  const origin = request.headers.get("origin");
+  if (origin && !isSameOrigin(request)) {
+    return errorResponse(request, "Cross-origin request rejected", 403, "CSRF_ORIGIN_REJECTED");
+  }
+
+  const provider = OAuthProviderSchema.safeParse(new URL(request.url).searchParams.get("provider"));
+  if (!provider.success) {
+    return errorResponse(request, "OAuth provider not supported", 400, "OAUTH_PROVIDER_INVALID");
+  }
+
+  try {
+    const config = getSupabaseConfig();
+    const publicOrigin = getPublicOrigin(request);
+    const state = randomBytes(32).toString("base64url");
+    const verifier = randomBytes(32).toString("base64url");
+    const challenge = createHash("sha256").update(verifier).digest("base64url");
+    const redirectTo = new URL("/api/v1/auth/oauth/callback", publicOrigin);
+    redirectTo.searchParams.set("state", state);
+
+    const authorizationUrl = new URL("/auth/v1/authorize", config.url);
+    authorizationUrl.searchParams.set("provider", provider.data);
+    authorizationUrl.searchParams.set("redirect_to", redirectTo.toString());
+    authorizationUrl.searchParams.set("code_challenge", challenge);
+    authorizationUrl.searchParams.set("code_challenge_method", "s256");
+
+    const cookie = createOAuthAttemptCookie({
+      state,
+      verifier,
+      expiresAt: Date.now() + 5 * 60_000,
+    });
+
+    return new Response(null, {
+      status: 302,
+      headers: {
+        Location: authorizationUrl.toString(),
+        "Cache-Control": "no-store, max-age=0",
+        "Referrer-Policy": "no-referrer",
+        "Set-Cookie": cookie,
+        "X-Content-Type-Options": "nosniff",
+      },
+    });
+  } catch (error) {
+    return providerFailure(request, error);
+  }
+}
+
+export async function handleOAuthCallback(request: Request): Promise<Response> {
+  if (request.method !== "GET") {
+    return errorResponse(request, "Method not allowed", 405, "METHOD_NOT_ALLOWED");
+  }
+
+  let publicOrigin: string;
+  try {
+    publicOrigin = getPublicOrigin(request);
+  } catch (error) {
+    return providerFailure(request, error);
+  }
+
+  const callbackUrl = new URL(request.url);
+  const code = callbackUrl.searchParams.get("code") ?? "";
+  const receivedState = callbackUrl.searchParams.get("state") ?? "";
+  const attempt = readOAuthAttemptCookie(request);
+
+  if (
+    !attempt ||
+    !code ||
+    code.length > 2_048 ||
+    !receivedState ||
+    receivedState.length !== attempt.state.length ||
+    !timingSafeEqual(Buffer.from(receivedState), Buffer.from(attempt.state))
+  ) {
+    return redirectWithCookies(
+      new URL("/acesso/?oauth=invalid", publicOrigin).toString(),
+      [clearOAuthAttemptCookie()],
+    );
+  }
+
+  try {
+    const config = getSupabaseConfig();
+    const providerPayload = await supabaseAuthRequest<unknown>(
+      config,
+      "token?grant_type=pkce",
+      {
+        body: {
+          auth_code: code,
+          code_verifier: attempt.verifier,
+        },
+      },
+    );
+    const sessionResponse = await createAuthenticatedResponse(
+      request,
+      config,
+      providerPayload,
+    );
+
+    if (!sessionResponse.ok) {
+      return redirectWithCookies(
+        new URL("/acesso/?oauth=error", publicOrigin).toString(),
+        [clearOAuthAttemptCookie()],
+      );
+    }
+
+    return redirectWithCookies(
+      new URL("/acesso/?oauth=success", publicOrigin).toString(),
+      [...responseCookies(sessionResponse), clearOAuthAttemptCookie()],
+    );
+  } catch {
+    return redirectWithCookies(
+      new URL("/acesso/?oauth=error", publicOrigin).toString(),
+      [clearOAuthAttemptCookie()],
+    );
+  }
 }
 
 export async function handleLogin(request: Request): Promise<Response> {
