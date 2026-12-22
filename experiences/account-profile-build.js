@@ -43,6 +43,22 @@ const profileMain = `<main id="main-content">
       <a href="/">Voltar ao início</a>
     </nav>
   </section>
+  <section class="account-notifications" aria-labelledby="account-notifications-title">
+    <header class="account-notifications-heading">
+      <div>
+        <p class="account-profile-kicker">AVANTY · ATUALIZAÇÕES</p>
+        <h2 id="account-notifications-title">Notificações</h2>
+        <p>Acompanhe revisões, publicações e atualizações da sua conta.</p>
+      </div>
+      <span id="account-notification-unread" class="account-notification-counter" aria-live="polite">0 não lidas</span>
+    </header>
+    <p id="account-notification-status" class="account-notification-status" role="status" aria-live="polite">Carregando suas notificações…</p>
+    <ul id="account-notification-list" class="account-notification-list" aria-label="Notificações da conta" hidden></ul>
+    <div class="account-notification-actions">
+      <button id="account-notification-retry" class="account-notification-secondary" type="button" hidden>Tentar novamente</button>
+      <button id="account-notification-more" class="account-notification-secondary" type="button" hidden>Carregar mais</button>
+    </div>
+  </section>
 </section>
 </main>`;
 page = page.replace(main[0], profileMain);
@@ -53,7 +69,7 @@ page = page.replace(
 );
 page = page.replace(
   '</head>',
-  '<meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="/assets/account-profile.css?v=avanty-profile-20261222-1"><script defer src="/assets/account-profile.js?v=avanty-profile-20261222-1"></script></head>',
+  '<meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="/assets/account-profile.css?v=avanty-profile-20261222-2"><script defer src="/assets/account-profile.js?v=avanty-profile-20261222-2"></script></head>',
 );
 page = page.replace(
   /<link\s+rel=["']canonical["'][^>]*>/i,
@@ -74,6 +90,8 @@ for (const marker of [
   'id="account-profile-form"',
   'name="robots" content="noindex, nofollow"',
   'data-av-page="profile"',
+  'id="account-notification-list"',
+  'id="account-notification-unread"',
 ]) {
   if (!built.includes(marker)) {
     throw new Error('AVANTY_PROFILE: expected route marker missing: ' + marker);
@@ -85,7 +103,7 @@ for (const asset of ['account-profile.css', 'account-profile.js']) {
   }
 }
 const profileRuntime = fs.readFileSync(path.join(assetsDir, 'account-profile.js'), 'utf8');
-if (!profileRuntime.includes('/api/v1/profile')) {
+if (!profileRuntime.includes('/api/v1/profile') || !profileRuntime.includes('/api/v1/notifications')) {
   throw new Error('AVANTY_PROFILE: profile API client missing.');
 }
 console.log('AVANTY_PROFILE_BUILD=OK route=/conta/perfil/ private_data=server-authorized');
