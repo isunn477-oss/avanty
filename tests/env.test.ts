@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { inspectEnvironment, publicAuthConfiguration } from "../src/server/config/env.js";
+import { inspectEnvironment } from "../src/server/config/env.js";
 
 describe("environment inspection", () => {
   it("allows optional providers to remain unconfigured in sandbox mode", () => {
@@ -56,17 +56,14 @@ describe("environment inspection", () => {
     expect(JSON.stringify(report)).not.toContain("private");
   });
 
-  it("exports only explicitly public authentication values", () => {
-    const config = publicAuthConfiguration({
+  it("keeps Supabase Auth disabled without a server-only cookie secret", () => {
+    const report = inspectEnvironment({
       AVANTY_SUPABASE_URL: "https://example.supabase.co",
       AVANTY_SUPABASE_ANON_KEY: "public-anon-key",
-      AVANTY_SUPABASE_SERVICE_ROLE_KEY: "server-only-service-role",
     });
 
-    expect(config).toEqual({
-      supabaseUrl: "https://example.supabase.co",
-      anonKey: "public-anon-key",
-    });
-    expect(JSON.stringify(config)).not.toContain("server-only-service-role");
+    expect(report.valid).toBe(false);
+    expect(report.capabilities.authentication).toBe(false);
+    expect(report.issues.some((issue) => issue.code === "missing_cookie_secret")).toBe(true);
   });
 });
