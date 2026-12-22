@@ -82,7 +82,7 @@ const portalMain = `<main id="main-content">
 </form>
 <p class="access-status" id="auth-status" role="status" aria-live="polite">A autenticação é feita pelo servidor; nenhum acesso é simulado.</p>
 <div class="access-session" id="auth-session" hidden>
-<div><span class="access-session-label">Sessão ativa</span><strong id="auth-user"></strong><span id="auth-role">Perfil: leitor</span></div>
+<div><span class="access-session-label">Sessão ativa</span><strong id="auth-user"></strong><span id="auth-role">Perfil: leitor</span><a id="auth-cms-link" class="access-cms-link" href="/admin/conteudo/" hidden>Editorial Studio ↗</a></div>
 <button type="button" id="auth-signout">Encerrar sessão</button>
 </div>
 <section id="auth-mfa-settings" class="access-mfa-settings" hidden aria-labelledby="mfa-settings-title">
