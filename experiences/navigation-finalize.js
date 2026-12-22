@@ -47,9 +47,11 @@ function addClass(openTag, name) {
   return openTag.replace(match[0], 'class=' + match[1] + match[2] + ' ' + name + match[1]);
 }
 function rewriteNavigation(html) {
-  const navPattern = /<nav\b[^>]*class=(["'])[^"']*\bnav\b[^"']*\1[^>]*>[\s\S]*?<\/nav>/gi;
+  const navPattern = /<nav\b[^>]*>[\s\S]*?<\/nav>/gi;
   let navCount = 0, changed = false;
   html = html.replace(navPattern, nav => {
+    const classMatch = nav.match(/\bclass=(['"])(.*?)\1/i);
+    if (!classMatch || !classMatch[2].split(/\s+/).includes('nav')) return nav;
     navCount++;
     let localChanged = false;
     nav = nav.replace(/<a\b[^>]*\bhref=(["'])(.*?)\1[^>]*>[\s\S]*?<\/a>/gi, anchor => {
