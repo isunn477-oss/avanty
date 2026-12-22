@@ -120,7 +120,7 @@ function safePath(value: string, userId: string): boolean {
 
 function signedUrl(configUrl: string, value: string): string {
   const base = new URL(configUrl);
-  const normalized = value.startsWith("/storage/v1/")
+  const normalized = /^https:\/\//i.test(value)\n    ? value\n    : value.startsWith("/storage/v1/")
     ? value
     : value.startsWith("/")
       ? "/storage/v1" + value
