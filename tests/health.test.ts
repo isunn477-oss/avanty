@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
-import healthHandler from "../api/v1/health.js";
+import { handleHealth } from "../api/v1/health.js";
 
 describe("API health endpoint", () => {
   it("returns an uncached readiness document without exposing environment values", async () => {
     const request = new Request("https://avanty.test/api/v1/health");
-    const response = await healthHandler.fetch(request);
+    const response = await handleHealth(request);
     const body = (await response.json()) as Record<string, unknown>;
 
     expect(response.status).toBe(200);
@@ -19,7 +19,7 @@ describe("API health endpoint", () => {
 
   it("rejects methods outside GET and HEAD with a problem response", async () => {
     const request = new Request("https://avanty.test/api/v1/health", { method: "POST" });
-    const response = await healthHandler.fetch(request);
+    const response = await handleHealth(request);
     const body = (await response.json()) as Record<string, unknown>;
 
     expect(response.status).toBe(405);
@@ -29,7 +29,7 @@ describe("API health endpoint", () => {
 
   it("supports HEAD without returning a response body", async () => {
     const request = new Request("https://avanty.test/api/v1/health", { method: "HEAD" });
-    const response = await healthHandler.fetch(request);
+    const response = await handleHealth(request);
 
     expect(response.status).toBe(200);
     expect(await response.text()).toBe("");
