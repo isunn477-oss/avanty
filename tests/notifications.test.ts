@@ -155,7 +155,7 @@ describe("In-app notifications migration, editorial events and RLS", () => {
         user_id: EDITOR,
         type: "editorial_published",
         title: "Conteúdo publicado",
-        href: "/biblioteca/published-notification/",
+        href: "/biblioteca/",
         read_at: null,
       },
     ]);
@@ -215,6 +215,14 @@ describe("In-app notifications migration, editorial events and RLS", () => {
       "update public.notifications set read_at = now() where user_id = $1 returning id",
       [EDITOR],
     );
+    await resetUser();
+
+    await expect(
+      database.query("update public.notifications set user_id = $1 where id = $2", [
+        READER,
+        notificationId,
+      ]),
+    ).rejects.toThrow(/permission denied/i);
     await resetUser();
 
     expect(ownInbox.rows).toEqual([{ id: notificationId, user_id: ADMIN }]);
