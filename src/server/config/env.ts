@@ -102,9 +102,7 @@ export function inspectEnvironment(
     capabilities: {
       authentication: supabaseConfigured,
       database: Boolean(values?.DATABASE_URL) || serviceDatabaseConfigured,
-      payments: Boolean(
-        values?.MERCADO_PAGO_ACCESS_TOKEN && values.MERCADO_PAGO_WEBHOOK_SECRET,
-      ),
+      payments: Boolean(values?.MERCADO_PAGO_ACCESS_TOKEN && values.MERCADO_PAGO_WEBHOOK_SECRET),
       email: Boolean(values?.RESEND_API_KEY),
       ai: Boolean(values?.AI_GATEWAY_API_KEY),
       errorMonitoring: Boolean(values?.SENTRY_DSN),
