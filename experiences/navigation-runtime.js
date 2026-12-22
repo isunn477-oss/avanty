@@ -7,7 +7,7 @@
   var connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
 
   function isDataSaver() {
-    return !!(connection && connection.saveData);
+    return !!(connection && (connection.saveData || connection.effectiveType === '2g' || connection.effectiveType === 'slow-2g'));
   }
 
   function findPrimaryLink(target) {
@@ -43,6 +43,22 @@
     hint.referrerPolicy = 'strict-origin-when-cross-origin';
     hint.setAttribute('fetchpriority', 'low');
     doc.head.appendChild(hint);
+
+    // Warm the actual HTML response into the browser HTTP cache. Native links
+    // remain untouched; this only runs after navigation intent and degrades
+    // silently when the browser/network declines the speculative request.
+    if (typeof window.fetch === 'function') {
+      window.fetch(url.href, {
+        method: 'GET',
+        mode: 'same-origin',
+        credentials: 'same-origin',
+        cache: 'force-cache',
+        headers: { Accept: 'text/html' }
+      }).then(function (response) {
+        if (response && response.ok && typeof response.text === 'function') return response.text();
+        return null;
+      }).catch(function () {});
+    }
   }
 
   doc.addEventListener('pointerover', function (event) {

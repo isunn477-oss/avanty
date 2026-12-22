@@ -312,3 +312,6 @@ console.log('AVANTY_NAV_RUNTIME_MUTATION=NONE');
 console.log('AVANTY_NAV_TYPOGRAPHY=OK labels=5 case=title font-variant=normal');
 console.log('AVANTY_NAV_FINAL=OK labels=5 icons=5 nav_pages=' + navPages + ' audited_links=' + navLinks + ' html_changed=' + htmlPages);
 console.log('AVANTY_ACADEMY_SCROLL=OK route=/academia/ viewport=scrollable body=external-runtime csp-safe=yes');
+
+// The final route pass also emits the account entry and provider-backed access portal.
+require('./access-portal-build.js');
