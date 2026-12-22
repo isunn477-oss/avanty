@@ -1,0 +1,142 @@
+# AVANTY — Plataforma, arquitetura e plano de entrega
+
+**Status:** Fase 0 concluída; Fase 1 em implementação incremental.  
+**Aplicação:** site editorial AVANTY existente.  
+**Produção:** https://avanty-chi.vercel.app.  
+**Repositório:** isunn477-oss/avanty.
+
+## 1. Decisão de stack
+
+A AVANTY já é um site estático gerado por HTML, CSS e JavaScript, com 27 páginas geradas, catálogo editorial versionado e build ligado à Vercel. A stack de apresentação será preservada. Não haverá migração integral para Next.js nem substituição do front-end por um novo template.
+
+A evolução será híbrida:
+- **Apresentação:** HTML/CSS/JavaScript existente, mobile-first e com design tokens.
+- **Tipagem:** TypeScript strict para serviços novos, contratos e API.
+- **Backend:** Vercel Functions em api/, com handlers Web API.
+- **Dados:** PostgreSQL gerenciado pelo Supabase.
+- **ORM/migrações:** Drizzle ORM e migrações SQL versionadas (fase 2).
+- **Validação:** Zod em fronteiras de entrada e configuração.
+- **Identidade:** Supabase Auth, com sessão mantida em cookie HttpOnly/Secure/SameSite via camada de servidor (fase 3).
+- **Arquivos:** Supabase Storage privado e URLs assinadas (fase 5).
+- **Pagamentos:** adaptador para Mercado Pago, inicialmente em sandbox, com idempotência e webhooks verificados (fase 6).
+- **E-mail:** Resend, com SPF/DKIM/DMARC e eventos de entrega (fase 5).
+- **Qualidade:** ESLint, Prettier, TypeScript, Vitest, Playwright e auditorias WCAG/Lighthouse.
+
+A execução segue interface → API → domínio → repositório → PostgreSQL/provedor. A interface nunca autoriza papéis, publica conteúdo, define preços ou confirma pagamentos.
+
+## 2. Mapa de rotas
+
+As URLs atuais são preservadas; novas áreas são adicionadas sem alterar os endereços indexados.
+
+| Área | Rotas | Política de renderização |
+|---|---|---|
+| Institucional | /, /sobre/, /metodo/, /creditos/ | Estática |
+| Estudos | /biblioteca/, /pensadores/, /biblioteca/[tema]/ | Estática |
+| Academia | /academia/, /academia/formacoes/, /academia/materiais/ | Estática para publicado; preview privado |
+| Laboratório | /laboratorio/ | Estática + dados sob demanda |
+| Identidade | /acesso/, /acesso/recuperar/, /conta/ | Dinâmica e autenticada quando aplicável |
+| Área do usuário | /conta/perfil/, /conta/biblioteca/, /conta/pedidos/ | Privada |
+| Administração | /admin/, /admin/usuarios/, /admin/conteudo/, /admin/pedidos/, /admin/auditoria/ | Privada; RBAC no servidor |
+| Comércio | /loja/, /produto/[slug]/, /carrinho/, /checkout/, /pedidos/[id]/ | Híbrida |
+| Privacidade | /privacidade/, /cookies/, /termos/ | Estática e versionada |
+| Sistema | /404, /offline/, /sitemap.xml, /robots.txt | Estática |
+| API | /api/v1/health, /api/v1/auth/*, /api/v1/users/*, /api/v1/content/*, /api/v1/search, /api/v1/orders/*, /api/v1/payments/*, /api/v1/admin/* | Dinâmica |
+
+## 3. Domínios e modelo de dados
+
+### Identidade e autorização
+- profiles(id, display_name, avatar_url, created_at, updated_at)
+- roles(id, key, description)
+- permissions(id, key, description)
+- role_permissions(role_id, permission_id)
+- user_roles(user_id, role_id, granted_by, granted_at)
+- sessions e fatores de autenticação geridos pelo provedor; não persistir senha ou token em tabela própria.
+
+Papéis iniciais: reader, member, editor, admin. Atribuição de privilégios exige operação administrativa confiável. RLS complementa a autorização no servidor; ocultar controles na interface não é autorização.
+
+### Editorial e conhecimento
+- content, content_versions, categories, tags
+- thinkers, theories, concepts, documents, institutions
+- sources, citations, relations, timeline_events
+
+Relações serão tipadas: influência documentada, resposta crítica, afinidade, contraste, causalidade e simultaneidade. Simultaneidade não será apresentada como prova de causalidade. O catálogo atual em JSON será preservado e migrado por lotes com IDs estáveis.
+
+### Comércio e pagamentos
+- products, product_variants, inventory
+- carts, cart_items, coupons
+- orders, order_items, refunds
+- payment_intents, payments, subscriptions
+- webhook_inbox com chave única de idempotência, status e tentativa.
+
+Valores monetários serão inteiros em unidade mínima da moeda e sempre associados a moeda ISO. Estoque e criação do pedido serão transacionais. O estado do pagamento será confirmado por webhook autenticado, nunca pela URL de retorno do navegador.
+
+### Operação, privacidade e arquivos
+- audit_logs, notifications, email_events, jobs, job_attempts
+- consents, privacy_requests, data_exports, retention_policies
+- assets, upload_policies, metadados de armazenamento.
+
+Logs não devem conter senhas, tokens, dados completos de cartão ou conteúdo privado desnecessário.
+
+## 4. Integrações
+
+| Serviço | Escolha inicial | Requisito antes da produção |
+|---|---|---|
+| PostgreSQL e Auth | Supabase | Projeto, migrações, RLS e variáveis |
+| Login social/MFA | Supabase Auth | Provedores, fatores e políticas configurados |
+| Passkeys | Supabase Auth WebAuthn | Recurso experimental: opt-in e revalidação após mudanças |
+| Pix/cartão/assinaturas | Mercado Pago | Credenciais sandbox/produção, webhook e chave de idempotência |
+| E-mail | Resend | Domínio verificado, SPF, DKIM, DMARC |
+| Upload | Supabase Storage | Bucket privado, regras MIME/tamanho e URLs assinadas |
+| IA | AI Gateway | Provedor, limite de custo, quota e fallback |
+| Métricas | Vercel + Web Vitals | Consentimento e exclusão de identificadores não necessários |
+
+As integrações ficam atrás de adaptadores por domínio. Sem credenciais, o modo sandbox deve declarar com clareza que a ação não foi executada; nenhuma compra, entrega ou sessão fictícia será criada.
+
+## 5. Segurança e privacidade
+
+- Segredos apenas no servidor; chaves públicas limitadas ao que o provedor define como publicável.
+- Cookies de sessão HttpOnly, Secure e SameSite; rotação, expiração e revogação controladas no servidor.
+- Validação Zod em toda entrada externa; consultas parametrizadas e privilégios mínimos.
+- RLS com testes negativos entre usuários distintos.
+- Webhooks autenticados, idempotentes e com tolerância a reentrega.
+- Rate limiting por rota e ator, proteção contra CSRF/XSS/SSRF/injeção e CSP restritiva.
+- Uploads com allowlist MIME, limite de bytes, nome gerado no servidor e acesso privado.
+- Consentimento granular, minimização de coleta, exportação e exclusão, retenção definida e trilha de auditoria.
+- Plano de incidente com responsáveis, revogação de chaves, rollback e comunicação.
+
+## 6. Performance, SEO e acessibilidade
+
+- Páginas públicas estáticas; dados privados sob demanda.
+- Cache imutável para assets versionados e no-store para sessão/checkout/API privada.
+- Imagens WebP/AVIF responsivas, dimensões reservadas e lazy-load abaixo da dobra.
+- Fontes locais quando a licença permitir; CSS crítico enxuto e JavaScript não essencial adiado.
+- Web Vitals p75: LCP ≤ 2,5 s; INP ≤ 200 ms; CLS ≤ 0,1.
+- WCAG 2.2 AA: navegação por teclado, foco visível, semântica, contraste, labels, mensagens e reduced-motion.
+- SEO: canonical por rota, Open Graph, sitemap, robots, JSON-LD, 404 real, redirects 301/308 e hreflang apenas para idiomas publicados.
+
+Essas métricas são metas, não resultados declarados. A validação exige Lighthouse mobile/desktop e dados de campo quando houver tráfego suficiente.
+
+## 7. Fases e gates
+
+| Fase | Escopo | Gate obrigatório |
+|---|---|---|
+| 0 | Arquitetura e diagnóstico | Desenho, rotas, entidades, integrações |
+| 1 | TypeScript strict, ambiente, API base, testes, CI | Format, lint, tipos, testes e build estático |
+| 2 | PostgreSQL, Drizzle, migrações, repositórios, RLS | Migrações limpas e teste de isolamento |
+| 3 | Contas, cookies, MFA, OAuth, passkeys | Fluxos reais, rotação, revogação e testes de abuso |
+| 4 | CMS e governança editorial | Rascunho, preview, revisão e publicação |
+| 5 | Perfil, busca, notificações e arquivos | Testes de permissão, armazenamento e entrega |
+| 6 | E-commerce, pedidos e pagamentos | Sandbox, webhook, idempotência e reconciliação |
+| 7 | Administração e auditoria | RBAC servidor e logs de negócio |
+| 8 | IA, filas, PWA, i18n e LGPD | Quotas, retry, fallback, consentimento e exclusão |
+| 9 | Segurança, performance e lançamento | Lighthouse, WCAG, carga, backup/restore e rollback |
+
+Nenhuma fase seguinte começa até o gate da fase atual passar.
+
+## 8. Ambientes e operação
+
+- **Development:** .env.local e projeto Supabase de desenvolvimento.
+- **Preview:** deployment por PR e banco isolado de homologação.
+- **Production:** branch main, banco de produção, chaves restritas e promoção protegida.
+
+Backups, teste de restauração, RPO/RTO e alertas de custo serão definidos antes da fase de produção. O relatório final separará testes executados, evidências, resultados medidos e itens ainda não verificados.
