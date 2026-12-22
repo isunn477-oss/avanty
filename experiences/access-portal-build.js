@@ -90,8 +90,7 @@ const config = {
   supabaseUrl: process.env.AVANTY_SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || '',
   anonKey: process.env.AVANTY_SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || ''
 };
-fs.writeFileSync(path.join(root, 'assets', 'avanty-auth-config.js'), 'window.AVANTY_AUTH_CONFIG = Object.freeze(' + JSON.stringify(config) + ');
-');
+fs.writeFileSync(path.join(root, 'assets', 'avanty-auth-config.js'), 'window.AVANTY_AUTH_CONFIG = Object.freeze(' + JSON.stringify(config) + ');\\n');
 const builtPortal = fs.readFileSync(path.join(accessDir, 'index.html'), 'utf8');
 if (!builtPortal.includes('id="avanty-auth-form"') || !builtPortal.includes('data-av-page="access"') || !builtPortal.includes('/assets/avanty-access.js?v=avanty-access-20261222-1')) throw new Error('AVANTY_ACCESS: login form, route identity, or auth runtime missing.');
 if (!fs.existsSync(path.join(assetsDir, 'avanty-access.css')) || !fs.existsSync(path.join(assetsDir, 'avanty-access.js'))) throw new Error('AVANTY_ACCESS: portal assets were not emitted.');
