@@ -93,12 +93,7 @@ export function inspectEnvironment(source: Record<string, string | undefined>): 
       message: "The Supabase URL and public anon key must be configured together.",
     });
   }
-  if (
-    values &&
-    hasSupabaseUrl &&
-    hasSupabaseAnonKey &&
-    !values.AVANTY_AUTH_COOKIE_SECRET
-  ) {
+  if (values && hasSupabaseUrl && hasSupabaseAnonKey && !values.AVANTY_AUTH_COOKIE_SECRET) {
     issues.push({
       key: "AVANTY_AUTH_COOKIE_SECRET",
       code: "missing_cookie_secret",
