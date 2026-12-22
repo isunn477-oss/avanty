@@ -61,7 +61,7 @@ export async function supabaseAuthRequest<T>(
   config: SupabaseConfig,
   path: string,
   options: {
-    method?: "GET" | "POST" | "PUT";
+    method?: "GET" | "POST" | "PUT" | "DELETE";
     body?: unknown;
     accessToken?: string;
   } = {},
