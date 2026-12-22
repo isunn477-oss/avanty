@@ -32,7 +32,7 @@ for (const eventName of ["'pointerover'", "'focusin'", "'pointerdown'"]) {
   if (!navigationRuntimeSource.includes("doc.addEventListener(" + eventName))
     throw new Error('AVANTY_NAV_FINAL: route prefetch intent handler missing for ' + eventName);
 }
-if (/preventDefault\\s*\\(|location\\.assign|document\\.write/.test(navigationRuntimeSource))
+if (navigationRuntimeSource.includes('preventDefault(') || navigationRuntimeSource.includes('location.assign') || navigationRuntimeSource.includes('document.write'))
   throw new Error('AVANTY_NAV_FINAL: route prefetch runtime must not hijack navigation.');
 
 const navigationRuntimeVersion = 'avanty-navigation-runtime-20261222-1';
