@@ -103,7 +103,7 @@ const tabTags=[...html.matchAll(/<button[^>]*data-studio-tab="([^"]+)"[^>]*>/g)]
 const panelTags=[...html.matchAll(/<section[^>]*data-studio-panel="([^"]+)"[^>]*>/g)];
 const tabKeys=tabTags.map(match=>match[1]),panelKeys=panelTags.map(match=>match[1]);
 const unique=values=>new Set(values).size===values.length;
-if(tabKeys.length!==10||panelKeys.length!==10||!unique(tabKeys)||!unique(panelKeys)||expectedStudioKeys.some(id=>!tabKeys.includes(id)||!panelKeys.includes(id))) throw new Error('Study Studio tab and panel keys are not a unique one-to-one set.');
+if(tabKeys.length!==8||panelKeys.length!==8||!unique(tabKeys)||!unique(panelKeys)||expectedStudioKeys.some(id=>!tabKeys.includes(id)||!panelKeys.includes(id))) throw new Error('Study Studio tab and panel keys are not a unique one-to-one set.');
 const attr=(tag,name)=>{const token=name+'="',i=tag.indexOf(token);if(i<0)return '';const start=i+token.length,end=tag.indexOf('"',start);return end<0?'':tag.slice(start,end)};
 const panelByKey=new Map(panelTags.map(match=>[match[1],match[0]]));
 for(const match of tabTags){const key=match[1],tab=match[0],panel=panelByKey.get(key);if(attr(tab,'aria-controls')!==attr(panel,'id')||attr(panel,'aria-labelledby')!==attr(tab,'id')||(key==='compare')!==(attr(tab,'aria-selected')==='true')||(key==='compare')===panel.includes(' hidden>'))throw new Error('Study Studio tab/panel state mismatch: '+key)}

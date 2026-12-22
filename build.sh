@@ -578,6 +578,16 @@ function replaceLibraryFormationFunction(name){
 }
 replaceLibraryFormationFunction('initFormationMap');
 replaceLibraryFormationFunction('initFormationSequence');
+// Remove the retired Formation notebook routine from the legacy snapshot bundle.
+const retiredNotebookStart=libraryJs.indexOf('function initFormationNotebook(){');
+if(retiredNotebookStart>=0){
+ const retiredNotebookEnd=libraryJs.indexOf('\n}\n',retiredNotebookStart);
+ if(retiredNotebookEnd<0)throw new Error('Retired Formation notebook function is unterminated.');
+ libraryJs=libraryJs.slice(0,retiredNotebookStart)+libraryJs.slice(retiredNotebookEnd+2);
+}
+libraryJs=libraryJs.replaceAll('initFormationNotebook();','');
+if(/initFormationNotebook|formation-notebook|avanty-formation-notebook/.test(libraryJs))
+ throw new Error('Retired Formation note code remains in the generated Library bundle.');
 // Keep the reviewed Formation method interactions synchronized on incremental builds too.
 if(libraryJs.includes('function initFormationStudio(){'))replaceLibraryFormationFunction('initFormationStudio');
 const studioStart=formationSource.indexOf('function initFormationStudio(){');
@@ -613,7 +623,7 @@ if(!libraryJs.includes('initFormationMap();initFormationSequence();initFormation
 if(!libraryJs.includes('function initFormationStudio')||!libraryJs.includes('initFormationStudio();'))
  throw new Error('Formation interaction functions were not included in the Library bundle.');
 fs.writeFileSync(libraryJsPath,libraryJs);
-console.log('AVANTY_FORMATION_INTERACTIONS=OK method=4-steps');
+console.log('AVANTY_FORMATION_INTERACTIONS=OK method=4-steps no-extra-storage');
 const commonsVisualMarker="const commonsVisual=(file,alt,credit,license='Licença conforme ficha de origem')=>({";
 const commonsVisualRedirect="src:'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(file)+'?width=1280',";
 const commonsFallback="function imageURL(art){return art?.src||(art?.file?'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(art.file)+'?width=1280':'');}";
