@@ -2,18 +2,18 @@
 
 **Atualizado:** 22/12/2026  
 **Branch:** `feat/avanty-platform-phase-2-postgres-drizzle-rls`  
-**HEAD auditado:** `ff1c0a837988b71cb1e52c80d263de529430e4d0` (atualização documental posterior: ver histórico do branch)  
+**HEAD auditado:** `a6c37c5d726ca5118511f07e67197d45b6702280`  
 **Pull request:** [#55 — plataforma AVANTY](https://github.com/isunn477-oss/avanty/pull/55)
 
 > Implementação em código, teste local, CI, Preview e integração de produção são etapas diferentes. Este relatório não confunde uma com outra.
 
 ## Resultado executivo
 
-A AVANTY preserva o projeto e sua stack existentes. Na sessão isolada de validação do checkout atual `ff1c0a8`, o runtime **Node 26.15.1** executou `npm ci` e `npm run build` com **exit code 0**. O relatório JSON do Vitest confirmou **36 arquivos de teste, 92 testes aprovados, zero falhas e zero pendências**. OpenAPI, Prettier, ESLint, TypeScript e build estático também passaram.
+A AVANTY preserva o projeto e sua stack existentes. Na sessão isolada de validação, o runtime **Node 26.15.1** executou `npm ci` e `npm run build` com **exit code 0** e confirmou **36 arquivos de teste, 92 testes aprovados, zero falhas e zero pendências**. Após a atualização para ESLint 10 e a mudança do Vitest para configuração ESM `.mts`, o **GitHub Actions #184 passou no commit `a6c37c5`**: 18 arquivos de teste, **92 testes aprovados**, OpenAPI, Prettier, lint, tipagem e build integral aprovados. Os marcadores de build da Academy, Laboratório, CMS e perfil também passaram.
 
-O GitHub Actions **#180 passou no commit de código `e3ba8a8`**: instalação, verificação completa e build do site aprovados. O workflow reportou 18 test files, OpenAPI com 20 caminhos/26 operações, Prettier e os marcadores de integridade dos builds Academy, Laboratório, CMS e perfil. O branch recebeu depois dois commits somente documentais (`bc95700`, `ff1c0a8`); não havia run do Actions confirmado para o HEAD documental quando esta auditoria foi atualizada.
+O workflow #183 havia falhado inicialmente por uma regra mais rigorosa do ESLint 10 sobre uma atribuição redundante no logout. Essa condição foi corrigida e #184 aprovou o código corrigido. O run #184 valida o HEAD atual do branch.
 
-O status Vercel permanece com falha de deployment por **`build-rate-limit`**. O último preview em `READY` continua no commit anterior `bf94d7c`, não no HEAD atual. Não houve validação visual remota das alterações recentes nem publicação em produção.
+O Preview Vercel do commit `008b1ac` está **`READY`** e contém o build completo do site, mas antecede a atualização recente do lint. O Preview do HEAD `a6c37c5` não foi criado: a integração Vercel reporta **`build-rate-limit`**. A URL do Preview pronto foi disponibilizada em histórico de deployment, porém não houve inspeção visual automatizada com navegador externo. Nenhuma alteração foi promovida à produção.
 
 **Conclusão:** a base e os módulos editoriais/conta estão substancialmente implementados e o CI atual está verde. A plataforma completa ainda não está pronta para produção.
 
@@ -59,8 +59,8 @@ O status Vercel permanece com falha de deployment por **`build-rate-limit`**. O 
 | Verificação | Resultado |
 |---|---|
 | GitHub Actions #180 | **Success** no HEAD `e3ba8a8` |
-| Arquivos de teste no CI | 18 aprovados |
-| Teste local completo | Node 26.15.1, `npm ci` + `npm run build` com exit 0; 36 arquivos / 92 testes / zero falhas no checkout `ff1c0a8` |
+| Arquivos de teste no CI | 18 aprovados; 92 testes aprovados |
+| Teste local completo | Node 26.15.1, `npm ci` + `npm run build` com exit 0; 36 arquivos / 92 testes / zero falhas no checkout `ff1c0a8`; CI #184 atual: 18 arquivos / 92 testes |
 | OpenAPI | `AVANTY_OPENAPI=OK paths=20 operations=26 authRoutes=14` |
 | Prettier | Aprovado |
 | ESLint | Aprovado |
@@ -70,10 +70,10 @@ O status Vercel permanece com falha de deployment por **`build-rate-limit`**. O 
 | Laboratório | `AVANTY_LAB_BUILD_INTEGRITY=OK` |
 | CMS | `AVANTY_CMS_BUILD=OK` |
 | Perfil | `AVANTY_PROFILE_BUILD=OK` |
-| Vercel | Build bloqueado por `build-rate-limit`; último READY em SHA anterior |
+| Vercel | Preview `008b1ac` READY; Preview do HEAD atual bloqueado por `build-rate-limit` |
 | Produção | Não alterada |
 
-**Lockfile:** `package-lock.json` foi gerado somente dentro do sandbox de validação; `npm ci` passou com ele, mas o arquivo **não foi versionado** no branch. Portanto, a instalação reproduzível foi comprovada em sandbox, porém ainda não está garantida a todos os clones do repositório. O CI do branch ainda usa `npm install`. **Manutenção adicional:** o lockfile resolveu ESLint 9.39.5, que está EOL desde 06/08/2026; atualizar ESLint para a linha 10 compatível com typescript-eslint e gerar/versionar um lockfile é uma pendência.
+**Lockfile:** `package-lock.json` foi gerado somente dentro do sandbox de validação; `npm ci` passou com ele, mas o arquivo **não foi versionado** no branch. Portanto, a instalação reproduzível foi comprovada em sandbox, mas ainda não está garantida para todos os clones. O CI do branch ainda usa `npm install`. A atualização de ESLint 10.17.0, `@eslint/js` 10.0.1 e `typescript-eslint` 8.76.0 está versionada e aprovada pelo CI #184.
 
 ## Bloqueadores externos
 
@@ -101,9 +101,8 @@ O status Vercel permanece com falha de deployment por **`build-rate-limit`**. O 
 - [x] Fundação, CMS, perfil, busca, notificações e Storage implementados em código.
 - [x] Build local completo e 92 testes aprovados no snapshot auditado.
 - [x] GitHub Actions #180 aprovado no HEAD atual.
-- [ ] Versionar lockfile e migrar CI para `npm ci` (prova local com lockfile transitório passou).
-- [ ] Atualizar ESLint 9.39.5 EOL para ESLint 10 compatível com `typescript-eslint`.
-- [ ] Preview Vercel do HEAD em `READY` e inspeção visual.
+- [ ] Versionar `package-lock.json` e migrar CI para `npm ci` (prova local com lockfile transitório passou).
+- [ ] Preview Vercel do HEAD atual em `READY` e inspeção visual (o Preview pronto `008b1ac` antecede o HEAD atual).
 - [ ] Supabase real, migrations aplicadas e RLS com contas reais.
 - [ ] Serviços externos, backups, observabilidade e segurança operacional configurados.
 - [ ] Lighthouse, WCAG, E2E, carga e restauração aprovados.
