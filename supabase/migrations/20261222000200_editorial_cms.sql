@@ -136,8 +136,11 @@ grant update (slug, name) on public.editorial_tags to authenticated;
 grant select, insert, update, delete on public.editorial_content_categories, public.editorial_content_tags to authenticated;
 grant select on public.editorial_categories, public.editorial_tags to anon;
 
-create policy "editorial_content_public_or_editor_select"
-  on public.editorial_content for select to anon, authenticated
+create policy "editorial_content_public_select"
+  on public.editorial_content for select to anon
+  using (status = 'published');
+create policy "editorial_content_authenticated_select"
+  on public.editorial_content for select to authenticated
   using (status = 'published' or public.has_permission('content.update') or public.has_permission('content.create'));
 
 create policy "editorial_content_create_draft"
@@ -161,8 +164,17 @@ create policy "editorial_content_update_workflow"
     )
   );
 
-create policy "editorial_versions_public_or_editor_select"
-  on public.editorial_content_versions for select to anon, authenticated
+create policy "editorial_versions_public_select"
+  on public.editorial_content_versions for select to anon
+  using (
+    status = 'published'
+    and exists (
+      select 1 from public.editorial_content c
+      where c.id = content_id and c.status = 'published'
+    )
+  );
+create policy "editorial_versions_authenticated_select"
+  on public.editorial_content_versions for select to authenticated
   using (
     exists (
       select 1 from public.editorial_content c
