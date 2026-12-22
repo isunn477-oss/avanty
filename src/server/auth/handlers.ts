@@ -28,6 +28,15 @@ const RecoverySchema = z.object({
   email: z.string().trim().email().max(254),
 });
 
+const VerifySchema = z.object({
+  tokenHash: z.string().trim().min(16).max(512),
+  type: z.enum(["email", "signup", "recovery"]),
+});
+
+const PasswordUpdateSchema = z.object({
+  password: z.string().min(12).max(256),
+});
+
 const ProviderSessionSchema = z.object({
   access_token: z.string().min(1),
   refresh_token: z.string().min(1),
@@ -322,13 +331,17 @@ export async function handleSignup(request: Request): Promise<Response> {
 
   try {
     const config = getSupabaseConfig();
-    await supabaseAuthRequest<unknown>(config, "signup", {
-      body: {
-        email: input.data.email,
-        password: input.data.password,
-        data: { display_name: input.data.displayName },
+    await supabaseAuthRequest<unknown>(
+      config,
+      `signup?redirect_to=${encodeURIComponent(new URL("/acesso/", request.url).toString())}`,
+      {
+        body: {
+          email: input.data.email,
+          password: input.data.password,
+          data: { display_name: input.data.displayName },
+        },
       },
-    });
+    );
 
     return jsonResponse(
       {
@@ -369,12 +382,11 @@ export async function handleRecovery(request: Request): Promise<Response> {
 
   try {
     const config = getSupabaseConfig();
-    await supabaseAuthRequest<unknown>(config, "recover", {
-      body: {
-        email: input.data.email,
-        redirect_to: new URL("/acesso/", request.url).toString(),
-      },
-    });
+    await supabaseAuthRequest<unknown>(
+      config,
+      `recover?redirect_to=${encodeURIComponent(new URL("/acesso/", request.url).toString())}`,
+      { body: { email: input.data.email } },
+    );
     return jsonResponse(
       {
         accepted: true,
@@ -397,6 +409,115 @@ async function refreshSession(
     { body: { refresh_token: session.refreshToken } },
   );
   return toAuthSession(payload);
+}
+
+export async function handleVerify(request: Request): Promise<Response> {
+  const methodError = requirePost(request);
+  if (methodError) return methodError;
+  const originError = checkSameOrigin(request);
+  if (originError) return originError;
+
+  const body = await readJson(request);
+  const input = VerifySchema.safeParse(body);
+  if (!input.success) {
+    return errorResponse(
+      request,
+      "Invalid verification payload",
+      400,
+      "VALIDATION_ERROR",
+      "The verification link is invalid or incomplete.",
+    );
+  }
+
+  try {
+    const config = getSupabaseConfig();
+    const providerPayload = await supabaseAuthRequest<unknown>(config, "verify", {
+      body: {
+        token_hash: input.data.tokenHash,
+        type: input.data.type,
+      },
+    });
+    const response = await createAuthenticatedResponse(request, config, providerPayload);
+    const payload = (await response.json()) as { authenticated: boolean; user: PublicUser };
+    return jsonResponse(
+      { ...payload, verificationType: input.data.type },
+      response.status,
+      { "Set-Cookie": response.headers.get("Set-Cookie") ?? "" },
+    );
+  } catch (error) {
+    return providerFailure(request, error);
+  }
+}
+
+export async function handlePasswordUpdate(request: Request): Promise<Response> {
+  const methodError = requirePost(request);
+  if (methodError) return methodError;
+  const originError = checkSameOrigin(request);
+  if (originError) return originError;
+
+  const body = await readJson(request);
+  const input = PasswordUpdateSchema.safeParse(body);
+  if (!input.success) {
+    return errorResponse(
+      request,
+      "Invalid password",
+      400,
+      "VALIDATION_ERROR",
+      "Use a password with at least 12 characters.",
+    );
+  }
+
+  let session: AuthSession | null;
+  try {
+    session = readSessionCookie(request);
+  } catch {
+    session = null;
+  }
+  if (!session) {
+    return withClearedCookie(
+      errorResponse(request, "Session required", 401, "AUTHENTICATION_REQUIRED"),
+    );
+  }
+
+  try {
+    const config = getSupabaseConfig();
+    let activeSession = session;
+    if (activeSession.expiresAt <= Date.now() + SESSION_REFRESH_SKEW_MS) {
+      activeSession = await refreshSession(config, activeSession);
+    }
+
+    try {
+      await supabaseAuthRequest<unknown>(config, "user", {
+        method: "PUT",
+        accessToken: activeSession.accessToken,
+        body: { password: input.data.password },
+      });
+    } catch (error) {
+      if (!(error instanceof SupabaseRequestError) || error.status !== 401) {
+        throw error;
+      }
+      activeSession = await refreshSession(config, activeSession);
+      await supabaseAuthRequest<unknown>(config, "user", {
+        method: "PUT",
+        accessToken: activeSession.accessToken,
+        body: { password: input.data.password },
+      });
+    }
+
+    const user = await getPublicUser(config, activeSession.accessToken);
+    return jsonResponse(
+      { updated: true, user },
+      200,
+      { "Set-Cookie": createSessionCookie(activeSession) },
+    );
+  } catch (error) {
+    if (error instanceof SupabaseRequestError && [400, 401].includes(error.status)) {
+      return withClearedCookie(
+        errorResponse(request, "Session expired", 401, "SESSION_EXPIRED"),
+      );
+    }
+    return providerFailure(request, error);
+  }
 }
 
 export async function handleSession(request: Request): Promise<Response> {
@@ -454,7 +575,12 @@ export async function handleLogout(request: Request): Promise<Response> {
   const originError = checkSameOrigin(request);
   if (originError) return originError;
 
-  const session = readSessionCookie(request);
+  let session: AuthSession | null = null;
+  try {
+    session = readSessionCookie(request);
+  } catch {
+    session = null;
+  }
   const clearCookie = clearSessionCookie();
 
   if (session) {
@@ -464,10 +590,8 @@ export async function handleLogout(request: Request): Promise<Response> {
         method: "POST",
         accessToken: session.accessToken,
       });
-    } catch (error) {
-      const response = providerFailure(request, error);
-      response.headers.append("Set-Cookie", clearCookie);
-      return response;
+    } catch {
+      // Local logout must succeed even when the provider is unavailable.
     }
   }
 
