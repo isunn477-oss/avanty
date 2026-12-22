@@ -30,9 +30,6 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
-      - name: Capture exact Prettier output for pending formatting fixes
-        run: npx prettier --write api/v1/health.ts src/server/http/vercel-node.ts tests/vercel-node.test.ts && git diff -- api/v1/health.ts src/server/http/vercel-node.ts tests/vercel-node.test.ts
-
       - name: Verify formatting, lint, types and tests
         run: npm run verify
 
