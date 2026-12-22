@@ -46,6 +46,22 @@ const retiredEconomyChecks=source.match(/^.*throw new Error\((['"])Economic Obse
 if(!retiredEconomyChecks.length)throw new Error('Expected retired Economic Observatory assertions were not found.');
 source=source.replace(/^.*throw new Error\((['"])Economic Observatory[^'"\n]*\1\);.*$/gm,
  '// Retired Economic Observatory assertion; the current Laboratory profile is validated by the outer build.');
+const deskQaMessage='Research desk tab/panel missing: ';
+const deskQaAt=source.indexOf(deskQaMessage);
+if(deskQaAt<0)throw new Error('Expected legacy Research Desk tab/panel assertion was not found in the extracted build.');
+const deskPrefix=source.slice(0,deskQaAt);
+const deskArrays=[...deskPrefix.matchAll(/\[[^\[\]]{0,1600}(['"])collections\\1[^\[\]]{0,1600}\]/g)];
+const deskArray=deskArrays[deskArrays.length-1];
+if(!deskArray)throw new Error('Legacy Research Desk required-tab list was not found.');
+const deskIds=[...deskArray[0].matchAll(/(['"])([^'"]+)\\1/g)].map(m=>m[2]);
+if(!deskIds.includes('collections')||!deskIds.includes('compare')||!deskIds.includes('country-profile'))
+ throw new Error('Legacy Research Desk required-tab list did not match the retired collection assertion.');
+const deskUpdated=deskArray[0].replace(/,\\s*(['"])collections\\1(?=\\s*,)/,'');
+if(deskUpdated===deskArray[0])throw new Error('Could not remove the retired Collections requirement from the inner build.');
+source=source.slice(0,deskArray.index)+deskUpdated+source.slice(deskArray.index+deskArray[0].length);
+source=source.replace(/tabs\\.length!==10/g,'tabs.length!==8').replace(/panels\\.length!==10/g,'panels.length!==8');
+source=source.replaceAll('tabs=10 panels=10','tabs=8 panels=8');
+console.log('AVANTY_LEGACY_RESEARCH_DESK_GUARD=UPDATED tabs=8 panels=8');
 const archivedRouteBundleVersions='avanty-route-bundles-20261216-1|avanty-research-maps-20261218-1|avanty-research-maps-20261218-2';
 const currentRouteBundleVersion='avanty-formation-20261221-3';
 let updatedRouteBundleAssertions=0;
@@ -132,12 +148,12 @@ const html=fs.readFileSync(file,'utf8');
 const tabs=[...html.matchAll(/data-studio-tab="([^"]+)"/g)].map(m=>m[1]);
 const panels=[...html.matchAll(/data-studio-panel="([^"]+)"/g)].map(m=>m[1]);
 const unique=a=>new Set(a);
-if(tabs.length!==10||panels.length!==10||unique(tabs).size!==10||unique(panels).size!==10)throw new Error('Study Studio must contain exactly 10 unique tabs and 10 unique panels.');
+if(tabs.length!==8||panels.length!==8||unique(tabs).size!==8||unique(panels).size!==8)throw new Error('Study Studio must contain exactly 8 unique tabs and 8 unique panels.');
 for(const id of tabs)if(!panels.includes(id))throw new Error('Study Studio tab has no matching panel: '+id);
 for(const id of panels)if(!tabs.includes(id))throw new Error('Study Studio panel has no matching tab: '+id);
 for(const id of ['av-system-relation-label','av-system-relation-sign','av-country-profile-indicators','av-country-profile-end','av-author-lens'])if(!html.includes('id="'+id+'"'))throw new Error('Generated Laboratory control missing: '+id);
 if(html.includes('av-economy-observatory')||html.includes('initEconomy'))throw new Error('Retired Economic Observatory was reintroduced.');
-console.log('AVANTY_LAB_BUILD_INTEGRITY=OK tabs=10 panels=10');
+console.log('AVANTY_LAB_BUILD_INTEGRITY=OK tabs=8 panels=8');
 NODE
 node "$ROOT/seo-normalize.js"
 # Canonicalize the historical timeline after the base build, regardless of stale injected copies.
