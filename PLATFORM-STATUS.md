@@ -2,7 +2,7 @@
 
 **Atualizado em:** 22/12/2026  
 **Branch auditada:** `feat/avanty-platform-phase-2-postgres-drizzle-rls`  
-**Commit auditado:** `11ffab0b29d2a89e474ffd14cb29390a1affeac6`  
+**Commit auditado:** `0513cc1a03923b1ecc7575e9da8c4a471060bdc3`  
 **Pull request:** [#55 — Build AVANTY platform](https://github.com/isunn477-oss/avanty/pull/55)  
 **Último preview validado:** [abrir versão de validação](https://avanty-c5t1x24sk-synesis4.vercel.app) — commit `3f127c67f7e21be6b30458ab1ed203f2e5d5eddf`. Os commits posteriores ainda não têm novo preview aprovado.
 
@@ -12,11 +12,11 @@
 
 | Verificação | Resultado observado |
 |---|---|
-| GitHub Actions | Workflow `AVANTY Quality Gate` #130 concluído com sucesso no HEAD auditado |
+| GitHub Actions | Workflow `AVANTY Quality Gate` #136 concluído com sucesso no HEAD auditado |
 | Job de qualidade | `Types, lint, tests and site build` concluído com sucesso (14 arquivos de teste aprovados) |
 | Etapa de validação | `npm run build` concluída com sucesso |
 | Vercel Preview | Deployment `dpl_6aJj6CDBzJSfVrDvMa9LJFwpH8CM` em estado `READY` |
-| Commit do preview | `3f127c67f7e21be6b30458ab1ed203f2e5d5eddf` (não é o HEAD atual) |
+| Commit do preview | `bf94d7c4102a942a488d3a987cf375deda45a34e` (não é o HEAD atual) |
 | Build da Vercel | `npm run build` |
 | Diretório publicado | `public/` |
 | Build npm | `npm run verify && npm run build:site` |
@@ -24,7 +24,9 @@
 
 A configuração atual não usa `scripts/vercel-build.sh`. O build da Vercel e o GitHub Actions utilizam `npm run build`. O commit que removeu o wrapper duplicado está validado no histórico. O último preview aprovado ainda aponta para um SHA anterior ao HEAD atual; tentativas subsequentes foram limitadas por `build-rate-limit` da Vercel.
 
-O contrato OpenAPI 3.1 está em `openapi.json` e cobre 18 caminhos/22 operações, incluindo as 14 rotas de autenticação. `scripts/verify-openapi.mjs` compara o contrato com o roteador e a lista de rotas/métodos implementados; `npm run openapi:check` faz parte do gate `npm run verify`. O CI #130 confirmou `AVANTY_OPENAPI=OK paths=18 operations=22 authRoutes=14`.
+O contrato OpenAPI 3.1 está em `openapi.json` e cobre 18 caminhos/22 operações, incluindo as 14 rotas de autenticação. `scripts/verify-openapi.mjs` compara o contrato com o roteador e a lista de rotas/métodos implementados; `npm run openapi:check` faz parte do gate `npm run verify`. O CI #136 confirmou `AVANTY_OPENAPI=OK paths=18 operations=22 authRoutes=14`.
+
+A rota `GET /api/v1/health` agora só informa `readiness: ready` depois de um `SELECT 1` bem-sucedido no PostgreSQL. Se o banco estiver configurado, mas inacessível, o endpoint preserva liveness HTTP 200, informa `readiness: limited`, marca `capabilities.database=false` e retorna `serviceIssues: database_unavailable`. Os testes do handler simulam as respostas do probe; ainda falta validar a conectividade com um Supabase/PostgreSQL externo real.
 
 O `.gitignore` foi adicionado para excluir dependências locais, arquivos de ambiente, diretório de build e artefatos gerados. **Ainda não existe lockfile versionado**; as instalações no CI usam `npm install`, portanto a resolução transitiva não está totalmente congelada. A geração de um lockfile reprodutível continua recomendada.
 
@@ -70,6 +72,7 @@ O `.gitignore` foi adicionado para excluir dependências locais, arquivos de amb
 - [x] Confirmar que o HEAD do PR corresponde ao commit auditado.
 - [x] Versionar contrato OpenAPI 3.1 e validar rotas/métodos no CI.
 - [x] Adicionar `.gitignore` para segredos locais, dependências e artefatos de build.
+- [x] Corrigir readiness para exigir uma consulta real ao PostgreSQL e adicionar testes para banco ausente, disponível e indisponível.
 
 ### Gate B — Integração real
 - [ ] Provisionar Supabase e ambientes.
@@ -106,4 +109,4 @@ O `.gitignore` foi adicionado para excluir dependências locais, arquivos de amb
 - **Integrado:** serviço externo real conectado.
 - **Produção validada:** fluxo real testado no ambiente de produção.
 
-A AVANTY não está integralmente concluída nem liberada para lançamento. O CI #130 do HEAD `11ffab0` está aprovado e o build completo local também foi executado com sucesso em Node 26. O preview Vercel mais recente em `READY` continua sendo o commit anterior `3f127c6`; a Vercel bloqueou builds subsequentes por `build-rate-limit`. A infraestrutura externa, os testes reais e os gates finais continuam pendentes.
+A AVANTY não está integralmente concluída nem liberada para lançamento. O CI #136 do HEAD `0513cc1` está aprovado: 14 arquivos de teste, OpenAPI, formatação, lint, TypeScript e build completo. O preview Vercel mais recente em `READY` continua sendo o commit anterior `bf94d7c`; a Vercel bloqueou builds posteriores por `build-rate-limit`. A infraestrutura externa, os testes reais e os gates finais continuam pendentes.
