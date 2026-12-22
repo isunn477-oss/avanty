@@ -171,7 +171,7 @@ Backups, teste de restauração, RPO/RTO e alertas de custo serão definidos ant
 - A migração foi testada no PGlite com casos de RLS, histórico, visibilidade pública, bloqueio de publicação pelo editor, publicação pelo admin e proteção da autoria. **Não foi aplicada em Supabase externo.**
 
 ### Gate de qualidade
-GitHub Actions em Node 26: Prettier, ESLint, TypeScript strict, **55 testes em 10 arquivos** e build estático completo passaram no commit de preview `1b0a4cf3bae2529c4fc1cf680ae1fd7e98de74e9`. A etapa temporária de diagnóstico de formatação foi removida do workflow; o gate limpo está sendo reexecutado no commit mais recente.
+GitHub Actions em Node 26: Prettier, ESLint, TypeScript strict, **55 testes em 10 arquivos** e build estático completo passaram no commit de preview `1b0a4cf3bae2529c4fc1cf680ae1fd7e98de74e9`. A formatação do código foi aplicada ao branch por um commit único; o workflow voltou a ser read-only e o gate limpo está sendo reexecutado no HEAD atual.
 
 ### Limitações externas ainda abertas
 - Projeto Supabase real, migrações externas e testes com duas contas reais.
