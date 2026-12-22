@@ -28,6 +28,7 @@ function createDatabase() {
   if (!connectionString) {
     throw new DatabaseUnavailableError();
   }
+
   connection = postgres(connectionString, {
     max: 1,
     prepare: false,
@@ -56,8 +57,8 @@ export async function withAuthenticatedTransaction<T>(
 ): Promise<T> {
   const { userId } = AuthenticatedPrincipalSchema.parse(principal);
   return getDatabase().transaction(async (transaction) => {
-    await transaction.execute(sql.raw("set local role authenticated"));    await transaction.execute(sql`select set_config('request.jwt.claim.sub', ${userId}, true)`);
-    await transaction.execute(sql`select set_config('request.jwt.claim.role', 'authenticated', true)`);
+    await transaction.execute(sql.raw("set local role authenticated"));
+    await transaction.execute(sql`select set_config('request.jwt.claim.sub', ${userId}, true)`);
     await transaction.execute(sql`select set_config('request.jwt.claim.role', 'authenticated', true)`);
     return operation(transaction);
   });
