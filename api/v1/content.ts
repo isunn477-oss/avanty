@@ -306,7 +306,7 @@ export async function handleContent(request: Request): Promise<Response> {
   if (!input.success) {
     return errorResponse(request, "Invalid editorial update", 400, "VALIDATION_ERROR");
   }
-  const { id, status, changeNote: _changeNote, ...fields } = input.data;
+  const { id, status, changeNote, ...fields } = input.data;
   if (Object.keys(fields).length === 0 && status === undefined) {
     return errorResponse(request, "No changes supplied", 400, "EMPTY_UPDATE");
   }
@@ -314,6 +314,11 @@ export async function handleContent(request: Request): Promise<Response> {
   try {
     const updated = await withAuthenticatedTransaction({ userId: principal.userId }, async (transaction) => {
       if (!(await hasPermission(transaction, "content.update"))) return null;
+      if (changeNote) {
+        await transaction.execute(
+          sql`select set_config('avanty.editorial_change_note', ${changeNote}, true)`,
+        );
+      }
       if (status === "published" && !(await hasPermission(transaction, "content.publish"))) return null;
       if (status === "archived" && !(await hasPermission(transaction, "content.delete"))) return null;
 
