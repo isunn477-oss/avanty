@@ -78,6 +78,8 @@ page = page.replace(/<meta\s+name=["']description["'][^>]*>/i, '<meta name="desc
 page = page.replace(/<link\s+rel=["']canonical["'][^>]*>/i, '<link rel="canonical" href="https://avanty-chi.vercel.app/admin/conteudo/">');
 page = page.replace(/<html\b[^>]*>/i, opening => opening.replace(/data-av-page=["'][^"']*["']/i, '').replace(/>$/, ' data-av-page="cms">'));
 
+page = page.replace('</head>', '<meta name="robots" content="noindex, nofollow">' + '</head>');
+
 const cssTag = '<link rel="stylesheet" href="/assets/avanty-cms.css?v=avanty-cms-20261222-1">';
 const jsTag = '<script defer src="/assets/avanty-cms.js?v=avanty-cms-20261222-1"></script>';
 if (!page.includes(cssTag)) page = page.replace('</head>', cssTag + '</head>');
