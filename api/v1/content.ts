@@ -8,6 +8,7 @@ import {
 import { editorialContent } from "../../db/schema/editorial.js";
 import { resolveVerifiedPrincipal, AuthPrincipalUnavailableError } from "../../src/server/auth/principal.js";
 import { problemResponse } from "../../src/server/http/problem.js";
+import { createVercelNodeHandler } from "../../src/server/http/vercel-node.js";
 
 const ContentTypeSchema = z.enum([
   "essay",
@@ -331,6 +332,4 @@ export async function handleContent(request: Request): Promise<Response> {
   }
 }
 
-export default {
-  fetch: handleContent,
-};
+export default createVercelNodeHandler(handleContent);
