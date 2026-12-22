@@ -302,7 +302,7 @@ begin
     content_id, revision, title, summary, body_markdown, status, changed_by, change_note
   ) values (
     new.id, next_revision, new.title, new.summary, new.body_markdown, new.status, auth.uid(),
-    case when tg_op = 'INSERT' then 'Initial draft' else 'Editorial update' end
+    coalesce(nullif(current_setting('avanty.editorial_change_note', true), ''), case when tg_op = 'INSERT' then 'Initial draft' else 'Editorial update' end)
   );
   return new;
 end;
