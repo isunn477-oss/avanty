@@ -124,7 +124,7 @@ const jsMarkers = [
   '/* 07 — Real economic series from the World Bank Indicators API */',
   '/* 08 — Systems maps distinguish mechanisms, hypotheses and associations */',
   '/* 09 — Editorial method flow */',
-  '/* 10 — Research desk tools for structured study and personal notes. */'
+  '/* 10 — Research desk tools for structured study and analysis. */'
 ];
 const firstJsSection = avJs.indexOf(jsMarkers[0]);
 if (firstJsSection < 0) throw new Error('First JavaScript module marker missing.');

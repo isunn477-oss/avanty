@@ -109,5 +109,5 @@ const panelByKey=new Map(panelTags.map(match=>[match[1],match[0]]));
 for(const match of tabTags){const key=match[1],tab=match[0],panel=panelByKey.get(key);if(attr(tab,'aria-controls')!==attr(panel,'id')||attr(panel,'aria-labelledby')!==attr(tab,'id')||(key==='compare')!==(attr(tab,'aria-selected')==='true')||(key==='compare')===panel.includes(' hidden>'))throw new Error('Study Studio tab/panel state mismatch: '+key)}
 fs.writeFileSync(file, html);
 console.log('AVANTY_RESEARCH_DESK_TOOLS=5/5');
-console.log('AVANTY_RESEARCH_DESK_TABS=10');
-console.log('AVANTY_STUDY_STUDIO_MAP=10/10');
+console.log('AVANTY_RESEARCH_DESK_TABS=8');
+console.log('AVANTY_STUDY_STUDIO_MAP=8/8');
