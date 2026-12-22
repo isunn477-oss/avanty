@@ -1,9 +1,9 @@
 import { z } from "zod";
-import { withAuthenticatedTransaction } from "../../../../../db/client.js";
-import { getContentBySlug, updateContent } from "../../../../../db/repositories/content.js";
-import { resolveAuthenticatedRequest } from "../../../../../src/server/auth/handlers.js";
-import { hasCmsPermission } from "../../../../../src/server/cms/permissions.js";
-import { cmsJson, cmsProblem, readCmsJson, sameOriginPost } from "../../../../../src/server/cms/http.js";
+import { withAuthenticatedTransaction } from "../../../../db/client.js";
+import { getContentBySlug, updateContent } from "../../../../db/repositories/content.js";
+import { resolveAuthenticatedRequest } from "../../../../src/server/auth/handlers.js";
+import { hasCmsPermission } from "../../../../src/server/cms/permissions.js";
+import { cmsJson, cmsProblem, readCmsJson, sameOriginPost } from "../../../../src/server/cms/http.js";
 
 const PublishSchema = z.object({
   changeNote: z.string().trim().max(500).nullable().optional(),
