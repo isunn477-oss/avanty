@@ -48,21 +48,12 @@ const RecoverySchema = z.object({
 
 const MfaVerifySchema = z.object({
   factorId: z.string().uuid(),
-  code: z.string().regex(/^\\d{6}$/),
+  code: z.string().regex(/^\d{6}$/),
 });
 
 const MfaEnrollSchema = z.object({
   friendlyName: z.string().trim().min(1).max(80).default("AVANTY Authenticator"),
 });
-
-const MfaFactorSchema = z.object({
-  id: z.string().uuid(),
-  factor_type: z.enum(["totp", "phone", "webauthn"]),
-  status: z.enum(["verified", "unverified"]),
-  friendly_name: z.string().max(80).nullable().optional(),
-});
-
-const MfaFactorsSchema = z.array(MfaFactorSchema);
 
 const MfaChallengeSchema = z.object({
   id: z.string().uuid(),
@@ -1165,13 +1156,15 @@ export async function handleLogout(request: Request): Promise<Response> {
   } catch {
     session = null;
   }
+  const pending = readPendingMfaCookie(request);
+  const revocationSession = session ?? pending?.session;
 
-  if (session) {
+  if (revocationSession) {
     try {
       const config = getSupabaseConfig();
       await supabaseAuthRequest<unknown>(config, "logout", {
         method: "POST",
-        accessToken: session.accessToken,
+        accessToken: revocationSession.accessToken,
       });
     } catch {
       // Local logout remains effective when provider-side revocation is unavailable.
