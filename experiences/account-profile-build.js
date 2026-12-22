@@ -35,6 +35,10 @@ const profileMain = `<main id="main-content">
       <input id="account-profile-name" name="displayName" type="text" autocomplete="nickname" maxlength="80" required>
       <label for="account-profile-avatar">URL segura do avatar (opcional)</label>
       <input id="account-profile-avatar" name="avatarUrl" type="url" inputmode="url" placeholder="https://…" pattern="https://.+" maxlength="2048">
+      <label for="account-profile-avatar-file">Ou envie uma imagem de perfil</label>
+      <input id="account-profile-avatar-file" name="avatarFile" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="account-profile-avatar-help">
+      <p id="account-profile-avatar-help" class="account-profile-help">JPEG, PNG ou WebP · até 5 MB. O arquivo fica em armazenamento privado.</p>
+      <img id="account-profile-avatar-preview" class="account-profile-avatar-preview" alt="Prévia da imagem de perfil" hidden>
       <button id="account-profile-submit" class="account-profile-submit" type="submit">Salvar perfil</button>
     </form>
     <p id="account-profile-status" class="account-profile-status" role="status" aria-live="polite">Verificando sua identidade…</p>
@@ -103,7 +107,7 @@ for (const asset of ['account-profile.css', 'account-profile.js']) {
   }
 }
 const profileRuntime = fs.readFileSync(path.join(assetsDir, 'account-profile.js'), 'utf8');
-if (!profileRuntime.includes('/api/v1/profile') || !profileRuntime.includes('/api/v1/notifications')) {
+if (!profileRuntime.includes('/api/v1/profile') || !profileRuntime.includes('/api/v1/notifications') || !profileRuntime.includes('/api/v1/uploads')) {
   throw new Error('AVANTY_PROFILE: profile API client missing.');
 }
 console.log('AVANTY_PROFILE_BUILD=OK route=/conta/perfil/ private_data=server-authorized');
