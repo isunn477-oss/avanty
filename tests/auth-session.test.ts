@@ -64,7 +64,7 @@ describe("encrypted authentication sessions", () => {
     expect(cookie).not.toContain(SESSION.accessToken);
     expect(cookie).not.toContain(SESSION.refreshToken);
 
-    const cookiePair = cookie.split(";")[0];
+    const cookiePair = cookie.split(";")[0] ?? "";
     const request = new Request("https://avanty.test/conta/", {
       headers: { cookie: cookiePair },
     });
