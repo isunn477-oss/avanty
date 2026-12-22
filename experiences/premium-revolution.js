@@ -29,14 +29,8 @@
   var desc=document.querySelector('meta[name="description"]');
   if(desc&&page.desc)desc.setAttribute('content',page.desc);
 
-  /* Navegação mais curta e coerente; destinos e ícones originais são preservados. */
-  var navLabels={home:'Visão geral',library:'Acervo',academy:'Formação',lab:'Pesquisa',institution:'Instituição'};
-  Object.keys(navLabels).forEach(function(key){
-    var link=document.querySelector('.nav a[data-nav="'+key+'"]');
-    if(!link)return;
-    var label=link.querySelector('span:not(.nav-icon)');
-    if(label)label.textContent=navLabels[key];
-  });
+  /* Os rótulos e ícones da navegação são definidos no HTML durante o build.
+     Não os reescreva no carregamento: isso causava a piscada com nomes antigos. */
 
   /* Título principal: texto editorial por rota, sem remover a estrutura da página. */
   var h1=document.querySelector('main h1');
