@@ -27,3 +27,9 @@
 .account-notification-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
 @media(max-width:560px){.account-notifications-heading{flex-direction:column;gap:12px}.account-notification{align-items:flex-start;gap:12px}.account-notification-read{max-width:116px;white-space:normal}.account-notification-actions{justify-content:stretch}.account-notification-actions button{flex:1}}
 @media(prefers-reduced-motion:reduce){.account-notification-read,.account-notification-secondary{transition:none}}
+
+.account-profile-help{margin:-5px 0 10px;color:var(--muted,#a7a39b);font:10px/1.6 var(--sans,Arial,sans-serif)}
+.account-profile-avatar-preview{display:block;width:88px;height:88px;margin:8px 0 16px;border:1px solid rgba(190,169,128,.38);border-radius:50%;object-fit:cover;background:rgba(190,169,128,.06)}
+.account-profile-avatar-preview[hidden]{display:none}
+.account-profile-form input[type=file]{max-width:100%;padding:10px;border:1px dashed rgba(190,169,128,.32);background:rgba(255,255,255,.025);color:var(--muted,#a7a39b);font:11px var(--sans,Arial,sans-serif)}
+.account-profile-form input[type=file]::file-selector-button{margin-right:12px;padding:8px 11px;border:1px solid rgba(190,169,128,.4);background:transparent;color:var(--text,#e9e5dd);font:10px var(--sans,Arial,sans-serif)}
