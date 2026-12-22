@@ -1,9 +1,9 @@
 import { env } from "node:process";
 import { inspectEnvironment } from "../../src/server/config/env.js";
 import { problemResponse } from "../../src/server/http/problem.js";
+import { createVercelNodeHandler } from "../../src/server/http/vercel-node.js";
 
-const healthHandler = {
-  async fetch(request: Request): Promise<Response> {
+export async function handleHealth(request: Request): Promise<Response> {
     const requestId = request.headers.get("x-vercel-id") ?? crypto.randomUUID();
 
     if (request.method !== "GET" && request.method !== "HEAD") {
@@ -39,7 +39,6 @@ const healthHandler = {
         "X-Request-Id": requestId,
       },
     });
-  },
-};
+}
 
-export default healthHandler;
+export default createVercelNodeHandler(handleHealth);
