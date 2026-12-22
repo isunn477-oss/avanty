@@ -7,7 +7,7 @@ export default defineConfig({
     coverage: {
       reporter: ["text", "html"],
       include: ["src/**/*.ts", "api/**/*.ts"],
-      exclude: ["api/v1/health.ts"]
-    }
-  }
+      exclude: ["api/v1/health.ts"],
+    },
+  },
 });
