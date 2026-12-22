@@ -1,6 +1,7 @@
 import {
   boolean,
   index,
+  uniqueIndex,
   pgTable,
   primaryKey,
   text,
@@ -33,7 +34,7 @@ export const roles = pgTable(
       .notNull()
       .defaultNow(),
   },
-  (table) => [index("roles_key_unique").on(table.key)],
+  (table) => [uniqueIndex("roles_key_unique").on(table.key)],
 );
 
 export const permissions = pgTable(
@@ -46,7 +47,7 @@ export const permissions = pgTable(
       .notNull()
       .defaultNow(),
   },
-  (table) => [index("permissions_key_unique").on(table.key)],
+  (table) => [uniqueIndex("permissions_key_unique").on(table.key)],
 );
 
 export const rolePermissions = pgTable(
