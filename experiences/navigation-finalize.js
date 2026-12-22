@@ -85,15 +85,15 @@ function rewriteNavigation(html) {
 
 
 function auditNavigation(html, file) {
-  const blocks = [...html.matchAll(/<nav\\b[^>]*>[\\s\\S]*?<\\/nav>/gi)]
+  const blocks = [...html.matchAll(/<nav\b[^>]*>[\s\S]*?<\/nav>/gi)]
     .map(match => match[0])
     .filter(block => {
-      const cls = block.match(/\\bclass=(['"])(.*?)\\1/i);
-      return cls && cls[2].split(/\\s+/).includes('nav');
+      const cls = block.match(/\bclass=(['"])(.*?)\1/i);
+      return cls && cls[2].split(/\s+/).includes('nav');
     });
   let total = 0;
   for (const block of blocks) {
-    const anchors = [...block.matchAll(/<a\\b[^>]*\\bhref=(["'])(.*?)\\1[^>]*>[\\s\\S]*?<\\/a>/gi)];
+    const anchors = [...block.matchAll(/<a\b[^>]*\bhref=(["'])(.*?)\1[^>]*>[\s\S]*?<\/a>/gi)];
     for (const [href, item] of routes) {
       const matches = anchors.filter(match => canonicalHref(match[2]) === href);
       if (matches.length !== 1)
@@ -101,7 +101,7 @@ function auditNavigation(html, file) {
       const anchor = matches[0][0];
       const label = '<span class="avanty-tab-label">' + item.label + '</span>';
       const iconCount = (anchor.match(/class="avanty-tab-icon"/g) || []).length;
-      if (!anchor.includes(label) || iconCount !== 1 || !/<span class="avanty-tab-icon"[^>]*>\\s*<svg\\b/i.test(anchor))
+      if (!anchor.includes(label) || iconCount !== 1 || !/<span class="avanty-tab-icon"[^>]*>\s*<svg\b/i.test(anchor))
         throw new Error('AVANTY_NAV_FINAL: incorrect label/icon markup for ' + item.label + ' in ' + file);
       total++;
     }
@@ -126,7 +126,7 @@ for (const file of walk(root)) {
     if (!opening[0].includes('avanty-academy-scroll')) html = html.replace(opening[0], addClass(opening[0], 'avanty-academy-scroll'));
     html = html.replace(/<\/head>/i, '<style id="avanty-academy-scroll-fix">' + css + '</style></head>');
     // Remove the former inline guard: the production CSP blocks inline scripts.
-    html = html.replace(/<script\\b[^>]*id=["']avanty-academy-scroll-guard["'][^>]*>[\\s\\S]*?<\\/script>/gi, '');
+    html = html.replace(/<script\b[^>]*id=["']avanty-academy-scroll-guard["'][^>]*>[\s\S]*?<\/script>/gi, '');
   } else if (nav.changed) {
     html = html.replace(/<\/head>/i, '<style id="avanty-navigation-final">' + css + '</style></head>');
   }
