@@ -30,6 +30,18 @@ npm run build:site
 
 O status do CI e do preview deve ser consultado no [PLATFORM-STATUS.md](PLATFORM-STATUS.md), que registra SHA, execução e deployment observados. Não considerar um resultado antigo como prova do HEAD atual.
 
+## Contrato da API
+
+A especificação OpenAPI 3.1 está versionada em [`openapi.json`](openapi.json). Ela documenta as rotas públicas, autenticação, CMS, perfil e busca, incluindo parâmetros, corpos, respostas e o esquema de sessão por cookie.
+
+Valide a cobertura do contrato em relação ao roteador de autenticação e às rotas implementadas:
+
+```bash
+npm run openapi:check
+```
+
+O comando é executado como parte de `npm run verify` e do build completo. A documentação não declara integrações externas disponíveis apenas porque a rota está descrita.
+
 ## API inicial
 
 - `GET /api/v1/health`: liveness do serviço e estado limitado das capacidades configuradas.
