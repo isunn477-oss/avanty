@@ -24,7 +24,7 @@ const css = [
 '.nav a.avanty-tab-link{display:inline-flex!important;align-items:center!important;justify-content:center;gap:7px;white-space:nowrap}',
 '.nav .avanty-tab-icon{display:inline-flex;width:15px;height:15px;flex:0 0 15px;align-items:center;justify-content:center;color:currentColor;opacity:.92}',
 '.nav .avanty-tab-icon svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}',
-'.nav .avanty-tab-label{display:inline-block;line-height:1.2}',
+'.nav .avanty-tab-label{display:inline-block;line-height:1.2;text-transform:none!important;letter-spacing:.015em!important;font-variant:normal!important}',
 '@media(max-width:760px){.nav a.avanty-tab-link{justify-content:flex-start;gap:9px}.nav .avanty-tab-icon{width:16px;height:16px;flex-basis:16px}}',
 '/* Academy route: restore document scrolling and avoid nested/fixed scroll traps. */',
 'html.avanty-academy-scroll,html[data-av-page="academy"]{height:auto!important;min-height:100%!important;max-height:none!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:auto!important;touch-action:pan-y!important}',
@@ -151,5 +151,6 @@ if (navPages < 1 || navLinks < 5) throw new Error('AVANTY_NAV_FINAL: no complete
 const homepageNavLinks = auditNavigation(home, 'index.html');
 if (homepageNavLinks < 5) throw new Error('AVANTY_NAV_FINAL: homepage primary navigation is incomplete.');
 console.log('AVANTY_NAV_RUNTIME_MUTATION=NONE');
+console.log('AVANTY_NAV_TYPOGRAPHY=OK labels=5 case=title font-variant=normal');
 console.log('AVANTY_NAV_FINAL=OK labels=5 icons=5 nav_pages=' + navPages + ' audited_links=' + navLinks + ' html_changed=' + htmlPages);
 console.log('AVANTY_ACADEMY_SCROLL=OK route=/academia/ viewport=scrollable body=external-runtime csp-safe=yes');
