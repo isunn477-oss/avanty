@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import type { DatabaseTransaction } from "../../db/client.js";
+import type { DatabaseTransaction } from "../../../db/client.js";
 
 export type CmsPermission = "content.create" | "content.update" | "content.publish";
 
