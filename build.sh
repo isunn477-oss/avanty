@@ -94,7 +94,7 @@ source=source.replace(oldResearchBehaviorGuard,newResearchBehaviorGuard);
 if(source.includes(oldResearchBehaviorGuard))throw new Error('Legacy Research Desk persistence marker assertion remains.');
 const retiredResearchMarkers=['avanty-research-collections-v1','avanty-research-notes-v1','avanty-formation-notebook-v1','legacy-caderno-migration-v1','initFormationNotebook','data-formation-notebook','formation-notebook','av-note-save','av-note-body','av-note-list','av-note-export','av-note-clear','av-collection-create','av-collection-list','av-collection-add-note'];
 const retiredResearchAudit="for (const marker of retiredResearchMarkers) if (labJs.includes(marker)) throw new Error('Retired Caderno behavior remains in generated Laboratory bundle: ' + marker);";
-source=source.replace(newResearchBehaviorGuard,newResearchBehaviorGuard+'\\n'+retiredResearchAudit);
+source=source.replace(newResearchBehaviorGuard,newResearchBehaviorGuard+String.fromCharCode(10)+retiredResearchAudit);
 console.log('AVANTY_LEGACY_RESEARCH_DESK_PERSISTENCE_GUARD=UPDATED');
 console.log('AVANTY_LEGACY_RESEARCH_DESK_GUARD=UPDATED tabs=8 panels=8');
 const archivedRouteBundleVersions='avanty-route-bundles-20261216-1|avanty-research-maps-20261218-1|avanty-research-maps-20261218-2';
