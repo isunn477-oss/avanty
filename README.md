@@ -76,7 +76,8 @@ A implementação em desenvolvimento inclui:
 - CMS editorial em `/admin/conteudo/`, com rascunho, revisão, publicação, arquivamento, taxonomia e histórico de versões.
 - Perfil em `/conta/perfil/`, com `GET/PATCH /api/v1/profile`.
 - Busca full-text em `GET /api/v1/search`, limitada a conteúdo publicado.
-- Caixa de notificações em `GET/PATCH /api/v1/notifications`: eventos editoriais, lista paginada, contador de não lidas e marcação de leitura com RLS por usuário. A migration `20261222000400_notifications.sql` precisa ser aplicada no Supabase real antes de ativar o serviço.
+- Caixa de notificações em `GET/PATCH /api/v1/notifications`: eventos editoriais, lista paginada, contador de não lidas e marcação de leitura com RLS por usuário.
+- Avatar com upload no perfil: intenção assinada, envio direto ao bucket privado, referência `storage://` vinculada à própria conta, URL temporária de visualização e remoção.
 
 O CMS foi exercitado em testes automatizados/PGlite. Perfil e busca possuem implementação e testes no repositório. A validação com Supabase externo, usuários reais e RLS real ainda é necessária. Não tratar esses módulos como serviços ativos em produção antes dessa validação.
 
@@ -88,7 +89,7 @@ O CMS foi exercitado em testes automatizados/PGlite. Perfil e busca possuem impl
 - **Fase 3:** handlers de autenticação e testes automatizados implementados; provedores externos e contas reais pendentes.
 - **Fase 4:** CMS implementado e testado localmente; integração externa pendente.
 - **Fase 5A:** perfil e pesquisa implementados; validação externa pendente.
-- **Fase 5B:** notificações internas e eventos do CMS implementados no código e testados em PGlite; Storage privado, uploads, URLs assinadas, e-mail transacional e push ainda pendentes.
+- **Fase 5B:** notificações internas, bucket privado, APIs assinadas e upload de avatar no perfil implementados e testados localmente com mocks/PGlite; Supabase real, inspeção MIME no servidor, e-mail transacional e push pendentes.
 - **Fase 6:** e-commerce e pagamentos pendentes.
 - **Fase 7:** administração e auditoria parcialmente implementadas; escopo restante pendente.
 - **Fase 8:** IA, filas, PWA, internacionalização e governança de privacidade pendentes.
@@ -96,7 +97,7 @@ O CMS foi exercitado em testes automatizados/PGlite. Perfil e busca possuem impl
 
 ## Situação de publicação
 
-A branch de evolução possui CI aprovado e preview Vercel em estado `READY` no SHA registrado em [PLATFORM-STATUS.md](PLATFORM-STATUS.md). Isso não significa que a PR foi integrada nem que a produção recebeu as alterações.
+O build local no snapshot `62b7aba` passou com 36 arquivos de teste e 92 testes aprovados. O CI #179 para o HEAD sincronizado estava pendente na última consulta. O preview Vercel mais recente em `READY` é anterior às alterações recentes. Isso não significa que a PR foi integrada nem que a produção recebeu as alterações.
 
 O Supabase externo e as variáveis de ambiente ainda precisam ser provisionados e testados. Nenhuma métrica de Lighthouse, WCAG, carga, RPO/RTO, restauração ou Web Vitals deve ser declarada como atingida sem medição documentada.
 
