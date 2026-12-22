@@ -65,10 +65,16 @@ beforeEach(() => {
     const url = new URL(input instanceof Request ? input.url : String(input));
     const method = init?.method ?? (input instanceof Request ? input.method : "GET");
 
-    if (url.pathname.endsWith("/auth/v1/token") && url.searchParams.get("grant_type") === "password") {
+    if (
+      url.pathname.endsWith("/auth/v1/token") &&
+      url.searchParams.get("grant_type") === "password"
+    ) {
       return jsonResponse(providerSession);
     }
-    if (url.pathname.endsWith("/auth/v1/token") && url.searchParams.get("grant_type") === "refresh_token") {
+    if (
+      url.pathname.endsWith("/auth/v1/token") &&
+      url.searchParams.get("grant_type") === "refresh_token"
+    ) {
       return jsonResponse({
         ...providerSession,
         access_token: "rotated-access-token",
@@ -201,10 +207,12 @@ describe("server-managed Supabase authentication", () => {
     const cookie = response.headers.get("set-cookie") ?? "";
 
     expect(response.status).toBe(200);
-    expect(fetchMock.mock.calls.some(([input]) => {
-      const url = new URL(input instanceof Request ? input.url : String(input));
-      return url.searchParams.get("grant_type") === "refresh_token";
-    })).toBe(true);
+    expect(
+      fetchMock.mock.calls.some(([input]) => {
+        const url = new URL(input instanceof Request ? input.url : String(input));
+        return url.searchParams.get("grant_type") === "refresh_token";
+      }),
+    ).toBe(true);
     expect(cookie).toContain("HttpOnly");
   });
 
@@ -257,10 +265,12 @@ describe("server-managed Supabase authentication", () => {
     expect(response.status).toBe(200);
     expect(body.updated).toBe(true);
     expect(body.user.role).toBe("reader");
-    expect(fetchMock.mock.calls.some(([input, init]) => {
-      const url = new URL(input instanceof Request ? input.url : String(input));
-      return url.pathname.endsWith("/auth/v1/user") && init?.method === "PUT";
-    })).toBe(true);
+    expect(
+      fetchMock.mock.calls.some(([input, init]) => {
+        const url = new URL(input instanceof Request ? input.url : String(input));
+        return url.pathname.endsWith("/auth/v1/user") && init?.method === "PUT";
+      }),
+    ).toBe(true);
   });
 
   it("clears the local session cookie even when remote logout fails", async () => {
