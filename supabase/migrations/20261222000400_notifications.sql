@@ -38,6 +38,26 @@ create policy "notifications_update_self"
   using (auth.uid() = user_id)
   with check (auth.uid() = user_id);
 
+-- The recipient is immutable even if a future grant or policy is broadened.
+create or replace function public.prevent_notification_recipient_change()
+returns trigger
+language plpgsql
+set search_path = ''
+as $
+begin
+  if new.user_id is distinct from old.user_id then
+    raise exception 'notification recipient is immutable' using errcode = '42501';
+  end if;
+  return new;
+end;
+$;
+
+revoke all on function public.prevent_notification_recipient_change() from public, anon, authenticated;
+
+create trigger notifications_recipient_immutable
+before update of user_id on public.notifications
+for each row execute function public.prevent_notification_recipient_change();
+
 -- The trigger runs with the migration-owned function role. Client roles cannot
 -- insert notifications directly or choose another user's recipient.
 create or replace function public.emit_editorial_notifications()
