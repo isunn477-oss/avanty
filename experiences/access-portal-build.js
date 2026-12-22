@@ -63,12 +63,12 @@ const portalMain = `<main id="main-content">
 <label for="auth-new-password" data-field="new-password" hidden>Nova senha</label>
 <input id="auth-new-password" name="newPassword" type="password" autocomplete="new-password" minlength="12" placeholder="Mínimo de 12 caracteres" data-field="new-password" hidden>
 <button class="access-submit" type="submit" id="auth-submit">Entrar na AVANTY <span aria-hidden="true">→</span></button>
+</form>
 <div class="access-social" aria-label="Entrar com provedor externo">
 <button type="button" id="auth-google" class="access-social-button">Continuar com Google</button>
 <button type="button" id="auth-github" class="access-social-button">Continuar com GitHub</button>
 </div>
 </div>
-</form>
 <form id="auth-mfa-form" class="access-mfa-panel" hidden>
 <p class="access-kicker">VERIFICAÇÃO EM DUAS ETAPAS</p>
 <h2>Confirme sua identidade.</h2>
