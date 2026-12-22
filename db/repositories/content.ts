@@ -163,17 +163,6 @@ export async function updateContent(
 
   if (!current) return null;
 
-  await transaction.insert(contentVersions).values({
-    contentId: current.id,
-    version: current.version,
-    title: current.title,
-    excerpt: current.excerpt,
-    body: current.body,
-    status: current.status,
-    changedBy: input.changedBy,
-    changeNote: input.changeNote ?? "Snapshot automático antes da edição",
-  });
-
   const nextStatus = input.status ?? current.status;
   const values = {
     ...(input.title !== undefined ? { title: input.title } : {}),
@@ -202,7 +191,20 @@ export async function updateContent(
     .where(eq(content.id, input.id))
     .returning();
 
-  return updated ?? null;
+  if (!updated) return null;
+
+  await transaction.insert(contentVersions).values({
+    contentId: updated.id,
+    version: updated.version,
+    title: updated.title,
+    excerpt: updated.excerpt,
+    body: updated.body,
+    status: updated.status,
+    changedBy: input.changedBy,
+    changeNote: input.changeNote ?? "Snapshot após edição",
+  });
+
+  return updated;
 }
 
 export async function listContentVersions(
