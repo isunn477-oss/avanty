@@ -174,26 +174,73 @@ library.html=library.html.replace('Acervo integrado / fontes e referências','Fo
 library.html=library.html.replace('Caderno de autores · Biblioteca','Caderno de autores · Formação');
 library.html=library.html.replace('O antigo Acervo passa a fazer parte da Biblioteca. As referências, fontes e caminhos de pesquisa permanecem acessíveis em continuidade com os temas e autores.','A Formação reúne campos de estudo, autores, tradições, documentos e caminhos de pesquisa em um percurso integrado.');
 
-const constellation = `
-<section class="av-constellation-section section" data-av-experience="thinker-constellation" id="constelacao-intelectual" aria-labelledby="av-constellation-title"><div class="wrap">
- <div class="av-feature-head"><div><span class="av-eyebrow">INTELLECTUAL ARCHIVE · REDE DE IDEIAS</span><h2 id="av-constellation-title">Pensadores em <em>relação.</em></h2></div><p>Explore um recorte curatorial do acervo. As conexões indicam tradições, debates e problemas compartilhados — não equivalem automaticamente a influência direta.</p></div>
- <div class="av-constellation-toolbar">
-  <div class="av-constellation-filters" role="group" aria-label="Filtrar elementos do mapa"><button type="button" data-graph-filter="all" aria-pressed="true">Tudo</button><button type="button" data-graph-filter="thinker" aria-pressed="false">Pensadores</button><button type="button" data-graph-filter="concept" aria-pressed="false">Conceitos</button></div>
-  <label class="av-graph-search"><span>⌕</span><input id="av-graph-search" type="search" placeholder="Encontrar pessoa ou ideia..." aria-label="Buscar na constelação"><kbd>/</kbd></label>
- </div>
- <div class="av-graph-relation-filters" role="group" aria-label="Filtrar natureza das relações">
-  <button type="button" data-graph-relation="all" aria-pressed="true">Todas as conexões</button><button type="button" data-graph-relation="documented" aria-pressed="false">Vínculos documentados</button><button type="button" data-graph-relation="dialogue" aria-pressed="false">Debates e críticas</button><button type="button" data-graph-relation="tradition" aria-pressed="false">Tradições</button><button type="button" data-graph-relation="comparison" aria-pressed="false">Comparações</button><button type="button" data-graph-relation="concept" aria-pressed="false">Ligações conceituais</button>
- </div>
- <div class="av-constellation-layout">
-  <div class="av-graph-stage">
-   <svg id="av-knowledge-graph" viewBox="0 0 1200 760" role="group" aria-label="Mapa de relações intelectuais com retratos, conceitos e conexões justificadas"></svg>
-   <div class="av-graph-view-controls"><button type="button" data-graph-zoom="-1" aria-label="Diminuir zoom">−</button><button type="button" data-graph-reset aria-label="Centralizar mapa">100%</button><button type="button" data-graph-zoom="1" aria-label="Aumentar zoom">＋</button><span>ARRASTE PARA EXPLORAR · SELECIONE UM NÓ PARA VER AS FONTES</span></div>
-   <div class="av-graph-legend"><span><i class="av-legend-dot thinker"></i>Pensador · retrato de acervo</span><span><i class="av-legend-dot concept"></i>Conceito</span><span><i class="av-legend-line av-edge-documented"></i>Contato ou leitura documentada</span><span><i class="av-legend-line av-edge-dialogue"></i>Debate / tradição</span><span><i class="av-legend-line av-edge-comparison"></i>Comparação temática</span><span><i class="av-legend-line av-edge-concept"></i>Ligação conceitual</span></div>
+constellation = `<section class="av-constellation-section section" data-av-experience="thinker-constellation" id="constelacao-intelectual" aria-labelledby="av-constellation-title">
+ <div class="wrap">
+  <header class="av-constellation-hero">
+   <div class="av-constellation-intro">
+    <span class="av-eyebrow">ATLAS INTELECTUAL · REDE DE IDEIAS</span>
+    <h2 id="av-constellation-title">Pensadores em <em>relação.</em></h2>
+    <p>Ideias não surgem no vazio. Explore diálogos, críticas, tradições e aproximações entre autores — com contexto, fundamento e fonte para cada vínculo.</p>
+    <div class="av-constellation-principle"><span></span> Comparação não é influência. Toda relação tem uma natureza explícita.</div>
+   </div>
+   <div class="av-constellation-stats" aria-label="Dimensão do mapa intelectual">
+    <div><strong data-graph-stat="thinkers">20</strong><span>Pensadores</span></div>
+    <div><strong data-graph-stat="concepts">07</strong><span>Conceitos</span></div>
+    <div><strong data-graph-stat="relations">25</strong><span>Relações</span></div>
+   </div>
+  </header>
+  <div class="av-constellation-workbench">
+   <div class="av-graph-toolbar">
+    <label class="av-graph-search"><span aria-hidden="true">⌕</span><input id="av-graph-search" type="search" placeholder="Buscar pensador, conceito ou relação..." aria-label="Buscar no mapa intelectual" autocomplete="off"><kbd>/</kbd></label>
+    <div class="av-constellation-filters" role="group" aria-label="Filtrar elementos do mapa">
+     <button type="button" data-graph-filter="all" aria-pressed="true">Tudo <span>27</span></button>
+     <button type="button" data-graph-filter="thinker" aria-pressed="false">Pensadores</button>
+     <button type="button" data-graph-filter="concept" aria-pressed="false">Conceitos</button>
+    </div>
+   </div>
+   <div class="av-graph-relation-bar">
+    <span class="av-graph-filter-label">Natureza do vínculo</span>
+    <div class="av-graph-relation-filters" role="group" aria-label="Filtrar natureza das relações">
+     <button type="button" data-graph-relation="all" aria-pressed="true">Todas</button>
+     <button type="button" data-graph-relation="documented" aria-pressed="false"><i class="av-relation-key documented"></i> Documentados</button>
+     <button type="button" data-graph-relation="dialogue" aria-pressed="false"><i class="av-relation-key dialogue"></i> Debates</button>
+     <button type="button" data-graph-relation="tradition" aria-pressed="false"><i class="av-relation-key tradition"></i> Tradições</button>
+     <button type="button" data-graph-relation="comparison" aria-pressed="false"><i class="av-relation-key comparison"></i> Comparações</button>
+     <button type="button" data-graph-relation="concept" aria-pressed="false"><i class="av-relation-key concept"></i> Conceitos</button>
+    </div>
+   </div>
+   <div class="av-graph-statusline">
+    <span id="av-graph-results" aria-live="polite">27 registros · 25 relações</span>
+    <div class="av-graph-view-toggle" role="group" aria-label="Modo de exploração">
+     <button type="button" data-graph-view="map" aria-pressed="true"><span aria-hidden="true">⌘</span> Mapa</button>
+     <button type="button" data-graph-view="list" aria-pressed="false"><span aria-hidden="true">☷</span> Lista</button>
+    </div>
+   </div>
+   <div class="av-constellation-layout">
+    <div class="av-graph-stage">
+     <div class="av-graph-stage-head"><span>REDE DE PENSAMENTO</span><span>SELECIONE UM NÓ PARA INVESTIGAR</span></div>
+     <div class="av-graph-canvas-wrap"><svg id="av-knowledge-graph" viewBox="0 0 1200 760" role="group" aria-label="Mapa de relações intelectuais com retratos, conceitos e conexões justificadas"></svg></div>
+     <div class="av-graph-list" id="av-graph-list" hidden aria-label="Registros do mapa intelectual"></div>
+     <div class="av-graph-view-controls">
+      <div class="av-graph-zoom-controls"><button type="button" data-graph-zoom="-1" aria-label="Diminuir zoom">−</button><button type="button" data-graph-reset aria-label="Centralizar mapa">100%</button><button type="button" data-graph-zoom="1" aria-label="Aumentar zoom">＋</button></div>
+      <span>ARRASTE PARA EXPLORAR · SELECIONE UM NÓ PARA VER AS FONTES</span>
+     </div>
+     <div class="av-graph-legend">
+      <span><i class="av-legend-dot thinker"></i>Pensador</span><span><i class="av-legend-dot concept"></i>Conceito</span>
+      <span><i class="av-legend-line av-edge-documented"></i>Documentado</span><span><i class="av-legend-line av-edge-dialogue"></i>Debate / tradição</span><span><i class="av-legend-line av-edge-comparison"></i>Comparação</span>
+     </div>
+    </div>
+    <aside class="av-graph-detail" id="av-graph-detail" aria-live="polite" aria-label="Detalhes do registro selecionado">
+     <div class="av-graph-detail-top"><small>LEITURA EM CONTEXTO</small><span class="av-graph-detail-index">01 / 27</span></div>
+     <div class="av-graph-detail-empty"><span class="av-graph-detail-symbol">✳</span><h3>Uma ideia nunca está isolada.</h3><p>Selecione um pensador ou conceito para compreender seu contexto, sua obra e os vínculos que o aproximam — ou afastam — de outras ideias.</p></div>
+     <div class="av-graph-detail-relations" id="av-graph-relations"></div>
+     <a class="av-graph-open-link" id="av-graph-open" href="#pensadores-na-biblioteca">Abrir registro completo <span aria-hidden="true">↗</span></a>
+    </aside>
+   </div>
+   <footer class="av-graph-foot"><span>CURADORIA · CONTEXTO · FONTES</span><span>AS RELAÇÕES NÃO SUBSTITUEM A LEITURA DAS OBRAS.</span></footer>
   </div>
-  <aside class="av-graph-detail" id="av-graph-detail" aria-live="polite"><small>MAPA DE RELAÇÕES · SELECIONE UM REGISTRO</small><h3>Uma ideia nunca está isolada.</h3><p>Os vínculos são classificados e acompanhados de justificativa e referência. Comparação temática não significa influência histórica.</p><div class="av-graph-detail-relations" id="av-graph-relations"></div><a id="av-graph-open" href="#pensadores-na-biblioteca">Continuar na Formação ↗</a></aside>
  </div>
- <div class="av-graph-foot"><span>RECORTE CURATORIAL · CONEXÕES TEMÁTICAS</span><span>O MAPA PODE SER AMPLIADO À MEDIDA QUE O ACERVO CRESCE</span></div>
-</div></section>`;
+</section>`
 insertOnce(library,'<section class="section thinkers-library"',constellation,'thinker-constellation');
 const lab=read('laboratorio/index.html');
 const legacyCompareHeading='<div class="lab-section-head"><div><div class="eyebrow">01 / Comparação conceitual</div>';

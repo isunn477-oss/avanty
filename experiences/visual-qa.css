@@ -620,3 +620,145 @@ html body main [data-av-experience="systems-causality"] .av-system-builder butto
 html body main [data-av-experience="systems-causality"] .av-system-builder>span{grid-column:1/-1!important}
 @media(max-width:1000px){html body main [data-av-experience="systems-causality"] .av-system-builder{grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:end!important}html body main [data-av-experience="systems-causality"] .av-system-builder label{grid-column:1/-1!important}html body main [data-av-experience="systems-causality"] .av-system-builder>span{grid-column:1/-1!important}}
 @media(max-width:620px){html body main [data-av-experience="systems-causality"] .av-system-builder{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}html body main [data-av-experience="systems-causality"] .av-system-builder>*{grid-column:1!important}}
+/* AVANTY_THINKER_RELATIONS_ATLAS_V2 — editorial atlas, dual reading modes. */
+.av-constellation-section{--av-rel-line:rgba(202,174,137,.18);--av-rel-gold:#d3b38d;position:relative;isolation:isolate;overflow:hidden;padding:clamp(58px,7vw,92px) 0!important;background:radial-gradient(ellipse at 84% 5%,rgba(111,53,70,.15),transparent 34%),radial-gradient(ellipse at 2% 52%,rgba(116,88,57,.08),transparent 30%),linear-gradient(180deg,#121314,#0e1011)!important;border-block:1px solid var(--av-rel-line);color:#f0e9de}
+.av-constellation-section:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;opacity:.16;background-image:radial-gradient(rgba(224,203,175,.35) .55px,transparent .7px);background-size:18px 18px;mask-image:linear-gradient(180deg,black,transparent 82%)}
+.av-constellation-section>.wrap{width:min(1320px,calc(100% - 72px))!important;max-width:1320px!important;margin-inline:auto!important}
+.av-constellation-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:clamp(32px,5vw,74px);padding:0 0 clamp(32px,4vw,48px);margin:0 0 28px;border-bottom:1px solid var(--av-rel-line)}
+.av-constellation-intro{max-width:760px}
+.av-constellation-section .av-eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--av-rel-gold)!important;font-size:9px!important;font-weight:650;letter-spacing:.22em!important;text-transform:uppercase}
+.av-constellation-section .av-eyebrow:before{content:"";width:25px;height:1px;background:var(--av-rel-gold)}
+.av-constellation-section #av-constellation-title{margin:15px 0 14px!important;color:#f2ece2!important;font:400 clamp(42px,5.4vw,72px)/.98 var(--avx-serif,Georgia,serif)!important;letter-spacing:-.045em!important}
+.av-constellation-section #av-constellation-title em{color:#d2b28d!important;font-style:italic}
+.av-constellation-intro>p{max-width:680px;margin:0!important;color:#b9b0a6!important;font-size:14px!important;line-height:1.85!important}
+.av-constellation-principle{display:flex;align-items:center;gap:9px;margin-top:20px;color:#d2c3ae;font-size:10px;letter-spacing:.035em}
+.av-constellation-principle span{width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:#a8c0b2;box-shadow:0 0 14px rgba(168,192,178,.55)}
+.av-constellation-stats{display:grid;grid-template-columns:repeat(3,minmax(74px,1fr));min-width:285px;margin-bottom:4px;border:1px solid var(--av-rel-line);background:linear-gradient(130deg,rgba(255,255,255,.035),rgba(255,255,255,.008))}
+.av-constellation-stats>div{display:flex;flex-direction:column;gap:5px;padding:15px 16px;border-right:1px solid var(--av-rel-line)}
+.av-constellation-stats>div:last-child{border-right:0}
+.av-constellation-stats strong{font:500 30px/1 var(--avx-serif,Georgia,serif);color:#ead5b8;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.av-constellation-stats span{color:#91877e;font-size:8px;letter-spacing:.13em;text-transform:uppercase;white-space:nowrap}
+.av-constellation-workbench{padding:clamp(16px,2vw,25px);border:1px solid rgba(206,178,141,.20);background:linear-gradient(145deg,rgba(27,28,28,.94),rgba(17,19,20,.98));box-shadow:0 28px 80px rgba(0,0,0,.19)}
+.av-graph-toolbar{display:grid;grid-template-columns:minmax(260px,1fr) auto;gap:16px;align-items:center;padding-bottom:17px;border-bottom:1px solid rgba(202,174,137,.12)}
+.av-graph-search{display:flex!important;align-items:center!important;gap:11px!important;min-height:48px!important;padding:0 14px!important;border:1px solid rgba(214,190,158,.18)!important;background:#111415!important;color:#ded1c0!important}
+.av-graph-search:focus-within{border-color:rgba(211,179,141,.58)!important;box-shadow:0 0 0 3px rgba(211,179,141,.08)}
+.av-graph-search>span{font-size:23px!important;color:var(--av-rel-gold)!important;line-height:1}
+.av-graph-search input{width:100%!important;min-width:0!important;height:44px!important;padding:0!important;border:0!important;outline:0!important;background:transparent!important;color:#f0e9de!important;font-size:12px!important;box-shadow:none!important}
+.av-graph-search input::placeholder{color:#817a72!important}
+.av-graph-search kbd{display:grid;place-items:center;min-width:24px;height:24px;border:1px solid rgba(214,190,158,.2);color:#a89a88;font:10px var(--avx-mono,monospace)}
+.av-constellation-filters{display:flex!important;align-items:center;gap:5px!important;flex-wrap:wrap}
+.av-constellation-filters button,.av-graph-relation-filters button{display:inline-flex!important;align-items:center;justify-content:center;gap:7px;min-height:34px!important;padding:0 12px!important;border:1px solid transparent!important;border-radius:2px!important;background:transparent!important;color:#a8a096!important;font:600 9px/1 var(--avx-sans,Arial,sans-serif)!important;letter-spacing:.07em!important;text-transform:uppercase!important;transition:background .18s,border-color .18s,color .18s}
+.av-constellation-filters button:hover,.av-graph-relation-filters button:hover{border-color:rgba(211,179,141,.28)!important;color:#f1e4d1!important}
+.av-constellation-filters button[aria-pressed=true],.av-graph-relation-filters button[aria-pressed=true]{border-color:rgba(211,179,141,.45)!important;background:rgba(211,179,141,.10)!important;color:#ead5b8!important}
+.av-constellation-filters button span{padding-left:6px;color:#d5b894;font:10px var(--avx-mono,monospace)}
+.av-graph-relation-bar{display:flex;align-items:center;gap:18px;min-height:53px;padding:9px 0;border-bottom:1px solid rgba(202,174,137,.10)}
+.av-graph-filter-label{flex:0 0 auto;color:#827a71;font-size:8px;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
+.av-graph-relation-filters{display:flex!important;align-items:center;gap:4px!important;flex-wrap:wrap}
+.av-graph-relation-filters button{min-height:29px!important;padding:0 9px!important;font-size:8px!important}
+.av-relation-key{width:6px;height:6px;border-radius:50%;background:#c8a87e}
+.av-relation-key.dialogue{background:#9a7f9b}.av-relation-key.tradition{background:#92a99b}.av-relation-key.comparison{background:#8b9eb5}.av-relation-key.concept{background:#8eaaa9}
+.av-graph-statusline{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;color:#a89d91;font-size:9px;letter-spacing:.07em}
+.av-graph-statusline #av-graph-results{font-variant-numeric:tabular-nums}
+.av-graph-view-toggle{display:inline-flex;gap:3px;padding:3px;border:1px solid rgba(202,174,137,.16);background:#111415}
+.av-graph-view-toggle button{display:inline-flex;align-items:center;gap:7px;min-height:29px;padding:0 12px;border:0;background:transparent;color:#8f877d;font-size:9px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.av-graph-view-toggle button[aria-pressed=true]{background:rgba(211,179,141,.15);color:#ead5b8}
+.av-graph-view-toggle button span{font-size:12px}
+.av-constellation-layout{display:grid!important;grid-template-columns:minmax(0,1.75fr) minmax(290px,.82fr)!important;gap:17px!important;align-items:start!important}
+.av-graph-stage{min-width:0;min-height:0!important;padding:13px!important;border:1px solid rgba(202,174,137,.15)!important;background:linear-gradient(180deg,#121617,#0d1112)!important}
+.av-graph-stage-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:3px 5px 13px;color:#93887d;font-size:8px;font-weight:700;letter-spacing:.16em}
+.av-graph-stage-head span:first-child{color:#d1b18a}
+.av-graph-canvas-wrap{position:relative;overflow:auto;overscroll-behavior:contain;border:1px solid rgba(202,174,137,.10);background:radial-gradient(ellipse at 50% 45%,rgba(110,63,74,.12),transparent 48%),linear-gradient(rgba(211,179,141,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(211,179,141,.035) 1px,transparent 1px),#0e1213;background-size:auto,44px 44px,44px 44px,auto}
+#av-knowledge-graph{display:block;width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:1200/760;max-height:660px;touch-action:pan-x pan-y}
+#av-knowledge-graph[hidden],#av-graph-list[hidden]{display:none!important}
+.av-graph-chronology-line{stroke:rgba(207,180,146,.2)!important}
+.av-graph-chronology-label,.av-graph-chronology-note,.av-graph-cluster-label{fill:#887f75!important;letter-spacing:.12em}
+.av-graph-cluster{fill:rgba(255,255,255,.012)!important;stroke:rgba(202,174,137,.10)!important;stroke-dasharray:2 8}
+.av-graph-edge{stroke-opacity:.55!important;stroke-width:1.35!important;transition:stroke-opacity .2s,stroke-width .2s}
+.av-graph-edge-group.is-related .av-graph-edge,.av-graph-edge-group:hover .av-graph-edge{stroke-opacity:1!important;stroke-width:2.6!important}
+.av-graph-edge-label{opacity:0!important;fill:#ddc8a9!important;font-size:10px!important;paint-order:stroke;stroke:#0e1213;stroke-width:3px}
+.av-graph-edge-group.is-related .av-graph-edge-label,.av-graph-edge-group:hover .av-graph-edge-label{opacity:1!important}
+.av-graph-node{cursor:pointer;outline:none}
+.av-graph-node:focus-visible circle,.av-graph-node:focus-visible rect{stroke:#f0d7b4!important;stroke-width:3!important}
+.av-graph-node text{font-family:var(--avx-sans,Arial,sans-serif)!important}
+.av-graph-node-label{font-size:11px!important;font-weight:650!important;fill:#eee5d9!important}
+.av-graph-node-era{font-size:8px!important;fill:#a79a8d!important;letter-spacing:.035em}
+.av-graph-concept-node{fill:#162120!important;stroke:#8fa99d!important;stroke-width:1.4!important}
+.av-graph-concept-label{font-size:10px!important;font-weight:700!important;fill:#d9e4dc!important}
+.av-graph-node-halo{fill:rgba(211,179,141,.09)!important;stroke:rgba(211,179,141,.22)!important}
+.av-graph-node-ring{fill:url(#av-graph-node-glow)!important;stroke:#c4a27b!important}
+.av-graph-node-image-ring{fill:none!important;stroke:#e2c49d!important;stroke-width:1.3!important}
+.av-graph-node.is-active .av-graph-node-ring,.av-graph-node:hover .av-graph-node-ring{stroke:#f0d7b4!important;stroke-width:3!important}
+.av-graph-view-controls{display:flex!important;align-items:center;justify-content:space-between;gap:12px;padding:11px 5px 9px!important}
+.av-graph-zoom-controls{display:flex;gap:4px}
+.av-graph-zoom-controls button{min-width:31px;height:29px;padding:0 8px;border:1px solid rgba(202,174,137,.18);background:#15191a;color:#d7c1a4;font-size:13px;cursor:pointer}
+.av-graph-zoom-controls button[data-graph-reset]{min-width:49px;color:#9d9488;font:9px var(--avx-mono,monospace)}
+.av-graph-view-controls>span{color:#716e68;font-size:7px;letter-spacing:.13em;text-align:right}
+.av-graph-legend{display:flex!important;flex-wrap:wrap;gap:8px 14px!important;padding:11px 5px 4px!important;border-top:1px solid rgba(202,174,137,.10)}
+.av-graph-legend>span{display:inline-flex;align-items:center;gap:6px;color:#9b9389!important;font-size:8px!important;letter-spacing:.035em}
+.av-legend-dot{width:6px!important;height:6px!important;border-radius:50%;background:#c8a87e}
+.av-legend-dot.concept{background:#92aaa2!important}
+.av-legend-line{width:14px!important;height:2px!important;background:#c8a87e}
+.av-legend-line.av-edge-dialogue{background:#9a7f9b!important}.av-legend-line.av-edge-comparison{background:#8b9eb5!important}.av-legend-line.av-edge-concept{background:#8eaaa9!important}
+.av-graph-detail{position:sticky;top:94px;align-self:start!important;min-width:0;max-height:min(790px,calc(100vh - 120px));overflow:auto;padding:21px!important;border:1px solid rgba(202,174,137,.20)!important;background:radial-gradient(ellipse at 100% 0,rgba(123,67,78,.16),transparent 44%),linear-gradient(160deg,#1a1c1d,#111415)!important;box-shadow:0 18px 55px rgba(0,0,0,.16)}
+.av-graph-detail-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:15px;border-bottom:1px solid rgba(202,174,137,.14)}
+.av-graph-detail-top small,.av-graph-detail>small{color:#c4a47f!important;font-size:8px!important;font-weight:750;letter-spacing:.17em!important}
+.av-graph-detail-index{color:#756f68;font:9px var(--avx-mono,monospace)}
+.av-graph-detail h3{margin:18px 0 9px!important;color:#f0e8dc!important;font:400 29px/1.06 var(--avx-serif,Georgia,serif)!important;letter-spacing:-.025em}
+.av-graph-detail p{color:#b5aaa0!important;font-size:11px!important;line-height:1.8!important}
+.av-graph-detail-empty{padding:24px 0 10px}
+.av-graph-detail-symbol{display:grid;place-items:center;width:38px;height:38px;border:1px solid rgba(202,174,137,.23);border-radius:50%;color:#d7b991;font-size:18px}
+.av-graph-detail.has-selection .av-graph-detail-empty{padding:12px 0 0}
+.av-graph-detail.has-selection .av-graph-detail-symbol{display:none}
+.av-graph-portrait{margin:16px 0 13px!important}
+.av-graph-portrait img{display:block;width:100%;max-height:190px;object-fit:cover;filter:saturate(.72);border:1px solid rgba(202,174,137,.19)}
+.av-graph-portrait figcaption{margin-top:7px;color:#8e857b;font-size:8px;line-height:1.5}
+.av-graph-work{display:grid;gap:5px;margin:14px 0 17px;padding:12px 13px;border-left:2px solid #b18a66;background:rgba(211,179,141,.055)}
+.av-graph-work small{color:#bda17f;font-size:7px;font-weight:750;letter-spacing:.14em}
+.av-graph-work strong{color:#e8ddcf;font-size:10px;font-weight:600;line-height:1.5}
+.av-graph-rel-list{display:grid;gap:8px;margin-top:17px}
+.av-graph-rel-list>small{margin-bottom:2px;color:#c5a681!important;font-size:8px!important;font-weight:750;letter-spacing:.14em}
+.av-graph-relation-card{padding:10px 11px!important;border:1px solid rgba(202,174,137,.12)!important;background:rgba(255,255,255,.025)!important}
+.av-graph-relation-card button{color:#e6dacb!important;font-size:10px!important;font-weight:650}
+.av-graph-relation-card p{margin:5px 0 0!important;color:#a99f94!important;font-size:9px!important;line-height:1.65!important}
+.av-graph-relation-card small{color:#bda17f!important;font-size:7px!important;letter-spacing:.10em}
+.av-graph-relation-card a{color:#d4b58f!important;font-size:8px!important}
+.av-graph-open-link{display:flex!important;align-items:center;justify-content:space-between;gap:10px;margin-top:18px!important;padding:12px 13px!important;border:1px solid rgba(211,179,141,.34)!important;background:rgba(211,179,141,.08)!important;color:#e1c6a2!important;font-size:9px!important;font-weight:750;letter-spacing:.10em;text-transform:uppercase;text-decoration:none!important}
+.av-graph-open-link span{font-size:14px}
+.av-graph-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:660px;overflow:auto;padding:12px;background:linear-gradient(rgba(211,179,141,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(211,179,141,.035) 1px,transparent 1px),#0e1213;background-size:42px 42px}
+.av-graph-list-card{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:11px;align-items:center;min-width:0;padding:12px;border:1px solid rgba(202,174,137,.14);background:rgba(20,24,25,.92);text-align:left;cursor:pointer;transition:border-color .18s,background .18s,transform .18s}
+.av-graph-list-card:hover,.av-graph-list-card.is-active{border-color:rgba(211,179,141,.55);background:rgba(63,43,43,.34);transform:translateY(-1px)}
+.av-graph-list-avatar{display:grid;place-items:center;width:42px;height:42px;overflow:hidden;border:1px solid rgba(211,179,141,.3);border-radius:50%;background:#292125}
+.av-graph-list-avatar img{width:100%;height:100%;object-fit:cover}
+.av-graph-list-avatar.concept{border-radius:8px;background:#162120;border-color:#8fa99d}
+.av-graph-list-initial{color:#dfc49f;font:18px var(--avx-serif,Georgia,serif)}
+.av-graph-list-copy{display:grid;gap:3px;min-width:0}
+.av-graph-list-copy>small{color:#b89b77;font-size:7px;font-weight:750;letter-spacing:.13em}
+.av-graph-list-copy>strong{overflow:hidden;color:#eee5da;font:500 17px/1.1 var(--avx-serif,Georgia,serif);text-overflow:ellipsis;white-space:nowrap}
+.av-graph-list-copy>span{overflow:hidden;color:#9b9287;font-size:8px;text-overflow:ellipsis;white-space:nowrap}
+.av-graph-list-copy>em{display:-webkit-box;overflow:hidden;color:#b5aaa0;font-size:8px;line-height:1.5;font-style:normal;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.av-graph-list-count{display:grid;justify-items:center;gap:2px;color:#c4a47f}
+.av-graph-list-count strong{font:16px var(--avx-serif,Georgia,serif)}
+.av-graph-list-count small{color:#827970;font-size:7px;text-transform:uppercase}
+.av-graph-list-count i{font-size:12px;font-style:normal}
+.av-graph-list-empty{grid-column:1/-1;display:grid;gap:5px;padding:45px 20px;text-align:center;color:#e5d8c7}
+.av-graph-list-empty span{color:#9b9287;font-size:11px}
+.av-graph-foot{display:flex!important;justify-content:space-between;gap:16px;margin-top:14px!important;color:#81786e!important;font-size:8px!important;font-weight:650;letter-spacing:.13em}
+.av-graph-foot span:first-child{color:#b89b77!important}
+.av-constellation-section button:focus-visible,.av-constellation-section a:focus-visible,.av-constellation-section input:focus-visible{outline:2px solid #e0c49d!important;outline-offset:3px!important}
+@media(max-width:1050px){.av-constellation-section>.wrap{width:min(100% - 44px,900px)!important}.av-constellation-hero{grid-template-columns:1fr;gap:22px}.av-constellation-stats{width:min(100%,410px);min-width:0}.av-graph-toolbar{grid-template-columns:1fr}.av-constellation-layout{grid-template-columns:1fr!important}.av-graph-detail{position:relative;top:auto;max-height:none}.av-graph-stage{min-height:0!important}}
+@media(max-width:680px){
+ .av-constellation-section{padding:48px 0!important}.av-constellation-section>.wrap{width:calc(100% - 30px)!important}
+ .av-constellation-hero{gap:20px;padding-bottom:25px;margin-bottom:17px}.av-constellation-section #av-constellation-title{font-size:clamp(39px,11vw,52px)!important}
+ .av-constellation-intro>p{font-size:12px!important;line-height:1.75!important}.av-constellation-principle{align-items:flex-start;font-size:9px;line-height:1.5}
+ .av-constellation-stats{grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.av-constellation-stats>div{padding:12px 11px}.av-constellation-stats strong{font-size:25px}.av-constellation-stats span{font-size:7px;letter-spacing:.10em}
+ .av-constellation-workbench{padding:12px;border-left:0;border-right:0}.av-graph-toolbar{gap:11px}
+ .av-constellation-filters{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.av-constellation-filters button{padding:0 7px!important;font-size:8px!important}
+ .av-graph-relation-bar{display:grid;gap:8px;padding:12px 0}.av-graph-relation-filters{display:flex!important;flex-wrap:nowrap;overflow-x:auto;padding-bottom:3px;scrollbar-width:thin}.av-graph-relation-filters button{flex:0 0 auto}
+ .av-graph-statusline{padding:11px 0;font-size:8px}.av-graph-view-toggle button{padding:0 9px;font-size:8px}
+ .av-graph-stage{padding:8px!important}.av-graph-stage-head{font-size:7px;padding:3px 2px 9px}
+ .av-graph-canvas-wrap{overflow-x:auto;overflow-y:hidden}#av-knowledge-graph{width:720px!important;max-width:none!important;min-height:0!important;aspect-ratio:1200/760}
+ .av-graph-view-controls{flex-wrap:wrap}.av-graph-view-controls>span{font-size:6px}
+ .av-graph-list{grid-template-columns:1fr;gap:7px;padding:8px;max-height:560px}.av-graph-list-card{grid-template-columns:40px minmax(0,1fr) auto;padding:10px}
+ .av-graph-detail{padding:17px!important}.av-graph-detail h3{font-size:25px!important}.av-graph-legend{gap:8px 10px!important}.av-graph-legend>span{font-size:7px!important}.av-graph-foot{display:grid!important;gap:6px;font-size:7px!important}
+}
+@media(prefers-reduced-motion:reduce){.av-constellation-section *,.av-constellation-section *:before,.av-constellation-section *:after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}

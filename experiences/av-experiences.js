@@ -115,10 +115,11 @@ const graphEdges=[
 ];
 function initConstellation(){
  const svg=$('#av-knowledge-graph');if(!svg)return;
- const filter='[data-graph-filter]',search=$('#av-graph-search'),detail=$('#av-graph-detail'),relations=$('#av-graph-relations'),open=$('#av-graph-open');
- let mode='all',relationMode='all',query='',selected='plato',zoom=1,panX=0,panY=0,drag=null;
+ const filter='[data-graph-filter]',search=$('#av-graph-search'),detail=$('#av-graph-detail'),relations=$('#av-graph-relations'),open=$('#av-graph-open'),graphList=$('#av-graph-list'),graphResults=$('#av-graph-results');
+ let mode='all',relationMode='all',query='',selected='plato',zoom=1,panX=0,panY=0,drag=null,viewMode=window.matchMedia('(max-width:760px)').matches?'list':'map';
  const baseWidth=1200,baseHeight=760;
  const ns=(tag,attrs={})=>{const el=document.createElementNS(svgNS,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,String(v)));return el;};
+ function normalizeGraphText(value){return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR');}
  function nodeBy(id){return graphNodes.find(n=>n.id===id);}
  function relationKindLabel(kind){return ({documented:'Vínculo documentado',dialogue:'Debate e crítica',tradition:'Tradição intelectual',comparison:'Comparação temática',concept:'Relação conceitual'})[kind]||'Relação';}
  function nodeVisible(node){
@@ -133,12 +134,51 @@ function initConstellation(){
  function queryMatches(node){
   if(!node)return false;
   if(!query)return true;
-  const ownText=[node.name,node.summary,node.area].join(' ').toLocaleLowerCase('pt-BR');
+  const ownText=normalizeGraphText([node.name,node.summary,node.area,node.life,node.work].join(' '));
   if(ownText.includes(query))return true;
   return graphEdges.some(edge=>{
    if(edge.from!==node.id&&edge.to!==node.id)return false;
-   return [edge.label,edge.basis,edge.sourceLabel].join(' ').toLocaleLowerCase('pt-BR').includes(query);
+   return normalizeGraphText([edge.label,edge.basis,edge.sourceLabel,edge.source].join(' ')).includes(query);
   });
+ }
+
+ function visibleGraphNodes(){return graphNodes.filter(node=>nodeVisible(node)&&queryMatches(node));}
+ function visibleGraphEdges(){return graphEdges.filter(edge=>edgeVisible(edge));}
+ function renderGraphList(){
+  if(!graphList)return;
+  const items=visibleGraphNodes();
+  if(!items.length){
+   graphList.innerHTML='<div class="av-graph-list-empty"><strong>Nenhum registro encontrado.</strong><span>Ajuste a busca ou os filtros para continuar.</span></div>';
+   return;
+  }
+  graphList.innerHTML=items.map(node=>{
+   const count=graphEdges.filter(edge=>edge.from===node.id||edge.to===node.id).length;
+   const portrait=node.portrait?'<img src="'+esc(node.portrait)+'" alt="" loading="lazy" decoding="async">':'<span class="av-graph-list-initial">'+esc(node.name.slice(0,1))+'</span>';
+   const meta=[node.life,node.area].filter(Boolean).join(' · ');
+   return '<button type="button" class="av-graph-list-card '+node.type+(node.id===selected?' is-active':'')+'" data-graph-related="'+esc(node.id)+'" aria-pressed="'+String(node.id===selected)+'">'+
+    '<span class="av-graph-list-avatar '+node.type+'">'+portrait+'</span>'+
+    '<span class="av-graph-list-copy"><small>'+(node.type==='thinker'?'PENSADOR':'CONCEITO')+'</small><strong>'+esc(node.name)+'</strong><span>'+esc(meta)+'</span><em>'+esc(node.summary||'Relação conceitual no mapa.')+'</em></span>'+
+    '<span class="av-graph-list-count"><strong>'+String(count).padStart(2,'0')+'</strong><small>vínculos</small><i aria-hidden="true">↗</i></span></button>';
+  }).join('');
+ }
+ function updateGraphView(){
+  const listMode=viewMode==='list';
+  if(svg)svg.hidden=listMode;
+  if(graphList)graphList.hidden=!listMode;
+  $('[data-graph-view]').forEach(button=>{
+   const active=button.dataset.graphView===viewMode;
+   button.setAttribute('aria-pressed',String(active));
+   button.classList.toggle('is-active',active);
+  });
+  $('.av-graph-stage')?.classList.toggle('is-list-view',listMode);
+ }
+ function updateGraphResults(){
+  const nodes=visibleGraphNodes().length,edges=visibleGraphEdges().length;
+  if(graphResults)graphResults.textContent=nodes+' '+(nodes===1?'registro':'registros')+' · '+edges+' '+(edges===1?'relação visível':'relações visíveis');
+  const thinkers=$('[data-graph-stat="thinkers"]'),concepts=$('[data-graph-stat="concepts"]'),totalRelations=$('[data-graph-stat="relations"]');
+  if(thinkers)thinkers.textContent=String(graphNodes.filter(node=>node.type==='thinker').length).padStart(2,'0');
+  if(concepts)concepts.textContent=String(graphNodes.filter(node=>node.type==='concept').length).padStart(2,'0');
+  if(totalRelations)totalRelations.textContent=String(graphEdges.length).padStart(2,'0');
  }
  function edgeVisible(edge){
   const a=nodeBy(edge.from),b=nodeBy(edge.to);
@@ -146,7 +186,7 @@ function initConstellation(){
    (mode==='thinker'&&a.type==='thinker'&&b.type==='thinker')||
    (mode==='concept'&&(a.type==='concept'||b.type==='concept'));
   const relationPass=relationMode==='all'||edge.kind===relationMode;
-  const queryPass=!query||[a.name,a.summary,a.area,b.name,b.summary,b.area,edge.label,edge.basis].join(' ').toLocaleLowerCase('pt-BR').includes(query);
+  const queryPass=!query||normalizeGraphText([a.name,a.summary,a.area,b.name,b.summary,b.area,edge.label,edge.basis,edge.sourceLabel].join(' ')).includes(query);
   return nodePass&&relationPass&&queryPass;
  }
  function applyView(){
@@ -172,6 +212,7 @@ function initConstellation(){
   selected=id;
   $$('[data-graph-node]',svg).forEach(g=>g.classList.toggle('is-active',g.dataset.graphNode===id));
   $$('[data-graph-edge-group]',svg).forEach(g=>{const edge=graphEdges[+g.dataset.graphEdgeGroup];g.classList.toggle('is-related',edge.from===id||edge.to===id)});
+  if(open)open.hidden=false;
   const links=graphEdges.map((edge,index)=>({edge,index})).filter(x=>x.edge.from===id||x.edge.to===id);
   if(detail){
    detail.querySelector('small').textContent=(item.type==='thinker'?'PENSADOR':'CONCEITO')+' · '+item.area;
@@ -185,8 +226,9 @@ function initConstellation(){
     return '<article class="av-graph-relation-card '+esc(edge.kind)+'"><button type="button" data-graph-related="'+esc(other.id)+'"><span>'+esc(relationKindLabel(edge.kind))+'</span><b>'+esc(other.name)+'</b><i>'+esc(edge.label)+'</i></button><p>'+esc(edge.basis)+'</p><a href="'+esc(edge.source)+'" target="_blank" rel="noopener noreferrer">'+esc(edge.sourceLabel||'Consultar referência')+' ↗</a><small class="av-graph-relation-direction">A conexão '+direction+' este registro.</small></article>';
    }).join('');
    relations.innerHTML=portrait+work+'<div class="av-graph-rel-list"><small>CONEXÕES E FUNDAMENTOS · '+links.length+'</small>'+cards+'</div>';
-   open.href=item.url||'/biblioteca/';open.textContent='Continuar na Biblioteca ↗';
+   open.href=item.url||'/biblioteca/';open.innerHTML='Abrir registro completo <span aria-hidden="true">↗</span>';
   }
+  renderGraphList();updateGraphResults();
  }
  function render(){
   svg.replaceChildren();
@@ -245,7 +287,8 @@ function initConstellation(){
    group.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectNode(edge.from)}});
    svg.append(group);
   });
-  if(!nodeVisible(nodeBy(selected))||!queryMatches(nodeBy(selected)))selected=(graphNodes.find(node=>nodeVisible(node)&&queryMatches(node))||{}).id||selected;
+  const fallbackNode=graphNodes.find(node=>nodeVisible(node)&&queryMatches(node));
+  if(fallbackNode&&(!nodeVisible(nodeBy(selected))||!queryMatches(nodeBy(selected))))selected=fallbackNode.id;
   graphNodes.forEach(n=>{
    const visible=nodeVisible(n)&&queryMatches(n);
    const g=ns('g',{class:'av-graph-node '+n.type+(visible?'':' is-filtered')+(n.id===selected?' is-active':''),'data-graph-node':n.id,role:'button',tabindex:visible?'0':'-1','aria-label':n.name+', '+(n.type==='thinker'?'pensador':'conceito')+', '+n.area});
@@ -268,11 +311,23 @@ function initConstellation(){
    g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectNode(n.id)}});
    svg.append(g);
   });
-  applyView();selectNode(selected);
+  applyView();
+  if(visibleGraphNodes().length)selectNode(selected);
+  else if(detail){
+   detail.classList.remove('has-selection');
+   const emptyTitle=detail.querySelector('h3'),emptyText=detail.querySelector('.av-graph-detail-empty p');
+   if(emptyTitle)emptyTitle.textContent='Nenhum registro encontrado.';
+   if(emptyText)emptyText.textContent='Tente outro termo ou ajuste os filtros para continuar a investigação.';
+   if(relations)relations.replaceChildren();
+   if(open)open.hidden=true;
+  }
+  updateGraphView();renderGraphList();updateGraphResults();
  }
- $$(filter).forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.graphFilter;$$ (filter).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()}));
+ $('[data-graph-view]').forEach(button=>button.addEventListener('click',()=>{viewMode=button.dataset.graphView;updateGraphView();renderGraphList()}));
+ graphList?.addEventListener('click',event=>{const button=event.target.closest('[data-graph-related]');if(button)selectNode(button.dataset.graphRelated)});
+ $(filter).forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.graphFilter;$$ (filter).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()}));
  $$('[data-graph-relation]').forEach(b=>b.addEventListener('click',()=>{relationMode=b.dataset.graphRelation;$$('[data-graph-relation]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()}));
- if(search)search.addEventListener('input',()=>{query=search.value.trim().toLocaleLowerCase('pt-BR');render()});
+ if(search)search.addEventListener('input',()=>{query=normalizeGraphText(search.value.trim());render()});
  relations?.addEventListener('click',event=>{const button=event.target.closest('[data-graph-related]');if(button)selectNode(button.dataset.graphRelated)});
  $$('[data-graph-zoom]').forEach(btn=>btn.addEventListener('click',()=>{zoom=Math.max(.85,Math.min(2.15,zoom+(Number(btn.dataset.graphZoom)||0)*.18));applyView()}));
  $('[data-graph-reset]')?.addEventListener('click',()=>{zoom=1;panX=0;panY=0;applyView()});
