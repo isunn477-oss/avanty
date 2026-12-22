@@ -1,7 +1,7 @@
-import { withAuthenticatedTransaction } from "../../../../../db/client.js";
-import { getContentBySlug, listContentVersions } from "../../../../../db/repositories/content.js";
-import { resolveAuthenticatedRequest } from "../../../../../src/server/auth/handlers.js";
-import { cmsJson, cmsProblem } from "../../../../../src/server/cms/http.js";
+import { withAuthenticatedTransaction } from "../../../../db/client.js";
+import { getContentBySlug, listContentVersions } from "../../../../db/repositories/content.js";
+import { resolveAuthenticatedRequest } from "../../../../src/server/auth/handlers.js";
+import { cmsJson, cmsProblem } from "../../../../src/server/cms/http.js";
 
 export default {
   async fetch(request: Request): Promise<Response> {
