@@ -48,6 +48,7 @@ const expectedMethods = new Map([
   ["/api/v1/profile", ["get", "patch"]],
   ["/api/v1/search", ["get"]],
   ["/api/v1/notifications", ["get", "patch"]],
+  ["/api/v1/notifications", ["get", "patch"]],
   ...[...declaredAuthRoutes].map((route) => {
     const isReadOnly =
       route.endsWith("/session") ||
