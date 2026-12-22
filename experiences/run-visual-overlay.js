@@ -4,12 +4,11 @@ const source=path.join(__dirname,'avanty-visual-overlay.js.gz.b64');
 const runtime=path.join(__dirname,'.avanty-visual-overlay-runtime.cjs');
 let script=zlib.gunzipSync(Buffer.from(fs.readFileSync(source,'utf8').trim(),'base64')).toString('utf8');
 const currentResearchDeskOrder=['compare','question','reference','focus','briefing','hypothesis','country-profile','report'];
-const oldOrderAssertion=String.raw\`if (tabOrder.some((id,index)=>scopedTabs[index]!==id)) throw new Error('Research desk tabs are not in their intended 01–10 order')\`;
+const oldOrderAssertion="if (tabOrder.some((id,index)=>scopedTabs[index]!==id)) throw new Error('Research desk tabs are not in their intended 01–10 order')";
 if(!script.includes(oldOrderAssertion))throw new Error('AVANTY overlay legacy Research Desk order assertion not found.');
 const newOrderAssertion="if (scopedTabs.length!==8 || "+JSON.stringify(currentResearchDeskOrder)+".some((id,index)=>scopedTabs[index]!==id)) throw new Error('Research desk tabs are not in their intended 01–08 order')";
 script=script.replace(oldOrderAssertion,newOrderAssertion);
 if(script.includes(oldOrderAssertion))throw new Error('AVANTY overlay legacy ten-tab assertion remains.');
-
 
 const academyCondition=script.split('\n').find(line=>line.includes("type === 'academy'")&&line.includes('test(relative)'));
 if(!academyCondition)throw new Error('AVANTY: regra de identificação da página principal da Academy não encontrada.');
