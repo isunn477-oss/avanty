@@ -30,9 +30,6 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
-      - name: Capture exact Prettier output for CMS and auth files
-        run: npx prettier --write api/v1/content.ts db/client.ts db/schema/editorial.ts src/server/auth/handlers.ts src/server/auth/principal.ts src/server/auth/session.ts tests/cms.test.ts tests/auth-handlers.test.ts && git diff -- api/v1/content.ts db/client.ts db/schema/editorial.ts src/server/auth/handlers.ts src/server/auth/principal.ts src/server/auth/session.ts tests/cms.test.ts tests/auth-handlers.test.ts
-
       - name: Verify formatting, lint, types and tests
         run: npm run verify
 
