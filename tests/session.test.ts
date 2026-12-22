@@ -40,7 +40,9 @@ describe("encrypted server-side auth sessions", () => {
 
   it("rejects a tampered authenticated-encryption payload", () => {
     const sealed = sealSession(sampleSession, SECRET);
-    const tampered = sealed.slice(0, -1) + (sealed.endsWith("a") ? "b" : "a");
+    const [version, iv, tag, encrypted] = sealed.split(".");
+    const changedCiphertext = (encrypted?.[0] === "A" ? "B" : "A") + (encrypted?.slice(1) ?? "");
+    const tampered = [version, iv, tag, changedCiphertext].join(".");
 
     expect(openSession(tampered, SECRET)).toBeNull();
   });
