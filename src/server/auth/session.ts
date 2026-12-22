@@ -66,6 +66,7 @@ export function openSession(
   token: string,
   secret = process.env.AVANTY_AUTH_COOKIE_SECRET,
 ): AuthSession | null {
+  const resolvedSecret = getCookieSecret(secret);
   try {
     const parts = token.split(".");
     if (parts.length !== 4 || parts[0] !== "v1") return null;
@@ -73,7 +74,7 @@ export function openSession(
     const [, ivPart, tagPart, encryptedPart] = parts;
     if (!ivPart || !tagPart || !encryptedPart) return null;
 
-    const key = getEncryptionKey(getCookieSecret(secret));
+    const key = getEncryptionKey(resolvedSecret);
     const decipher = createDecipheriv(
       "aes-256-gcm",
       key,
