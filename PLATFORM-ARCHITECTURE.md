@@ -150,3 +150,34 @@ Nenhuma fase seguinte começa até o gate da fase atual passar.
 - **Production:** branch main, banco de produção, chaves restritas e promoção protegida.
 
 Backups, teste de restauração, RPO/RTO e alertas de custo serão definidos antes da fase de produção. O relatório final separará testes executados, evidências, resultados medidos e itens ainda não verificados.
+
+## Implementação verificada — Fases 3 e 4 (22/12/2026)
+
+### Fase 3 — identidade e sessão server-side
+- Supabase Auth endpoints para cadastro, login, confirmação de e-mail, recuperação, alteração de senha, consulta de sessão e logout.
+- Access/refresh tokens ficam cifrados em cookie AES-256-GCM `HttpOnly`, `Secure` em produção, `SameSite=Lax`, com expiração e renovação server-side; não são gravados em localStorage/sessionStorage.
+- OAuth social Google/GitHub com PKCE, state e callback server-side.
+- MFA TOTP com enrollment, confirmação, challenge, verificação e remoção; recuperação de senha exige completar MFA quando o usuário tem fator ativo.
+- O servidor consulta o usuário autenticado e o perfil/papel no banco. O papel de UI é apenas informativo; endpoints e RLS verificam permissão real.
+- **Passkeys não implementadas nesta fase.** Não serão anunciadas como disponíveis até existir fluxo WebAuthn validado e compatível com o provedor de identidade.
+- Falta configurar Supabase URL/anon key, segredo aleatório de cifragem do cookie, URL pública, OAuth providers, SMTP e redirect allowlist na Vercel/Supabase. Sem isso, os endpoints retornam estado não configurado; não criam sessões fictícias.
+
+### Fase 4 — CMS editorial
+- Drizzle schema e migração PostgreSQL para `editorial_content`, histórico de versões, categorias, tags e relações.
+- Workflow `draft → review → published`, além de `archived`; publicação e arquivamento exigem permissão de reviewer/admin. O papel editor pode criar, editar e enviar para revisão, mas não publicar diretamente.
+- RLS separa visitantes (somente publicação atual e snapshots publicados) de editores (rascunhos/histórico) e administradores. Autoria e criação são imutáveis; snapshots são criados em trigger e podem registrar nota de revisão.
+- API `GET/POST/PUT /api/v1/content` com Zod, limite de corpo, paginação, erros Problem Details, proteção same-origin, autorização por permissão e transações.
+- UI estática `/admin/conteudo/` (noindex/nofollow) com lista e filtro por status, editor Markdown, prévia local segura em texto, salvar rascunho, enviar para revisão, publicar e arquivar. Link do portal de acesso é mostrado apenas a perfis editor/admin; o servidor permanece autoridade.
+- A migração foi testada no PGlite com casos de RLS, histórico, visibilidade pública, bloqueio de publicação pelo editor, publicação pelo admin e proteção da autoria. **Não foi aplicada em Supabase externo.**
+
+### Gate de qualidade
+GitHub Actions em Node 26: Prettier, ESLint, TypeScript strict, **55 testes em 10 arquivos** e build estático completo passaram no commit de preview `1b0a4cf3bae2529c4fc1cf680ae1fd7e98de74e9`. A etapa temporária de diagnóstico de formatação foi removida do workflow; o gate limpo está sendo reexecutado no commit mais recente.
+
+### Limitações externas ainda abertas
+- Projeto Supabase real, migrações externas e testes com duas contas reais.
+- OAuth Google/GitHub com credenciais de sandbox e callback allowlist.
+- E-mail de confirmação/recovery com SMTP e SPF/DKIM/DMARC.
+- Passkeys/WebAuthn.
+- Rate limiting distribuído/WAF, monitoramento, backups e restauração.
+- Lighthouse mobile, WCAG 2.2 AA, carga, segurança e Web Vitals em ambiente publicado.
+- Pagamentos, e-commerce, notificações/push, IA, PWA, i18n e governança LGPD das fases posteriores.
