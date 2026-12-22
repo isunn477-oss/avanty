@@ -1,9 +1,4 @@
-import {
-  createCipheriv,
-  createDecipheriv,
-  createHash,
-  randomBytes,
-} from "node:crypto";
+import { createCipheriv, createDecipheriv, createHash, randomBytes } from "node:crypto";
 import { z } from "zod";
 
 const COOKIE_BASE_NAME = "avanty_session";
@@ -74,11 +69,7 @@ export function openSession(
     if (!ivPart || !tagPart || !encryptedPart) return null;
 
     const key = getEncryptionKey(getCookieSecret(secret));
-    const decipher = createDecipheriv(
-      "aes-256-gcm",
-      key,
-      Buffer.from(ivPart, "base64url"),
-    );
+    const decipher = createDecipheriv("aes-256-gcm", key, Buffer.from(ivPart, "base64url"));
     decipher.setAuthTag(Buffer.from(tagPart, "base64url"));
     const decrypted = Buffer.concat([
       decipher.update(Buffer.from(encryptedPart, "base64url")),
