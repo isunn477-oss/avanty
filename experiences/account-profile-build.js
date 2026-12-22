@@ -39,6 +39,7 @@ const profileMain = `<main id="main-content">
       <input id="account-profile-avatar-file" name="avatarFile" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="account-profile-avatar-help">
       <p id="account-profile-avatar-help" class="account-profile-help">JPEG, PNG ou WebP · até 5 MB. O arquivo fica em armazenamento privado.</p>
       <img id="account-profile-avatar-preview" class="account-profile-avatar-preview" alt="Prévia da imagem de perfil" hidden>
+      <button id="account-profile-avatar-remove" class="account-profile-avatar-remove" type="button" hidden>Remover imagem de perfil</button>
       <button id="account-profile-submit" class="account-profile-submit" type="submit">Salvar perfil</button>
     </form>
     <p id="account-profile-status" class="account-profile-status" role="status" aria-live="polite">Verificando sua identidade…</p>
