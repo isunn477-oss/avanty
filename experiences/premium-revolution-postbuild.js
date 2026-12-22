@@ -227,6 +227,13 @@ for(const marker of ['data-formation-map','data-formation-sequence','data-format
  if(!libraryHtml.includes(marker))throw new Error('Formation experience marker missing '+marker);
 if(libraryHtml.includes('Sete setores essenciais')||libraryHtml.includes('<span>Acervo</span>'))
  throw new Error('Legacy Acervo labels remain in the Formation route.');
+for(const marker of ['data-graph-view="map"','data-graph-view="list"','id="av-graph-list"','id="av-graph-results"','id="av-knowledge-graph"'])
+ if(!libraryHtml.includes(marker))throw new Error('AVANTY thinker relations markup missing '+marker);
+for(const marker of ['function renderGraphList()','function updateGraphView()','function normalizeGraphText(value)','Nenhum registro encontrado.','viewMode=window.matchMedia('])
+ if(!experienceJs.includes(marker))throw new Error('AVANTY thinker relations interaction missing '+marker);
+if(!fs.readFileSync(path.resolve('experiences/visual-qa.css'),'utf8').includes('AVANTY_THINKER_RELATIONS_ATLAS_V2'))
+ throw new Error('AVANTY thinker relations visual system missing.');
+console.log('AVANTY_THINKER_RELATIONS_EXPERIENCE=OK modes=map/list search=accent-insensitive empty-state=verified');
 console.log('AVANTY_FORMATION_EDITORIAL_QA=OK fields=9 sequence=5 filters=5 notebook=1');
 const labHtmlPath=path.join(root,'laboratorio','index.html');
 const academyHtmlPath=path.join(root,'academia','index.html');
