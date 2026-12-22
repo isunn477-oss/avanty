@@ -1,9 +1,20 @@
-import { createCipheriv, createDecipheriv, createHash, randomBytes } from "node:crypto";
+import {
+  createCipheriv,
+  createDecipheriv,
+  createHash,
+  randomBytes,
+} from "node:crypto";
 import { z } from "zod";
 
-const COOKIE_BASE_NAME = "avanty_session";
-const COOKIE_HOST_NAME = "__Host-avanty_session";
 const COOKIE_MAX_AGE_SECONDS = 60 * 60 * 24 * 30;
+const OAUTH_COOKIE_TTL_SECONDS = 5 * 60;
+const MFA_PENDING_TTL_SECONDS = 5 * 60;
+
+const COOKIE_NAMES = {
+  session: { local: "avanty_session", production: "__Host-avanty_session" },
+  oauth: { local: "avanty_oauth", production: "__Host-avanty_oauth" },
+  mfaPending: { local: "avanty_mfa_pending", production: "__Host-avanty_mfa_pending" },
+} as const;
 
 const SessionSchema = z.object({
   accessToken: z.string().min(1),
@@ -11,7 +22,27 @@ const SessionSchema = z.object({
   expiresAt: z.number().int().positive(),
 });
 
+const OAuthAttemptSchema = z.object({
+  state: z.string().min(32).max(128),
+  verifier: z.string().min(43).max(128),
+  expiresAt: z.number().int().positive(),
+});
+
+const PendingFactorSchema = z.object({
+  id: z.string().uuid(),
+  friendlyName: z.string().max(80).nullable(),
+});
+
+const PendingMfaSchema = z.object({
+  session: SessionSchema,
+  factors: z.array(PendingFactorSchema).min(1).max(8),
+  expiresAt: z.number().int().positive(),
+});
+
 export type AuthSession = z.infer<typeof SessionSchema>;
+export type OAuthAttempt = z.infer<typeof OAuthAttemptSchema>;
+export type PendingMfa = z.infer<typeof PendingMfaSchema>;
+export type PendingFactor = z.infer<typeof PendingFactorSchema>;
 
 export class SessionConfigurationError extends Error {
   constructor() {
@@ -31,20 +62,12 @@ function getEncryptionKey(secret: string): Buffer {
   return createHash("sha256").update(secret, "utf8").digest();
 }
 
-function cookieName(): string {
-  return process.env.NODE_ENV === "production" ? COOKIE_HOST_NAME : COOKIE_BASE_NAME;
-}
-
-export function sealSession(
-  session: AuthSession,
-  secret = process.env.AVANTY_AUTH_COOKIE_SECRET,
-): string {
-  const validated = SessionSchema.parse(session);
+function sealPayload(payload: unknown, secret?: string): string {
   const key = getEncryptionKey(getCookieSecret(secret));
   const iv = randomBytes(12);
   const cipher = createCipheriv("aes-256-gcm", key, iv);
   const encrypted = Buffer.concat([
-    cipher.update(JSON.stringify(validated), "utf8"),
+    cipher.update(JSON.stringify(payload), "utf8"),
     cipher.final(),
   ]);
   const tag = cipher.getAuthTag();
@@ -57,10 +80,11 @@ export function sealSession(
   ].join(".");
 }
 
-export function openSession(
+function openPayload<T>(
   token: string,
-  secret = process.env.AVANTY_AUTH_COOKIE_SECRET,
-): AuthSession | null {
+  schema: z.ZodType<T>,
+  secret?: string,
+): T | null {
   try {
     const parts = token.split(".");
     if (parts.length !== 4 || parts[0] !== "v1") return null;
@@ -76,10 +100,16 @@ export function openSession(
       decipher.final(),
     ]).toString("utf8");
 
-    return SessionSchema.parse(JSON.parse(decrypted));
+    return schema.parse(JSON.parse(decrypted));
   } catch {
     return null;
   }
+}
+
+function cookieName(kind: keyof typeof COOKIE_NAMES): string {
+  return process.env.NODE_ENV === "production"
+    ? COOKIE_NAMES[kind].production
+    : COOKIE_NAMES[kind].local;
 }
 
 function readCookieHeader(cookieHeader: string | null, name: string): string | null {
@@ -100,23 +130,91 @@ function readCookieHeader(cookieHeader: string | null, name: string): string | n
   return null;
 }
 
-export function readSessionCookie(request: Request): AuthSession | null {
-  const token = readCookieHeader(request.headers.get("cookie"), cookieName());
-  if (!token) return null;
-  return openSession(token);
-}
-
 function cookieAttributes(maxAge: number): string {
   const secure = process.env.NODE_ENV === "production" ? "; Secure" : "";
   return `Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAge}${secure}`;
 }
 
+function createEncryptedCookie(
+  kind: keyof typeof COOKIE_NAMES,
+  payload: unknown,
+  maxAge: number,
+): string {
+  const token = encodeURIComponent(sealPayload(payload));
+  return `${cookieName(kind)}=${token}; ${cookieAttributes(maxAge)}`;
+}
+
+function clearEncryptedCookie(kind: keyof typeof COOKIE_NAMES): string {
+  const secure = process.env.NODE_ENV === "production" ? "; Secure" : "";
+  return `${cookieName(kind)}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT${secure}`;
+}
+
+export function sealSession(
+  session: AuthSession,
+  secret = process.env.AVANTY_AUTH_COOKIE_SECRET,
+): string {
+  return sealPayload(SessionSchema.parse(session), secret);
+}
+
+export function openSession(
+  token: string,
+  secret = process.env.AVANTY_AUTH_COOKIE_SECRET,
+): AuthSession | null {
+  return openPayload(token, SessionSchema, secret);
+}
+
+export function readSessionCookie(request: Request): AuthSession | null {
+  const token = readCookieHeader(request.headers.get("cookie"), cookieName("session"));
+  if (!token) return null;
+  return openSession(token);
+}
+
 export function createSessionCookie(session: AuthSession): string {
-  const token = encodeURIComponent(sealSession(session));
-  return `${cookieName()}=${token}; ${cookieAttributes(COOKIE_MAX_AGE_SECONDS)}`;
+  return createEncryptedCookie("session", SessionSchema.parse(session), COOKIE_MAX_AGE_SECONDS);
 }
 
 export function clearSessionCookie(): string {
-  const secure = process.env.NODE_ENV === "production" ? "; Secure" : "";
-  return `${cookieName()}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT${secure}`;
+  return clearEncryptedCookie("session");
+}
+
+export function createOAuthAttemptCookie(attempt: OAuthAttempt): string {
+  const validated = OAuthAttemptSchema.parse(attempt);
+  const remainingSeconds = Math.max(
+    1,
+    Math.min(OAUTH_COOKIE_TTL_SECONDS, Math.floor((validated.expiresAt - Date.now()) / 1_000)),
+  );
+  return createEncryptedCookie("oauth", validated, remainingSeconds);
+}
+
+export function readOAuthAttemptCookie(request: Request): OAuthAttempt | null {
+  const token = readCookieHeader(request.headers.get("cookie"), cookieName("oauth"));
+  if (!token) return null;
+  const attempt = openPayload(token, OAuthAttemptSchema);
+  if (!attempt || attempt.expiresAt <= Date.now()) return null;
+  return attempt;
+}
+
+export function clearOAuthAttemptCookie(): string {
+  return clearEncryptedCookie("oauth");
+}
+
+export function createPendingMfaCookie(pending: PendingMfa): string {
+  const validated = PendingMfaSchema.parse(pending);
+  const remainingSeconds = Math.max(
+    1,
+    Math.min(MFA_PENDING_TTL_SECONDS, Math.floor((validated.expiresAt - Date.now()) / 1_000)),
+  );
+  return createEncryptedCookie("mfaPending", validated, remainingSeconds);
+}
+
+export function readPendingMfaCookie(request: Request): PendingMfa | null {
+  const token = readCookieHeader(request.headers.get("cookie"), cookieName("mfaPending"));
+  if (!token) return null;
+  const pending = openPayload(token, PendingMfaSchema);
+  if (!pending || pending.expiresAt <= Date.now()) return null;
+  return pending;
+}
+
+export function clearPendingMfaCookie(): string {
+  return clearEncryptedCookie("mfaPending");
 }
