@@ -3,30 +3,31 @@ import {
   AuthPrincipalUnavailableError,
   resolveVerifiedPrincipal,
 } from "../../src/server/auth/principal.js";
-import {
-  getSupabaseConfig,
-  SupabaseRequestError,
-} from "../../src/server/auth/supabase.js";
+import { getSupabaseConfig, SupabaseRequestError } from "../../src/server/auth/supabase.js";
 import { problemResponse } from "../../src/server/http/problem.js";
 import { createVercelNodeHandler } from "../../src/server/http/vercel-node.js";
 
 const BUCKET = "avanty-private";
 const MAX_BODY_BYTES = 4_096;
 const MAX_FILE_BYTES = 5 * 1024 * 1024;
-const UploadIntentSchema = z.object({
-  fileName: z.string().trim().min(1).max(128),
-  contentType: z.enum(["image/jpeg", "image/png", "image/webp"]),
-  size: z.number().int().positive().max(MAX_FILE_BYTES),
-}).strict();
+const UploadIntentSchema = z
+  .object({
+    fileName: z.string().trim().min(1).max(128),
+    contentType: z.enum(["image/jpeg", "image/png", "image/webp"]),
+    size: z.number().int().positive().max(MAX_FILE_BYTES),
+  })
+  .strict();
 
-const StorageResponseSchema = z.object({
-  signedURL: z.string().min(1).optional(),
-  signedUrl: z.string().min(1).optional(),
-  token: z.string().min(1).optional(),
-  path: z.string().min(1).optional(),
-}).refine((value) => Boolean(value.signedURL || value.signedUrl), {
-  message: "Storage provider did not return a signed URL.",
-});
+const StorageResponseSchema = z
+  .object({
+    signedURL: z.string().min(1).optional(),
+    signedUrl: z.string().min(1).optional(),
+    token: z.string().min(1).optional(),
+    path: z.string().min(1).optional(),
+  })
+  .refine((value) => Boolean(value.signedURL || value.signedUrl), {
+    message: "Storage provider did not return a signed URL.",
+  });
 
 function errorResponse(request: Request, title: string, status: number, code: string): Response {
   return problemResponse({
@@ -108,11 +109,13 @@ function safePath(value: string, userId: string): boolean {
     if (code <= 31 || code === 127) return false;
   }
   const segments = value.split("/");
-  return segments.length === 2 &&
+  return (
+    segments.length === 2 &&
     segments[0] === userId &&
     segments[1] !== "" &&
     segments[1] !== "." &&
-    segments[1] !== "..";
+    segments[1] !== ".."
+  );
 }
 
 function signedUrl(configUrl: string, value: string): string {
@@ -213,16 +216,27 @@ export async function handleUploads(request: Request): Promise<Response> {
     );
     const parsed = StorageResponseSchema.safeParse(providerPayload);
     if (!parsed.success) {
-      return errorResponse(request, "Storage provider response invalid", 502, "STORAGE_RESPONSE_INVALID");
+      return errorResponse(
+        request,
+        "Storage provider response invalid",
+        502,
+        "STORAGE_RESPONSE_INVALID",
+      );
     }
     const rawUrl = parsed.data.signedURL ?? parsed.data.signedUrl!;
-    return jsonResponse({
-      path,
-      url: signedUrl(config.url, rawUrl),
-      ...(request.method === "POST" && parsed.data.token ? { token: parsed.data.token } : {}),
-      expiresIn,
-      ...(request.method === "POST" ? { maxBytes: MAX_FILE_BYTES, contentType: requestedContentType } : {}),
-    }, 200, principal.sessionCookie);
+    return jsonResponse(
+      {
+        path,
+        url: signedUrl(config.url, rawUrl),
+        ...(request.method === "POST" && parsed.data.token ? { token: parsed.data.token } : {}),
+        expiresIn,
+        ...(request.method === "POST"
+          ? { maxBytes: MAX_FILE_BYTES, contentType: requestedContentType }
+          : {}),
+      },
+      200,
+      principal.sessionCookie,
+    );
   } catch (error) {
     if (error instanceof SupabaseRequestError && error.status === 401) {
       return errorResponse(request, "Session expired", 401, "SESSION_EXPIRED");
