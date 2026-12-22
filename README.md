@@ -4,59 +4,42 @@ Plataforma editorial independente dedicada à política, filosofia, economia pol
 
 ## Produção
 
-- **Site principal:** https://avanty-chi.vercel.app
-- **Alias alternativo:** https://avanty-synesis4.vercel.app
-- **Alias da branch principal:** https://avanty-git-main-synesis4.vercel.app
+- **Site:** https://avanty-chi.vercel.app
 - **Repositório:** https://github.com/isunn477-oss/avanty
-- **Publicação:** Vercel, branch `main`
+- **Produção:** branch `main` → Vercel
+- **Saída estática:** `public/`
+- **Node:** 26.x
 
-As três URLs acima apontam para a mesma implantação de produção quando a `main` é publicada.
+## Arquitetura atual
 
-## Navegação oficial
+A apresentação existente permanece em HTML, CSS e JavaScript, com geração estática e CDN. A evolução da plataforma adiciona TypeScript strict, Vercel Functions, PostgreSQL/Supabase e serviços por domínio gradualmente, sem reconstruir o front-end como uma aplicação paralela.
 
-A nomenclatura pública e definitiva das cinco abas, em todas as páginas com navegação global e em todos os dispositivos, é: **Home · Estudos · University · Laboratório · Instituição**. Os caminhos internos existentes permanecem estáveis para preservar links e integrações.
+O desenho completo, modelo de dados, integrações e gates estão em [PLATFORM-ARCHITECTURE.md](PLATFORM-ARCHITECTURE.md). O inventário de manutenção do site está em [OPERATIONS.md](OPERATIONS.md).
 
-## Arquitetura e build
+### Comandos
 
-O AVANTY é um site estático, produzido com HTML, CSS e JavaScript. Não há backend próprio nem variáveis de ambiente configuradas no projeto Vercel.
+```bash
+npm install
+npm run verify
+npm run build:site
+```
 
-- **Comando de build:** `bash build.sh`
-- **Saída publicada:** `public/`
-- **Comando Vercel:** `bash build.sh`
-- **Node selecionado no projeto:** `26.x`
-- **Branch de produção:** `main`
+A Vercel executa `bash scripts/vercel-build.sh`, que verifica formatação, lint, tipos e testes antes de gerar o site existente. O pipeline está em [.github/workflows/quality.yml](.github/workflows/quality.yml).
 
-O script raiz `build.sh` é o bootstrap do processo. Ele concatena `.avanty-overlay/part-0` até `part-4`, valida o arquivo resultante, extrai o pacote de origem e executa o build original. Em seguida, aplica normalizações e auditorias sobre os arquivos gerados em `public/`.
+### API inicial
 
-### Pacotes de origem preservados
+- `GET /api/v1/health` — liveness do serviço, capacidades configuradas e estado limitado/pronto.
+- Métodos não suportados retornam `application/problem+json` e HTTP 405.
+- A rota não expõe valores de variáveis de ambiente e não afirma que provedores não configurados estão disponíveis.
 
-- **`.avanty-overlay/`** — pacote ativo consumido pelo `build.sh`. Não reordenar, editar ou remover partes individualmente.
-- **`.avanty-payload/`** — pacote histórico preservado; não é consumido pelo `build.sh` atual.
-- **`.cover-source/`** — partes de origem de uma imagem/capa, preservadas; não são consumidas pelo `build.sh` atual.
+## Estado das integrações
 
-Os dois últimos diretórios permanecem no repositório por preservação. Não os remova durante uma limpeza sem identificar e validar sua origem e finalidade. O conteúdo descompactado é a base para alterações de página; o bootstrap e os pacotes devem permanecer sincronizados.
+O projeto Vercel foi verificado sem variáveis de ambiente cadastradas. Portanto PostgreSQL, Supabase Auth, pagamentos, e-mail, IA e monitoramento externo permanecem desligados. O modo sandbox não cria contas, pedidos, pagamentos nem mensagens fictícias.
 
-## Dados editoriais
+**Não configure credenciais de produção no portal de acesso legado ainda.** A Fase 3 substituirá o armazenamento de tokens no navegador por sessão gerida pelo servidor em cookies HttpOnly/Secure/SameSite, com expiração e revogação testadas. Até lá, o portal não deve ser tratado como autenticação pronta para produção.
 
-- **Catálogo político:** `experiences/political-catalog.json`, versão `2026.12.17.2`; contém fontes, pensadores, teorias, conceitos, documentos, movimentos, instituições, cronologias e relações.
-- **Mapa de imagens:** `experiences/image-url-map.json`; 42 entradas com URLs diretas do Wikimedia Commons.
-- **Créditos de imagens:** o build gera `public/assets/avanty-image-credits.json` a partir do manifesto e valida a correspondência entre os identificadores e as URLs.
+Variáveis planejadas estão documentadas em [.env.example](.env.example). Nunca inclua uma chave service-role, segredo de pagamento, token de e-mail ou chave privada em código cliente.
 
-As fontes e os registros são dados editoriais. Não alterar IDs, referências ou relações sem atualizar e validar os vínculos correspondentes.
+## Qualidade e lançamento
 
-## Qualidade e publicação
-
-O build verifica, entre outros itens:
-
-- integridade do catálogo, IDs e referências;
-- unicidade da cronologia e ausência de duplicação do arquivo político;
-- integridade dos links entre Academia, Laboratório e método editorial;
-- cache de CSS/JS, ativos locais e URLs diretas das imagens;
-- IDs HTML, controles nomeados, referências ARIA e âncoras locais;
-- presença das camadas visuais e consistência dos bundles por rota.
-
-A implantação de 17 de dezembro de 2026 foi validada em produção: as 18 rotas do sitemap e os principais assets locais responderam HTTP 200. Isso é uma verificação HTTP/build; não substitui testes visuais e de interação em navegador desktop e mobile.
-
-A Vercel está conectada diretamente ao GitHub. A publicação de produção ocorre a partir de `main`. Não há workflow ativo em `.github/workflows/`; o workflow antigo de expansão/publicação foi desativado/excluído. Não o reative: a integração Git da Vercel é o pipeline em uso.
-
-Para conhecer o inventário das branches, os limites de manutenção e o procedimento operacional, consulte [OPERATIONS.md](OPERATIONS.md).
+Resultados de build, tipos, testes, Lighthouse, WCAG, segurança, carga e restauração serão reportados por fase. Metas de Web Vitals (LCP ≤ 2,5 s, INP ≤ 200 ms, CLS ≤ 0,1 em p75) não são declaradas como atingidas sem medição real.
