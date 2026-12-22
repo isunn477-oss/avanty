@@ -43,21 +43,20 @@ function serializeParsedBody(body: unknown): string | undefined {
 
 function requestUrl(request: IncomingMessage): URL {
   const rawUrl = request.url ?? "/";
-  try {
-    return new URL(rawUrl);
-  } catch {
-    const host = headerValue(request.headers.host) ?? "localhost";
-    const forwardedProto = headerValue(request.headers["x-forwarded-proto"])
-      ?.split(",")[0]
-      ?.trim();
-    const protocol =
-      forwardedProto === "http" || forwardedProto === "https"
-        ? forwardedProto
-        : request.socket.encrypted
-          ? "https"
-          : "http";
-    return new URL(rawUrl, `${protocol}://${host}`);
-  }
+  const safePath = rawUrl.startsWith("/") && !rawUrl.startsWith("//")
+    ? rawUrl
+    : `/${rawUrl.replace(/^\\/+/, "")}`;
+  const host = headerValue(request.headers.host) ?? "localhost";
+  const forwardedProto = headerValue(request.headers["x-forwarded-proto"])
+    ?.split(",")[0]
+    ?.trim();
+  const protocol =
+    forwardedProto === "http" || forwardedProto === "https"
+      ? forwardedProto
+      : request.socket.encrypted
+        ? "https"
+        : "http";
+  return new URL(safePath, `${protocol}://${host}`);
 }
 
 async function toWebRequest(request: VercelRequest): Promise<Request> {
