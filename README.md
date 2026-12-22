@@ -51,7 +51,7 @@ O projeto Vercel foi verificado sem variáveis de ambiente cadastradas. Portanto
 
 **Não configure credenciais de produção no portal de acesso legado ainda.** A Fase 3 precisa substituir o armazenamento atual de tokens no navegador por sessão gerida pelo servidor em cookies HttpOnly/Secure/SameSite, com expiração, rotação e revogação testadas. Até lá, o portal não deve ser tratado como autenticação pronta para produção.
 
-Variáveis planejadas estão documentadas em [.env.example](.env.example). Nunca inclua uma chave service-role, segredo de pagamento, token de e-mail ou chave privada em código cliente.
+Variáveis e modelos de e-mail do Supabase estão documentados em [AUTH-SETUP.md](AUTH-SETUP.md) e [.env.example](.env.example). Nunca inclua uma chave service-role, segredo de pagamento, token de e-mail ou chave privada em código cliente.
 
 ## Estado de entrega
 
