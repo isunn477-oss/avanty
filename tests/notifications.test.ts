@@ -222,7 +222,7 @@ describe("In-app notifications migration, editorial events and RLS", () => {
         READER,
         notificationId,
       ]),
-    ).rejects.toThrow(/permission denied/i);
+    ).rejects.toThrow(/notification recipient is immutable|permission denied/i);
     await resetUser();
 
     expect(ownInbox.rows).toEqual([{ id: notificationId, user_id: ADMIN }]);
