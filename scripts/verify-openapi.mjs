@@ -148,4 +148,6 @@ if (!spec.components?.securitySchemes?.sessionCookie) {
 }
 if (!spec.components?.schemas?.Problem) fail("Problem schema is required");
 
-stdout.write(`AVANTY_OPENAPI=OK paths=${documentedPaths.length} operations=${operationCount} authRoutes=${declaredAuthRoutes.size}\n`);
+stdout.write(
+  `AVANTY_OPENAPI=OK paths=${documentedPaths.length} operations=${operationCount} authRoutes=${declaredAuthRoutes.size}\n`,
+);
