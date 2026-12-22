@@ -1,11 +1,7 @@
 {
   "compilerOptions": {
     "target": "ES2022",
-    "lib": [
-      "ES2022",
-      "DOM",
-      "DOM.Iterable"
-    ],
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
     "strict": true,
@@ -18,10 +14,7 @@
     "forceConsistentCasingInFileNames": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
-    "types": [
-      "node",
-      "vitest/globals"
-    ]
+    "types": ["node", "vitest/globals"]
   },
   "include": [
     "api/**/*.ts",
@@ -30,10 +23,5 @@
     "vitest.config.ts",
     "db/**/*.ts"
   ],
-  "exclude": [
-    "node_modules",
-    "public",
-    ".avanty-overlay",
-    ".avanty-payload"
-  ]
+  "exclude": ["node_modules", "public", ".avanty-overlay", ".avanty-payload"]
 }
