@@ -80,10 +80,10 @@ export function inspectEnvironment(
   }
 
   const values = parsed.success ? parsed.data : undefined;
-  if (
-    values &&
-    Boolean(values.AVANTY_SUPABASE_URL) !== Boolean(values.AVANTY_SUPABASE_ANON_KEY)
-  ) {
+  const hasSupabaseUrl = Boolean(values?.AVANTY_SUPABASE_URL);
+  const hasSupabaseAnonKey = Boolean(values?.AVANTY_SUPABASE_ANON_KEY);
+
+  if (values && hasSupabaseUrl !== hasSupabaseAnonKey) {
     issues.push({
       key: "AVANTY_SUPABASE_URL",
       code: "incomplete_supabase_configuration",
@@ -91,8 +91,9 @@ export function inspectEnvironment(
     });
   }
 
-  const supabaseConfigured = Boolean(
-    values?.AVANTY_SUPABASE_URL && values.AVANTY_SUPABASE_ANON_KEY,
+  const supabaseConfigured = hasSupabaseUrl && hasSupabaseAnonKey;
+  const serviceDatabaseConfigured = Boolean(
+    values?.AVANTY_SUPABASE_URL && values.AVANTY_SUPABASE_SERVICE_ROLE_KEY,
   );
 
   return {
@@ -100,10 +101,7 @@ export function inspectEnvironment(
     issues,
     capabilities: {
       authentication: supabaseConfigured,
-      database: Boolean(
-        values?.DATABASE_URL ||
-          (values?.AVANTY_SUPABASE_URL && values.AVANTY_SUPABASE_SERVICE_ROLE_KEY),
-      ),
+      database: Boolean(values?.DATABASE_URL) || serviceDatabaseConfigured,
       payments: Boolean(
         values?.MERCADO_PAGO_ACCESS_TOKEN && values.MERCADO_PAGO_WEBHOOK_SECRET,
       ),
