@@ -1,13 +1,5 @@
 import { desc, sql } from "drizzle-orm";
-import {
-  index,
-  jsonb,
-  pgTable,
-  text,
-  timestamp,
-  uuid,
-  varchar,
-} from "drizzle-orm/pg-core";
+import { index, jsonb, pgTable, text, timestamp, uuid, varchar } from "drizzle-orm/pg-core";
 import { profiles } from "./identity.js";
 
 export const notifications = pgTable(
@@ -23,9 +15,7 @@ export const notifications = pgTable(
     href: varchar("href", { length: 500 }),
     metadata: jsonb("metadata").$type<Record<string, unknown>>().notNull().default({}),
     readAt: timestamp("read_at", { withTimezone: true, mode: "date" }),
-    createdAt: timestamp("created_at", { withTimezone: true, mode: "date" })
-      .notNull()
-      .defaultNow(),
+    createdAt: timestamp("created_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
   },
   (table) => [
     index("notifications_user_created_idx").on(table.userId, desc(table.createdAt)),
