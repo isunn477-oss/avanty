@@ -45,12 +45,9 @@ function requestUrl(request: IncomingMessage): URL {
   const rawUrl = request.url ?? "/";
   let strippedPath = rawUrl;
   while (strippedPath.startsWith("/")) strippedPath = strippedPath.slice(1);
-  const safePath =
-    rawUrl.startsWith("/") && !rawUrl.startsWith("//") ? rawUrl : `/${strippedPath}`;
+  const safePath = rawUrl.startsWith("/") && !rawUrl.startsWith("//") ? rawUrl : `/${strippedPath}`;
   const host = headerValue(request.headers.host) ?? "localhost";
-  const forwardedProto = headerValue(request.headers["x-forwarded-proto"])
-    ?.split(",")[0]
-    ?.trim();
+  const forwardedProto = headerValue(request.headers["x-forwarded-proto"])?.split(",")[0]?.trim();
   const protocol =
     forwardedProto === "http" || forwardedProto === "https"
       ? forwardedProto
@@ -66,12 +63,7 @@ async function toWebRequest(request: VercelRequest): Promise<Request> {
   const headers = requestHeaders(request.headers);
   let body = serializeParsedBody(request.body);
 
-  if (
-    body === undefined &&
-    method !== "GET" &&
-    method !== "HEAD" &&
-    request.readable
-  ) {
+  if (body === undefined && method !== "GET" && method !== "HEAD" && request.readable) {
     const chunks: Buffer[] = [];
     for await (const chunk of request) {
       chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
