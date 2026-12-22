@@ -112,20 +112,19 @@ alter table public.role_permissions force row level security;
 alter table public.user_roles enable row level security;
 alter table public.user_roles force row level security;
 
+grant usage on schema public to authenticated;
 revoke all on public.profiles from anon, authenticated;
-grant select, insert on public.profiles to authenticated;
+grant select on public.profiles to authenticated;
 grant update (display_name, avatar_url) on public.profiles to authenticated;
 
 revoke all on public.roles, public.permissions, public.role_permissions, public.user_roles
   from anon, authenticated;
 grant select on public.roles, public.permissions, public.role_permissions, public.user_roles
   to authenticated;
-grant insert, update, delete on public.user_roles to service_role;
+grant select, insert, update, delete on public.user_roles to service_role;
 
 create policy "profile_select_self" on public.profiles
   for select to authenticated using (auth.uid() = id);
-create policy "profile_insert_self" on public.profiles
-  for insert to authenticated with check (auth.uid() = id);
 create policy "profile_update_self" on public.profiles
   for update to authenticated using (auth.uid() = id) with check (auth.uid() = id);
 
