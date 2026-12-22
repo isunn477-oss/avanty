@@ -1,6 +1,6 @@
 # AVANTY — Plataforma, arquitetura e plano de entrega
 
-**Status:** Fases 0 e 1 concluídas. A Fase 2 (schema PostgreSQL, Drizzle, migrações e RLS) passou pela validação em PostgreSQL embutido; a aplicação em Supabase externo aguarda provisionamento e credenciais.  
+**Status:** Fases 0–3 implementadas e verificadas localmente. Fase 2 validada em PostgreSQL embutido; Fase 3 validada com provedor simulado. Supabase externo ainda aguarda provisionamento, credenciais e testes com contas reais.  
 **Aplicação:** site editorial AVANTY existente.  
 **Produção:** https://avanty-chi.vercel.app.  
 **Repositório:** isunn477-oss/avanty.
@@ -40,7 +40,7 @@ As URLs atuais são preservadas; novas áreas são adicionadas sem alterar os en
 | Comércio | /loja/, /produto/[slug]/, /carrinho/, /checkout/, /pedidos/[id]/ | Híbrida |
 | Privacidade | /privacidade/, /cookies/, /termos/ | Estática e versionada |
 | Sistema | /404, /offline/, /sitemap.xml, /robots.txt | Estática |
-| API | /api/v1/health, /api/v1/auth/*, /api/v1/users/*, /api/v1/content/*, /api/v1/search, /api/v1/orders/*, /api/v1/payments/*, /api/v1/admin/* | Dinâmica |
+| API | /api/v1/health, /api/v1/auth/{login,signup,recover,verify,session,password,logout}, /api/v1/users/*, /api/v1/content/*, /api/v1/search, /api/v1/orders/*, /api/v1/payments/*, /api/v1/admin/* | Dinâmica |
 
 ## 3. Domínios e modelo de dados
 
@@ -79,7 +79,13 @@ Logs não devem conter senhas, tokens, dados completos de cartão ou conteúdo p
 
 ### Estado da Fase 2
 
-O schema Drizzle e a migração inicial estão versionados em `db/schema/` e `supabase/migrations/`. O runner `scripts/migrate-database.mjs` mantém um ledger privado com checksum SHA-256, bloqueio advisory e execução transacional; o modo `--status` é somente leitura. `DATABASE_URL` é a conexão da aplicação; `DATABASE_MIGRATION_URL` é uma credencial privilegiada usada somente para alterações de schema. O teste automatizado usa PGlite e valida isolamento entre identidades, criação de perfil e papel reader, prevenção de autoelevação e avaliação de permissões. Isso não substitui a execução da migração e os testes com duas contas reais em um projeto Supabase.
+O schema Drizzle e a migração inicial estão versionados em `db/schema/` e `supabase/migrations/`. O runner `scripts/migrate-database.mjs` mantém um ledger privado com checksum SHA-256, bloqueio advisory e execução transacional; o modo `--status` é somente leitura. `DATABASE_URL` é a conexão da aplicação; `DATABASE_MIGRATION_URL` é uma credencial privilegiada usada somente para alterações de schema. Os testes usam PGlite e validam isolamento entre identidades, criação de perfil e papel reader, prevenção de autoelevação e avaliação de permissões. Isso não substitui a execução da migração e os testes com duas contas reais em um projeto Supabase.
+
+### Estado da Fase 3
+
+A API de identidade está implementada em `api/v1/auth/` e `src/server/auth/`. O fluxo inclui cadastro, login, sessão atual, renovação de token, confirmação por `token_hash`, recuperação de senha, atualização de senha e logout. O browser chama somente endpoints same-origin e não recebe access/refresh tokens; a sessão fica em cookie AES-256-GCM com `HttpOnly`, `SameSite=Lax` e `Secure` em produção. O cookie usa prefixo `__Host-` sem atributo `Domain`. Os handlers aplicam validação Zod, limite de 8 KiB durante leitura do body, verificação de Origin, respostas sem cache e resolução de perfil/papel no servidor. O papel exibido é lido da relação de papéis no banco, nunca aceito do cliente.
+
+A fase foi testada com `fetch` simulado: login, token ausente, renovação, confirmação, recuperação, atualização de senha, logout e rejeição de origem cruzada; testes de cifragem verificam integridade, adulteração, flags e ausência de tokens em claro. Isso não prova integração real com Supabase. OAuth social, MFA, passkeys, proteção anti-abuso distribuída e validação de revogação com contas reais continuam pendentes. O portal não deve ser tratado como produção até que o projeto Supabase, templates de e-mail, variáveis e testes reais sejam concluídos.
 
 ## 4. Integrações
 
@@ -103,7 +109,7 @@ As integrações ficam atrás de adaptadores por domínio. Sem credenciais, o mo
 - Validação Zod em toda entrada externa; consultas parametrizadas e privilégios mínimos.
 - RLS com testes negativos entre usuários distintos.
 - Webhooks autenticados, idempotentes e com tolerância a reentrega.
-- Rate limiting por rota e ator, proteção contra CSRF/XSS/SSRF/injeção e CSP restritiva.
+- Verificação de Origin nas operações mutáveis, limites de corpo e CSP; rate limiting distribuído por usuário/IP, WAF e testes de abuso externos ainda precisam ser configurados.
 - Uploads com allowlist MIME, limite de bytes, nome gerado no servidor e acesso privado.
 - Consentimento granular, minimização de coleta, exportação e exclusão, retenção definida e trilha de auditoria.
 - Plano de incidente com responsáveis, revogação de chaves, rollback e comunicação.
@@ -127,7 +133,7 @@ Essas métricas são metas, não resultados declarados. A validação exige Ligh
 | 0 | Arquitetura e diagnóstico | Desenho, rotas, entidades, integrações |
 | 1 | TypeScript strict, ambiente, API base, testes, CI | **Concluída:** format, lint, tipos, testes e build estático aprovados |
 | 2 | PostgreSQL, Drizzle, migrações, repositórios, RLS | **Código e testes PGlite aprovados;** falta aplicar e testar no Supabase provisionado |
-| 3 | Contas, cookies, MFA, OAuth, passkeys | Fluxos reais, rotação, revogação e testes de abuso |
+| 3 | Contas, cookies e integração Supabase Auth | **Código e 32 testes automatizados aprovados;** OAuth, MFA, passkeys e validação externa pendentes |
 | 4 | CMS e governança editorial | Rascunho, preview, revisão e publicação |
 | 5 | Perfil, busca, notificações e arquivos | Testes de permissão, armazenamento e entrega |
 | 6 | E-commerce, pedidos e pagamentos | Sandbox, webhook, idempotência e reconciliação |
