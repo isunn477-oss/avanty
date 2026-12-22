@@ -59,6 +59,19 @@ export async function withAuthenticatedTransaction<T>(
   return getDatabase().transaction(async (transaction) => {
     await transaction.execute(sql.raw("set local role authenticated"));
     await transaction.execute(sql`select set_config('request.jwt.claim.sub', ${userId}, true)`);
+    await transaction.execute(sql`select set_config('request.jwt.claim.role', 'authenticated', true)`);
+    return operation(transaction);
+  });
+}
+
+
+export async function withAnonymousTransaction<T>(
+  operation: (transaction: DatabaseTransaction) => Promise<T>,
+): Promise<T> {
+  return getDatabase().transaction(async (transaction) => {
+    await transaction.execute(sql.raw("set local role anon"));
+    await transaction.execute(sql`select set_config('request.jwt.claim.sub', '', true)`);
+    await transaction.execute(sql`select set_config('request.jwt.claim.role', 'anon', true)`);
     return operation(transaction);
   });
 }
