@@ -404,20 +404,20 @@ export async function handleSession(request: Request): Promise<Response> {
     return errorResponse(request, "Method not allowed", 405, "METHOD_NOT_ALLOWED");
   }
 
-  let session: AuthSession | null;
+  let config: SupabaseConfig;
   try {
-    session = readSessionCookie(request);
-  } catch {
-    session = null;
+    config = getSupabaseConfig();
+  } catch (error) {
+    return providerFailure(request, error);
   }
 
+  const session: AuthSession | null = readSessionCookie(request);
   if (!session) {
     const response = jsonResponse({ authenticated: false }, 200);
     return withClearedCookie(response);
   }
 
   try {
-    const config = getSupabaseConfig();
     let activeSession = session;
     let user: PublicUser;
 
@@ -441,7 +441,7 @@ export async function handleSession(request: Request): Promise<Response> {
       { "Set-Cookie": createSessionCookie(activeSession) },
     );
   } catch (error) {
-    if (error instanceof SupabaseRequestError && error.status === 401) {
+    if (error instanceof SupabaseRequestError && [400, 401].includes(error.status)) {
       return withClearedCookie(jsonResponse({ authenticated: false }, 200));
     }
     return providerFailure(request, error);
