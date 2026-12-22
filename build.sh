@@ -871,3 +871,7 @@ NODE
 # AVANTY_PREMIUM_REVOLUTION_POSTBUILD
 node "$ROOT/experiences/premium-revolution-postbuild.js"
 AVANTY_ROOT="$ROOT" node "$ROOT/experiences/fix-thinker-index.js"
+
+
+# Finalize the shared navigation and repair Academy document scrolling after all legacy injections.
+node "$ROOT/experiences/navigation-finalize.js"
