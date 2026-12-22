@@ -76,6 +76,7 @@ A implementação em desenvolvimento inclui:
 - CMS editorial em `/admin/conteudo/`, com rascunho, revisão, publicação, arquivamento, taxonomia e histórico de versões.
 - Perfil em `/conta/perfil/`, com `GET/PATCH /api/v1/profile`.
 - Busca full-text em `GET /api/v1/search`, limitada a conteúdo publicado.
+- Caixa de notificações em `GET/PATCH /api/v1/notifications`: eventos editoriais, lista paginada, contador de não lidas e marcação de leitura com RLS por usuário. A migration `20261222000400_notifications.sql` precisa ser aplicada no Supabase real antes de ativar o serviço.
 
 O CMS foi exercitado em testes automatizados/PGlite. Perfil e busca possuem implementação e testes no repositório. A validação com Supabase externo, usuários reais e RLS real ainda é necessária. Não tratar esses módulos como serviços ativos em produção antes dessa validação.
 
@@ -87,7 +88,7 @@ O CMS foi exercitado em testes automatizados/PGlite. Perfil e busca possuem impl
 - **Fase 3:** handlers de autenticação e testes automatizados implementados; provedores externos e contas reais pendentes.
 - **Fase 4:** CMS implementado e testado localmente; integração externa pendente.
 - **Fase 5A:** perfil e pesquisa implementados; validação externa pendente.
-- **Fase 5B:** armazenamento privado, uploads, notificações e entrega de e-mail pendentes.
+- **Fase 5B:** notificações internas e eventos do CMS implementados no código e testados em PGlite; Storage privado, uploads, URLs assinadas, e-mail transacional e push ainda pendentes.
 - **Fase 6:** e-commerce e pagamentos pendentes.
 - **Fase 7:** administração e auditoria parcialmente implementadas; escopo restante pendente.
 - **Fase 8:** IA, filas, PWA, internacionalização e governança de privacidade pendentes.
