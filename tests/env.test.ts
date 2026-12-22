@@ -23,9 +23,7 @@ describe("environment inspection", () => {
     });
 
     expect(report.valid).toBe(false);
-    expect(
-      report.issues.some((issue) => issue.key === "AVANTY_SUPABASE_URL"),
-    ).toBe(true);
+    expect(report.issues.some((issue) => issue.key === "AVANTY_SUPABASE_URL")).toBe(true);
     expect(JSON.stringify(report)).not.toContain("public-example-key");
   });
 
@@ -44,9 +42,7 @@ describe("environment inspection", () => {
     });
 
     expect(report.valid).toBe(false);
-    expect(
-      report.issues.some((issue) => issue.code === "public_secret_exposure"),
-    ).toBe(true);
+    expect(report.issues.some((issue) => issue.code === "public_secret_exposure")).toBe(true);
     expect(JSON.stringify(report)).not.toContain("do-not-expose");
   });
 
