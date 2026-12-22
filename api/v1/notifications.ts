@@ -44,12 +44,7 @@ function jsonResponse(
   });
 }
 
-function errorResponse(
-  request: Request,
-  title: string,
-  status: number,
-  code: string,
-): Response {
+function errorResponse(request: Request, title: string, status: number, code: string): Response {
   return problemResponse({
     title,
     status,
@@ -71,10 +66,7 @@ function isSameOrigin(request: Request): boolean {
 }
 
 async function readJson(request: Request): Promise<unknown | null> {
-  const mediaType = (request.headers.get("content-type") ?? "")
-    .split(";")[0]
-    ?.trim()
-    .toLowerCase();
+  const mediaType = (request.headers.get("content-type") ?? "").split(";")[0]?.trim().toLowerCase();
   if (mediaType !== "application/json") return null;
 
   const declaredLength = Number(request.headers.get("content-length") ?? "0");
@@ -116,11 +108,7 @@ async function readJson(request: Request): Promise<unknown | null> {
   }
 }
 
-function parseInteger(
-  value: string | null,
-  fallback: number,
-  maximum: number,
-): number | null {
+function parseInteger(value: string | null, fallback: number, maximum: number): number | null {
   if (value === null) return fallback;
   if (!/^(0|[1-9]\d*)$/.test(value)) return null;
   const parsed = Number(value);
@@ -226,10 +214,7 @@ export async function handleNotifications(request: Request): Promise<Response> {
           .update(notifications)
           .set({ readAt: update!.read ? new Date() : null })
           .where(
-            and(
-              eq(notifications.userId, principal.userId),
-              inArray(notifications.id, update!.ids),
-            ),
+            and(eq(notifications.userId, principal.userId), inArray(notifications.id, update!.ids)),
           )
           .returning({ id: notifications.id }),
     );
