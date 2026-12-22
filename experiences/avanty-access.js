@@ -11,6 +11,8 @@
   var submit = document.getElementById('auth-submit');
   var nameInput = document.getElementById('auth-name');
   var passwordInput = document.getElementById('auth-password');
+  var emailInput = document.getElementById('auth-email');
+  var emailLabel = document.getElementById('auth-email-label');
   var newPasswordInput = document.getElementById('auth-new-password');
   var sessionPanel = document.getElementById('auth-session');
   var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-auth-mode]'));
@@ -75,6 +77,9 @@
     passwordInput.autocomplete = signup ? 'new-password' : 'current-password';
     newPasswordInput.hidden = !newPassword;
     newPasswordInput.required = newPassword;
+    emailInput.hidden = newPassword;
+    emailInput.required = !newPassword;
+    emailLabel.hidden = newPassword;
 
     tabs.forEach(function (tab) {
       tab.disabled = newPassword;
