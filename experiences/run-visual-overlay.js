@@ -4,7 +4,7 @@ const source=path.join(__dirname,'avanty-visual-overlay.js.gz.b64');
 const runtime=path.join(__dirname,'.avanty-visual-overlay-runtime.cjs');
 let script=zlib.gunzipSync(Buffer.from(fs.readFileSync(source,'utf8').trim(),'base64')).toString('utf8');
 const currentResearchDeskOrder=['compare','question','reference','focus','briefing','hypothesis','country-profile','report'];
-const tabOrderDeclaration=/(?:const|let|var)\\s+tabOrder\\s*=\\s*\\[[\\s\\S]*?\\]\\s*;/;
+const tabOrderDeclaration=/(?:const|let|var)\s+tabOrder\s*=\s*\[[\s\S]*?\]\s*;/;
 if(!tabOrderDeclaration.test(script))throw new Error('AVANTY overlay Research Desk tab order declaration not found.');
 script=script.replace(tabOrderDeclaration,'const tabOrder='+JSON.stringify(currentResearchDeskOrder)+';');
 script=script.replaceAll('01–10 order','01–08 order');
