@@ -8,17 +8,20 @@ type DatabaseTransaction = Parameters<TransactionCallback>[0];
 
 const ProfileIdSchema = z.string().uuid();
 const DisplayNameSchema = z.string().trim().min(1).max(80);
+const StorageAvatarReferenceSchema = z.string().regex(
+  /^storage:\/\/[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\/[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\.(?:jpg|png|webp)$/i,
+);
 
 export const ProfileUpdateSchema = z
   .object({
     displayName: DisplayNameSchema.optional(),
-    avatarUrl: z
-      .string()
-      .url()
-      .max(2_048)
-      .refine((value) => new URL(value).protocol === "https:", "Avatar URL must use HTTPS.")
-      .nullable()
-      .optional(),
+    avatarUrl: z.union([
+      z.string()
+        .url()
+        .max(2_048)
+        .refine((value) => new URL(value).protocol === "https:", "Avatar URL must use HTTPS."),
+      StorageAvatarReferenceSchema,
+    ]).nullable().optional(),
   })
   .strict()
   .refine((value) => Object.values(value).some((entry) => entry !== undefined), {
