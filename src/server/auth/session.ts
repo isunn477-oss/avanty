@@ -36,6 +36,7 @@ const PendingFactorSchema = z.object({
 const PendingMfaSchema = z.object({
   session: SessionSchema,
   factors: z.array(PendingFactorSchema).min(1).max(8),
+  purpose: z.enum(["login", "recovery"]).default("login"),
   expiresAt: z.number().int().positive(),
 });
 
