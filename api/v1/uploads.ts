@@ -119,13 +119,25 @@ function safePath(value: string, userId: string): boolean {
 }
 
 function signedUrl(configUrl: string, value: string): string {
-  if (/^https:\/\//i.test(value)) return value;
+  const base = new URL(configUrl);
   const normalized = value.startsWith("/storage/v1/")
     ? value
     : value.startsWith("/")
       ? "/storage/v1" + value
       : "/storage/v1/" + value;
-  return new URL(normalized, configUrl).toString();
+  const resolved = new URL(normalized, base);
+  const localDevelopment =
+    process.env.NODE_ENV !== "production" &&
+    ["localhost", "127.0.0.1", "[::1]"].includes(base.hostname);
+
+  if (
+    resolved.origin !== base.origin ||
+    (resolved.protocol !== "https:" && !localDevelopment) ||
+    !resolved.pathname.startsWith("/storage/v1/object/")
+  ) {
+    throw new SupabaseRequestError(502, "invalid_signed_storage_url");
+  }
+  return resolved.toString();
 }
 
 async function requestStorage(
@@ -223,7 +235,7 @@ export async function handleUploads(request: Request): Promise<Response> {
         "STORAGE_RESPONSE_INVALID",
       );
     }
-    const rawUrl = parsed.data.signedURL ?? parsed.data.signedUrl!;
+    if (request.method === "POST" && !parsed.data.token) {\n      return errorResponse(request, "Storage provider response invalid", 502, "STORAGE_RESPONSE_INVALID");\n    }\n    const rawUrl = parsed.data.signedURL ?? parsed.data.signedUrl!;
     return jsonResponse(
       {
         path,
