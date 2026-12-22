@@ -5,6 +5,11 @@ const optionalText = z.preprocess(
   z.string().trim().min(1).optional(),
 );
 
+const optionalSecret = z.preprocess(
+  (value: unknown) => (typeof value === "string" && value.trim() === "" ? undefined : value),
+  z.string().min(32).optional(),
+);
+
 const optionalUrl = z.preprocess(
   (value: unknown) => (typeof value === "string" && value.trim() === "" ? undefined : value),
   z.string().url().optional(),
@@ -15,6 +20,7 @@ const EnvironmentSchema = z.object({
   AVANTY_PUBLIC_BASE_URL: optionalUrl,
   AVANTY_SUPABASE_URL: optionalUrl,
   AVANTY_SUPABASE_ANON_KEY: optionalText,
+  AVANTY_AUTH_COOKIE_SECRET: optionalSecret,
   AVANTY_SUPABASE_SERVICE_ROLE_KEY: optionalText,
   DATABASE_URL: optionalUrl,
   DATABASE_MIGRATION_URL: optionalUrl,
@@ -88,7 +94,8 @@ export function inspectEnvironment(source: Record<string, string | undefined>): 
     });
   }
 
-  const supabaseConfigured = hasSupabaseUrl && hasSupabaseAnonKey;
+  const supabaseConfigured =
+    hasSupabaseUrl && hasSupabaseAnonKey && Boolean(values?.AVANTY_AUTH_COOKIE_SECRET);
   const paymentConfigured = Boolean(
     values?.MERCADO_PAGO_ACCESS_TOKEN && values.MERCADO_PAGO_WEBHOOK_SECRET,
   );
@@ -107,17 +114,3 @@ export function inspectEnvironment(source: Record<string, string | undefined>): 
   };
 }
 
-export function publicAuthConfiguration(source: Record<string, string | undefined>): {
-  supabaseUrl: string;
-  anonKey: string;
-} {
-  const parsed = EnvironmentSchema.safeParse(source);
-  if (!parsed.success) {
-    return { supabaseUrl: "", anonKey: "" };
-  }
-
-  return {
-    supabaseUrl: parsed.data.AVANTY_SUPABASE_URL ?? "",
-    anonKey: parsed.data.AVANTY_SUPABASE_ANON_KEY ?? "",
-  };
-}
