@@ -67,7 +67,7 @@ const AllowedRoleSchema = z.enum(["reader", "member", "editor", "admin"]);
 const MAX_BODY_BYTES = 8_192;
 const SESSION_REFRESH_SKEW_MS = 30_000;
 
-interface PublicUser {
+export interface PublicUser {
   id: string;
   email: string;
   displayName: string;
@@ -546,6 +546,54 @@ export async function handlePasswordUpdate(request: Request): Promise<Response> 
     }
     return providerFailure(request, error);
   }
+}
+
+export class AuthenticationRequiredError extends Error {
+  constructor() {
+    super("A valid authenticated session is required.");
+    this.name = "AuthenticationRequiredError";
+  }
+}
+
+export interface AuthenticatedRequestContext {
+  user: PublicUser;
+  session: AuthSession;
+  setCookie: string;
+}
+
+/**
+ * Revalidates the encrypted browser session with Supabase on every protected API
+ * operation. The returned principal is provider-verified; callers must not
+ * derive userId or role from request JSON, query parameters or custom headers.
+ */
+export async function resolveAuthenticatedRequest(
+  request: Request,
+): Promise<AuthenticatedRequestContext> {
+  const session = readSessionCookie(request);
+  if (!session) throw new AuthenticationRequiredError();
+
+  const config = getSupabaseConfig();
+  let activeSession = session;
+  if (activeSession.expiresAt <= Date.now() + SESSION_REFRESH_SKEW_MS) {
+    activeSession = await refreshSession(config, activeSession);
+  }
+
+  let user: PublicUser;
+  try {
+    user = await getPublicUser(config, activeSession.accessToken);
+  } catch (error) {
+    if (!(error instanceof SupabaseRequestError) || error.status !== 401) {
+      throw error;
+    }
+    activeSession = await refreshSession(config, activeSession);
+    user = await getPublicUser(config, activeSession.accessToken);
+  }
+
+  return {
+    user,
+    session: activeSession,
+    setCookie: createSessionCookie(activeSession),
+  };
 }
 
 export async function handleSession(request: Request): Promise<Response> {
