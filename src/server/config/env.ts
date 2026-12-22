@@ -17,6 +17,7 @@ const EnvironmentSchema = z.object({
   AVANTY_SUPABASE_ANON_KEY: optionalText,
   AVANTY_SUPABASE_SERVICE_ROLE_KEY: optionalText,
   DATABASE_URL: optionalUrl,
+  DATABASE_MIGRATION_URL: optionalUrl,
   MERCADO_PAGO_ACCESS_TOKEN: optionalText,
   MERCADO_PAGO_WEBHOOK_SECRET: optionalText,
   RESEND_API_KEY: optionalText,
@@ -88,9 +89,6 @@ export function inspectEnvironment(source: Record<string, string | undefined>): 
   }
 
   const supabaseConfigured = hasSupabaseUrl && hasSupabaseAnonKey;
-  const serviceDatabaseConfigured = Boolean(
-    values?.AVANTY_SUPABASE_URL && values.AVANTY_SUPABASE_SERVICE_ROLE_KEY,
-  );
   const paymentConfigured = Boolean(
     values?.MERCADO_PAGO_ACCESS_TOKEN && values.MERCADO_PAGO_WEBHOOK_SECRET,
   );
@@ -100,7 +98,7 @@ export function inspectEnvironment(source: Record<string, string | undefined>): 
     issues,
     capabilities: {
       authentication: supabaseConfigured,
-      database: Boolean(values?.DATABASE_URL) || serviceDatabaseConfigured,
+      database: Boolean(values?.DATABASE_URL),
       payments: paymentConfigured,
       email: Boolean(values?.RESEND_API_KEY),
       ai: Boolean(values?.AI_GATEWAY_API_KEY),
