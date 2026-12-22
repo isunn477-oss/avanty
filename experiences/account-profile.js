@@ -8,6 +8,8 @@
   var avatarInput = document.getElementById('account-profile-avatar');
   var avatarFileInput = document.getElementById('account-profile-avatar-file');
   var avatarPreview = document.getElementById('account-profile-avatar-preview');
+  var avatarRemove = document.getElementById('account-profile-avatar-remove');
+  var storedAvatarReference = null;
   var status = document.getElementById('account-profile-status');
   var submit = document.getElementById('account-profile-submit');
   var notificationList = document.getElementById('account-notification-list');
@@ -82,6 +84,7 @@
   function renderProfile(profile) {
     nameInput.value = profile.displayName || '';
     var avatar = typeof profile.avatarUrl === 'string' ? profile.avatarUrl : '';
+    storedAvatarReference = avatar.indexOf('storage://') === 0 ? avatar : null;
     if (avatar.indexOf('storage://') === 0) {
       avatarInput.value = '';
       var path = avatar.slice('storage://'.length);
@@ -93,6 +96,7 @@
       renderAvatarPreview(avatar);
     }
     if (avatarFileInput) avatarFileInput.value = '';
+    if (avatarRemove) avatarRemove.hidden = !avatar;
     form.hidden = false;
   }
 
@@ -379,6 +383,22 @@
     });
   }
 
+  if (avatarRemove) {
+    avatarRemove.addEventListener('click', function () {
+      avatarRemove.disabled = true;
+      submit.disabled = true;
+      request('/api/v1/profile', 'PATCH', { avatarUrl: null }).then(function (payload) {
+        renderProfile(payload.data);
+        setStatus('Imagem de perfil removida.', 'success');
+      }).catch(function () {
+        setStatus('Não foi possível remover a imagem de perfil.', 'error');
+      }).finally(function () {
+        avatarRemove.disabled = false;
+        submit.disabled = false;
+      });
+    });
+  }
+
   form.addEventListener('submit', function (event) {
     event.preventDefault();
     if (!form.reportValidity()) return;
@@ -388,7 +408,7 @@
 
     api('PATCH', {
       displayName: nameInput.value.trim(),
-      avatarUrl: avatarInput.value.trim() || null
+      avatarUrl: avatarInput.value.trim() || storedAvatarReference || null
     }).then(function (payload) {
       renderProfile(payload.data);
       setStatus('Perfil atualizado com sucesso.', 'success');
