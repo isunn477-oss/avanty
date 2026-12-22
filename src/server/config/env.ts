@@ -6,8 +6,7 @@ const optionalText = z.preprocess(
 );
 
 const optionalUrl = z.preprocess(
-  (value: unknown) =>
-    typeof value === "string" && value.trim() === "" ? undefined : value,
+  (value: unknown) => (typeof value === "string" && value.trim() === "" ? undefined : value),
   z.string().url().optional(),
 );
 
