@@ -2,7 +2,7 @@
 
 **Atualizado em:** 22/12/2026  
 **Branch auditada:** `feat/avanty-platform-phase-2-postgres-drizzle-rls`  
-**Commit auditado:** `065ad7d12fda4fee9655b8309a1ac094f87e8cac`  
+**Commit auditado:** `f66b1b649daeb804a091e0f166b8c19a4a19849c`  
 **Pull request:** [#55 — Build AVANTY platform](https://github.com/isunn477-oss/avanty/pull/55)  
 **Último preview Vercel READY observado:** [abrir versão de validação](https://avanty-6u5b9dw6c-synesis4.vercel.app) — commit `bf94d7c4102a942a488d3a987cf375deda45a34e`. O HEAD atual `065ad7d` ainda não tem preview Vercel READY associado; portanto, não há validação visual remota deste HEAD.
 
@@ -24,7 +24,7 @@
 
 A configuração atual não usa `scripts/vercel-build.sh`. O build da Vercel e o GitHub Actions utilizam `npm run build`. O commit que removeu o wrapper duplicado está validado no histórico. O último preview aprovado ainda aponta para um SHA anterior ao HEAD atual; tentativas subsequentes foram limitadas por `build-rate-limit` da Vercel.
 
-O contrato OpenAPI 3.1 está em `openapi.json` e cobre 20 caminhos/26 operações, incluindo as 14 rotas de autenticação, `GET/PATCH /api/v1/notifications` e `GET/POST /api/v1/uploads`. `scripts/verify-openapi.mjs` compara o contrato com o roteador e a lista de rotas/métodos implementados; `npm run openapi:check` faz parte do gate `npm run verify`. O CI #165 confirmou `AVANTY_OPENAPI=OK paths=20 operations=26 authRoutes=14`.
+O contrato OpenAPI 3.1 está em `openapi.json` e cobre 20 caminhos/26 operações, incluindo as 14 rotas de autenticação, `GET/PATCH /api/v1/notifications` e `GET/POST /api/v1/uploads`. `scripts/verify-openapi.mjs` compara o contrato com o roteador e a lista de rotas/métodos implementados; `npm run openapi:check` faz parte do gate `npm run verify`. O CI #165 confirmou `AVANTY_OPENAPI=OK paths=20 operations=26 authRoutes=14`. A execução local completa em Node 26 reportou 36 arquivos de teste aprovados e 90 testes aprovados, sem falhas.
 
 A rota `GET /api/v1/health` agora só informa `readiness: ready` depois de um `SELECT 1` bem-sucedido no PostgreSQL. Se o banco estiver configurado, mas inacessível, o endpoint preserva liveness HTTP 200, informa `readiness: limited`, marca `capabilities.database=false` e retorna `serviceIssues: database_unavailable`. Os testes do handler simulam as respostas do probe; ainda falta validar a conectividade com um Supabase/PostgreSQL externo real.
 
@@ -109,4 +109,4 @@ O `.gitignore` foi adicionado para excluir dependências locais, arquivos de amb
 - **Integrado:** serviço externo real conectado.
 - **Produção validada:** fluxo real testado no ambiente de produção.
 
-A AVANTY não está integralmente concluída nem liberada para lançamento. O CI #165 do HEAD `065ad7d` está aprovado: OpenAPI (20 caminhos/26 operações), Prettier, ESLint, TypeScript, testes automatizados e build completo. A Fase 5B avançou com notificações internas e Storage privado: migration PostgreSQL para bucket não público com limite de 5 MiB e allowlist JPEG/PNG/WebP, RLS por UUID de usuário, API de intenção de upload e URL assinada de download, contrato OpenAPI e testes de fronteira. A suíte de notificações tem cinco testes de migration/RLS; Storage tem três testes PGlite de isolamento e cinco testes de API simulada. O build completo e o CI remoto #165 passaram. O preview Vercel READY mais recente continua no commit anterior `bf94d7c`; o HEAD `cac8ac4` ainda precisa de preview READY e inspeção visual. Supabase real, migrations aplicadas em homologação, testes com contas reais, Storage, e-mail e os gates finais continuam pendentes.
+A AVANTY não está integralmente concluída nem liberada para lançamento. O CI #165 do commit de código `065ad7d` está aprovado; o HEAD documental atual `f66b1b6` contém apenas a atualização deste relatório. A validação local completa em Node 26 passou com 36 arquivos/90 testes, além de OpenAPI (20 caminhos/26 operações), Prettier, ESLint, TypeScript e build completo. A Fase 5B avançou com notificações internas e Storage privado: migration PostgreSQL para bucket não público com limite de 5 MiB e allowlist JPEG/PNG/WebP, RLS por UUID de usuário, API de intenção de upload e URL assinada de download, contrato OpenAPI e testes de fronteira. A suíte de notificações tem cinco testes de migration/RLS; Storage tem três testes PGlite de isolamento e cinco testes de API simulada. O build completo e o CI remoto #165 passaram. O preview Vercel READY mais recente continua no commit anterior `bf94d7c`; o HEAD `cac8ac4` ainda precisa de preview READY e inspeção visual. Supabase real, migrations aplicadas em homologação, testes com contas reais, Storage, e-mail e os gates finais continuam pendentes.
