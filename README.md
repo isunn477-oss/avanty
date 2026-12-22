@@ -62,3 +62,13 @@ Variáveis e modelos de e-mail do Supabase estão documentados em [AUTH-SETUP.md
 - **Fases 4–9:** ainda não implementadas.
 
 Resultados de Lighthouse, WCAG, segurança, carga, RPO/RTO e restauração serão reportados somente após medição. Metas de Web Vitals (LCP ≤ 2,5 s, INP ≤ 200 ms, CLS ≤ 0,1 em p75) não são declaradas como atingidas sem dados reais.
+
+## CMS editorial e identidade (implementação em preview)
+
+A evolução de plataforma acrescenta uma camada de identidade server-side e o **AVANTY Editorial Studio** em `/admin/conteudo/`. O CMS possui rascunhos, revisão, publicação, arquivamento, taxonomia e histórico imutável de versões. O editor não publica diretamente; o servidor/RLS exige papel e permissão adequados. A prévia local usa texto seguro e não executa HTML.
+
+A Fase 3 adiciona login/cadastro/recovery, confirmação de e-mail, OAuth Google/GitHub via PKCE e MFA TOTP. Os tokens de sessão são cifrados e mantidos em cookie `HttpOnly`, não no armazenamento JavaScript. Passkeys/WebAuthn ainda não foram implementadas.
+
+**Estado de produção:** a PR #55 está em preview. A produção ainda não recebeu essa camada. O Supabase externo, SMTP e credenciais OAuth não estão configurados; sem esses serviços o portal mostra indisponibilidade real e não simula usuários. A migração CMS foi validada em PGlite, não aplicada em um banco de produção.
+
+A arquitetura, rotas, entidades, integrações, fases, resultados de CI e pendências estão documentados em [PLATFORM-ARCHITECTURE.md](PLATFORM-ARCHITECTURE.md).
