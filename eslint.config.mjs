@@ -8,8 +8,8 @@ export default tseslint.config(
       "public/**",
       ".avanty-overlay/**",
       ".avanty-payload/**",
-      ".cover-source/**"
-    ]
+      ".cover-source/**",
+    ],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,
@@ -17,7 +17,7 @@ export default tseslint.config(
     files: ["**/*.ts"],
     rules: {
       "@typescript-eslint/no-explicit-any": "error",
-      "@typescript-eslint/consistent-type-imports": "error"
-    }
-  }
+      "@typescript-eslint/consistent-type-imports": "error",
+    },
+  },
 );
