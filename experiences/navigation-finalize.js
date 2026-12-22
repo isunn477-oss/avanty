@@ -23,6 +23,27 @@ fs.copyFileSync(themeInitSourcePath, themeInitAssetPath);
 const themeInitTag = '<script src="/assets/avanty-theme-init.js?v=' + themeInitVersion + '"></script>';
 
 
+const routePageIds = new Map([
+  ['index.html', 'home'],
+  ['biblioteca/index.html', 'library'],
+  ['academia/index.html', 'academy'],
+  ['laboratorio/index.html', 'lab'],
+  ['sobre/index.html', 'institution'],
+  ['metodo/index.html', 'method'],
+  ['creditos/index.html', 'credits'],
+  ['biblioteca/teorias-politicas.html', 'currents'],
+  ['biblioteca/economia-politica.html', 'economy'],
+  ['biblioteca/estado-democracia.html', 'state'],
+  ['pensadores/perfis.html', 'thinkers'],
+  ['academia/formacoes/pensamento/index.html', 'course-thought'],
+  ['academia/formacoes/mundo/index.html', 'course-world'],
+  ['academia/formacoes/poder/index.html', 'course-power'],
+  ['academia/publicacao/index.html', 'publication'],
+  ['academia/materiais/matrizes-do-pensamento-humano/index.html', 'material-thought'],
+  ['academia/materiais/ordem-mundial/index.html', 'material-world'],
+  ['academia/materiais/estado-poder-e-estrategia/index.html', 'material-power']
+]);
+
 const routes = new Map([
   ['/', { label: 'Home', icon: '<path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/>' }],
   ['/biblioteca/', { label: 'Estudos', icon: '<path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 5h16M8 7h8M8 11h8M8 15h5"/>' }],
@@ -135,6 +156,16 @@ const htmlFiles = walk(root);
 for (const file of htmlFiles) {
   let html = fs.readFileSync(file, 'utf8');
   const before = html;
+  const relativeFile = path.relative(root, file).split(path.sep).join('/');
+  const canonicalPageId = routePageIds.get(relativeFile);
+  if (canonicalPageId) {
+    const opening = html.match(/<html\\b[^>]*>/i);
+    if (!opening) throw new Error('AVANTY_NAV_FINAL: HTML root tag missing in ' + relativeFile);
+    const normalized = opening[0]
+      .replace(/\\sdata-av-page=["'][^"']*["']/i, '')
+      .replace(/>$/, ' data-av-page="' + canonicalPageId + '">');
+    html = html.replace(opening[0], normalized);
+  }
   html = html.replace(/<script\b[^>]*src=["'][^"']*avanty-theme-init\.js(?:\?[^"']*)?["'][^>]*>\s*<\/script>/gi, '');
   if (!/<head\b[^>]*>/i.test(html)) throw new Error('AVANTY_NAV_FINAL: HTML head missing in ' + file);
   html = html.replace(/<head\b[^>]*>/i, opening => opening + themeInitTag);
@@ -162,6 +193,18 @@ for (const file of htmlFiles) {
     htmlPages++;
   }
 }
+
+let pageIdPages = 0;
+for (const [relativeFile, expectedId] of routePageIds) {
+  const fullPath = path.join(root, relativeFile);
+  if (!fs.existsSync(fullPath)) throw new Error('AVANTY_NAV_FINAL: canonical route missing: ' + relativeFile);
+  const html = fs.readFileSync(fullPath, 'utf8');
+  const opening = html.match(/<html\\b[^>]*>/i);
+  if (!opening || !opening[0].includes('data-av-page="' + expectedId + '"'))
+    throw new Error('AVANTY_NAV_FINAL: route id mismatch in ' + relativeFile + '; expected ' + expectedId);
+  pageIdPages++;
+}
+console.log('AVANTY_ROUTE_PAGE_IDENTITIES=OK routes=' + pageIdPages);
 
 if (!fs.existsSync(themeInitAssetPath) || fs.statSync(themeInitAssetPath).size === 0)
   throw new Error('AVANTY_NAV_FINAL: early theme bootstrap asset was not emitted.');
