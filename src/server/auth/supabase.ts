@@ -1,7 +1,27 @@
 import { z } from "zod";
 
+const SupabaseUrlSchema = z.string().url().superRefine((value, context) => {
+  const parsed = new URL(value);
+  const localHost = ["localhost", "127.0.0.1", "[::1]"].includes(parsed.hostname);
+  const localDevelopmentHttp =
+    process.env.NODE_ENV !== "production" && localHost && parsed.protocol === "http:";
+
+  if (parsed.protocol !== "https:" && !localDevelopmentHttp) {
+    context.addIssue({
+      code: "custom",
+      message: "Supabase must use HTTPS outside local development.",
+    });
+  }
+  if (parsed.username || parsed.password || parsed.search || parsed.hash) {
+    context.addIssue({
+      code: "custom",
+      message: "Supabase URL cannot contain credentials, query parameters or fragments.",
+    });
+  }
+});
+
 const SupabaseConfigSchema = z.object({
-  url: z.string().url(),
+  url: SupabaseUrlSchema,
   anonKey: z.string().min(1),
   cookieSecret: z.string().min(32),
 });

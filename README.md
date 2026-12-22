@@ -72,3 +72,8 @@ A Fase 3 adiciona login/cadastro/recovery, confirmação de e-mail, OAuth Google
 **Estado de produção:** a PR #55 está em preview. A produção ainda não recebeu essa camada. O Supabase externo, SMTP e credenciais OAuth não estão configurados; sem esses serviços o portal mostra indisponibilidade real e não simula usuários. A migração CMS foi validada em PGlite, não aplicada em um banco de produção.
 
 A arquitetura, rotas, entidades, integrações, fases, resultados de CI e pendências estão documentados em [PLATFORM-ARCHITECTURE.md](PLATFORM-ARCHITECTURE.md).
+
+
+### Fase 5A — perfil e pesquisa
+
+A branch de evolução inclui a página privada de perfil `/conta/perfil/`, API `GET/PATCH /api/v1/profile` com autorização por sessão e RLS, e pesquisa full-text `GET /api/v1/search` limitada ao conteúdo publicado. A pesquisa utiliza tsvector gerado e índice GIN. Notificações e armazenamento privado seguem pendentes na subfase 5B.

@@ -17,7 +17,7 @@ walk(root);
 const accessLink = '<a class="avanty-access-link" href="/acesso/" aria-label="Entrar ou criar uma conta">Acesso <span aria-hidden="true">↗</span></a>';
 const accessCssTag = '<link rel="stylesheet" href="/assets/avanty-access.css?v=avanty-access-20261222-1">';
 
-const accessJsTag = '<script defer src="/assets/avanty-access.js?v=avanty-auth-20261222-3"></script>';
+const accessJsTag = '<script defer src="/assets/avanty-access.js?v=avanty-auth-20261222-4"></script>';
 const assetsDir = path.join(root, 'assets');
 fs.mkdirSync(assetsDir, { recursive: true });
 fs.copyFileSync(path.resolve('experiences/avanty-access.css'), path.join(assetsDir, 'avanty-access.css'));
@@ -82,7 +82,7 @@ const portalMain = `<main id="main-content">
 </form>
 <p class="access-status" id="auth-status" role="status" aria-live="polite">A autenticação é feita pelo servidor; nenhum acesso é simulado.</p>
 <div class="access-session" id="auth-session" hidden>
-<div><span class="access-session-label">Sessão ativa</span><strong id="auth-user"></strong><span id="auth-role">Perfil: leitor</span><a id="auth-cms-link" class="access-cms-link" href="/admin/conteudo/" hidden>Editorial Studio ↗</a></div>
+<div><span class="access-session-label">Sessão ativa</span><strong id="auth-user"></strong><span id="auth-role">Perfil: leitor</span><a id="auth-profile-link" class="access-cms-link" href="/conta/perfil/" hidden>Meu perfil ↗</a><a id="auth-cms-link" class="access-cms-link" href="/admin/conteudo/" hidden>Editorial Studio ↗</a></div>
 <button type="button" id="auth-signout">Encerrar sessão</button>
 </div>
 <section id="auth-mfa-settings" class="access-mfa-settings" hidden aria-labelledby="mfa-settings-title">
@@ -137,7 +137,7 @@ const accessDir = path.join(root, 'acesso');
 fs.mkdirSync(accessDir, { recursive: true });
 fs.writeFileSync(path.join(accessDir, 'index.html'), portal);
 const builtPortal = fs.readFileSync(path.join(accessDir, 'index.html'), 'utf8');
-if (!builtPortal.includes('id="avanty-auth-form"') || !builtPortal.includes('data-av-page="access"') || !builtPortal.includes('/assets/avanty-access.js?v=avanty-auth-20261222-3')) throw new Error('AVANTY_ACCESS: login form, route identity, or auth runtime missing.');
+if (!builtPortal.includes('id="avanty-auth-form"') || !builtPortal.includes('data-av-page="access"') || !builtPortal.includes('/assets/avanty-access.js?v=avanty-auth-20261222-4')) throw new Error('AVANTY_ACCESS: login form, route identity, or auth runtime missing.');
 if (!fs.existsSync(path.join(assetsDir, 'avanty-access.css')) || !fs.existsSync(path.join(assetsDir, 'avanty-access.js'))) throw new Error('AVANTY_ACCESS: portal assets were not emitted.');
 const authClientSource = fs.readFileSync(path.join(assetsDir, 'avanty-access.js'), 'utf8');
 if (/sessionStorage|localStorage|access_token|refresh_token|supabase\.co|AVANTY_AUTH_CONFIG/i.test(authClientSource) || builtPortal.includes('avanty-auth-config.js')) {

@@ -34,13 +34,15 @@ As URLs atuais são preservadas; novas áreas são adicionadas sem alterar os en
 | Estudos | /biblioteca/, /pensadores/, /biblioteca/[tema]/ | Estática |
 | Academia | /academia/, /academia/formacoes/, /academia/materiais/ | Estática para publicado; preview privado |
 | Laboratório | /laboratorio/ | Estática + dados sob demanda |
-| Identidade | /acesso/, /acesso/recuperar/, /conta/ | Dinâmica e autenticada quando aplicável |
-| Área do usuário | /conta/perfil/, /conta/biblioteca/, /conta/pedidos/ | Privada |
+| Identidade | /acesso/ | Dinâmica e autenticada quando aplicável |
+| Área do usuário | /conta/perfil/ | Página estática com dados privados sob demanda e autorização no servidor |
+| Área do usuário (futuro) | /conta/biblioteca/, /conta/pedidos/ | Privada |
 | Administração | /admin/, /admin/usuarios/, /admin/conteudo/, /admin/pedidos/, /admin/auditoria/ | Privada; RBAC no servidor |
 | Comércio | /loja/, /produto/[slug]/, /carrinho/, /checkout/, /pedidos/[id]/ | Híbrida |
 | Privacidade | /privacidade/, /cookies/, /termos/ | Estática e versionada |
 | Sistema | /404, /offline/, /sitemap.xml, /robots.txt | Estática |
-| API | /api/v1/health, /api/v1/auth/{login,signup,recover,verify,session,password,logout}, /api/v1/users/*, /api/v1/content/*, /api/v1/search, /api/v1/orders/*, /api/v1/payments/*, /api/v1/admin/* | Dinâmica |
+| API | /api/v1/health, /api/v1/auth/*, /api/v1/profile, /api/v1/search, /api/v1/content/* | Dinâmica |
+| API (futuras) | /api/v1/users/*, /api/v1/orders/*, /api/v1/payments/*, /api/v1/admin/* | Dinâmica |
 
 ## 3. Domínios e modelo de dados
 
@@ -135,7 +137,7 @@ Essas métricas são metas, não resultados declarados. A validação exige Ligh
 | 2 | PostgreSQL, Drizzle, migrações, repositórios, RLS | **Código e testes PGlite aprovados;** falta aplicar e testar no Supabase provisionado |
 | 3 | Contas, cookies e integração Supabase Auth | **Código e 32 testes automatizados aprovados;** OAuth, MFA, passkeys e validação externa pendentes |
 | 4 | CMS e governança editorial | Rascunho, preview, revisão e publicação |
-| 5 | Perfil, busca, notificações e arquivos | Testes de permissão, armazenamento e entrega |
+| 5 | Perfil e busca (5A); notificações e arquivos (5B) | Perfil/RLS e pesquisa pública implementados; armazenamento e entrega ainda pendentes |
 | 6 | E-commerce, pedidos e pagamentos | Sandbox, webhook, idempotência e reconciliação |
 | 7 | Administração e auditoria | RBAC servidor e logs de negócio |
 | 8 | IA, filas, PWA, i18n e LGPD | Quotas, retry, fallback, consentimento e exclusão |
@@ -181,3 +183,12 @@ GitHub Actions em Node 26: Prettier, ESLint, TypeScript strict, **55 testes em 1
 - Rate limiting distribuído/WAF, monitoramento, backups e restauração.
 - Lighthouse mobile, WCAG 2.2 AA, carga, segurança e Web Vitals em ambiente publicado.
 - Pagamentos, e-commerce, notificações/push, IA, PWA, i18n e governança LGPD das fases posteriores.
+
+## Implementação incremental — Fase 5A (22/12/2026)
+
+- Perfil individual em `/conta/perfil/`, servido como página estática e preenchido por API autenticada.
+- `GET/PATCH /api/v1/profile`: somente o próprio perfil pode ser consultado ou atualizado; RLS permanece como segunda barreira. Campos disponíveis: nome de exibição e URL de avatar HTTPS.
+- `GET /api/v1/search`: pesquisa full-text em conteúdo publicado, com filtros por tipo/idioma, limite e offset. A busca usa `plainto_tsquery`, vetor gerado com pesos por título/resumo/corpo e índice GIN parcial para registros publicados.
+- O endpoint de pesquisa executa sob o papel `anon` e não expõe rascunhos, mesmo quando a consulta contém termos presentes em conteúdo não publicado.
+- A URL do Supabase exige HTTPS; HTTP só é aceito para hosts locais em desenvolvimento.
+- Notificações, Supabase Storage, URLs assinadas, upload e entrega de e-mail continuam na subfase 5B. A Fase 5 como um todo não está concluída.
