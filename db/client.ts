@@ -28,7 +28,6 @@ function createDatabase() {
   if (!connectionString) {
     throw new DatabaseUnavailableError();
   }
-
   connection = postgres(connectionString, {
     max: 1,
     prepare: false,
@@ -57,9 +56,29 @@ export async function withAuthenticatedTransaction<T>(
 ): Promise<T> {
   const { userId } = AuthenticatedPrincipalSchema.parse(principal);
   return getDatabase().transaction(async (transaction) => {
-    await transaction.execute(sql.raw("set local role authenticated"));
-    await transaction.execute(sql`select set_config('request.jwt.claim.sub', ${userId}, true)`);
-    await transaction.execute(
-      sql`select set_config('request.jwt.claim.role', 'authenticated', true)`,
-    );
-    ...[truncated]
+    await transaction.execute(sql.raw("set local role authenticated"));    await transaction.execute(sql`select set_config('request.jwt.claim.sub', ${userId}, true)`);
+    await transaction.execute(sql`select set_config('request.jwt.claim.role', 'authenticated', true)`);
+    await transaction.execute(sql`select set_config('request.jwt.claim.role', 'authenticated', true)`);
+    return operation(transaction);
+  });
+}
+
+
+export async function withAnonymousTransaction<T>(
+  operation: (transaction: DatabaseTransaction) => Promise<T>,
+): Promise<T> {
+  return getDatabase().transaction(async (transaction) => {
+    await transaction.execute(sql.raw("set local role anon"));
+    await transaction.execute(sql`select set_config('request.jwt.claim.sub', '', true)`);
+    await transaction.execute(sql`select set_config('request.jwt.claim.role', 'anon', true)`);
+    return operation(transaction);
+  });
+}
+
+export async function closeDatabaseConnection(): Promise<void> {
+  if (connection) {
+    await connection.end({ timeout: 5 });
+    connection = undefined;
+    database = undefined;
+  }
+}
