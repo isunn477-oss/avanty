@@ -8,8 +8,41 @@ const runtimeNavigationPath = path.resolve('experiences/premium-revolution.js');
 if (!fs.existsSync(runtimeNavigationPath)) throw new Error('AVANTY_NAV_FINAL: runtime navigation source missing.');
 const runtimeNavigation = fs.readFileSync(runtimeNavigationPath, 'utf8');
 if (!runtimeNavigation.includes('AVANTY_ACADEMY_SCROLL_UNLOCK_V1')) throw new Error('AVANTY_NAV_FINAL: CSP-safe Academy scroll unlock missing from external runtime.');
-if (/\bnavLabels\b/.test(runtimeNavigation)) throw new Error('AVANTY_NAV_FINAL: runtime navigation must not overwrite canonical labels.');
+if (!runtimeNavigation.includes('AVANTY_STATIC_EDITORIAL_CONTENT_V1')) throw new Error('AVANTY_NAV_FINAL: static editorial metadata ownership marker missing.');
+if (/\bnavLabels\b|document\.title\s*=|\.textContent\s*=\s*page\.|desc\.setAttribute\(/.test(runtimeNavigation))
+  throw new Error('AVANTY_NAV_FINAL: runtime must not rewrite canonical navigation or editorial metadata.');
 
+const themeInitSourcePath = path.resolve('experiences/theme-init.js');
+if (!fs.existsSync(themeInitSourcePath)) throw new Error('AVANTY_NAV_FINAL: early theme bootstrap source missing.');
+const themeInitSource = fs.readFileSync(themeInitSourcePath, 'utf8');
+if (!themeInitSource.includes('AVANTY_THEME_BOOTSTRAP_V1')) throw new Error('AVANTY_NAV_FINAL: theme bootstrap marker missing.');
+const themeInitVersion = 'avanty-theme-init-20261221-1';
+const themeInitAssetPath = path.join(root, 'assets', 'avanty-theme-init.js');
+fs.mkdirSync(path.dirname(themeInitAssetPath), { recursive: true });
+fs.copyFileSync(themeInitSourcePath, themeInitAssetPath);
+const themeInitTag = '<script src="/assets/avanty-theme-init.js?v=' + themeInitVersion + '"></script>';
+
+
+const routePageIds = new Map([
+  ['index.html', 'home'],
+  ['biblioteca/index.html', 'library'],
+  ['academia/index.html', 'academy'],
+  ['laboratorio/index.html', 'lab'],
+  ['sobre/index.html', 'institution'],
+  ['metodo/index.html', 'method'],
+  ['creditos/index.html', 'credits'],
+  ['biblioteca/teorias-politicas.html', 'currents'],
+  ['biblioteca/economia-politica.html', 'economy'],
+  ['biblioteca/estado-democracia.html', 'state'],
+  ['pensadores/perfis.html', 'thinkers'],
+  ['academia/formacoes/pensamento/index.html', 'course-thought'],
+  ['academia/formacoes/mundo/index.html', 'course-world'],
+  ['academia/formacoes/poder/index.html', 'course-power'],
+  ['academia/publicacao/index.html', 'publication'],
+  ['academia/materiais/matrizes-do-pensamento-humano/index.html', 'material-thought'],
+  ['academia/materiais/ordem-mundial/index.html', 'material-world'],
+  ['academia/materiais/estado-poder-e-estrategia/index.html', 'material-power']
+]);
 
 const routes = new Map([
   ['/', { label: 'Home', icon: '<path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/>' }],
@@ -118,16 +151,35 @@ function auditNavigation(html, file) {
   return total;
 }
 
-let htmlPages = 0, navPages = 0, navLinks = 0, academyPages = 0;
-for (const file of walk(root)) {
+let htmlPages = 0, navPages = 0, navLinks = 0, academyPages = 0, themeInitPages = 0;
+const htmlFiles = walk(root);
+for (const file of htmlFiles) {
   let html = fs.readFileSync(file, 'utf8');
   const before = html;
+  const relativeFile = path.relative(root, file).split(path.sep).join('/');
+  const canonicalPageId = routePageIds.get(relativeFile);
+  if (canonicalPageId) {
+    const opening = html.match(/<html\b[^>]*>/i);
+    if (opening) {
+      const normalized = opening[0]
+        .replace(/\sdata-av-page=["'][^"']*["']/i, '')
+        .replace(/>$/, ' data-av-page="' + canonicalPageId + '">');
+      html = html.replace(opening[0], normalized);
+    } else if (!runtimeNavigation.includes("'" + '/' + relativeFile.replace(/index\.html$/, '') + "': '" + canonicalPageId + "'")) {
+      throw new Error('AVANTY_NAV_FINAL: HTML root missing and runtime route identity not registered in ' + relativeFile);
+    }
+  }
+  html = html.replace(/<script\b[^>]*src=["'][^"']*avanty-theme-init\.js(?:\?[^"']*)?["'][^>]*>\s*<\/script>/gi, '');
+  if (!/<head\b[^>]*>/i.test(html)) throw new Error('AVANTY_NAV_FINAL: HTML head missing in ' + file);
+  html = html.replace(/<head\b[^>]*>/i, opening => opening + themeInitTag);
+  themeInitPages++;
   const nav = rewriteNavigation(html);
   html = nav.html;
   if (nav.navCount) {
     navPages++;
     navLinks += auditNavigation(html, file);
   }
+  html = html.replace(/<style\b[^>]*id=["'](?:avanty-academy-scroll-fix|avanty-navigation-final)["'][^>]*>[\s\S]*?<\/style>/gi, '');
   if (file.replace(/\\/g, '/').endsWith('/academia/index.html')) {
     academyPages++;
     const opening = html.match(/<html\b[^>]*>/i);
@@ -136,7 +188,7 @@ for (const file of walk(root)) {
     html = html.replace(/<\/head>/i, '<style id="avanty-academy-scroll-fix">' + css + '</style></head>');
     // Remove the former inline guard: the production CSP blocks inline scripts.
     html = html.replace(/<script\b[^>]*id=["']avanty-academy-scroll-guard["'][^>]*>[\s\S]*?<\/script>/gi, '');
-  } else if (nav.changed) {
+  } else if (nav.navCount) {
     html = html.replace(/<\/head>/i, '<style id="avanty-navigation-final">' + css + '</style></head>');
   }
   if (html !== before) {
@@ -144,6 +196,30 @@ for (const file of walk(root)) {
     htmlPages++;
   }
 }
+
+let pageIdPages = 0;
+for (const [relativeFile, expectedId] of routePageIds) {
+  const fullPath = path.join(root, relativeFile);
+  if (!fs.existsSync(fullPath)) throw new Error('AVANTY_NAV_FINAL: canonical route missing: ' + relativeFile);
+  const html = fs.readFileSync(fullPath, 'utf8');
+  const opening = html.match(/<html\b[^>]*>/i);
+  if (opening) {
+    if (!opening[0].includes('data-av-page="' + expectedId + '"'))
+      throw new Error('AVANTY_NAV_FINAL: route id mismatch in ' + relativeFile + '; expected ' + expectedId);
+  } else {
+    const routePath = '/' + relativeFile.replace(/index\.html$/, '');
+    if (!runtimeNavigation.includes("'" + routePath + "': '" + expectedId + "'"))
+      throw new Error('AVANTY_NAV_FINAL: fragment route identity missing from runtime for ' + relativeFile);
+  }
+  pageIdPages++;
+}
+console.log('AVANTY_ROUTE_PAGE_IDENTITIES=OK routes=' + pageIdPages);
+
+if (!fs.existsSync(themeInitAssetPath) || fs.statSync(themeInitAssetPath).size === 0)
+  throw new Error('AVANTY_NAV_FINAL: early theme bootstrap asset was not emitted.');
+if (themeInitPages !== htmlFiles.length)
+  throw new Error('AVANTY_NAV_FINAL: theme bootstrap missing from one or more HTML routes.');
+console.log('AVANTY_THEME_BOOTSTRAP=OK pages=' + themeInitPages + ' before_stylesheets=yes csp_safe=yes');
 
 const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 for (const [href, item] of routes) {

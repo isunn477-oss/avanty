@@ -145,10 +145,19 @@
   function clearFixes() {
     Array.prototype.forEach.call(d.querySelectorAll('[data-fn-tc]'), function (n) { n.removeAttribute('data-fn-tc'); n.style.removeProperty('color'); });
   }
-  function guard(scope) {
-    dropContextBanners();
-    dedupeHeads();
-    var nodes = (scope || d.body).querySelectorAll('*');
+  /* AVANTY_SUBTREE_COLOR_GUARD_V2 — process inserted content locally, not the entire document. */
+  function guard(scope, structural) {
+    if (!scope || structural === true) {
+      dropContextBanners();
+      dedupeHeads();
+    }
+    var nodes;
+    if (scope && scope.nodeType === 1) {
+      nodes = [scope];
+      Array.prototype.push.apply(nodes, scope.querySelectorAll('*'));
+    } else {
+      nodes = Array.prototype.slice.call((scope || d.body).querySelectorAll('*'));
+    }
     for (var i = 0; i < nodes.length; i++) {
       var n = nodes[i], tag = n.tagName;
       if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'svg' || n.closest('svg')) continue;
@@ -166,17 +175,47 @@
       if (!fg || !bg) continue;
       if (ratio(fg, bg) >= (fs >= 24 ? 3 : 4.5)) continue;
       var dark = lum(bg) < .3, target = dark ? { r: 232, g: 222, b: 208 } : { r: 30, g: 22, b: 27 }, out = fg;
-      for (var t = .15; t <= 1.001; t += .1) { out = { r: fg.r + (target.r - fg.r) * t, g: fg.g + (target.g - fg.g) * t, b: fg.b + (target.b - fg.b) * t }; if (ratio(out, bg) >= 4.6) break; }
-      n.setAttribute('data-fn-tc', '1'); n.style.setProperty('color', 'rgb(' + Math.round(out.r) + ',' + Math.round(out.g) + ',' + Math.round(out.b) + ')', 'important');
+      for (var t = .15; t <= 1.001; t += .1) {
+        out = { r: fg.r + (target.r - fg.r) * t, g: fg.g + (target.g - fg.g) * t, b: fg.b + (target.b - fg.b) * t };
+        if (ratio(out, bg) >= 4.6) break;
+      }
+      n.setAttribute('data-fn-tc', '1');
+      n.style.setProperty('color', 'rgb(' + Math.round(out.r) + ',' + Math.round(out.g) + ',' + Math.round(out.b) + ')', 'important');
     }
   }
-  var pend = null;
-  function schedule() { clearTimeout(pend); pend = setTimeout(function () { guard(); }, 350); }
-  if (d.readyState === 'complete') setTimeout(guard, 300); else window.addEventListener('load', function () { setTimeout(guard, 300); });
+
+  var pend = null, pendingNodes = [];
+  function queueSubtree(node) {
+    if (!node || node.nodeType !== 1 || /^(SCRIPT|STYLE)$/.test(node.tagName)) return;
+    if (node.closest && node.closest('.fn-progress,.fn-grain,.fn-rail,.fn-runhead')) return;
+    for (var i = 0; i < pendingNodes.length; i++) {
+      if (pendingNodes[i] === node || pendingNodes[i].contains(node)) return;
+    }
+    pendingNodes = pendingNodes.filter(function (existing) { return !node.contains(existing); });
+    pendingNodes.push(node);
+    clearTimeout(pend);
+    pend = setTimeout(function () {
+      var batch = pendingNodes.slice();
+      pendingNodes = [];
+      batch.forEach(function (subtree) {
+        if (d.documentElement.contains(subtree)) guard(subtree, false);
+      });
+    }, 180);
+  }
+
+  if (d.readyState === 'complete') setTimeout(function () { guard(); }, 300);
+  else window.addEventListener('load', function () { setTimeout(function () { guard(); }, 300); });
+
   if ('MutationObserver' in window) {
-    new MutationObserver(function (m) {
-      for (var i = 0; i < m.length; i++) if (m[i].addedNodes.length) { schedule(); return; }
+    new MutationObserver(function (mutations) {
+      for (var i = 0; i < mutations.length; i++) {
+        Array.prototype.forEach.call(mutations[i].addedNodes, queueSubtree);
+      }
     }).observe(d.querySelector('main') || d.body, { childList: true, subtree: true });
-    new MutationObserver(function () { clearFixes(); setTimeout(guard, 120); }).observe(root, { attributes: true, attributeFilter: ['data-av-theme'] });
+
+    new MutationObserver(function () {
+      clearFixes();
+      setTimeout(function () { guard(); }, 120);
+    }).observe(root, { attributes: true, attributeFilter: ['data-av-theme'] });
   }
 })();
