@@ -10,6 +10,6 @@ export async function hasCmsPermission(
   const result = await transaction.execute(
     sql<{ allowed: boolean }>`select public.has_permission(${permission}) as allowed`,
   );
-  const rows = result.rows as Array<{ allowed: boolean }>;
+  const rows = result as unknown as Array<{ allowed: boolean }>;
   return rows[0]?.allowed === true;
 }
