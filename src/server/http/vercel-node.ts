@@ -59,6 +59,7 @@ function requestUrl(request: IncomingMessage): URL {
         : "http";
   return new URL(safePath, `${protocol}://${host}`);
 }
+
 async function toWebRequest(request: VercelRequest): Promise<Request> {
   const url = requestUrl(request);
   const method = (request.method ?? "GET").toUpperCase();
