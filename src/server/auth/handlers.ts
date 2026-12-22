@@ -355,7 +355,7 @@ export async function handleSignup(request: Request): Promise<Response> {
 
   try {
     const config = getSupabaseConfig();
-    await supabaseAuthRequest<unknown>(
+    const providerPayload = await supabaseAuthRequest<unknown>(
       config,
       "signup?redirect_to=" + encodeURIComponent(new URL("/acesso/", request.url).toString()),
       {
@@ -366,6 +366,10 @@ export async function handleSignup(request: Request): Promise<Response> {
         },
       },
     );
+
+    if (ProviderSessionSchema.safeParse(providerPayload).success) {
+      return await createAuthenticatedResponse(request, config, providerPayload);
+    }
 
     return jsonResponse(
       {
