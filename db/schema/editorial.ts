@@ -2,10 +2,10 @@ import {
   index,
   integer,
   pgTable,
-  uniqueIndex,
   primaryKey,
   text,
   timestamp,
+  uniqueIndex,
   uuid,
   varchar,
 } from "drizzle-orm/pg-core";
@@ -28,12 +28,17 @@ export const editorialContent = pgTable(
   {
     id: uuid("id").defaultRandom().primaryKey(),
     slug: varchar("slug", { length: 180 }).notNull(),
-    contentType: varchar("content_type", { length: 32 }).$type<EditorialContentType>().notNull(),
+    contentType: varchar("content_type", { length: 32 })
+      .$type<EditorialContentType>()
+      .notNull(),
     locale: varchar("locale", { length: 12 }).notNull().default("pt-BR"),
     title: text("title").notNull(),
     summary: text("summary").notNull().default(""),
     bodyMarkdown: text("body_markdown").notNull().default(""),
-    status: varchar("status", { length: 16 }).$type<EditorialStatus>().notNull().default("draft"),
+    status: varchar("status", { length: 16 })
+      .$type<EditorialStatus>()
+      .notNull()
+      .default("draft"),
     createdBy: uuid("created_by")
       .notNull()
       .references(() => profiles.id, { onDelete: "restrict" }),
@@ -67,7 +72,7 @@ export const editorialContentVersions = pgTable(
     title: text("title").notNull(),
     summary: text("summary").notNull(),
     bodyMarkdown: text("body_markdown").notNull(),
-    status: varchar("status", { length: 16 }).notNull(),
+    status: varchar("status", { length: 16 }).$type<EditorialStatus>().notNull(),
     changedBy: uuid("changed_by").references(() => profiles.id, { onDelete: "set null" }),
     changeNote: text("change_note").notNull().default(""),
     createdAt: timestamp("created_at", { withTimezone: true, mode: "date" })
@@ -75,7 +80,10 @@ export const editorialContentVersions = pgTable(
       .defaultNow(),
   },
   (table) => [
-    uniqueIndex("editorial_content_versions_revision_unique").on(table.contentId, table.revision),
+    uniqueIndex("editorial_content_versions_revision_unique").on(
+      table.contentId,
+      table.revision,
+    ),
     index("editorial_content_versions_content_created_idx").on(
       table.contentId,
       table.createdAt,
