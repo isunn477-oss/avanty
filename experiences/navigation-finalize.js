@@ -8,7 +8,19 @@ const runtimeNavigationPath = path.resolve('experiences/premium-revolution.js');
 if (!fs.existsSync(runtimeNavigationPath)) throw new Error('AVANTY_NAV_FINAL: runtime navigation source missing.');
 const runtimeNavigation = fs.readFileSync(runtimeNavigationPath, 'utf8');
 if (!runtimeNavigation.includes('AVANTY_ACADEMY_SCROLL_UNLOCK_V1')) throw new Error('AVANTY_NAV_FINAL: CSP-safe Academy scroll unlock missing from external runtime.');
-if (/\bnavLabels\b/.test(runtimeNavigation)) throw new Error('AVANTY_NAV_FINAL: runtime navigation must not overwrite canonical labels.');
+if (!runtimeNavigation.includes('AVANTY_STATIC_EDITORIAL_CONTENT_V1')) throw new Error('AVANTY_NAV_FINAL: static editorial metadata ownership marker missing.');
+if (/\bnavLabels\b|document\.title\s*=|\.textContent\s*=\s*page\.|desc\.setAttribute\(/.test(runtimeNavigation))
+  throw new Error('AVANTY_NAV_FINAL: runtime must not rewrite canonical navigation or editorial metadata.');
+
+const themeInitSourcePath = path.resolve('experiences/theme-init.js');
+if (!fs.existsSync(themeInitSourcePath)) throw new Error('AVANTY_NAV_FINAL: early theme bootstrap source missing.');
+const themeInitSource = fs.readFileSync(themeInitSourcePath, 'utf8');
+if (!themeInitSource.includes('AVANTY_THEME_BOOTSTRAP_V1')) throw new Error('AVANTY_NAV_FINAL: theme bootstrap marker missing.');
+const themeInitVersion = 'avanty-theme-init-20261221-1';
+const themeInitAssetPath = path.join(root, 'assets', 'avanty-theme-init.js');
+fs.mkdirSync(path.dirname(themeInitAssetPath), { recursive: true });
+fs.copyFileSync(themeInitSourcePath, themeInitAssetPath);
+const themeInitTag = '<script src="/assets/avanty-theme-init.js?v=' + themeInitVersion + '"></script>';
 
 
 const routes = new Map([
@@ -118,16 +130,22 @@ function auditNavigation(html, file) {
   return total;
 }
 
-let htmlPages = 0, navPages = 0, navLinks = 0, academyPages = 0;
-for (const file of walk(root)) {
+let htmlPages = 0, navPages = 0, navLinks = 0, academyPages = 0, themeInitPages = 0;
+const htmlFiles = walk(root);
+for (const file of htmlFiles) {
   let html = fs.readFileSync(file, 'utf8');
   const before = html;
+  html = html.replace(/<script\b[^>]*src=["'][^"']*avanty-theme-init\.js(?:\?[^"']*)?["'][^>]*>\s*<\/script>/gi, '');
+  if (!/<head\b[^>]*>/i.test(html)) throw new Error('AVANTY_NAV_FINAL: HTML head missing in ' + file);
+  html = html.replace(/<head\b[^>]*>/i, opening => opening + themeInitTag);
+  themeInitPages++;
   const nav = rewriteNavigation(html);
   html = nav.html;
   if (nav.navCount) {
     navPages++;
     navLinks += auditNavigation(html, file);
   }
+  html = html.replace(/<style\b[^>]*id=["'](?:avanty-academy-scroll-fix|avanty-navigation-final)["'][^>]*>[\s\S]*?<\/style>/gi, '');
   if (file.replace(/\\/g, '/').endsWith('/academia/index.html')) {
     academyPages++;
     const opening = html.match(/<html\b[^>]*>/i);
@@ -136,7 +154,7 @@ for (const file of walk(root)) {
     html = html.replace(/<\/head>/i, '<style id="avanty-academy-scroll-fix">' + css + '</style></head>');
     // Remove the former inline guard: the production CSP blocks inline scripts.
     html = html.replace(/<script\b[^>]*id=["']avanty-academy-scroll-guard["'][^>]*>[\s\S]*?<\/script>/gi, '');
-  } else if (nav.changed) {
+  } else if (nav.navCount) {
     html = html.replace(/<\/head>/i, '<style id="avanty-navigation-final">' + css + '</style></head>');
   }
   if (html !== before) {
@@ -144,6 +162,12 @@ for (const file of walk(root)) {
     htmlPages++;
   }
 }
+
+if (!fs.existsSync(themeInitAssetPath) || fs.statSync(themeInitAssetPath).size === 0)
+  throw new Error('AVANTY_NAV_FINAL: early theme bootstrap asset was not emitted.');
+if (themeInitPages !== htmlFiles.length)
+  throw new Error('AVANTY_NAV_FINAL: theme bootstrap missing from one or more HTML routes.');
+console.log('AVANTY_THEME_BOOTSTRAP=OK pages=' + themeInitPages + ' before_stylesheets=yes csp_safe=yes');
 
 const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 for (const [href, item] of routes) {
