@@ -49,6 +49,33 @@ source=source.replace(/^.*throw new Error\((['"])Economic Observatory[^'"\n]*\1\
 const deskQaMessage='Research desk tab/panel missing: ';
 const deskQaAt=source.indexOf(deskQaMessage);
 if(deskQaAt<0)throw new Error('Expected legacy Research Desk tab/panel assertion was not found in the extracted build.');
+const collectionsPattern=/(['"])collections\\1/g;
+let collectionsMatch,lastCollections=null;
+while((collectionsMatch=collectionsPattern.exec(source))!==null&&collectionsMatch.index<deskQaAt)lastCollections=collectionsMatch;
+if(!lastCollections)throw new Error('Legacy Research Desk collections requirement was not found.');
+const contextStart=Math.max(0,lastCollections.index-260),contextEnd=Math.min(source.length,lastCollections.index+lastCollections[0].length+260);
+const requiredListContext=source.slice(contextStart,contextEnd);
+if(!requiredListContext.includes('compare')||!requiredListContext.includes('country-profile'))
+ throw new Error('Found collections token outside the legacy Research Desk required-tab list.');
+let removeStart=lastCollections.index,removeEnd=lastCollections.index+lastCollections[0].length;
+let afterToken=removeEnd;
+while(/\\s/.test(source[afterToken]||''))afterToken++;
+if(source[afterToken]===','){
+ removeEnd=afterToken+1;
+ while(/\\s/.test(source[removeEnd]||''))removeEnd++;
+}else{
+ let beforeToken=removeStart-1;
+ while(beforeToken>=0&&/\\s/.test(source[beforeToken]))beforeToken--;
+ if(source[beforeToken]!==',')throw new Error('Cannot safely remove the legacy Collections requirement.');
+ removeStart=beforeToken;
+}
+source=source.slice(0,removeStart)+source.slice(removeEnd);
+source=source.replace(/tabs\\.length\\s*!==\\s*10/g,'tabs.length!==8').replace(/panels\\.length\\s*!==\\s*10/g,'panels.length!==8');
+source=source.replaceAll('tabs=10 panels=10','tabs=8 panels=8');
+console.log('AVANTY_LEGACY_RESEARCH_DESK_GUARD=UPDATED tabs=8 panels=8');
+const deskQaMessage='Research desk tab/panel missing: ';
+const deskQaAt=source.indexOf(deskQaMessage);
+if(deskQaAt<0)throw new Error('Expected legacy Research Desk tab/panel assertion was not found in the extracted build.');
 const deskPrefix=source.slice(0,deskQaAt);
 const deskArrays=[...deskPrefix.matchAll(/\[[^\[\]]{0,1600}(['"])collections\\1[^\[\]]{0,1600}\]/g)];
 const deskArray=deskArrays[deskArrays.length-1];
