@@ -49,15 +49,15 @@ source=source.replace(/^.*throw new Error\((['"])Economic Observatory[^'"\n]*\1\
 const deskQaMessage='Research desk tab/panel missing: ';
 const deskQaAt=source.indexOf(deskQaMessage);
 if(deskQaAt<0)throw new Error('Expected legacy Research Desk tab/panel assertion was not found in the extracted build.');
-const collectionsPattern=/(['"])collections\\1/g;
-let collectionsMatch,lastCollections=null;
-while((collectionsMatch=collectionsPattern.exec(source))!==null&&collectionsMatch.index<deskQaAt)lastCollections=collectionsMatch;
-if(!lastCollections)throw new Error('Legacy Research Desk collections requirement was not found.');
-const contextStart=Math.max(0,lastCollections.index-260),contextEnd=Math.min(source.length,lastCollections.index+lastCollections[0].length+260);
-const requiredListContext=source.slice(contextStart,contextEnd);
-if(!requiredListContext.includes('compare')||!requiredListContext.includes('country-profile'))
- throw new Error('Found collections token outside the legacy Research Desk required-tab list.');
-let removeStart=lastCollections.index,removeEnd=lastCollections.index+lastCollections[0].length;
+const singleCollection=source.lastIndexOf("'collections'",deskQaAt);
+const doubleCollection=source.lastIndexOf('"collections"',deskQaAt);
+const collectionAt=Math.max(singleCollection,doubleCollection);
+const collectionLength=collectionAt===singleCollection?13:14;
+if(collectionAt<0)throw new Error('Legacy Research Desk collections requirement was not found.');
+const collectionContext=source.slice(Math.max(0,collectionAt-300),Math.min(source.length,collectionAt+300));
+if(!collectionContext.includes('compare')||!collectionContext.includes('country-profile'))
+ throw new Error('Found Collections outside the legacy Research Desk tab list.');
+let removeStart=collectionAt,removeEnd=collectionAt+collectionLength;
 let afterToken=removeEnd;
 while(/\\s/.test(source[afterToken]||''))afterToken++;
 if(source[afterToken]===','){
@@ -70,24 +70,11 @@ if(source[afterToken]===','){
  removeStart=beforeToken;
 }
 source=source.slice(0,removeStart)+source.slice(removeEnd);
-source=source.replace(/tabs\\.length\\s*!==\\s*10/g,'tabs.length!==8').replace(/panels\\.length\\s*!==\\s*10/g,'panels.length!==8');
-source=source.replaceAll('tabs=10 panels=10','tabs=8 panels=8');
-console.log('AVANTY_LEGACY_RESEARCH_DESK_GUARD=UPDATED tabs=8 panels=8');
-const deskQaMessage='Research desk tab/panel missing: ';
-const deskQaAt=source.indexOf(deskQaMessage);
-if(deskQaAt<0)throw new Error('Expected legacy Research Desk tab/panel assertion was not found in the extracted build.');
-const deskPrefix=source.slice(0,deskQaAt);
-const deskArrays=[...deskPrefix.matchAll(/\[[^\[\]]{0,1600}(['"])collections\\1[^\[\]]{0,1600}\]/g)];
-const deskArray=deskArrays[deskArrays.length-1];
-if(!deskArray)throw new Error('Legacy Research Desk required-tab list was not found.');
-const deskIds=[...deskArray[0].matchAll(/(['"])([^'"]+)\\1/g)].map(m=>m[2]);
-if(!deskIds.includes('collections')||!deskIds.includes('compare')||!deskIds.includes('country-profile'))
- throw new Error('Legacy Research Desk required-tab list did not match the retired collection assertion.');
-const deskUpdated=deskArray[0].replace(/,\\s*(['"])collections\\1(?=\\s*,)/,'');
-if(deskUpdated===deskArray[0])throw new Error('Could not remove the retired Collections requirement from the inner build.');
-source=source.slice(0,deskArray.index)+deskUpdated+source.slice(deskArray.index+deskArray[0].length);
-source=source.replace(/tabs\\.length!==10/g,'tabs.length!==8').replace(/panels\\.length!==10/g,'panels.length!==8');
-source=source.replaceAll('tabs=10 panels=10','tabs=8 panels=8');
+source=source.replaceAll('tabs.length!==10','tabs.length!==8')
+ .replaceAll('panels.length!==10','panels.length!==8')
+ .replaceAll('tabs.length !== 10','tabs.length !== 8')
+ .replaceAll('panels.length !== 10','panels.length !== 8')
+ .replaceAll('tabs=10 panels=10','tabs=8 panels=8');
 console.log('AVANTY_LEGACY_RESEARCH_DESK_GUARD=UPDATED tabs=8 panels=8');
 const archivedRouteBundleVersions='avanty-route-bundles-20261216-1|avanty-research-maps-20261218-1|avanty-research-maps-20261218-2';
 const currentRouteBundleVersion='avanty-formation-20261221-3';
