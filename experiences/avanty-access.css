@@ -20,3 +20,4 @@
 .access-enroll-panel code{display:block;overflow-wrap:anywhere;padding:12px;border:1px solid rgba(190,169,128,.16);color:#d6bd91;font:12px/1.6 monospace;user-select:all}
 .access-remove-form{margin-top:16px;padding-top:16px;border-top:1px solid rgba(190,169,128,.18)}
 @media(max-width:520px){.access-social{grid-template-columns:1fr}.access-mfa-heading{align-items:flex-start;flex-direction:column}.access-factor-item{align-items:flex-start;flex-direction:column}}
+.access-cms-link{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:10px 13px;border:1px solid rgba(190,169,128,.35);color:#d6bd91;text-decoration:none;font:600 10px/1.4 var(--sans,Arial,sans-serif);letter-spacing:.05em}.access-cms-link:hover,.access-cms-link:focus-visible{border-color:#d6bd91;outline:none}
