@@ -1,8 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  inspectEnvironment,
-  publicAuthConfiguration,
-} from "../src/server/config/env.js";
+import { inspectEnvironment, publicAuthConfiguration } from "../src/server/config/env.js";
 
 describe("environment inspection", () => {
   it("allows optional providers to remain unconfigured in sandbox mode", () => {
@@ -26,7 +23,9 @@ describe("environment inspection", () => {
     });
 
     expect(report.valid).toBe(false);
-    expect(report.issues.some((issue) => issue.key === "AVANTY_SUPABASE_URL")).toBe(true);
+    expect(
+      report.issues.some((issue) => issue.key === "AVANTY_SUPABASE_URL"),
+    ).toBe(true);
     expect(JSON.stringify(report)).not.toContain("public-example-key");
   });
 
@@ -45,7 +44,9 @@ describe("environment inspection", () => {
     });
 
     expect(report.valid).toBe(false);
-    expect(report.issues.some((issue) => issue.code === "public_secret_exposure")).toBe(true);
+    expect(
+      report.issues.some((issue) => issue.code === "public_secret_exposure"),
+    ).toBe(true);
     expect(JSON.stringify(report)).not.toContain("do-not-expose");
   });
 
