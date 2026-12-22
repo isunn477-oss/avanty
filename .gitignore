@@ -1,0 +1,36 @@
+# Package-manager artifacts
+node_modules/
+.npm/
+
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Local deployment metadata
+.vercel/
+
+# Test and audit output
+coverage/
+playwright-report/
+test-results/
+lighthouse-report/
+
+# Operating-system and editor artifacts
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Generated static-site build output
+public/
+.avanty-overlay.tar.gz
+academy/assets/ebook-cover-editorial.svg
+academy/assets/plate-institution.svg
+academy/assets/plate-laboratory.svg
+academy/assets/plate-library.svg
+experiences/.avanty-visual-overlay-runtime.cjs
+experiences/expand-library.js
