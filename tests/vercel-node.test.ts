@@ -107,9 +107,8 @@ describe("Vercel Node function adapter", () => {
 
     await handler(request, response);
 
-    expect(JSON.parse(captured.body?.toString("utf8") ?? "{}").origin).toBe(
-      "https://avanty.test",
-    );
+    const body = JSON.parse(captured.body?.toString("utf8") ?? "{}") as { origin: string };
+    expect(body.origin).toBe("https://avanty.test");
   });
 
   it("converts unexpected handler errors to a generic non-cacheable 500", async () => {
