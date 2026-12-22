@@ -2,7 +2,7 @@
 
 **Atualizado:** 22/12/2026  
 **Branch:** `feat/avanty-platform-phase-2-postgres-drizzle-rls`  
-**HEAD auditado:** `a6c37c5d726ca5118511f07e67197d45b6702280`  
+**HEAD auditado:** `1181ed7a4b73d78932c41ea7ea345d969e339cfb`  
 **Pull request:** [#55 — plataforma AVANTY](https://github.com/isunn477-oss/avanty/pull/55)
 
 > Implementação em código, teste local, CI, Preview e integração de produção são etapas diferentes. Este relatório não confunde uma com outra.
@@ -13,7 +13,7 @@ A AVANTY preserva o projeto e sua stack existentes. Na sessão isolada de valida
 
 O workflow #183 havia falhado inicialmente por uma regra mais rigorosa do ESLint 10 sobre uma atribuição redundante no logout. Essa condição foi corrigida e #184 aprovou o código corrigido. O run #184 valida o HEAD atual do branch.
 
-O Preview Vercel do commit `008b1ac` está **`READY`** e contém o build completo do site, mas antecede a atualização recente do lint. O Preview do HEAD `a6c37c5` não foi criado: a integração Vercel reporta **`build-rate-limit`**. A URL do Preview pronto foi disponibilizada em histórico de deployment, porém não houve inspeção visual automatizada com navegador externo. Nenhuma alteração foi promovida à produção.
+O Preview Vercel do commit `008b1ac` está **`READY`**, mas antecede o HEAD atual. O deployment do HEAD `1181ed7` está **`QUEUED`**. A Vercel informou no PR que o workspace excedeu o limite de **100 deployments no dia**, com janela de liberação de aproximadamente 24 horas. O HEAD atual ainda não foi visualmente homologado; nenhuma alteração foi promovida à produção.
 
 **Conclusão:** a base e os módulos editoriais/conta estão substancialmente implementados e o CI atual está verde. A plataforma completa ainda não está pronta para produção.
 
@@ -70,7 +70,7 @@ O Preview Vercel do commit `008b1ac` está **`READY`** e contém o build complet
 | Laboratório | `AVANTY_LAB_BUILD_INTEGRITY=OK` |
 | CMS | `AVANTY_CMS_BUILD=OK` |
 | Perfil | `AVANTY_PROFILE_BUILD=OK` |
-| Vercel | Preview `008b1ac` READY; Preview do HEAD atual bloqueado por `build-rate-limit` |
+| Vercel | Preview `008b1ac` READY; deployment do HEAD `1181ed7` QUEUED por quota diária (100 deployments) |
 | Produção | Não alterada |
 
 **Lockfile:** `package-lock.json` foi gerado somente dentro do sandbox de validação; `npm ci` passou com ele, mas o arquivo **não foi versionado** no branch. Portanto, a instalação reproduzível foi comprovada em sandbox, mas ainda não está garantida para todos os clones. O CI do branch ainda usa `npm install`. A atualização de ESLint 10.17.0, `@eslint/js` 10.0.1 e `typescript-eslint` 8.76.0 está versionada e aprovada pelo CI #184.
@@ -101,8 +101,8 @@ O Preview Vercel do commit `008b1ac` está **`READY`** e contém o build complet
 - [x] Fundação, CMS, perfil, busca, notificações e Storage implementados em código.
 - [x] Build local completo e 92 testes aprovados no snapshot auditado.
 - [x] GitHub Actions #180 aprovado no HEAD atual.
-- [ ] Versionar `package-lock.json` e migrar CI para `npm ci` (prova local com lockfile transitório passou).
-- [ ] Preview Vercel do HEAD atual em `READY` e inspeção visual (o Preview pronto `008b1ac` antecede o HEAD atual).
+- [ ] Versionar `package-lock.json` e migrar CI para `npm ci` (prova local com lockfile transitório passou; CI atual ainda usa `npm install`).
+- [ ] Preview Vercel do HEAD atual em `READY` e inspeção visual (deployment em fila por quota diária da Vercel).
 - [ ] Supabase real, migrations aplicadas e RLS com contas reais.
 - [ ] Serviços externos, backups, observabilidade e segurança operacional configurados.
 - [ ] Lighthouse, WCAG, E2E, carga e restauração aprovados.
