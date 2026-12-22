@@ -49,4 +49,79 @@ export interface EnvironmentCapabilities {
 export interface EnvironmentReport {
   valid: boolean;
   issues: EnvironmentIssue[];
-  capabilities: EnvironmentCapabiliֻǱ˞
+  capabilities: EnvironmentCapabilities;
+}
+
+const PUBLIC_PREFIXES = /^(NEXT_PUBLIC_|PUBLIC_|VITE_)/i;
+const PRIVATE_MARKERS = /(SERVICE_ROLE|SECRET|ACCESS_TOKEN|PRIVATE_KEY|WEBHOOK_SECRET)/i;
+
+function isPublicSecretKey(key: string): boolean {
+  return PUBLIC_PREFIXES.test(key) && PRIVATE_MARKERS.test(key);
+}
+
+export function inspectEnvironment(source: Record<string, string | undefined>): EnvironmentReport {
+  const parsed = EnvironmentSchema.safeParse(source);
+  const issues: EnvironmentIssue[] = [];
+
+  if (!parsed.success) {
+    for (const issue of parsed.error.issues) {
+      issues.push({
+        key: issue.path.join(".") || "environment",
+        code: issue.code,
+        message: "Invalid environment configuration.",
+      });
+    }
+  }
+
+  const invalidPublicSecretKeys = Object.keys(source).filter(isPublicSecretKey);
+  for (const key of invalidPublicSecretKeys) {
+    issues.push({
+      key,
+      code: "public_secret_exposure",
+      message: "A server-only credential must not use a public environment prefix.",
+    });
+  }
+
+  const values = parsed.success ? parsed.data : undefined;
+  const hasSupabaseUrl = Boolean(values?.AVANTY_SUPABASE_URL);
+  const hasSupabaseAnonKey = Boolean(values?.AVANTY_SUPABASE_ANON_KEY);
+
+  if (values && hasSupabaseUrl !== hasSupabaseAnonKey) {
+    issues.push({
+      key: "AVANTY_SUPABASE_URL",
+      code: "incomplete_supabase_configuration",
+      message: "The Supabase URL and public anon key must be configured together.",
+    });
+  }
+  if (
+    values &&
+    hasSupabaseUrl &&
+    hasSupabaseAnonKey &&
+    !values.AVANTY_AUTH_COOKIE_SECRET
+  ) {
+    issues.push({
+      key: "AVANTY_AUTH_COOKIE_SECRET",
+      code: "missing_cookie_secret",
+      message: "A server-only cookie encryption secret is required for authentication.",
+    });
+  }
+
+  const supabaseConfigured =
+    hasSupabaseUrl && hasSupabaseAnonKey && Boolean(values?.AVANTY_AUTH_COOKIE_SECRET);
+  const paymentConfigured = Boolean(
+    values?.MERCADO_PAGO_ACCESS_TOKEN && values.MERCADO_PAGO_WEBHOOK_SECRET,
+  );
+
+  return {
+    valid: issues.length === 0,
+    issues,
+    capabilities: {
+      authentication: supabaseConfigured,
+      database: Boolean(values?.DATABASE_URL),
+      payments: paymentConfigured,
+      email: Boolean(values?.RESEND_API_KEY),
+      ai: Boolean(values?.AI_GATEWAY_API_KEY),
+      errorMonitoring: Boolean(values?.SENTRY_DSN),
+    },
+  };
+}
