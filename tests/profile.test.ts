@@ -15,6 +15,16 @@ describe("profile update contract", () => {
     expect(ProfileUpdateSchema.parse({ avatarUrl: null })).toEqual({ avatarUrl: null });
   });
 
+  it("accepts an account-scoped private Storage reference", () => {
+    const reference = "storage://00000000-0000-4000-8000-000000000001/00000000-0000-4000-8000-000000000002.webp";
+    expect(ProfileUpdateSchema.parse({ avatarUrl: reference }).avatarUrl).toBe(reference);
+  });
+
+  it("rejects malformed private Storage references", () => {
+    expect(() => ProfileUpdateSchema.parse({ avatarUrl: "storage://other-account/file.png" })).toThrow();
+    expect(() => ProfileUpdateSchema.parse({ avatarUrl: "storage://00000000-0000-4000-8000-000000000001/../../private.png" })).toThrow();
+  });
+
   it("rejects non-HTTPS avatar URLs", () => {
     expect(() =>
       ProfileUpdateSchema.parse({ avatarUrl: "http://cdn.example.com/avatar.png" }),
