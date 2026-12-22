@@ -120,11 +120,13 @@ function safePath(value: string, userId: string): boolean {
 
 function signedUrl(configUrl: string, value: string): string {
   const base = new URL(configUrl);
-  const normalized = /^https:\/\//i.test(value)\n    ? value\n    : value.startsWith("/storage/v1/")
+  const normalized = /^https:\/\//i.test(value)
     ? value
-    : value.startsWith("/")
-      ? "/storage/v1" + value
-      : "/storage/v1/" + value;
+    : value.startsWith("/storage/v1/")
+      ? value
+      : value.startsWith("/")
+        ? "/storage/v1" + value
+        : "/storage/v1/" + value;
   const resolved = new URL(normalized, base);
   const localDevelopment =
     process.env.NODE_ENV !== "production" &&
