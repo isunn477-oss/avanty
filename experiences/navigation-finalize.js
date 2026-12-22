@@ -26,6 +26,15 @@ const navigationRuntimeSourcePath = path.resolve('experiences/navigation-runtime
 if (!fs.existsSync(navigationRuntimeSourcePath)) throw new Error('AVANTY_NAV_FINAL: navigation prefetch runtime source missing.');
 const navigationRuntimeSource = fs.readFileSync(navigationRuntimeSourcePath, 'utf8');
 if (!navigationRuntimeSource.includes('AVANTY_NAV_PREFETCH_V1')) throw new Error('AVANTY_NAV_FINAL: navigation prefetch runtime marker missing.');
+const vm = require('node:vm');
+new vm.Script(navigationRuntimeSource, { filename: 'experiences/navigation-runtime.js' });
+for (const eventName of ["'pointerover'", "'focusin'", "'pointerdown'"]) {
+  if (!navigationRuntimeSource.includes("doc.addEventListener(" + eventName))
+    throw new Error('AVANTY_NAV_FINAL: route prefetch intent handler missing for ' + eventName);
+}
+if (/preventDefault\\s*\\(|location\\.assign|document\\.write/.test(navigationRuntimeSource))
+  throw new Error('AVANTY_NAV_FINAL: route prefetch runtime must not hijack navigation.');
+
 const navigationRuntimeVersion = 'avanty-navigation-runtime-20261222-1';
 const navigationRuntimeAssetPath = path.join(root, 'assets', 'avanty-navigation-runtime.js');
 fs.copyFileSync(navigationRuntimeSourcePath, navigationRuntimeAssetPath);
