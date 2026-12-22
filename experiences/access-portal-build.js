@@ -27,7 +27,7 @@ for (const file of pageFiles) {
   let html = fs.readFileSync(file, 'utf8');
   if (!html.includes('class="avanty-access-link"') && /<header\b[^>]*>[\s\S]*?<\/header>/i.test(html)) {
     html = html.replace(/<header\b[^>]*>[\s\S]*?<\/header>/i, header => header.replace(/<\/header>/i, accessLink + '</header>'));
-    if (!html.includes('/assets/avanty-access.css?v=avanty-access-20261222-1')) html = html.replace(/</head>/i, accessCssTag + '</head>');
+    if (!html.includes('/assets/avanty-access.css?v=avanty-access-20261222-1')) html = html.replace('</head>', accessCssTag + '</head>');
     fs.writeFileSync(file, html);
     linkedPages++;
   }
