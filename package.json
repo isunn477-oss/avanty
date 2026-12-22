@@ -15,8 +15,10 @@
     "build:site": "bash scripts/site-build.sh",
     "build": "npm run verify && npm run build:site",
     "vercel-build": "npm run build",
-    "db:migrate": "node scripts/migrate-database.mjs",
-    "db:status": "node scripts/migrate-database.mjs --status"
+    "db:migrate": "drizzle-kit migrate --config=drizzle.config.ts",
+    "db:status": "node scripts/migrate-database.mjs --status",
+    "db:generate": "drizzle-kit generate --config=drizzle.config.ts",
+    "db:check": "drizzle-kit check --config=drizzle.config.ts"
   },
   "dependencies": {
     "zod": "^4.1.12",
@@ -31,6 +33,8 @@
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.50.0",
     "vitest": "^4.0.18",
-    "@electric-sql/pglite": "^0.6.3"
+    "@electric-sql/pglite": "^0.6.3",
+    "dotenv": "^17.2.3",
+    "drizzle-kit": "^0.31.11"
   }
 }
