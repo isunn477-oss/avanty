@@ -26,9 +26,7 @@ export const roles = pgTable(
     displayName: text("display_name").notNull(),
     description: text("description"),
     isSystem: boolean("is_system").notNull().default(true),
-    createdAt: timestamp("created_at", { withTimezone: true, mode: "date" })
-      .notNull()
-      .defaultNow(),
+    createdAt: timestamp("created_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
   },
   (table) => [uniqueIndex("roles_key_unique").on(table.key)],
 );
@@ -39,9 +37,7 @@ export const permissions = pgTable(
     id: uuid("id").defaultRandom().primaryKey(),
     key: varchar("key", { length: 80 }).notNull(),
     description: text("description").notNull(),
-    createdAt: timestamp("created_at", { withTimezone: true, mode: "date" })
-      .notNull()
-      .defaultNow(),
+    createdAt: timestamp("created_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
   },
   (table) => [uniqueIndex("permissions_key_unique").on(table.key)],
 );
@@ -55,9 +51,7 @@ export const rolePermissions = pgTable(
     permissionId: uuid("permission_id")
       .notNull()
       .references(() => permissions.id, { onDelete: "cascade" }),
-    createdAt: timestamp("created_at", { withTimezone: true, mode: "date" })
-      .notNull()
-      .defaultNow(),
+    createdAt: timestamp("created_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
   },
   (table) => [
     primaryKey({ columns: [table.roleId, table.permissionId] }),
