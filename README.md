@@ -97,7 +97,7 @@ O CMS foi exercitado em testes automatizados/PGlite. Perfil e busca possuem impl
 
 ## Situação de publicação
 
-O build local no snapshot `62b7aba` passou com 36 arquivos de teste e 92 testes aprovados. O CI #179 para o HEAD sincronizado estava pendente na última consulta. O preview Vercel mais recente em `READY` é anterior às alterações recentes. Isso não significa que a PR foi integrada nem que a produção recebeu as alterações.
+O build local no snapshot `62b7aba` passou com 36 arquivos de teste e 92 testes aprovados. O GitHub Actions #180 passou no HEAD `e3ba8a8`, com 18 arquivos de teste aprovados, OpenAPI, Prettier, lint, TypeScript e build integral. O Preview Vercel mais recente em `READY` é anterior às alterações recentes; deployments posteriores foram limitados por `build-rate-limit`. Isso não significa que a PR foi integrada nem que a produção recebeu as alterações.
 
 O Supabase externo e as variáveis de ambiente ainda precisam ser provisionados e testados. Nenhuma métrica de Lighthouse, WCAG, carga, RPO/RTO, restauração ou Web Vitals deve ser declarada como atingida sem medição documentada.
 
