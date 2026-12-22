@@ -21,8 +21,11 @@ for(const marker of systemRendererMarkers)if(!experienceJs.includes(marker))thro
 for(const sourceFile of ['experiences/inject.js','experiences/research-desk.js'])
   execFileSync(process.execPath,['--check',path.resolve(sourceFile)],{stdio:'inherit'});
 const injectSource=fs.readFileSync(path.resolve('experiences/inject.js'),'utf8');
-for(const marker of ['academy-course-art-thought','academy-course-art-world','academy-course-art-power','lab-legacy-compare-head','lab-legacy-note-area','thumbnail&width=360'])
+for(const marker of ['academy-course-art-thought','academy-course-art-world','academy-course-art-power','lab-legacy-compare-head','thumbnail&width=360'])
   if(!injectSource.includes(marker))throw new Error('AVANTY route injector check missing '+marker);
+for(const marker of ['lab-legacy-note-area','formation-notebook','data-formation-notebook','av-studio-notebook','data-studio-panel="notebook"','data-studio-tab="notebook"']){
+ if(injectSource.includes(marker))throw new Error('Retired Caderno injector marker remains: '+marker);
+}
 console.log('AVANTY_LAB_ACADEMY_SOURCE_JS=OK injection=checked researchDesk=checked');
 if(!experienceJs.includes('av-graph-node-halo')||!experienceJs.includes('is-directed'))
   throw new Error('AVANTY relationship graph lacks its portrait halo or directed relationship styling.');
