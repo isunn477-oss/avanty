@@ -214,6 +214,7 @@
     request('/api/v1/notifications', 'PATCH', { ids: [id], read: true })
       .then(function (payload) {
         if (!payload.updated) {
+          notificationBusy = false;
           return loadNotifications(false);
         }
 
@@ -254,7 +255,12 @@
         : 'Não foi possível carregar seu perfil. Tente novamente.',
       'error'
     );
-    setNotificationStatus('Entre na AVANTY para consultar suas notificações.', 'error');
+    setNotificationStatus(
+      error.status === 401
+        ? 'Entre na AVANTY para consultar suas notificações.'
+        : 'Não foi possível validar sua conta. Tente novamente.',
+      'error'
+    );
   }).finally(function () {
     submit.disabled = false;
   });
