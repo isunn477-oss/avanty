@@ -159,12 +159,15 @@ for (const file of htmlFiles) {
   const relativeFile = path.relative(root, file).split(path.sep).join('/');
   const canonicalPageId = routePageIds.get(relativeFile);
   if (canonicalPageId) {
-    const opening = html.match(/<html\\b[^>]*>/i);
-    if (!opening) throw new Error('AVANTY_NAV_FINAL: HTML root tag missing in ' + relativeFile);
-    const normalized = opening[0]
-      .replace(/\\sdata-av-page=["'][^"']*["']/i, '')
-      .replace(/>$/, ' data-av-page="' + canonicalPageId + '">');
-    html = html.replace(opening[0], normalized);
+    const opening = html.match(/<html\b[^>]*>/i);
+    if (opening) {
+      const normalized = opening[0]
+        .replace(/\sdata-av-page=["'][^"']*["']/i, '')
+        .replace(/>$/, ' data-av-page="' + canonicalPageId + '">');
+      html = html.replace(opening[0], normalized);
+    } else if (!runtimeNavigation.includes("'" + '/' + relativeFile.replace(/index\.html$/, '') + "': '" + canonicalPageId + "'")) {
+      throw new Error('AVANTY_NAV_FINAL: HTML root missing and runtime route identity not registered in ' + relativeFile);
+    }
   }
   html = html.replace(/<script\b[^>]*src=["'][^"']*avanty-theme-init\.js(?:\?[^"']*)?["'][^>]*>\s*<\/script>/gi, '');
   if (!/<head\b[^>]*>/i.test(html)) throw new Error('AVANTY_NAV_FINAL: HTML head missing in ' + file);
@@ -199,9 +202,15 @@ for (const [relativeFile, expectedId] of routePageIds) {
   const fullPath = path.join(root, relativeFile);
   if (!fs.existsSync(fullPath)) throw new Error('AVANTY_NAV_FINAL: canonical route missing: ' + relativeFile);
   const html = fs.readFileSync(fullPath, 'utf8');
-  const opening = html.match(/<html\\b[^>]*>/i);
-  if (!opening || !opening[0].includes('data-av-page="' + expectedId + '"'))
-    throw new Error('AVANTY_NAV_FINAL: route id mismatch in ' + relativeFile + '; expected ' + expectedId);
+  const opening = html.match(/<html\b[^>]*>/i);
+  if (opening) {
+    if (!opening[0].includes('data-av-page="' + expectedId + '"'))
+      throw new Error('AVANTY_NAV_FINAL: route id mismatch in ' + relativeFile + '; expected ' + expectedId);
+  } else {
+    const routePath = '/' + relativeFile.replace(/index\.html$/, '');
+    if (!runtimeNavigation.includes("'" + routePath + "': '" + expectedId + "'"))
+      throw new Error('AVANTY_NAV_FINAL: fragment route identity missing from runtime for ' + relativeFile);
+  }
   pageIdPages++;
 }
 console.log('AVANTY_ROUTE_PAGE_IDENTITIES=OK routes=' + pageIdPages);
