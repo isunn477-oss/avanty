@@ -107,10 +107,12 @@ describe("Editorial CMS migration, workflow and RLS", () => {
   it("lets anonymous readers see only published editorial records", async () => {
     await createDraft("public-draft");
     const publishedId = await createDraft("public-essay");
+    await assumeUser(ADMIN);
     await database.query(
-      "update public.editorial_content set status = 'published', published_at = now() where id = $1",
+      "update public.editorial_content set status = 'published' where id = $1",
       [publishedId],
     );
+    await resetUser();
 
     await assumeAnonymous();
     const rows = await database.query<{ slug: string; status: string }>(
