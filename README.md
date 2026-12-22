@@ -44,7 +44,7 @@ O comando é executado como parte de `npm run verify` e do build completo. A doc
 
 ## API inicial
 
-- `GET /api/v1/health`: liveness do serviço e estado limitado das capacidades configuradas.
+- `GET /api/v1/health`: liveness do serviço; `readiness: ready` exige que o banco configurado responda a `SELECT 1`. Se o banco não responder, a rota mantém HTTP 200 para liveness, informa `readiness: limited`, `capabilities.database=false` e `serviceIssues` com `database_unavailable`.
 - Respostas de erro usam `application/problem+json`.
 - A rota não expõe valores de variáveis de ambiente nem declara provedores não configurados como disponíveis.
 
