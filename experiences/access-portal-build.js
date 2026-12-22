@@ -14,7 +14,13 @@ function walk(dir) {
 }
 walk(root);
 
-const accessLink = '<a class="avanty-access-link" href="/acesso/" aria-label="Entrar ou criar uma conta">Acesso <span aria-hidden="true">↗</span></a>';\nconst accessCssTag = '<link rel="stylesheet" href="/assets/avanty-access.css?v=avanty-access-20261222-1">';\nconst accessJsTag = '<script defer src="/assets/avanty-access.js?v=avanty-access-20261222-1"></script>';\nconst assetsDir = path.join(root, 'assets');\nfs.mkdirSync(assetsDir, { recursive: true });\nfs.copyFileSync(path.resolve('experiences/avanty-access.css'), path.join(assetsDir, 'avanty-access.css'));\nfs.copyFileSync(path.resolve('experiences/avanty-access.js'), path.join(assetsDir, 'avanty-access.js'));
+const accessLink = '<a class="avanty-access-link" href="/acesso/" aria-label="Entrar ou criar uma conta">Acesso <span aria-hidden="true">↗</span></a>';
+const accessCssTag = '<link rel="stylesheet" href="/assets/avanty-access.css?v=avanty-access-20261222-1">';
+const accessJsTag = '<script defer src="/assets/avanty-access.js?v=avanty-access-20261222-1"></script>';
+const assetsDir = path.join(root, 'assets');
+fs.mkdirSync(assetsDir, { recursive: true });
+fs.copyFileSync(path.resolve('experiences/avanty-access.css'), path.join(assetsDir, 'avanty-access.css'));
+fs.copyFileSync(path.resolve('experiences/avanty-access.js'), path.join(assetsDir, 'avanty-access.js'));
 let linkedPages = 0;
 for (const file of pageFiles) {
   if (file.endsWith(path.join('acesso', 'index.html'))) continue;
@@ -84,5 +90,9 @@ const config = {
   supabaseUrl: process.env.AVANTY_SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || '',
   anonKey: process.env.AVANTY_SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || ''
 };
-fs.writeFileSync(path.join(root, 'assets', 'avanty-auth-config.js'), 'window.AVANTY_AUTH_CONFIG = Object.freeze(' + JSON.stringify(config) + ');\n');
-const builtPortal = fs.readFileSync(path.join(accessDir, 'index.html'), 'utf8');\nif (!builtPortal.includes('id="avanty-auth-form"') || !builtPortal.includes('data-av-page="access"') || !builtPortal.includes('/assets/avanty-access.js?v=avanty-access-20261222-1')) throw new Error('AVANTY_ACCESS: login form, route identity, or auth runtime missing.');\nif (!fs.existsSync(path.join(assetsDir, 'avanty-access.css')) || !fs.existsSync(path.join(assetsDir, 'avanty-access.js'))) throw new Error('AVANTY_ACCESS: portal assets were not emitted.');\nconsole.log('AVANTY_ACCESS_PORTAL=OK page=/acesso/ linked_pages=' + linkedPages + ' auth_provider=' + (config.supabaseUrl && config.anonKey ? 'configured' : 'not-configured') + ' fake_auth=none');
+fs.writeFileSync(path.join(root, 'assets', 'avanty-auth-config.js'), 'window.AVANTY_AUTH_CONFIG = Object.freeze(' + JSON.stringify(config) + ');
+');
+const builtPortal = fs.readFileSync(path.join(accessDir, 'index.html'), 'utf8');
+if (!builtPortal.includes('id="avanty-auth-form"') || !builtPortal.includes('data-av-page="access"') || !builtPortal.includes('/assets/avanty-access.js?v=avanty-access-20261222-1')) throw new Error('AVANTY_ACCESS: login form, route identity, or auth runtime missing.');
+if (!fs.existsSync(path.join(assetsDir, 'avanty-access.css')) || !fs.existsSync(path.join(assetsDir, 'avanty-access.js'))) throw new Error('AVANTY_ACCESS: portal assets were not emitted.');
+console.log('AVANTY_ACCESS_PORTAL=OK page=/acesso/ linked_pages=' + linkedPages + ' auth_provider=' + (config.supabaseUrl && config.anonKey ? 'configured' : 'not-configured') + ' fake_auth=none');
