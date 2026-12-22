@@ -13,10 +13,7 @@ import {
   handleSession,
   handleVerify,
 } from "../src/server/auth/handlers.js";
-import {
-  createSessionCookie,
-  readOAuthAttemptCookie,
-} from "../src/server/auth/session.js";
+import { createSessionCookie } from "../src/server/auth/session.js";
 
 const USER_ID = "00000000-0000-4000-8000-000000000099";
 const ACCESS_TOKEN = "access-token-must-remain-on-server";
