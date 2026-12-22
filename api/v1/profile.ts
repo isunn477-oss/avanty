@@ -126,7 +126,12 @@ export async function handleProfile(request: Request): Promise<Response> {
       update.avatarUrl.startsWith("storage://") &&
       !update.avatarUrl.startsWith(`storage://${principal.userId}/`)
     ) {
-      return errorResponse(request, "Avatar object belongs to another account", 403, "AVATAR_OWNER_MISMATCH");
+      return errorResponse(
+        request,
+        "Avatar object belongs to another account",
+        403,
+        "AVATAR_OWNER_MISMATCH",
+      );
     }
   }
 
