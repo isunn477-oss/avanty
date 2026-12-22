@@ -6,7 +6,6 @@ import {
 } from "./session.js";
 import {
   getSupabaseConfig,
-  SupabaseConfigurationError,
   SupabaseRequestError,
   supabaseAuthRequest,
   type SupabaseConfig,
