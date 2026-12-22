@@ -340,6 +340,7 @@ async function createAuthenticatedResponse(
   request: Request,
   config: SupabaseConfig,
   providerPayload: unknown,
+  options: { purpose?: "login" | "recovery"; verificationType?: string } = {},
 ): Promise<Response> {
   const session = toAuthSession(providerPayload);
   const user = await getPublicUser(config, session.accessToken);
@@ -349,7 +350,12 @@ async function createAuthenticatedResponse(
 
   if (verifiedTotpFactors.length > 0) {
     const response = jsonResponse(
-      { authenticated: false, mfaRequired: true, factors: verifiedTotpFactors },
+      {
+        authenticated: false,
+        mfaRequired: true,
+        factors: verifiedTotpFactors,
+        passwordResetRequired: options.purpose === "recovery",
+      },
       202,
     );
     response.headers.append(
@@ -357,6 +363,7 @@ async function createAuthenticatedResponse(
       createPendingMfaCookie({
         session,
         factors: verifiedTotpFactors,
+        purpose: options.purpose ?? "login",
         expiresAt: Date.now() + 5 * 60_000,
       }),
     );
@@ -364,9 +371,16 @@ async function createAuthenticatedResponse(
     return response;
   }
 
-  return jsonResponse({ authenticated: true, user }, 200, {
-    "Set-Cookie": createSessionCookie(session),
-  });
+  return jsonResponse(
+    {
+      authenticated: true,
+      user,
+      ...(options.verificationType ? { verificationType: options.verificationType } : {}),
+      ...(options.purpose === "recovery" ? { passwordResetRequired: true } : {}),
+    },
+    200,
+    { "Set-Cookie": createSessionCookie(session) },
+  );
 }
 
 
@@ -683,10 +697,9 @@ export async function handleVerify(request: Request): Promise<Response> {
         type: input.data.type,
       },
     });
-    const session = toAuthSession(providerPayload);
-    const user = await getPublicUser(config, session.accessToken);
-    return jsonResponse({ authenticated: true, user, verificationType: input.data.type }, 200, {
-      "Set-Cookie": createSessionCookie(session),
+    return await createAuthenticatedResponse(request, config, providerPayload, {
+      purpose: input.data.type === "recovery" ? "recovery" : "login",
+      verificationType: input.data.type,
     });
   } catch (error) {
     return providerFailure(request, error);
@@ -790,7 +803,12 @@ export async function handleSession(request: Request): Promise<Response> {
     const pending = readPendingMfaCookie(request);
     if (pending) {
       return jsonResponse(
-        { authenticated: false, mfaRequired: true, factors: pending.factors },
+        {
+          authenticated: false,
+          mfaRequired: true,
+          factors: pending.factors,
+          passwordResetRequired: pending.purpose === "recovery",
+        },
         200,
       );
     }
@@ -937,9 +955,15 @@ export async function handleMfaVerify(request: Request): Promise<Response> {
     );
     const user = await getPublicUser(config, verifiedSession.accessToken);
     return withCookies(
-      jsonResponse({ authenticated: true, user }, 200, {
-        "Set-Cookie": createSessionCookie(verifiedSession),
-      }),
+      jsonResponse(
+        {
+          authenticated: true,
+          user,
+          ...(pending.purpose === "recovery" ? { passwordResetRequired: true } : {}),
+        },
+        200,
+        { "Set-Cookie": createSessionCookie(verifiedSession) },
+      ),
       [clearPendingMfaCookie()],
     );
   } catch (error) {
