@@ -1,4 +1,5 @@
 import { env } from "node:process";
+import { probeDatabase } from "../../db/client.js";
 import { inspectEnvironment } from "../../src/server/config/env.js";
 import { problemResponse } from "../../src/server/http/problem.js";
 import { createVercelNodeHandler } from "../../src/server/http/vercel-node.js";
@@ -18,14 +19,18 @@ export async function handleHealth(request: Request): Promise<Response> {
   }
 
   const environment = inspectEnvironment(env);
+  const databaseAvailable = environment.capabilities.database ? await probeDatabase() : false;
   const body = {
     service: "avanty-api",
     apiVersion: "v1",
     status: "ok",
-    readiness: environment.valid && environment.capabilities.database ? "ready" : "limited",
-    capabilities: environment.capabilities,
+    readiness: environment.valid && databaseAvailable ? "ready" : "limited",
+    capabilities: { ...environment.capabilities, database: databaseAvailable },
     configurationValid: environment.valid,
     configurationIssues: environment.issues.map(({ key, code }) => ({ key, code })),
+    serviceIssues: environment.capabilities.database && !databaseAvailable
+      ? [{ key: "database", code: "database_unavailable" }]
+      : [],
     timestamp: new Date().toISOString(),
     requestId,
   };
