@@ -1040,8 +1040,7 @@ html[data-av-theme="light"] body main [data-av-experience="author-comparison"] .
 /* AVANTY / 2026-12-18 — laboratory alignment and zoom containment */
 .lab-content .lab-section-head,
 .lab-content .compare-panel,
-.lab-content .av-lab-feature,
-.lab-content .lab-legacy-note-area{
+.lab-content .av-lab-feature{
   width:100%;
   max-width:1120px;
   min-width:0;
