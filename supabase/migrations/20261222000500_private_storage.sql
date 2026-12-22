@@ -1,4 +1,5 @@
 -- Private AVANTY assets. Every object is scoped to the authenticated user's UUID folder.
+alter table storage.objects enable row level security;
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values (
   'avanty-private',
