@@ -238,7 +238,12 @@ export async function handleUploads(request: Request): Promise<Response> {
       );
     }
     if (request.method === "POST" && !parsed.data.token) {
-      return errorResponse(request, "Storage provider response invalid", 502, "STORAGE_RESPONSE_INVALID");
+      return errorResponse(
+        request,
+        "Storage provider response invalid",
+        502,
+        "STORAGE_RESPONSE_INVALID",
+      );
     }
     const rawUrl = parsed.data.signedURL ?? parsed.data.signedUrl!;
     return jsonResponse(
