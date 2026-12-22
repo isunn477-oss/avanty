@@ -9,14 +9,20 @@ if (!fs.existsSync(homepagePath)) throw new Error('AVANTY_PROFILE: homepage buil
 
 const assetsDir = path.join(root, 'assets');
 fs.mkdirSync(assetsDir, { recursive: true });
-fs.copyFileSync(path.resolve('experiences/account-profile.css'), path.join(assetsDir, 'account-profile.css'));
-fs.copyFileSync(path.resolve('experiences/account-profile.js'), path.join(assetsDir, 'account-profile.js'));
+fs.copyFileSync(
+  path.resolve('experiences/account-profile.css'),
+  path.join(assetsDir, 'account-profile.css'),
+);
+fs.copyFileSync(
+  path.resolve('experiences/account-profile.js'),
+  path.join(assetsDir, 'account-profile.js'),
+);
 
 let page = fs.readFileSync(homepagePath, 'utf8');
 const main = page.match(/<main\b[^>]*>[\s\S]*?<\/main>/i);
 if (!main) throw new Error('AVANTY_PROFILE: homepage main element missing.');
 
-const profileMain = \`<main id="main-content">
+const profileMain = `<main id="main-content">
 <section class="account-profile-shell" aria-labelledby="account-profile-title">
   <header class="account-profile-heading">
     <p class="account-profile-kicker">AVANTY · IDENTIDADE</p>
@@ -38,25 +44,48 @@ const profileMain = \`<main id="main-content">
     </nav>
   </section>
 </section>
-</main>\`;
+</main>`;
 page = page.replace(main[0], profileMain);
 page = page.replace(/<title>[\s\S]*?<\/title>/i, '<title>AVANTY · Meu perfil</title>');
-page = page.replace(/<meta\s+name=["']description["'][^>]*>/i, '<meta name="description" content="Gerencie seu perfil e seus dados de identidade na AVANTY.">');
-page = page.replace('</head>', '<meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="/assets/account-profile.css?v=avanty-profile-20261222-1"><script defer src="/assets/account-profile.js?v=avanty-profile-20261222-1"></script></head>');
-page = page.replace(/<link\s+rel=["']canonical["'][^>]*>/i, '<link rel="canonical" href="https://avanty-chi.vercel.app/conta/perfil/">');
-page = page.replace(/<html\b[^>]*>/i, (opening) => opening.replace(/data-av-page=["'][^"']*["']/i, '').replace(/>$/, ' data-av-page="profile">'));
+page = page.replace(
+  /<meta\s+name=["']description["'][^>]*>/i,
+  '<meta name="description" content="Gerencie seu perfil e seus dados de identidade na AVANTY.">',
+);
+page = page.replace(
+  '</head>',
+  '<meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="/assets/account-profile.css?v=avanty-profile-20261222-1"><script defer src="/assets/account-profile.js?v=avanty-profile-20261222-1"></script></head>',
+);
+page = page.replace(
+  /<link\s+rel=["']canonical["'][^>]*>/i,
+  '<link rel="canonical" href="https://avanty-chi.vercel.app/conta/perfil/">',
+);
+page = page.replace(/<html\b[^>]*>/i, (opening) =>
+  opening
+    .replace(/data-av-page=["'][^"']*["']/i, '')
+    .replace(/>$/, ' data-av-page="profile">'),
+);
 
 const route = path.join(root, 'conta', 'perfil');
 fs.mkdirSync(route, { recursive: true });
 fs.writeFileSync(path.join(route, 'index.html'), page);
 
 const built = fs.readFileSync(path.join(route, 'index.html'), 'utf8');
-for (const marker of ['id="account-profile-form"', 'name="robots" content="noindex, nofollow"', 'data-av-page="profile"']) {
-  if (!built.includes(marker)) throw new Error('AVANTY_PROFILE: expected route marker missing: ' + marker);
+for (const marker of [
+  'id="account-profile-form"',
+  'name="robots" content="noindex, nofollow"',
+  'data-av-page="profile"',
+]) {
+  if (!built.includes(marker)) {
+    throw new Error('AVANTY_PROFILE: expected route marker missing: ' + marker);
+  }
 }
 for (const asset of ['account-profile.css', 'account-profile.js']) {
-  if (!fs.existsSync(path.join(assetsDir, asset))) throw new Error('AVANTY_PROFILE: missing built asset ' + asset);
+  if (!fs.existsSync(path.join(assetsDir, asset))) {
+    throw new Error('AVANTY_PROFILE: missing built asset ' + asset);
+  }
 }
 const profileRuntime = fs.readFileSync(path.join(assetsDir, 'account-profile.js'), 'utf8');
-if (!profileRuntime.includes("/api/v1/profile")) throw new Error('AVANTY_PROFILE: profile API client missing.');
+if (!profileRuntime.includes('/api/v1/profile')) {
+  throw new Error('AVANTY_PROFILE: profile API client missing.');
+}
 console.log('AVANTY_PROFILE_BUILD=OK route=/conta/perfil/ private_data=server-authorized');
