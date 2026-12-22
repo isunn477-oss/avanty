@@ -1,118 +1,241 @@
-/* AVANTY_ACCESS_AUTH_V1 — real provider-backed auth; never simulate credentials or roles. */
+/* AVANTY_ACCESS_AUTH_V2 — browser talks only to same-origin server endpoints. */
 (function () {
   'use strict';
-  var config = window.AVANTY_AUTH_CONFIG || {};
+
   var form = document.getElementById('avanty-auth-form');
   if (!form) return;
+
+  var apiBase = '/api/v1/auth/';
   var mode = 'login';
   var status = document.getElementById('auth-status');
   var submit = document.getElementById('auth-submit');
   var nameInput = document.getElementById('auth-name');
   var passwordInput = document.getElementById('auth-password');
+  var newPasswordInput = document.getElementById('auth-new-password');
   var sessionPanel = document.getElementById('auth-session');
   var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-auth-mode]'));
-  var sessionKey = 'avanty.auth.session.v1';
 
   function setStatus(message, kind) {
     status.textContent = message;
     status.dataset.kind = kind || 'info';
   }
-  function configured() {
-    return /^https:\/\/[a-z0-9.-]+$/i.test(config.supabaseUrl || '') && !!config.anonKey;
+
+  function api(path, body, method) {
+    var options = {
+      method: method || 'POST',
+      credentials: 'same-origin',
+      headers: { Accept: 'application/json' }
+    };
+    if (body !== undefined) {
+      options.headers['Content-Type'] = 'application/json';
+      options.body = JSON.stringify(body);
+    }
+
+    return fetch(apiBase + path, options).then(function (response) {
+      if (response.status === 204) return {};
+      return response.json().catch(function () { return {}; }).then(function (payload) {
+        if (!response.ok) {
+          var message = payload && (payload.detail || payload.title);
+          throw new Error(message || 'A solicitação não pôde ser concluída.');
+        }
+        return payload;
+      });
+    });
   }
-  function authUrl(path) { return config.supabaseUrl.replace(/\/$/, '') + '/auth/v1/' + path; }
-  function headers(token) {
-    var result = { 'Content-Type': 'application/json', 'apikey': config.anonKey };
-    if (token) result.Authorization = 'Bearer ' + token;
-    return result;
+
+  function renderUnauthenticated() {
+    sessionPanel.hidden = true;
+    form.hidden = false;
   }
+
+  function renderUser(user) {
+    if (!user) {
+      renderUnauthenticated();
+      return;
+    }
+    form.hidden = true;
+    sessionPanel.hidden = false;
+    document.getElementById('auth-user').textContent =
+      (user.displayName || user.email || user.id) +
+      (user.displayName && user.email ? ' · ' + user.email : '');
+    document.getElementById('auth-role').textContent =
+      'Perfil: ' + user.role + ' · permissões verificadas pelo servidor';
+  }
+
   function showMode(next) {
     mode = next;
     var signup = next === 'signup';
     var recover = next === 'recover';
+    var newPassword = next === 'new-password';
+
     nameInput.hidden = !signup;
     nameInput.required = signup;
-    passwordInput.hidden = recover;
-    passwordInput.required = !recover;
+    passwordInput.hidden = recover || newPassword;
+    passwordInput.required = !recover && !newPassword;
     passwordInput.autocomplete = signup ? 'new-password' : 'current-password';
-    tabs.forEach(function (tab) { tab.setAttribute('aria-selected', String(tab.dataset.authMode === next)); });
-    submit.textContent = recover ? 'Enviar recuperação' : signup ? 'Criar identidade' : 'Entrar na AVANTY';
-    setStatus(configured() ? 'Credenciais são validadas pelo provedor de autenticação.' : 'Portal preparado. Para ativar autenticação real, configure Supabase URL e chave anon pública no ambiente de build da Vercel.', configured() ? 'info' : 'error');
+    newPasswordInput.hidden = !newPassword;
+    newPasswordInput.required = newPassword;
+
+    tabs.forEach(function (tab) {
+      tab.disabled = newPassword;
+      tab.setAttribute('aria-selected', String(tab.dataset.authMode === next));
+    });
+
+    submit.textContent = newPassword
+      ? 'Atualizar senha'
+      : recover
+        ? 'Enviar recuperação'
+        : signup
+          ? 'Criar identidade'
+          : 'Entrar na AVANTY';
   }
-  function renderSession(session) {
-    var user = session && session.user;
-    if (!user) { sessionPanel.hidden = true; form.hidden = false; return; }
-    form.hidden = true;
-    sessionPanel.hidden = false;
-    document.getElementById('auth-user').textContent = user.email || user.id;
-    document.getElementById('auth-role').textContent = 'Perfil: leitor · Permissões atribuídas pelo banco';
-    loadProfile(session);
+
+  function setBusy(busy) {
+    submit.disabled = busy;
+    tabs.forEach(function (tab) { tab.disabled = busy || mode === 'new-password'; });
   }
-  function loadProfile(session) {
-    if (!configured() || !session.access_token) return;
-    fetch(config.supabaseUrl.replace(/\/$/, '') + '/rest/v1/profiles?id=eq.' + encodeURIComponent(session.user.id) + '&select=display_name,role', {
-      headers: { apikey: config.anonKey, Authorization: 'Bearer ' + session.access_token }
-    }).then(function (response) { return response.ok ? response.json() : []; })
-      .then(function (rows) {
-        if (!rows || !rows[0]) return;
-        var name = rows[0].display_name;
-        var role = rows[0].role;
-        document.getElementById('auth-user').textContent = name ? name + ' · ' + (session.user.email || '') : (session.user.email || session.user.id);
-        document.getElementById('auth-role').textContent = 'Perfil: ' + (['reader','member','editor','admin'].indexOf(role) >= 0 ? role : 'leitor') + ' · definido no banco';
-      }).catch(function () {});
+
+  function checkSession() {
+    return api('session', undefined, 'GET').then(function (payload) {
+      if (payload.authenticated && payload.user) {
+        renderUser(payload.user);
+      } else {
+        renderUnauthenticated();
+      }
+      return payload;
+    });
   }
-  function readSession() {
-    try { var value = sessionStorage.getItem(sessionKey); return value ? JSON.parse(value) : null; }
-    catch (error) { return null; }
+
+  function cleanCallbackUrl() {
+    window.history.replaceState({}, document.title, window.location.pathname);
   }
-  function saveSession(session) {
-    try { sessionStorage.setItem(sessionKey, JSON.stringify(session)); }
-    catch (error) { setStatus('Não foi possível manter a sessão neste navegador.', 'error'); }
+
+  function processEmailCallback() {
+    var params = new URLSearchParams(window.location.search);
+    var tokenHash = params.get('token_hash');
+    var verificationType = params.get('type');
+
+    if (!tokenHash) {
+      var authError = params.get('error_description') || params.get('error');
+      if (authError) {
+        cleanCallbackUrl();
+        setStatus('O link de confirmação expirou ou não é válido. Solicite um novo e-mail.', 'error');
+      }
+      return Promise.resolve(false);
+    }
+
+    if (['email', 'signup', 'recovery'].indexOf(verificationType) < 0) {
+      cleanCallbackUrl();
+      setStatus('Tipo de confirmação inválido. Solicite um novo link.', 'error');
+      return Promise.resolve(true);
+    }
+
+    setStatus('Validando o link de uso único…');
+    setBusy(true);
+    return api('verify', { tokenHash: tokenHash, type: verificationType })
+      .then(function (payload) {
+        cleanCallbackUrl();
+        if (verificationType === 'recovery') {
+          renderUnauthenticated();
+          showMode('new-password');
+          setStatus('Identidade confirmada. Defina uma nova senha para concluir a recuperação.', 'success');
+        } else {
+          renderUser(payload.user);
+          setStatus('E-mail confirmado. Sua identidade AVANTY está ativa.', 'success');
+        }
+        return true;
+      })
+      .catch(function () {
+        cleanCallbackUrl();
+        renderUnauthenticated();
+        setStatus('Não foi possível confirmar este link. Ele pode ter expirado ou já ter sido utilizado.', 'error');
+        return true;
+      })
+      .finally(function () { setBusy(false); });
   }
-  function request(path, body) {
-    return fetch(authUrl(path), { method: 'POST', headers: headers(), body: JSON.stringify(body) })
-      .then(function (response) {
-        return response.json().catch(function () { return {}; }).then(function (payload) {
-          if (!response.ok) throw new Error(payload.msg || payload.message || payload.error_description || 'A solicitação foi recusada pelo provedor.');
-          return payload;
-        });
-      });
-  }
-  tabs.forEach(function (tab) { tab.addEventListener('click', function () { showMode(tab.dataset.authMode); }); });
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      renderUnauthenticated();
+      showMode(tab.dataset.authMode);
+      setStatus(
+        mode === 'login'
+          ? 'Entre com a identidade cadastrada na AVANTY.'
+          : mode === 'signup'
+            ? 'Crie uma identidade para organizar seus estudos.'
+            : 'Enviaremos instruções caso exista uma conta para este endereço.',
+        'info'
+      );
+    });
+  });
+
   form.addEventListener('submit', function (event) {
     event.preventDefault();
-    if (!configured()) { setStatus('Autenticação indisponível até configurar o projeto Supabase e as variáveis públicas de build. Nenhuma sessão fictícia foi criada.', 'error'); return; }
     var email = form.elements.email.value.trim();
-    var password = form.elements.password.value;
-    submit.disabled = true;
-    setStatus('Conectando ao provedor de identidade…');
+    var password = passwordInput.value;
     var operation;
+
+    setBusy(true);
+    setStatus('Validando solicitação no servidor…');
+
     if (mode === 'recover') {
-      operation = request('recover', { email: email, redirect_to: window.location.origin + '/acesso/' });
+      operation = api('recover', { email: email }).then(function () {
+        setStatus('Se a conta existir, enviaremos um link de recuperação para o endereço informado.', 'success');
+      });
     } else if (mode === 'signup') {
-      operation = request('signup', { email: email, password: password, data: { display_name: nameInput.value.trim() }, gotrue_meta_security: {} });
+      operation = api('signup', {
+        email: email,
+        password: password,
+        displayName: nameInput.value.trim()
+      }).then(function (payload) {
+        if (payload.authenticated && payload.user) {
+          renderUser(payload.user);
+          setStatus('Identidade criada e autenticada.', 'success');
+        } else {
+          setStatus('Cadastro recebido. Confirme seu endereço pelo e-mail para ativar a identidade.', 'success');
+          form.reset();
+          showMode('login');
+        }
+      });
+    } else if (mode === 'new-password') {
+      operation = api('password', { password: newPasswordInput.value }).then(function (payload) {
+        renderUser(payload.user);
+        newPasswordInput.value = '';
+        setStatus('Senha atualizada com sucesso.', 'success');
+      });
     } else {
-      operation = request('token?grant_type=password', { email: email, password: password });
+      operation = api('login', { email: email, password: password }).then(function (payload) {
+        renderUser(payload.user);
+        setStatus('Sessão autenticada. Os dados sensíveis permanecem no servidor.', 'success');
+      });
     }
-    operation.then(function (payload) {
-      if (mode === 'recover') { setStatus('Se o e-mail existir, o provedor enviará instruções de recuperação.', 'success'); return; }
-      if (mode === 'signup' && !payload.access_token) { setStatus('Cadastro enviado. Confirme o e-mail para ativar a identidade.', 'success'); return; }
-      saveSession(payload);
-      renderSession(payload);
-      setStatus('Sessão autenticada pelo provedor.', 'success');
-    }).catch(function (error) { setStatus(error.message || 'Falha de autenticação. Revise os dados e tente novamente.', 'error'); })
-      .finally(function () { submit.disabled = false; });
+
+    operation.catch(function (error) {
+      setStatus(error.message || 'Não foi possível concluir a operação. Tente novamente.', 'error');
+    }).finally(function () { setBusy(false); });
   });
+
   document.getElementById('auth-signout').addEventListener('click', function () {
-    var session = readSession();
-    if (configured() && session && session.access_token) {
-      fetch(authUrl('logout'), { method: 'POST', headers: headers(session.access_token) }).catch(function () {});
-    }
-    sessionStorage.removeItem(sessionKey);
-    renderSession(null);
-    showMode('login');
-    setStatus('Sessão encerrada neste navegador.', 'success');
+    setBusy(true);
+    api('logout', {}).then(function () {
+      renderUnauthenticated();
+      showMode('login');
+      setStatus('Sessão encerrada.', 'success');
+    }).catch(function () {
+      renderUnauthenticated();
+      showMode('login');
+      setStatus('Sessão encerrada neste navegador. A revogação remota será repetida na próxima tentativa.', 'warning');
+    }).finally(function () { setBusy(false); });
   });
-  if (readSession()) renderSession(readSession());
+
   showMode('login');
+  processEmailCallback().then(function (handled) {
+    if (!handled) {
+      return checkSession().catch(function () {
+        renderUnauthenticated();
+        setStatus('Autenticação indisponível. O administrador precisa configurar Supabase e o segredo de sessão na Vercel.', 'error');
+      });
+    }
+    return undefined;
+  });
 })();
