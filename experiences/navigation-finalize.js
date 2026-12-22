@@ -21,11 +21,14 @@ const routes = new Map([
 
 const css = [
 '/* AVANTY_NAV_FINAL_V1 — one static, consistent navigation system */',
-'.nav a.avanty-tab-link{display:inline-flex!important;align-items:center!important;justify-content:center;gap:7px;white-space:nowrap}',
+'.nav{gap:4px!important}',
+'.nav a.avanty-tab-link{display:inline-flex!important;align-items:center!important;justify-content:center;gap:7px;white-space:nowrap;min-height:40px!important;padding:9px 11px!important;border-radius:2px!important;font-family:\'DM Sans\',sans-serif!important;font-size:11px!important;font-weight:500!important;line-height:1.2!important;letter-spacing:.015em!important;text-transform:none!important;font-variant:normal!important}',
 '.nav .avanty-tab-icon{display:inline-flex;width:15px;height:15px;flex:0 0 15px;align-items:center;justify-content:center;color:currentColor;opacity:.92}',
 '.nav .avanty-tab-icon svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}',
-'.nav .avanty-tab-label{display:inline-block;line-height:1.2;text-transform:none!important;letter-spacing:.015em!important;font-variant:normal!important}',
+'.nav .avanty-tab-label{display:inline-block;font-family:\'DM Sans\',sans-serif!important;font-size:11px!important;font-weight:500!important;line-height:1.2!important;text-transform:none!important;letter-spacing:.015em!important;font-variant:normal!important;white-space:nowrap!important}',
 '@media(max-width:760px){.nav a.avanty-tab-link{justify-content:flex-start;gap:9px}.nav .avanty-tab-icon{width:16px;height:16px;flex-basis:16px}}',
+'/* Cross-document snapshots duplicated/faded the navigation during route changes. Keep page navigation deterministic. */',
+'@view-transition{navigation:none}',
 '/* Academy route: restore document scrolling and avoid nested/fixed scroll traps. */',
 'html.avanty-academy-scroll,html[data-av-page="academy"]{height:auto!important;min-height:100%!important;max-height:none!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:auto!important;touch-action:pan-y!important}',
 'html.avanty-academy-scroll body,html[data-av-page="academy"] body,body.academy-page,body.avanty-academy-scroll-ready{display:block!important;height:auto!important;min-height:100%!important;max-height:none!important;overflow:visible!important;position:static!important;overscroll-behavior-y:auto!important;touch-action:pan-y!important}',
@@ -91,9 +94,15 @@ function auditNavigation(html, file) {
       const cls = block.match(/\bclass=(['"])(.*?)\1/i);
       return cls && cls[2].split(/\s+/).includes('nav');
     });
+  if (blocks.length !== 1)
+    throw new Error('AVANTY_NAV_FINAL: ' + file + ' must contain exactly one primary navigation; found ' + blocks.length);
   let total = 0;
   for (const block of blocks) {
     const anchors = [...block.matchAll(/<a\b[^>]*\bhref=(["'])(.*?)\1[^>]*>[\s\S]*?<\/a>/gi)];
+    const visibleOrder = anchors.map(match => canonicalHref(match[2])).filter(href => routes.has(href));
+    const expectedOrder = [...routes.keys()];
+    if (visibleOrder.length !== expectedOrder.length || visibleOrder.some((href, i) => href !== expectedOrder[i]))
+      throw new Error('AVANTY_NAV_FINAL: ' + file + ' has a duplicated, missing, or reordered primary tab.');
     for (const [href, item] of routes) {
       const matches = anchors.filter(match => canonicalHref(match[2]) === href);
       if (matches.length !== 1)
