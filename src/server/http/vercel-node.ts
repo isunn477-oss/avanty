@@ -54,7 +54,7 @@ function requestUrl(request: IncomingMessage): URL {
   const protocol =
     forwardedProto === "http" || forwardedProto === "https"
       ? forwardedProto
-      : request.socket.encrypted
+      : Boolean((request.socket as typeof request.socket & { encrypted?: boolean }).encrypted)
         ? "https"
         : "http";
   return new URL(safePath, `${protocol}://${host}`);
