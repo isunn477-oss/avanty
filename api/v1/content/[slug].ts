@@ -85,6 +85,7 @@ async function handlePatch(request: Request, slugValue: string): Promise<Respons
       if (!isOwnerDraft && !canUpdate) return { kind: "forbidden" as const };
       if (
         input.data.status === "published" ||
+        input.data.status === "archived" ||
         (current.status === "published" && input.data.status !== undefined)
       ) {
         if (!(await hasCmsPermission(transaction, "content.publish"))) {
