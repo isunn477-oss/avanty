@@ -49,7 +49,7 @@ A Fase 2 passou por testes PGlite em PostgreSQL embutido. Ainda é necessário c
 
 O projeto Vercel foi verificado sem variáveis de ambiente cadastradas. Portanto PostgreSQL/Supabase Auth, pagamentos, e-mail, IA e monitoramento externo permanecem desligados. O modo sandbox não cria contas, pedidos, pagamentos nem mensagens fictícias.
 
-**Não configure credenciais de produção no portal de acesso legado ainda.** A Fase 3 precisa substituir o armazenamento atual de tokens no navegador por sessão gerida pelo servidor em cookies HttpOnly/Secure/SameSite, com expiração, rotação e revogação testadas. Até lá, o portal não deve ser tratado como autenticação pronta para produção.
+**O código da Fase 3 está implementado, mas o login continua desativado em produção.** O navegador agora chama apenas `/api/v1/auth/*`; tokens de acesso/renovação ficam em cookie de sessão cifrado, `HttpOnly`, `SameSite=Lax` e `Secure` em produção. Os fluxos foram testados com um provedor simulado, não com um projeto Supabase real. Configure o Supabase de homologação, os modelos de e-mail e o segredo de sessão conforme [AUTH-SETUP.md](AUTH-SETUP.md) antes de habilitar autenticação.
 
 Variáveis e modelos de e-mail do Supabase estão documentados em [AUTH-SETUP.md](AUTH-SETUP.md) e [.env.example](.env.example). Nunca inclua uma chave service-role, segredo de pagamento, token de e-mail ou chave privada em código cliente.
 
@@ -58,6 +58,7 @@ Variáveis e modelos de e-mail do Supabase estão documentados em [AUTH-SETUP.md
 - **Fase 0:** arquitetura, rotas, modelo de dados e integrações documentados.
 - **Fase 1:** fundação TypeScript/API/qualidade/CI aprovada.
 - **Fase 2:** schema Drizzle, migração RBAC e testes PGlite aprovados; integração ao Supabase externo pendente.
-- **Fases 3–9:** ainda não implementadas.
+- **Fase 3:** endpoints de autenticação, cookie cifrado, renovação, confirmação e recuperação aprovados em testes automatizados; integração Supabase externa, OAuth, MFA e passkeys pendentes.
+- **Fases 4–9:** ainda não implementadas.
 
 Resultados de Lighthouse, WCAG, segurança, carga, RPO/RTO e restauração serão reportados somente após medição. Metas de Web Vitals (LCP ≤ 2,5 s, INP ≤ 200 ms, CLS ≤ 0,1 em p75) não são declaradas como atingidas sem dados reais.
