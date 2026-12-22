@@ -64,7 +64,7 @@ const portalMain = `<main id="main-content">
 <input id="auth-new-password" name="newPassword" type="password" autocomplete="new-password" minlength="12" placeholder="Mínimo de 12 caracteres" data-field="new-password" hidden>
 <button class="access-submit" type="submit" id="auth-submit">Entrar na AVANTY <span aria-hidden="true">→</span></button>
 </form>
-<div class="access-social" aria-label="Entrar com provedor externo">
+<div id="auth-social" class="access-social" aria-label="Entrar com provedor externo">
 <button type="button" id="auth-google" class="access-social-button">Continuar com Google</button>
 <button type="button" id="auth-github" class="access-social-button">Continuar com GitHub</button>
 </div>
