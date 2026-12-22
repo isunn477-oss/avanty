@@ -39,9 +39,7 @@ describe("API health endpoint", () => {
     vi.stubEnv("DATABASE_URL", "postgres://avanty:secret@localhost:5432/avanty");
     vi.mocked(probeDatabase).mockResolvedValue(true);
 
-    const response = await handleHealth(
-      new Request("https://avanty.test/api/v1/health"),
-    );
+    const response = await handleHealth(new Request("https://avanty.test/api/v1/health"));
     const body = (await response.json()) as {
       readiness: string;
       capabilities: { database: boolean };
@@ -58,9 +56,7 @@ describe("API health endpoint", () => {
     vi.stubEnv("DATABASE_URL", "postgres://avanty:secret@localhost:5432/avanty");
     vi.mocked(probeDatabase).mockResolvedValue(false);
 
-    const response = await handleHealth(
-      new Request("https://avanty.test/api/v1/health"),
-    );
+    const response = await handleHealth(new Request("https://avanty.test/api/v1/health"));
     const body = (await response.json()) as {
       readiness: string;
       capabilities: { database: boolean };
@@ -70,9 +66,7 @@ describe("API health endpoint", () => {
     expect(response.status).toBe(200);
     expect(body.readiness).toBe("limited");
     expect(body.capabilities.database).toBe(false);
-    expect(body.serviceIssues).toEqual([
-      { key: "database", code: "database_unavailable" },
-    ]);
+    expect(body.serviceIssues).toEqual([{ key: "database", code: "database_unavailable" }]);
   });
 
   it("rejects methods outside GET and HEAD with a problem response", async () => {
