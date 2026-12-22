@@ -3,7 +3,10 @@ import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { PGlite } from "@electric-sql/pglite";
 
-const migrationPath = resolve(process.cwd(), "supabase/migrations/20261222000500_private_storage.sql");
+const migrationPath = resolve(
+  process.cwd(),
+  "supabase/migrations/20261222000500_private_storage.sql",
+);
 let migration: string;
 
 beforeAll(async () => {
@@ -86,11 +89,13 @@ describe("private Storage bucket and row-level security", () => {
       "select public, file_size_limit::text, allowed_mime_types from storage.buckets where id = 'avanty-private'",
     );
 
-    expect(result.rows).toEqual([{
-      public: false,
-      file_size_limit: "5242880",
-      allowed_mime_types: ["image/jpeg", "image/png", "image/webp"],
-    }]);
+    expect(result.rows).toEqual([
+      {
+        public: false,
+        file_size_limit: "5242880",
+        allowed_mime_types: ["image/jpeg", "image/png", "image/webp"],
+      },
+    ]);
   });
 
   it("allows each authenticated user to insert and read only their own UUID folder", async () => {
