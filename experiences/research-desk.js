@@ -10,7 +10,6 @@ const focusTab = '<button type="button" role="tab" data-studio-tab="focus" id="a
 const extraTabs = [
   '<button type="button" role="tab" data-studio-tab="briefing" id="av-studio-tab-briefing" aria-controls="av-studio-panel-briefing" aria-selected="false" tabindex="-1">Briefing estratégico</button>',
   '<button type="button" role="tab" data-studio-tab="hypothesis" id="av-studio-tab-hypothesis" aria-controls="av-studio-panel-hypothesis" aria-selected="false" tabindex="-1">Oficina de hipóteses</button>',
-  '<button type="button" role="tab" data-studio-tab="collections" id="av-studio-tab-collections" aria-controls="av-studio-panel-collections" aria-selected="false" tabindex="-1">Coleções</button>',
   '<button type="button" role="tab" data-studio-tab="country-profile" id="av-studio-tab-country-profile" aria-controls="av-studio-panel-country-profile" aria-selected="false" tabindex="-1">Perfis de países</button>',
   '<button type="button" role="tab" data-studio-tab="report" id="av-studio-tab-report" aria-controls="av-studio-panel-report" aria-selected="false" tabindex="-1">Relatório analítico</button>'
 ].join('');
@@ -31,7 +30,7 @@ const panels = `
    <label>Limites e incertezas<textarea id="av-brief-limits" rows="3" maxlength="3000" placeholder="Lacunas, controvérsias e limites do método."></textarea></label>
    <label>Implicações ou próximos passos<textarea id="av-brief-next" rows="3" maxlength="3000" placeholder="Questões em aberto, decisões a preparar ou novas verificações."></textarea></label>
   </div>
-  <div class="av-studio-actions"><button type="button" class="av-studio-button" id="av-brief-generate">Gerar estrutura</button><button type="button" class="av-studio-button is-quiet" id="av-brief-save">Enviar ao caderno</button><button type="button" class="av-studio-button is-quiet" id="av-brief-export">Exportar briefing (.md)</button></div>
+  <div class="av-studio-actions"><button type="button" class="av-studio-button" id="av-brief-generate">Gerar estrutura</button><button type="button" class="av-studio-button is-quiet" id="av-brief-export">Exportar briefing (.md)</button></div>
   <pre class="av-studio-report" id="av-brief-preview" aria-live="polite">Preencha os campos e selecione “Gerar estrutura” para organizar o briefing.</pre>
  </section>
  <section class="av-studio-panel" data-studio-panel="hypothesis" id="av-studio-panel-hypothesis" aria-labelledby="av-studio-tab-hypothesis" role="tabpanel" tabindex="0" hidden>
@@ -45,23 +44,16 @@ const panels = `
    <label>Indicadores e evidências necessárias<textarea id="av-hypothesis-evidence" rows="3" maxlength="3000" placeholder="Que observações permitiriam examinar a proposição?"></textarea></label>
    <label>Limitações e riscos de inferência<textarea id="av-hypothesis-limits" rows="3" maxlength="3000" placeholder="Seleção, confundimento, mensuração, temporalidade e limites dos dados."></textarea></label>
   </div>
-  <div class="av-studio-actions"><button type="button" class="av-studio-button" id="av-hypothesis-generate">Organizar hipótese</button><button type="button" class="av-studio-button is-quiet" id="av-hypothesis-save">Enviar ao caderno</button><button type="button" class="av-studio-button is-quiet" id="av-hypothesis-export">Exportar matriz (.md)</button></div>
+  <div class="av-studio-actions"><button type="button" class="av-studio-button" id="av-hypothesis-generate">Organizar hipótese</button><button type="button" class="av-studio-button is-quiet" id="av-hypothesis-export">Exportar matriz (.md)</button></div>
   <pre class="av-studio-report" id="av-hypothesis-preview" aria-live="polite">Registre uma proposição e os elementos de seu desenho de investigação.</pre>
   <p class="av-method-note">Uma hipótese organizada não é um resultado empírico. A avaliação depende de fontes adequadas, desenho de pesquisa, operacionalização e exame de explicações concorrentes.</p>
  </section>
- <section class="av-studio-panel" data-studio-panel="collections" id="av-studio-panel-collections" aria-labelledby="av-studio-tab-collections" role="tabpanel" tabindex="0" hidden>
-  <div class="av-studio-intro"><span>08 / ARQUIVO DE PESQUISA</span><p>Agrupe notas existentes em coleções temáticas e exporte cada percurso de investigação. Coleções e notas permanecem neste navegador, sem sincronização ou armazenamento em servidor.</p></div>
-  <div class="av-studio-collection-create"><label for="av-collection-name">Nova coleção<input id="av-collection-name" type="text" maxlength="80" placeholder="Ex.: Estado e desenvolvimento"></label><button type="button" class="av-studio-button" id="av-collection-create">Criar coleção</button></div>
-  <div class="av-studio-collection-toolbar"><label>Coleção ativa<select id="av-collection-select"><option value="">Nenhuma coleção criada</option></select></label><label>Adicionar nota<select id="av-collection-note-select"><option value="">Nenhuma nota disponível</option></select></label><button type="button" class="av-studio-button" id="av-collection-add-note">Adicionar à coleção</button></div>
-  <div class="av-studio-actions"><button type="button" class="av-studio-button is-quiet" id="av-collection-export">Exportar coleção (.md)</button><button type="button" class="av-studio-button is-quiet" id="av-collection-delete">Excluir coleção</button></div>
-  <div class="av-studio-note-status" id="av-collection-status" role="status">Crie uma coleção para começar a organizar suas notas.</div>
-  <div class="av-studio-collection-list" id="av-collection-list"></div>
- </section>
+ 
 `;
 const additionalPanels = `
  <section class="av-studio-panel" data-studio-panel="country-profile" id="av-studio-panel-country-profile" aria-labelledby="av-studio-tab-country-profile" role="tabpanel" tabindex="0" hidden>
   <div class="av-studio-intro"><span>09 / PERFIL ECONÔMICO COMPARADO</span><p>Escolha as séries do Banco Mundial que deseja comparar. Os anos disponíveis podem diferir entre economias e indicadores; cada valor deve ser lido junto ao ano informado. Lacunas não são interpoladas nem estimadas.</p></div>
-  <div class="av-studio-collection-toolbar av-country-profile-toolbar">
+  <div class="av-studio-profile-toolbar av-country-profile-toolbar">
    <div class="av-country-profile-countries" id="av-country-profile-countries" role="group" aria-label="Economias para comparar">
     <label><input type="checkbox" value="BRA" checked> Brasil</label><label><input type="checkbox" value="USA" checked> Estados Unidos</label><label><input type="checkbox" value="CHN" checked> China</label><label><input type="checkbox" value="DEU"> Alemanha</label><label><input type="checkbox" value="IND"> Índia</label><label><input type="checkbox" value="JPN"> Japão</label><label><input type="checkbox" value="ARG"> Argentina</label><label><input type="checkbox" value="MEX"> México</label><label><input type="checkbox" value="CAN"> Canadá</label><label><input type="checkbox" value="GBR"> Reino Unido</label><label><input type="checkbox" value="FRA"> França</label><label><input type="checkbox" value="ZAF"> África do Sul</label><label><input type="checkbox" value="IDN"> Indonésia</label><label><input type="checkbox" value="KOR"> Coreia do Sul</label><label><input type="checkbox" value="AUS"> Austrália</label><label><input type="checkbox" value="TUR"> Turquia</label>
    </div>
@@ -79,7 +71,7 @@ const additionalPanels = `
    <button type="button" class="av-studio-button" id="av-country-profile-run">Consultar perfil</button>
   </div>
   <div class="av-studio-actions"><button type="button" class="av-studio-button is-quiet" id="av-country-profile-export" disabled>Exportar ficha (.csv)</button></div>
-  <div class="av-studio-note-status" id="av-country-profile-status" role="status">Selecione uma economia para consultar PIB, crescimento, inflação e desemprego.</div>
+  <div class="av-studio-status" id="av-country-profile-status" role="status">Selecione uma economia para consultar PIB, crescimento, inflação e desemprego.</div>
   <div class="av-country-profile-grid" id="av-country-profile-results" aria-live="polite"></div>
   <div class="av-studio-privacy"><span>FONTE: BANCO MUNDIAL · WORLD DEVELOPMENT INDICATORS</span><span id="av-country-profile-updated">Os anos disponíveis serão informados por indicador.</span></div>
  </section>
@@ -96,7 +88,7 @@ const additionalPanels = `
    <label>Limitações e questões em aberto<textarea id="av-report-limits" rows="3" maxlength="4000" placeholder="Incertezas, lacunas e limites do desenho de pesquisa."></textarea></label>
    <label>Referências e documentos<textarea id="av-report-references" rows="3" maxlength="5000" placeholder="Referências completas, links e documentos consultados."></textarea></label>
   </div>
-  <div class="av-studio-actions"><button type="button" class="av-studio-button" id="av-report-generate">Construir relatório</button><button type="button" class="av-studio-button is-quiet" id="av-report-save">Enviar ao caderno</button><button type="button" class="av-studio-button is-quiet" id="av-report-export">Exportar relatório (.md)</button></div>
+  <div class="av-studio-actions"><button type="button" class="av-studio-button" id="av-report-generate">Construir relatório</button><button type="button" class="av-studio-button is-quiet" id="av-report-export">Exportar relatório (.md)</button></div>
   <pre class="av-studio-report" id="av-report-preview" aria-live="polite">Preencha os campos e construa o documento de investigação.</pre>
  </section>
 `;
@@ -106,7 +98,7 @@ const focusEnd = html.indexOf('</section>', focusIndex);
 if (focusEnd < 0) throw new Error('Study Studio focus panel closing tag is missing.');
 const insertionPoint = focusEnd + '</section>'.length;
 html = html.slice(0, insertionPoint) + panels + additionalPanels + html.slice(insertionPoint);
-const expectedStudioKeys=['compare','question','reference','notebook','focus','briefing','hypothesis','collections','country-profile','report'];
+const expectedStudioKeys=['compare','question','reference','focus','briefing','hypothesis','country-profile','report'];
 const tabTags=[...html.matchAll(/<button[^>]*data-studio-tab="([^"]+)"[^>]*>/g)];
 const panelTags=[...html.matchAll(/<section[^>]*data-studio-panel="([^"]+)"[^>]*>/g)];
 const tabKeys=tabTags.map(match=>match[1]),panelKeys=panelTags.map(match=>match[1]);

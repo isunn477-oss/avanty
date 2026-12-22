@@ -876,14 +876,14 @@ function initMethod(){
 }
 
 
-/* 10 — Research desk tools for structured study and personal notes. */
+/* 10 — Research desk tools for structured study and analysis. */
 function initStudyStudio(){
  const root=$('[data-av-experience="study-studio"]');if(!root)return;
- // Export the legacy reading queue only; research notes live in the canonical Research Desk notebook.
- if(!document.documentElement.dataset.avReadingQueueExportBound){
-  document.documentElement.dataset.avReadingQueueExportBound='true';
+ // Export the legacy reading queue only; research tools do not retain personal notes.
+ if(!document.documentElement.dataset.avReadingListExportBound){
+  document.documentElement.dataset.avReadingListExportBound='true';
   document.addEventListener('click',function(event){
-   const button=event.target&&event.target.closest?event.target.closest('#export-notes'):null;
+   const button=event.target&&event.target.closest?event.target.closest('#export-reading-list'):null;
    if(!button)return;
    event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();
    let saved={items:[]};
@@ -953,50 +953,6 @@ function initStudyStudio(){
  }
  [topic,scope,op,unit,design,evidenceType].forEach(x=>x.addEventListener('input',question));
  [op,unit,design,evidenceType].forEach(x=>x.addEventListener('change',question));
- const storageKey='avanty-research-notes-v1',status=one('#av-note-status'),list=one('#av-note-list'),noteTitle=one('#av-note-title'),noteBody=one('#av-note-body');let notes=[];
- try{const v=JSON.parse(localStorage.getItem(storageKey)||'[]');if(Array.isArray(v))notes=v.filter(n=>n&&typeof n.title==='string'&&typeof n.body==='string').slice(0,100)}catch(e){}
- try{
-  const legacy=JSON.parse(localStorage.getItem('avanty.study.v1')||'{}');
-  const legacyNote=legacy&&typeof legacy.note==='string'?legacy.note.trim():'';
-  if(legacyNote&&!notes.some(note=>note.id==='legacy-caderno-migration-v1')){
-   notes.unshift({id:'legacy-caderno-migration-v1',title:'Anotações do caderno anterior',body:legacyNote.slice(0,12000),date:'Migrado do caderno anterior'});
-   notes=notes.slice(0,100);
-   localStorage.setItem(storageKey,JSON.stringify(notes));
-  }
- }catch(e){}
- function persist(){try{localStorage.setItem(storageKey,JSON.stringify(notes));status.textContent=notes.length+' nota(s) armazenada(s) neste navegador.'}catch(e){status.textContent='Armazenamento local indisponível ou cheio.'}}
- function renderNotes(){list.replaceChildren();if(!notes.length){const p=document.createElement('p');p.className='av-studio-empty';p.textContent='Seu caderno ainda está vazio.';list.append(p);return}notes.forEach((n,i)=>{const art=document.createElement('article');art.className='av-studio-note';const h=document.createElement('h4');h.textContent=n.title;const p=document.createElement('p');p.textContent=n.body;const sm=document.createElement('small');sm.textContent=n.date||'Nota local';const del=document.createElement('button');del.type='button';del.className='av-studio-delete';del.textContent='Excluir';del.setAttribute('aria-label','Excluir nota '+n.title);del.addEventListener('click',()=>{notes.splice(i,1);persist();renderNotes()});art.append(h,p,sm,del);list.append(art)})}
- function makeLocalId(prefix){return prefix+'-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8)}
- function addNote(title,body){const v=String(body||'').trim();if(!v){status.textContent='Não há conteúdo para salvar.';return}notes.unshift({id:makeLocalId('note'),title:String(title||'Nota de pesquisa').slice(0,100),body:v.slice(0,12000),date:new Date().toLocaleString('pt-BR')});notes=notes.slice(0,100);persist();renderNotes();status.textContent='Nota salva localmente.'}
- let migratedNoteIds=false;notes.forEach(n=>{if(!n.id){n.id=makeLocalId('note');migratedNoteIds=true}});if(migratedNoteIds)persist();
- one('#av-studio-save-question').addEventListener('click',()=>{if(!topic.value.trim()){topic.focus();return}addNote('Pergunta de pesquisa',qout.textContent)});
- const refOut=one('#av-ref-output'),refType=one('#av-ref-type');
- const refIds=['surname','name','title','edition','city','publisher','year','editor','container','volume','number','pages','period','degree','institution','doi','url','accessdate'];
- const refValue=id=>one('#av-ref-'+id).value.trim();
- function setReferenceFields(){const type=refType.value;all('[data-ref-field]').forEach(label=>{label.hidden=!label.dataset.refField.split(/\s+/).includes(type);});refOut.textContent='Preencha os elementos essenciais do tipo de documento selecionado.';}
- function reference(){
-  const v=Object.fromEntries(refIds.map(id=>[id,refValue(id)])),author=v.surname?(v.surname.toLocaleUpperCase('pt-BR')+(v.name?', '+v.name:'')):'',year=v.year;
-  const required={book:['surname','title','city','publisher','year'],chapter:['surname','title','editor','container','city','publisher','year'],article:['surname','title','container','year'],thesis:['surname','title','year','degree','institution','city'],online:['title','url','accessdate'],report:['institution','title','city','publisher','year']}[refType.value]||[];
-  const missing=required.filter(id=>!v[id]);if(refType.value==='online'&&!author&&!v.institution)missing.unshift('autor ou instituição');
-  if(missing.length){refOut.textContent='Faltam elementos essenciais: '+missing.join(', ')+'.';return '';}
-  if(refType.value==='online'&&!/^https?:\/\//i.test(v.url)){refOut.textContent='Informe um endereço eletrônico válido iniciado por http:// ou https://.';return '';}
-  const edition=v.edition?(v.edition.replace(/\.?$/,'')+'. ed. '):'';let result='';
-  if(refType.value==='book')result=author+'. '+v.title+'. '+edition+v.city+': '+v.publisher+', '+year+'.';
-  if(refType.value==='chapter')result=author+'. '+v.title+'. In: '+v.editor+' (org.). '+v.container+'. '+v.city+': '+v.publisher+', '+year+'.'+(v.pages?' p. '+v.pages+'.':'');
-  if(refType.value==='article')result=author+'. '+v.title+'. '+v.container+(v.city?', '+v.city:'')+(v.volume?', v. '+v.volume:'')+(v.number?', n. '+v.number:'')+(v.pages?', p. '+v.pages:'')+(v.period?', '+v.period:'')+', '+year+'.'+(v.doi?' DOI: '+v.doi+'.':'');
-  if(refType.value==='thesis')result=author+'. '+v.title+'. '+year+'. '+v.degree+' – '+v.institution+', '+v.city+', '+year+'.';
-  if(refType.value==='online'){const responsibility=author||v.institution.toLocaleUpperCase('pt-BR');result=responsibility+'. '+v.title+'.'+(v.container?' '+v.container+',':'')+(year?' '+year+'.':'')+' Disponível em: '+v.url+'. Acesso em: '+v.accessdate+'.'+(v.doi?' DOI: '+v.doi+'.':'');}
-  if(refType.value==='report')result=v.institution.toLocaleUpperCase('pt-BR')+'. '+v.title+'. '+v.city+': '+v.publisher+', '+year+'.';
-  return result.replace(/\s+/g,' ').trim();
- }
- function renderReference(){const value=reference();if(value)refOut.textContent=value;}
- refType.addEventListener('change',setReferenceFields);refIds.forEach(id=>one('#av-ref-'+id).addEventListener('input',renderReference));setReferenceFields();
- one('#av-ref-copy').addEventListener('click',async()=>{const value=reference();if(!value)return;refOut.textContent=value;try{await navigator.clipboard.writeText(value);refOut.textContent='Referência copiada: '+value;}catch(error){refOut.textContent=value+' — selecione para copiar.';}});
- one('#av-ref-save').addEventListener('click',()=>{const value=reference();if(value)addNote('Referência bibliográfica',value);});
- one('#av-note-save').addEventListener('click',()=>{if(!noteBody.value.trim()){noteBody.focus();status.textContent='Escreva uma anotação antes de salvar.';return}addNote(noteTitle.value.trim()||'Nota de pesquisa',noteBody.value);noteTitle.value='';noteBody.value=''});
- one('#av-note-export').addEventListener('click',()=>{if(!notes.length){status.textContent='Não há notas para exportar.';return}const content=notes.map(n=>n.title+'\n'+(n.date||'')+'\n\n'+n.body).join('\n\n------------------------\n\n');const blob=new Blob(['\uFEFF'+content],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='avanty-caderno-de-pesquisa.txt';document.body.append(link);link.click();link.remove();URL.revokeObjectURL(url)});
- one('#av-note-clear').addEventListener('click',()=>{if(!notes.length||!confirm('Apagar todas as notas salvas neste navegador?'))return;notes=[];persist();renderNotes()});persist();renderNotes();
-
  const exportMarkdown=(filename,content)=>{
   const blob=new Blob(['\uFEFF'+content],{type:'text/markdown;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');
   link.href=url;link.download=filename;document.body.append(link);link.click();link.remove();URL.revokeObjectURL(url);
@@ -1016,7 +972,6 @@ function initStudyStudio(){
   const result=parts.join('\n');one('#av-brief-preview').textContent=result;return result;
  }
  one('#av-brief-generate').addEventListener('click',buildBrief);
- one('#av-brief-save').addEventListener('click',()=>{const result=buildBrief();if(result)addNote('Briefing estratégico — '+(one('#av-brief-title').value.trim()||'sem título'),result)});
  one('#av-brief-export').addEventListener('click',()=>{const result=buildBrief();if(result)exportMarkdown('avanty-briefing-estrategico.md',result)});
  const hypothesisFields=[
   ['Hipótese ou proposição','#av-hypothesis-claim'],['Fator explicativo','#av-hypothesis-cause'],
@@ -1033,73 +988,7 @@ function initStudyStudio(){
   const result=parts.join('\n');one('#av-hypothesis-preview').textContent=result;return result;
  }
  one('#av-hypothesis-generate').addEventListener('click',buildHypothesis);
- one('#av-hypothesis-save').addEventListener('click',()=>{const result=buildHypothesis();if(result)addNote('Matriz de hipótese',result)});
  one('#av-hypothesis-export').addEventListener('click',()=>{const result=buildHypothesis();if(result)exportMarkdown('avanty-matriz-de-hipotese.md',result)});
- const collectionKey='avanty-research-collections-v1';let collections=[],activeCollectionId='';
- try{const stored=JSON.parse(localStorage.getItem(collectionKey)||'[]');if(Array.isArray(stored))collections=stored.filter(c=>c&&typeof c.id==='string'&&typeof c.name==='string'&&Array.isArray(c.noteIds)).slice(0,100);}catch(e){}
- function saveCollections(){try{localStorage.setItem(collectionKey,JSON.stringify(collections));return true}catch(e){one('#av-collection-status').textContent='Não foi possível salvar coleções neste navegador.';return false}}
- function renderCollections(){
-  const collectionSelect=one('#av-collection-select'),noteSelect=one('#av-collection-note-select'),list=one('#av-collection-list');
-  const previous=activeCollectionId||collectionSelect.value;
-  collectionSelect.replaceChildren();
-  const empty=document.createElement('option');empty.value='';empty.textContent=collections.length?'Selecione uma coleção':'Nenhuma coleção criada';collectionSelect.append(empty);
-  collections.forEach(c=>{const option=document.createElement('option');option.value=c.id;option.textContent=c.name;collectionSelect.append(option)});
-  activeCollectionId=collections.some(c=>c.id===previous)?previous:(collections[0]?.id||'');
-  collectionSelect.value=activeCollectionId;
-  const active=collections.find(c=>c.id===activeCollectionId);
-  noteSelect.replaceChildren();
-  const available=active?notes.filter(n=>!active.noteIds.includes(n.id)):[];
-  const notePlaceholder=document.createElement('option');notePlaceholder.value='';notePlaceholder.textContent=available.length?'Selecione uma nota':'Sem notas disponíveis para adicionar';noteSelect.append(notePlaceholder);
-  available.forEach(n=>{const option=document.createElement('option');option.value=n.id;option.textContent=n.title;noteSelect.append(option)});
-  list.replaceChildren();
-  if(!active){const p=document.createElement('p');p.className='av-studio-empty';p.textContent='As coleções ajudam a reunir notas por tema, projeto ou percurso de leitura.';list.append(p);}
-  else{
-   const linked=active.noteIds.map(id=>notes.find(n=>n.id===id)).filter(Boolean);
-   if(!linked.length){const p=document.createElement('p');p.className='av-studio-empty';p.textContent='Esta coleção ainda não contém notas.';list.append(p);}
-   linked.forEach(note=>{
-    const article=document.createElement('article');article.className='av-studio-collection-item';
-    const heading=document.createElement('strong');heading.textContent=note.title;
-    const preview=document.createElement('p');preview.textContent=note.body.slice(0,260)+(note.body.length>260?'…':'');
-    const remove=document.createElement('button');remove.type='button';remove.className='av-studio-delete';remove.textContent='Remover da coleção';remove.addEventListener('click',()=>{active.noteIds=active.noteIds.filter(id=>id!==note.id);saveCollections();renderCollections()});
-    article.append(heading,preview,remove);list.append(article);
-   });
-  }
-  one('#av-collection-add-note').disabled=!active||!available.length;
-  one('#av-collection-export').disabled=!active;
-  one('#av-collection-delete').disabled=!active;
- }
- one('#av-collection-create').addEventListener('click',()=>{
-  const field=one('#av-collection-name'),name=field.value.trim();
-  if(name.length<2){one('#av-collection-status').textContent='Informe um nome com pelo menos dois caracteres.';field.focus();return;}
-  if(collections.length>=100){one('#av-collection-status').textContent='Limite local de 100 coleções atingido.';return;}
-  const item={id:makeLocalId('collection'),name:name.slice(0,80),created:new Date().toLocaleString('pt-BR'),noteIds:[]};
-  collections.unshift(item);activeCollectionId=item.id;
-  if(saveCollections()){field.value='';one('#av-collection-status').textContent='Coleção criada neste navegador.';renderCollections();}
- });
- one('#av-collection-select').addEventListener('change',()=>{activeCollectionId=one('#av-collection-select').value;renderCollections()});
- one('#av-collection-add-note').addEventListener('click',()=>{
-  const active=collections.find(c=>c.id===one('#av-collection-select').value),noteId=one('#av-collection-note-select').value;
-  if(!active||!noteId){one('#av-collection-status').textContent='Selecione uma coleção e uma nota.';return;}
-  if(!notes.some(n=>n.id===noteId)){one('#av-collection-status').textContent='A nota selecionada não está mais disponível.';return;}
-  if(!active.noteIds.includes(noteId))active.noteIds.push(noteId);
-  if(saveCollections()){one('#av-collection-status').textContent='Nota adicionada à coleção.';renderCollections();}
- });
- one('#av-collection-delete').addEventListener('click',()=>{
-  const active=collections.find(c=>c.id===one('#av-collection-select').value);
-  if(!active||!confirm('Excluir a coleção “'+active.name+'”? As notas originais não serão apagadas.'))return;
-  collections=collections.filter(c=>c.id!==active.id);activeCollectionId=collections[0]?.id||'';
-  if(saveCollections()){one('#av-collection-status').textContent='Coleção excluída. As notas originais foram preservadas.';renderCollections();}
- });
- one('#av-collection-export').addEventListener('click',()=>{
-  const active=collections.find(c=>c.id===one('#av-collection-select').value);if(!active)return;
-  const linked=active.noteIds.map(id=>notes.find(n=>n.id===id)).filter(Boolean);
-  const content=['# '+active.name,'','Coleção local AVANTY · '+(active.created||''),'',...linked.flatMap(n=>['## '+n.title,'',n.body,'','---',''])].join('\n');
-  exportMarkdown('avanty-colecao-'+active.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.md',content);
-  one('#av-collection-status').textContent=linked.length+' nota(s) incluídas na exportação.';
- });
- renderCollections();
-
-
  const reportFields=[
   ['Síntese executiva','#av-report-summary'],['Questão e objetivos','#av-report-question'],
   ['Método e fontes','#av-report-method'],['Evidências e resultados','#av-report-evidence'],
@@ -1116,7 +1005,6 @@ function initStudyStudio(){
   const result=parts.join('\n');one('#av-report-preview').textContent=result;return result;
  }
  one('#av-report-generate').addEventListener('click',buildAnalyticalReport);
- one('#av-report-save').addEventListener('click',()=>{const result=buildAnalyticalReport();if(result)addNote('Relatório analítico — '+(one('#av-report-title').value.trim()||'sem título'),result)});
  one('#av-report-export').addEventListener('click',()=>{const result=buildAnalyticalReport();if(result)exportMarkdown('avanty-relatorio-analitico.md',result)});
 
  // Comparative country profiles use eight World Bank indicators with explicit units and scales.
@@ -1204,7 +1092,7 @@ function initStudyStudio(){
   profileStatus.textContent=successes.length+'/'+selected.length+' indicadores consultados · '+records.length+' observações oficiais no intervalo '+startYear+'–'+endYear+'.';
   const dates=[...new Set(successes.map(x=>x.metadata.lastupdated).filter(Boolean))];
   profileUpdated.textContent=dates.length?'Atualização informada pela fonte: '+dates.join(' · '):'A fonte não informou a data de atualização.';
-  if(failures.length){const note=document.createElement('p');note.className='av-studio-note-status';note.textContent='Indicadores indisponíveis nesta consulta: '+failures.join(' | ');profileResult.append(note);}
+  if(failures.length){const note=document.createElement('p');note.className='av-studio-status';note.textContent='Indicadores indisponíveis nesta consulta: '+failures.join(' | ');profileResult.append(note);}
   profileRun.disabled=false;
  }
  profileRun.addEventListener('click',loadCountryProfile);
@@ -1355,18 +1243,6 @@ function initFormationStudio(){
  if(next)next.addEventListener('click',()=>select(active+1));
  select(0);
 }
-function initFormationNotebook(){
- const root=$('[data-formation-notebook]');if(!root)return;
- const q=$('#formation-notebook-question',root),notes=$('#formation-notebook-notes',root),
-  status=$('#formation-notebook-status',root),clear=$('[data-notebook-clear]',root);
- const key='avanty-formation-notebook-v1';
- function updateStatus(saved){const empty=!q.value.trim()&&!notes.value.trim();status.textContent=empty?'Rascunho local · ainda vazio':(saved?'Salvo neste navegador · '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'Alterações ainda não salvas');}
- try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved){q.value=saved.question||'';notes.value=saved.notes||'';updateStatus(true)}}catch(_){status.textContent='Rascunho disponível apenas nesta sessão';}
- function save(){try{localStorage.setItem(key,JSON.stringify({question:q.value,notes:notes.value,updatedAt:Date.now()}));updateStatus(true)}catch(_){updateStatus(false)}}
- q.addEventListener('input',save);notes.addEventListener('input',save);
- if(clear)clear.addEventListener('click',()=>{q.value='';notes.value='';try{localStorage.removeItem(key)}catch(_){}updateStatus(true);q.focus()});
-}
-
-function initAll(){initFormationMap();initFormationSequence();initFormationStudio();initFormationNotebook();initHomeAtlas();initConstellation();initTimeline();initPoliticalArchive();initTrilogy();initDilemmas();initAuthorCompare();initSystems();initMethod();initStudyStudio();}
+function initAll(){initFormationMap();initFormationSequence();initFormationStudio();initHomeAtlas();initConstellation();initTimeline();initPoliticalArchive();initTrilogy();initDilemmas();initAuthorCompare();initSystems();initMethod();initStudyStudio();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initAll,{once:true});else initAll();
 })();

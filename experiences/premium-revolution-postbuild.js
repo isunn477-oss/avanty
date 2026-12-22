@@ -26,8 +26,6 @@ for(const marker of ['academy-course-art-thought','academy-course-art-world','ac
 console.log('AVANTY_LAB_ACADEMY_SOURCE_JS=OK injection=checked researchDesk=checked');
 if(!experienceJs.includes('av-graph-node-halo')||!experienceJs.includes('is-directed'))
   throw new Error('AVANTY relationship graph lacks its portrait halo or directed relationship styling.');
-if(!experienceJs.includes('legacy-caderno-migration-v1'))
-  throw new Error('AVANTY legacy notebook migration safeguard is missing.');
 if(!experienceJs.includes('avanty.systems.custom.v1')||!experienceJs.includes('Configurações de relações da versão anterior recuperadas'))
   throw new Error('AVANTY saved systems hypotheses migration safeguard is missing.');
 if(!experienceJs.includes('const inset=(node)=>')||!experienceJs.includes('const inset=Math.min(83/'))
@@ -117,12 +115,12 @@ const routeMeta={
 '/academia/formacoes/mundo/':{id:'course-world',title:'Ordem Mundial — AVANTY',h1:'Ordem Mundial',desc:'Uma investigação sobre a organização do sistema internacional e as transformações do poder global.'},
 '/academia/formacoes/poder/':{id:'course-power',title:'Estado, Poder e Estratégia — AVANTY',h1:'Estado, Poder e Estratégia',desc:'Uma formação sobre instituições, capacidade estatal, governança e decisão estratégica.'},
 '/academia/publicacao/':{id:'publication',title:'A Política como Eixo Fundante — AVANTY',h1:'A Política como Eixo Fundante',desc:'Uma investigação sobre poder, sociedade, Estado e civilização.'},
-'/academia/materiais/matrizes-do-pensamento-humano/':{id:'material-thought',title:'Caderno — Matrizes do Pensamento Humano | AVANTY',h1:'Matrizes do Pensamento Humano'},
-'/academia/materiais/ordem-mundial/':{id:'material-world',title:'Caderno — Ordem Mundial | AVANTY',h1:'Ordem Mundial'},
-'/academia/materiais/estado-poder-e-estrategia/':{id:'material-power',title:'Caderno — Estado, Poder e Estratégia | AVANTY',h1:'Estado, Poder e Estratégia'}
+'/academia/materiais/matrizes-do-pensamento-humano/':{id:'material-thought',title:'Material de estudo — Matrizes do Pensamento Humano | AVANTY',h1:'Matrizes do Pensamento Humano'},
+'/academia/materiais/ordem-mundial/':{id:'material-world',title:'Material de estudo — Ordem Mundial | AVANTY',h1:'Ordem Mundial'},
+'/academia/materiais/estado-poder-e-estrategia/':{id:'material-power',title:'Material de estudo — Estado, Poder e Estratégia | AVANTY',h1:'Estado, Poder e Estratégia'}
 };
 const navLabels={home:'Home',library:'Estudos',academy:'University',lab:'Laboratório',institution:'Instituição'};
-const formationNotebookIcon='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3.5h13v17H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2z"/><path d="M5 7H3.5M5 12H3.5M5 17H3.5M10 8h7M10 12h7M10 16h5"/></svg>';
+const formationStudyIcon='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v4M20.5 12h-4M12 20.5v-4M3.5 12h4M12 8l2.2 4-4.2 2"/></svg>';
 function updateNavigation(html){
  for(const [key,label] of Object.entries(navLabels)){
   const marker='data-nav="'+key+'"';
@@ -135,7 +133,7 @@ function updateNavigation(html){
    const iconStart=link.indexOf('<span class="nav-icon">');
    const iconClose=iconStart<0?-1:link.indexOf('</span>',iconStart);
    if(iconStart>=0&&iconClose>=0)
-    link=link.slice(0,iconStart)+'<span class="nav-icon">'+formationNotebookIcon+'</span>'+link.slice(iconClose+7);
+    link=link.slice(0,iconStart)+'<span class="nav-icon">'+formationStudyIcon+'</span>'+link.slice(iconClose+7);
   }
   const labelClose=link.lastIndexOf('</span>');
   const labelStart=labelClose<0?-1:link.lastIndexOf('<span>',labelClose);
@@ -199,7 +197,7 @@ function walk(dir){
       html=html.replace('O antigo Acervo passa a fazer parte da Biblioteca.','A Formação integra repertório, fontes e caminhos de pesquisa.');
       html=html.replace('Acervo integrado / fontes e referências','FORMAÇÃO · FONTES E REFERÊNCIAS');
       html=html.replace('Acervo intelectual','Formação intelectual');
-      html=html.replace('Caderno de autores · Biblioteca','CADERNO DE AUTORES · FORMAÇÃO');
+      html=html.replace('Autores em perspectiva · Formação','CADERNO DE AUTORES · FORMAÇÃO');
       html=html.replace('Continuar na Biblioteca ↗','Continuar na Formação ↗');
     }
 
@@ -233,7 +231,7 @@ for(const marker of ['function renderGraphList()','function updateGraphView()','
 if(!fs.readFileSync(path.resolve('experiences/visual-qa.css'),'utf8').includes('AVANTY_THINKER_RELATIONS_ATLAS_V2'))
  throw new Error('AVANTY thinker relations visual system missing.');
 console.log('AVANTY_THINKER_RELATIONS_EXPERIENCE=OK modes=map/list search=accent-insensitive empty-state=verified');
-console.log('AVANTY_FORMATION_EDITORIAL_QA=OK fields=9 sequence=5 filters=5 notebook=1');
+console.log('AVANTY_FORMATION_EDITORIAL_QA=OK fields=9 sequence=5 filters=5');
 const labHtmlPath=path.join(root,'laboratorio','index.html');
 const academyHtmlPath=path.join(root,'academia','index.html');
 if(!fs.existsSync(labHtmlPath)||!fs.existsSync(academyHtmlPath))throw new Error('AVANTY Laboratory or Academy route missing after build.');
@@ -241,11 +239,11 @@ const labHtml=fs.readFileSync(labHtmlPath,'utf8');
 const academyHtml=fs.readFileSync(academyHtmlPath,'utf8');
 const labTabs=[...labHtml.matchAll(/data-studio-tab="([^"]+)"/g)].map(m=>m[1]);
 const labPanels=[...labHtml.matchAll(/data-studio-panel="([^"]+)"/g)].map(m=>m[1]);
-if(labTabs.length!==10||labPanels.length!==10||new Set(labTabs).size!==10||new Set(labPanels).size!==10)
+if(labTabs.length!==8||labPanels.length!==8||new Set(labTabs).size!==8||new Set(labPanels).size!==8)
   throw new Error('AVANTY Research Desk must have 10 unique tabs and panels.');
 if(labTabs.some(id=>!labPanels.includes(id))||labPanels.some(id=>!labTabs.includes(id)))
   throw new Error('AVANTY Research Desk tab/panel parity failed.');
-for(const marker of ['lab-legacy-compare-head','lab-legacy-compare-panel','lab-legacy-note-area','id="concept-a"','id="av-note-list"','id="av-note-save"'])
+for(const marker of ['lab-legacy-compare-head','lab-legacy-compare-panel','id="concept-a"','id="av-country-profile-results"','id="av-report-preview"'])
   if(!labHtml.includes(marker))throw new Error('AVANTY Laboratory consolidation marker missing '+marker);
 if(labHtml.includes('data-av-experience="economic-observatory"'))
   throw new Error('Retired Economic Observatory marker remains in rendered Laboratory markup.');
@@ -263,14 +261,14 @@ if(academyHtml.includes('data-av-experience="academy-trilogy-map"')||labHtml.inc
   throw new Error('A retired legacy experience marker leaked into rendered route HTML.');
 const svgIds=[...academyHtml.matchAll(/\bid="(academy-[^"]+)"/g)].map(m=>m[1]);
 if(new Set(svgIds).size!==svgIds.length)throw new Error('Academy course cover SVG IDs are not unique.');
-console.log('AVANTY_LAB_ACADEMY_EDITORIAL_QA=OK tabs=10 panels=10 visibleComparison=1 notebook=unified academyCovers=3');
+console.log('AVANTY_LAB_ACADEMY_EDITORIAL_QA=OK tabs=8 panels=8 visibleComparison=1 academyCovers=3');
 
 const css=fs.readFileSync(path.join(assets,'avanty-premium.css'),'utf8');
 const js=fs.readFileSync(path.join(assets,'avanty-premium.js'),'utf8');
 for(const marker of ['data-av-theme="light"','fn-hero-plate','@media(max-width:390px)','prefers-reduced-motion','--fn-ink:#28221f','.av-era-events article','AVANTY_EDITORIAL_COMPOSITION_V1','.av-era-block','.av-constellation-section>.wrap','AVANTY_PANEL_CRAFT_V2_END','--av-editorial-wine:#71364c','AVANTY_SPECTRAL_ORBIT_V1_END','--av-spectral-wine:#71364c','AVANTY_SPECTRAL_ORBIT_V2_END','.academy-course-art','.lab-legacy-compare-head','AVANTY_FORMATION_STUDY_ROOM_V1','.formation-map-section','.formation-sequence-section'])if(!css.includes(marker))throw new Error('Premium CSS check missing '+marker);
 const libraryCss=fs.readFileSync(path.join(assets,'av-experiences-library.css'),'utf8');
 const labCss=fs.readFileSync(path.join(assets,'av-experiences-lab.css'),'utf8');
-for(const marker of ['.formation-study-studio','.formation-notebook-card','.formation-method-panel','.formation-field:hover','AVANTY_FORMATION_STUDY_ROOM_V1'])if(!libraryCss.includes(marker))throw new Error('Formation editorial stylesheet check missing '+marker);
+for(const marker of ['.formation-study-studio','.formation-method-panel','.formation-field:hover','AVANTY_FORMATION_STUDY_ROOM_V1'])if(!libraryCss.includes(marker))throw new Error('Formation editorial stylesheet check missing '+marker);
  for(const marker of ['.av-graph-node-halo','.av-graph-node-image','.av-graph-edge-group','.av-graph-edge-label'])if(!libraryCss.includes(marker))throw new Error('Library relationship graph CSS missing '+marker);
 for(const marker of ['.av-system-node-core','.av-system-node-beacon','.av-system-edge-group','.av-system-edge-label'])if(!labCss.includes(marker))throw new Error('Laboratory systems graph CSS missing '+marker);
 for(const marker of ['avanty-visual-theme','fn-theme-toggle','data-av-page','AVANTY'])if(!js.includes(marker))throw new Error('Premium JS check missing '+marker);

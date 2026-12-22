@@ -611,10 +611,10 @@
 .av-studio-intro p{max-width:590px;margin:0;color:var(--avx-muted);font-size:11px;line-height:1.8}
 .av-studio-fields{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:end}
 .av-studio-fields-three{grid-template-columns:repeat(3,minmax(0,1fr))}
-.av-studio-fields label,.av-studio-note-label{display:grid;gap:8px;color:#c9bba9;font-size:9px;letter-spacing:.1em;text-transform:uppercase}
-.av-studio-fields input,.av-studio-fields select,.av-studio-notebook textarea{width:100%;min-width:0;min-height:44px;padding:11px 13px;border:1px solid rgba(195,163,124,.25);border-radius:0;background:#101314;color:#eee8df;font:12px/1.5 var(--avx-sans);color-scheme:dark}
-.av-studio-fields input::placeholder,.av-studio-notebook textarea::placeholder{color:#82796f}
-.av-studio-fields input:focus,.av-studio-fields select:focus,.av-studio-notebook textarea:focus{outline:2px solid rgba(195,163,124,.48);outline-offset:2px;border-color:var(--avx-brass)}
+.av-studio-fields label{display:grid;gap:8px;color:#c9bba9;font-size:9px;letter-spacing:.1em;text-transform:uppercase}
+.av-studio-fields input,.av-studio-fields select{width:100%;min-width:0;min-height:44px;padding:11px 13px;border:1px solid rgba(195,163,124,.25);border-radius:0;background:#101314;color:#eee8df;font:12px/1.5 var(--avx-sans);color-scheme:dark}
+.av-studio-fields input::placeholder{color:#82796f}
+.av-studio-fields input:focus,.av-studio-fields select:focus{outline:2px solid rgba(195,163,124,.48);outline-offset:2px;border-color:var(--avx-brass)}
 .av-studio-versus{padding:0 10px 13px;color:var(--avx-brass);font-size:8px;letter-spacing:.14em;white-space:nowrap}
 .av-studio-comparison{margin-top:22px;overflow-x:auto;border:1px solid var(--avx-line)}
 .av-studio-table{width:100%;min-width:650px;border-collapse:collapse;table-layout:fixed}
@@ -627,15 +627,7 @@
 .av-studio-button{min-height:40px;padding:9px 15px;border:1px solid var(--avx-brass);background:rgba(195,163,124,.12);color:#ead7b9;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
 .av-studio-button:hover{background:rgba(195,163,124,.22);border-color:#e0c39a;transform:translateY(-2px)}
 .av-studio-button.is-quiet{border-color:var(--avx-line);background:transparent;color:var(--avx-muted)}
-.av-studio-notebook{max-width:900px}.av-studio-note-label{margin:20px 0 8px}
-.av-studio-notebook textarea{display:block;min-height:190px;resize:vertical}
-.av-studio-note-status{margin-top:12px;color:var(--avx-muted);font-size:9px}
-.av-studio-notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
-.av-studio-note{position:relative;padding:17px;border:1px solid var(--avx-line);background:rgba(255,255,255,.018)}
-.av-studio-note h4{margin:0 0 8px;color:#e8d8c3;font:italic 19px/1.2 var(--avx-serif)}
-.av-studio-note p{margin:0 0 12px;color:#bdb3a7;font-size:11px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
-.av-studio-note small{color:#8f857a;font-size:8px}.av-studio-delete{float:right;border:0;background:none;color:#c59a9c;font-size:9px;cursor:pointer}
-.av-studio-empty{color:var(--avx-muted);font-size:11px}
+.av-studio-status{margin-top:12px;color:var(--avx-muted);font-size:9px}
 .av-studio-focus{max-width:520px;margin:0 auto;padding:25px;border:1px solid var(--avx-line);background:radial-gradient(ellipse at 50% 0%,rgba(84,37,54,.24),transparent 65%),#131516;text-align:center}
 .av-studio-presets{display:flex;justify-content:center;gap:7px}
 .av-studio-presets button{padding:8px 13px;border:1px solid var(--avx-line);background:transparent;color:var(--avx-muted);font-size:9px;cursor:pointer}
@@ -643,7 +635,7 @@
 .av-studio-clock{margin:22px 0 8px;color:#eadcc8;font:400 clamp(60px,10vw,94px)/1 var(--avx-serif);font-variant-numeric:tabular-nums;letter-spacing:-.04em}
 .av-studio-focus-label{min-height:20px;color:var(--avx-muted);font-size:10px}
 .av-studio-privacy{display:flex;justify-content:space-between;gap:12px;margin-top:24px;padding-top:13px;border-top:1px solid var(--avx-line);color:#8f8579;font-size:7px;letter-spacing:.14em}
-@media(max-width:760px){.av-studio-intro{display:block}.av-studio-intro>span{display:block;margin-bottom:9px}.av-studio-fields,.av-studio-fields-three{grid-template-columns:1fr;gap:12px}.av-studio-versus{padding:0;text-align:center}.av-studio-notes{grid-template-columns:1fr}.av-studio-privacy{flex-direction:column}.av-studio-tabs button{padding-inline:12px}}
+@media(max-width:760px){.av-studio-intro{display:block}.av-studio-intro>span{display:block;margin-bottom:9px}.av-studio-fields,.av-studio-fields-three{grid-template-columns:1fr;gap:12px}.av-studio-versus{padding:0;text-align:center}.av-studio-privacy{flex-direction:column}.av-studio-tabs button{padding-inline:12px}}
 @media(prefers-reduced-motion:reduce){.av-studio-panel{animation:none}}
 
 /* Economic Observatory — explicit export state and source-data coverage */
@@ -653,15 +645,15 @@
 .av-studio-brief-grid{
  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:8px;
 }
-.av-studio-brief-grid label,.av-studio-collection-create label,.av-studio-collection-toolbar label{
+.av-studio-brief-grid label,.av-studio-profile-toolbar label{
  display:grid;gap:8px;min-width:0;color:#c9bba9;font-size:9px;letter-spacing:.1em;text-transform:uppercase;
 }
-.av-studio-brief-grid input,.av-studio-brief-grid textarea,.av-studio-collection-create input,.av-studio-collection-toolbar select{
+.av-studio-brief-grid input,.av-studio-profile-toolbar select{
  width:100%;min-width:0;min-height:43px;padding:11px 13px;border:1px solid rgba(195,163,124,.25);
  border-radius:0;background:#101314;color:#eee8df;font:12px/1.6 var(--avx-sans);color-scheme:dark;
 }
 .av-studio-brief-grid textarea{min-height:104px;resize:vertical}
-.av-studio-brief-grid input:focus,.av-studio-brief-grid textarea:focus,.av-studio-collection-create input:focus,.av-studio-collection-toolbar select:focus{
+.av-studio-brief-grid input:focus,.av-studio-brief-grid textarea:focus,.av-studio-profile-toolbar select:focus{
  outline:2px solid rgba(195,163,124,.48);outline-offset:2px;border-color:var(--avx-brass);
 }
 .av-studio-report{
@@ -670,29 +662,18 @@
  background:linear-gradient(145deg,#17191a,#111314);color:#d8cbbc;
  white-space:pre-wrap;overflow-wrap:anywhere;font:11px/1.9 var(--avx-sans);
 }
-.av-studio-collection-create{
- display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px;margin:10px 0 18px;
-}
-.av-studio-collection-toolbar{
+.av-studio-profile-toolbar{
  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:end;gap:12px;
  padding:16px;border:1px solid var(--avx-line);background:rgba(255,255,255,.018);
 }
-.av-studio-collection-toolbar button{min-height:43px;white-space:nowrap}
-.av-studio-collection-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
-.av-studio-collection-item{
- min-width:0;padding:17px;border:1px solid var(--avx-line);background:rgba(255,255,255,.018);
-}
-.av-studio-collection-item strong{display:block;padding-right:10px;color:#ead9c4;font:500 18px/1.3 var(--avx-serif)}
-.av-studio-collection-item p{margin:8px 0 12px;color:#bdb3a7;font-size:10px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
-.av-studio-collection-item button{float:none;padding:0}
-.av-studio-collection-toolbar button:disabled,.av-studio-actions button:disabled{opacity:.38;cursor:not-allowed}
+.av-studio-profile-toolbar button{min-height:43px;white-space:nowrap}
+.av-studio-profile-toolbar button:disabled,.av-studio-actions button:disabled{opacity:.38;cursor:not-allowed}
 @media(max-width:760px){
- .av-studio-brief-grid,.av-studio-collection-list{grid-template-columns:1fr}
- .av-studio-collection-create,.av-studio-collection-toolbar{grid-template-columns:1fr}
- .av-studio-collection-create button,.av-studio-collection-toolbar button{width:100%}
+ .av-studio-brief-grid, .av-studio-profile-toolbar{grid-template-columns:1fr}
+ .av-studio-profile-toolbar button{width:100%}
  .av-studio-report{padding:15px;font-size:10px}
 }
-@media(prefers-reduced-motion:reduce){.av-studio-collection-item,.av-studio-report{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.av-studio-report{transition:none!important}}
 
 
 /* Research Desk — comparative country profiles */
@@ -835,12 +816,12 @@
 .av-studio-intro p{line-height:1.8}
 .av-studio-fields label,.av-studio-brief-grid label{min-width:0}
 .av-studio-fields input,.av-studio-fields select,.av-studio-brief-grid input,.av-studio-brief-grid textarea,
-.av-studio-notebook textarea,.av-studio-collection-create input,.av-studio-collection-toolbar select{
+.av-studio-profile-toolbar select{
  min-width:0;max-width:100%;border:1px solid rgba(194,162,122,.25);background:#101415;color:#eee7dc;
  transition:border-color .2s,box-shadow .2s}
 .av-studio-fields input:focus-visible,.av-studio-fields select:focus-visible,.av-studio-brief-grid input:focus-visible,
-.av-studio-brief-grid textarea:focus-visible,.av-studio-notebook textarea:focus-visible,
-.av-studio-collection-create input:focus-visible,.av-studio-collection-toolbar select:focus-visible{
+.av-studio-brief-grid textarea:focus-visible,
+.av-studio-profile-toolbar select:focus-visible{
  outline:2px solid rgba(211,177,135,.8);outline-offset:2px;border-color:#d1ad83}
 .av-studio-output,.av-studio-comparison,.av-studio-report,.av-author-comparison,.av-system-detail{
  border-color:rgba(194,162,122,.2)}
@@ -852,9 +833,7 @@
 .av-studio-button:focus-visible,.av-studio-tabs button:focus-visible,.av-system-toolbar button:focus-visible,
 .av-system-builder button:focus-visible,.av-system-scenario button:focus-visible{
  outline:2px solid #d1ad83;outline-offset:3px}
-.av-studio-notes,.av-studio-collection-list{display:grid;gap:10px;margin-top:16px}
-.av-studio-note-status,.av-studio-collection-list{overflow-wrap:anywhere}
-.av-studio-focus{max-width:650px;margin-inline:auto;padding:clamp(20px,4vw,38px);border:1px solid rgba(194,162,122,.2);
+.av-studio-status,.av-studio-focus{max-width:650px;margin-inline:auto;padding:clamp(20px,4vw,38px);border:1px solid rgba(194,162,122,.2);
  background:radial-gradient(circle at 50% 0,rgba(194,162,122,.1),transparent 65%),#111516;text-align:center}
 .av-studio-clock{font-variant-numeric:tabular-nums;letter-spacing:-.055em}
 .av-system-layout{align-items:stretch}

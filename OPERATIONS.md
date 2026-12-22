@@ -78,7 +78,7 @@ O manifesto de créditos gerado em produção é `/assets/avanty-image-credits.j
 
 ## 4. Rotas e qualidade em produção
 
-O sitemap contém 18 rotas. Na revisão de 17/12/2026, todas responderam HTTP 200. Os bundles CSS/JS locais testados responderam HTTP 200; os links Markdown usados pelos cadernos também responderam 200.
+O sitemap contém 18 rotas. Na revisão de 17/12/2026, todas responderam HTTP 200. Os bundles CSS/JS locais testados responderam HTTP 200; os links Markdown usados pelos materiais de estudo também responderam 200.
 
 Auditorias de build observadas:
 
