@@ -25,6 +25,16 @@
   };
   var page=pageMap[path]||{id:'page',title:document.title,h1:''};
   root.setAttribute('data-av-page',page.id);
+  /* AVANTY_ACADEMY_SCROLL_UNLOCK_V1 — same-origin runtime; compatible with the site's CSP. */
+  if(page.id==='academy'){
+    var unlockAcademyDocumentScroll=function(){
+      root.classList.add('avanty-academy-scroll');
+      if(body)body.classList.add('avanty-academy-scroll-ready');
+    };
+    unlockAcademyDocumentScroll();
+    document.addEventListener('DOMContentLoaded',unlockAcademyDocumentScroll,{once:true});
+    window.addEventListener('pageshow',unlockAcademyDocumentScroll);
+  }
   if(page.title)document.title=page.title;
   var desc=document.querySelector('meta[name="description"]');
   if(desc&&page.desc)desc.setAttribute('content',page.desc);

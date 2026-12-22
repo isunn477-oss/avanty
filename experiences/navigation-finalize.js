@@ -7,7 +7,8 @@ if (!fs.existsSync(root)) throw new Error('AVANTY_NAV_FINAL: public build output
 const runtimeNavigationPath = path.resolve('experiences/premium-revolution.js');
 if (!fs.existsSync(runtimeNavigationPath)) throw new Error('AVANTY_NAV_FINAL: runtime navigation source missing.');
 const runtimeNavigation = fs.readFileSync(runtimeNavigationPath, 'utf8');
-if (/\\bnavLabels\\b/.test(runtimeNavigation)) throw new Error('AVANTY_NAV_FINAL: runtime navigation must not overwrite canonical labels.');
+if (!runtimeNavigation.includes('AVANTY_ACADEMY_SCROLL_UNLOCK_V1')) throw new Error('AVANTY_NAV_FINAL: CSP-safe Academy scroll unlock missing from external runtime.');
+if (/\bnavLabels\b/.test(runtimeNavigation)) throw new Error('AVANTY_NAV_FINAL: runtime navigation must not overwrite canonical labels.');
 
 
 const routes = new Map([
@@ -27,7 +28,7 @@ const css = [
 '@media(max-width:760px){.nav a.avanty-tab-link{justify-content:flex-start;gap:9px}.nav .avanty-tab-icon{width:16px;height:16px;flex-basis:16px}}',
 '/* Academy route: restore document scrolling and avoid nested/fixed scroll traps. */',
 'html.avanty-academy-scroll,html[data-av-page="academy"]{height:auto!important;min-height:100%!important;max-height:none!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:auto!important;touch-action:pan-y!important}',
-'html.avanty-academy-scroll body,html[data-av-page="academy"] body,body.academy-page{display:block!important;height:auto!important;min-height:100%!important;max-height:none!important;overflow:visible!important;position:static!important;overscroll-behavior-y:auto!important;touch-action:pan-y!important}',
+'html.avanty-academy-scroll body,html[data-av-page="academy"] body,body.academy-page,body.avanty-academy-scroll-ready{display:block!important;height:auto!important;min-height:100%!important;max-height:none!important;overflow:visible!important;position:static!important;overscroll-behavior-y:auto!important;touch-action:pan-y!important}',
 'html.avanty-academy-scroll body main,html[data-av-page="academy"] body main,body.academy-page main{display:block!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;position:relative!important;contain:none!important;transform:none!important}',
 'html.avanty-academy-scroll body main>section,html[data-av-page="academy"] body main>section,body.academy-page main>section{max-height:none!important;scroll-margin-top:90px!important}'
 ].join('\n');
@@ -54,7 +55,7 @@ function addClass(openTag, name) {
 }
 function rewriteNavigation(html) {
   const navPattern = /<nav\b[^>]*>[\s\S]*?<\/nav>/gi;
-  let navCount = 0, changed = false;
+  let navCount = 0, changed = false, links = 0;
   html = html.replace(navPattern, nav => {
     const classMatch = nav.match(/\bclass=(['"])(.*?)\1/i);
     if (!classMatch || !classMatch[2].split(/\s+/).includes('nav')) return nav;
@@ -65,6 +66,7 @@ function rewriteNavigation(html) {
       if (!hrefMatch) return anchor;
       const item = routes.get(canonicalHref(hrefMatch[2]));
       if (!item) return anchor;
+      links++;
       const openEnd = anchor.indexOf('>') + 1;
       let open = addClass(anchor.slice(0, openEnd), 'avanty-tab-link');
       open = open.replace(/ aria-label=(["']).*?\1/i, '').replace(/ title=(["']).*?\1/i, '');
@@ -78,7 +80,33 @@ function rewriteNavigation(html) {
     if (localChanged) changed = true;
     return nav;
   });
-  return { html, navCount, changed };
+  return { html, navCount, changed, links };
+}
+
+
+function auditNavigation(html, file) {
+  const blocks = [...html.matchAll(/<nav\\b[^>]*>[\\s\\S]*?<\\/nav>/gi)]
+    .map(match => match[0])
+    .filter(block => {
+      const cls = block.match(/\\bclass=(['"])(.*?)\\1/i);
+      return cls && cls[2].split(/\\s+/).includes('nav');
+    });
+  let total = 0;
+  for (const block of blocks) {
+    const anchors = [...block.matchAll(/<a\\b[^>]*\\bhref=(["'])(.*?)\\1[^>]*>[\\s\\S]*?<\\/a>/gi)];
+    for (const [href, item] of routes) {
+      const matches = anchors.filter(match => canonicalHref(match[2]) === href);
+      if (matches.length !== 1)
+        throw new Error('AVANTY_NAV_FINAL: ' + file + ' must contain exactly one link for ' + href + '; found ' + matches.length);
+      const anchor = matches[0][0];
+      const label = '<span class="avanty-tab-label">' + item.label + '</span>';
+      const iconCount = (anchor.match(/class="avanty-tab-icon"/g) || []).length;
+      if (!anchor.includes(label) || iconCount !== 1 || !/<span class="avanty-tab-icon"[^>]*>\\s*<svg\\b/i.test(anchor))
+        throw new Error('AVANTY_NAV_FINAL: incorrect label/icon markup for ' + item.label + ' in ' + file);
+      total++;
+    }
+  }
+  return total;
 }
 
 let htmlPages = 0, navPages = 0, navLinks = 0, academyPages = 0;
@@ -87,16 +115,18 @@ for (const file of walk(root)) {
   const before = html;
   const nav = rewriteNavigation(html);
   html = nav.html;
-  if (nav.navCount) navPages++;
-  if (nav.changed) navLinks++;
+  if (nav.navCount) {
+    navPages++;
+    navLinks += auditNavigation(html, file);
+  }
   if (file.replace(/\\/g, '/').endsWith('/academia/index.html')) {
     academyPages++;
     const opening = html.match(/<html\b[^>]*>/i);
     if (!opening) throw new Error('AVANTY_NAV_FINAL: Academy html element missing.');
     if (!opening[0].includes('avanty-academy-scroll')) html = html.replace(opening[0], addClass(opening[0], 'avanty-academy-scroll'));
     html = html.replace(/<\/head>/i, '<style id="avanty-academy-scroll-fix">' + css + '</style></head>');
-    const scrollGuard = '<script id="avanty-academy-scroll-guard">(()=>{const root=document.documentElement;const unlock=()=>{if(!document.body)return;root.style.setProperty("height","auto","important");root.style.setProperty("min-height","100%","important");root.style.setProperty("max-height","none","important");root.style.setProperty("overflow-y","auto","important");root.style.setProperty("overflow-x","hidden","important");root.style.setProperty("touch-action","pan-y","important");const body=document.body;body.style.setProperty("height","auto","important");body.style.setProperty("min-height","100%","important");body.style.setProperty("max-height","none","important");body.style.setProperty("overflow","visible","important");body.style.setProperty("position","static","important");body.style.setProperty("touch-action","pan-y","important");const main=body.querySelector("main");if(main){main.style.setProperty("height","auto","important");main.style.setProperty("min-height","0","important");main.style.setProperty("max-height","none","important");main.style.setProperty("overflow","visible","important");main.style.setProperty("contain","none","important");main.style.setProperty("transform","none","important")}};unlock();document.addEventListener("DOMContentLoaded",unlock,{once:true});window.addEventListener("pageshow",unlock)})();</script>';
-    if (!html.includes('avanty-academy-scroll-guard')) html = html.replace(/<\/body>/i, scrollGuard + '</body>');
+    // Remove the former inline guard: the production CSP blocks inline scripts.
+    html = html.replace(/<script\\b[^>]*id=["']avanty-academy-scroll-guard["'][^>]*>[\\s\\S]*?<\\/script>/gi, '');
   } else if (nav.changed) {
     html = html.replace(/<\/head>/i, '<style id="avanty-navigation-final">' + css + '</style></head>');
   }
@@ -114,8 +144,12 @@ for (const [href, item] of routes) {
 const academy = path.join(root, 'academia/index.html');
 if (!fs.existsSync(academy)) throw new Error('AVANTY_NAV_FINAL: Academy route missing.');
 const academyHtml = fs.readFileSync(academy, 'utf8');
-if (!academyHtml.includes('avanty-academy-scroll') || !academyHtml.includes('avanty-academy-scroll-fix') || !academyHtml.includes('avanty-academy-scroll-guard') || !academyHtml.includes('html[data-av-page="academy"]'))
+if (!academyHtml.includes('avanty-academy-scroll') || !academyHtml.includes('avanty-academy-scroll-fix') || academyHtml.includes('avanty-academy-scroll-guard') || !academyHtml.includes('html[data-av-page="academy"]'))
   throw new Error('AVANTY_NAV_FINAL: Academy scroll repair did not apply.');
+if (academyPages !== 1) throw new Error('AVANTY_NAV_FINAL: expected exactly one /academia/ page; found ' + academyPages);
+if (navPages < 1 || navLinks < 5) throw new Error('AVANTY_NAV_FINAL: no complete canonical navigation was audited.');
+const homepageNavLinks = auditNavigation(home, 'index.html');
+if (homepageNavLinks < 5) throw new Error('AVANTY_NAV_FINAL: homepage primary navigation is incomplete.');
 console.log('AVANTY_NAV_RUNTIME_MUTATION=NONE');
-console.log('AVANTY_NAV_FINAL=OK labels=5 icons=5 pages=' + navPages + ' links=' + navLinks + ' html=' + htmlPages);
-console.log('AVANTY_ACADEMY_SCROLL=OK route=/academia/ viewport=scrollable body=unlocked main=content-height');
+console.log('AVANTY_NAV_FINAL=OK labels=5 icons=5 nav_pages=' + navPages + ' audited_links=' + navLinks + ' html_changed=' + htmlPages);
+console.log('AVANTY_ACADEMY_SCROLL=OK route=/academia/ viewport=scrollable body=external-runtime csp-safe=yes');
