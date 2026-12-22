@@ -1,6 +1,5 @@
-import { sql } from "drizzle-orm";
+import { desc, sql } from "drizzle-orm";
 import {
-  desc,
   index,
   jsonb,
   pgTable,
