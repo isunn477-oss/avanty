@@ -46,6 +46,16 @@ describe("environment inspection", () => {
     expect(JSON.stringify(report)).not.toContain("do-not-expose");
   });
 
+  it("does not treat the privileged migration URL as a runtime database connection", () => {
+    const report = inspectEnvironment({
+      DATABASE_MIGRATION_URL: "postgresql://migration-owner:private@db.example:5432/postgres",
+    });
+
+    expect(report.valid).toBe(true);
+    expect(report.capabilities.database).toBe(false);
+    expect(JSON.stringify(report)).not.toContain("private");
+  });
+
   it("exports only explicitly public authentication values", () => {
     const config = publicAuthConfiguration({
       AVANTY_SUPABASE_URL: "https://example.supabase.co",
