@@ -204,11 +204,21 @@ function auditNavigation(html, file) {
 }
 
 let htmlPages = 0, navPages = 0, navLinks = 0, academyPages = 0, themeInitPages = 0, navigationRuntimePages = 0;
+const transitionAssetVersion = 'avanty-transitions-20261222-1';
+let transitionCacheBustedPages = 0;
 const htmlFiles = walk(root);
 for (const file of htmlFiles) {
   let html = fs.readFileSync(file, 'utf8');
   const before = html;
   const relativeFile = path.relative(root, file).split(path.sep).join('/');
+  const hasHomeRedesignCss = /home-redesign\.css(?:\?[^"' ]*)?/i.test(html);
+  html = html.replace(/(<link\b[^>]*\bhref=["'][^"']*home-redesign\.css)(?:\?[^"']*)?(["'][^>]*>)/gi, '$1?v=' + transitionAssetVersion + '$2');
+  html = html.replace(/(<link\b[^>]*\bhref=["'][^"']*avanty-finale\.css)(?:\?[^"']*)?(["'][^>]*>)/gi, '$1?v=' + transitionAssetVersion + '$2');
+  if (!html.includes('/assets/avanty-finale.css?v=' + transitionAssetVersion))
+    throw new Error('AVANTY_NAV_FINAL: transition CSS cache key was not refreshed in ' + relativeFile);
+  if (hasHomeRedesignCss && !html.includes('/assets/home-redesign.css?v=' + transitionAssetVersion))
+    throw new Error('AVANTY_NAV_FINAL: homepage transition CSS cache key was not refreshed.');
+  transitionCacheBustedPages++;
   const canonicalPageId = routePageIds.get(relativeFile);
   if (canonicalPageId) {
     const opening = html.match(/<html\b[^>]*>/i);
@@ -280,6 +290,9 @@ if (navigationRuntimePages !== navPages || !fs.existsSync(navigationRuntimeAsset
   throw new Error('AVANTY_NAV_FINAL: navigation prefetch runtime is missing from one or more primary-navigation routes.');
 console.log('AVANTY_NAV_PREFETCH_RUNTIME=OK pages=' + navigationRuntimePages + ' trigger=pointer-focus-touch csp_safe=yes');
 console.log('AVANTY_CROSS_DOCUMENT_TRANSITIONS=REMOVED stylesheets=' + transitionStylesheetsAudited + ' changed=' + transitionStylesheetsChanged);
+if (transitionCacheBustedPages !== htmlFiles.length)
+  throw new Error('AVANTY_NAV_FINAL: transition stylesheet cache refresh did not cover all HTML pages.');
+console.log('AVANTY_TRANSITION_CSS_CACHE_BUST=OK version=' + transitionAssetVersion + ' pages=' + transitionCacheBustedPages);
 
 const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 for (const [href, item] of routes) {
