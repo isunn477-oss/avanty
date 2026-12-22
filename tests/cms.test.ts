@@ -126,12 +126,17 @@ describe("Editorial CMS migration, workflow and RLS", () => {
   it("allows editors to create and revise drafts with immutable revision snapshots", async () => {
     await assumeUser(EDITOR);
     const draftId = await createDraft("draft-history");
+    await database.exec("begin");
+    await database.query("select set_config('avanty.editorial_change_note', $1, true)", [
+      "Corrected an historical date after source review",
+    ]);
     await database.query(
       "update public.editorial_content set title = 'Second title', body_markdown = 'Revised body' where id = $1",
       [draftId],
     );
-    const versions = await database.query<{ revision: number; title: string }>(
-      "select revision, title from public.editorial_content_versions where content_id = $1 order by revision",
+    await database.exec("commit");
+    const versions = await database.query<{ revision: number; title: string; change_note: string }>(
+      "select revision, title, change_note from public.editorial_content_versions where content_id = $1 order by revision",
       [draftId],
     );
     const current = await database.query<{ title: string; updated_by: string; created_by: string }>(
@@ -141,8 +146,12 @@ describe("Editorial CMS migration, workflow and RLS", () => {
     await resetUser();
 
     expect(versions.rows).toEqual([
-      { revision: 1, title: "Draft title" },
-      { revision: 2, title: "Second title" },
+      { revision: 1, title: "Draft title", change_note: "Initial draft" },
+      {
+        revision: 2,
+        title: "Second title",
+        change_note: "Corrected an historical date after source review",
+      },
     ]);
     expect(current.rows[0]?.title).toBe("Second title");
     expect(current.rows[0]?.updated_by).toBe(EDITOR);
