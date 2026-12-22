@@ -86,7 +86,7 @@ begin
       'editorial_published',
       'Conteúdo publicado',
       '“' || new.title || '” foi publicado.',
-      '/biblioteca/' || new.slug || '/',
+      '/biblioteca/',
       jsonb_build_object('contentId', new.id, 'slug', new.slug)
     );
   end if;
