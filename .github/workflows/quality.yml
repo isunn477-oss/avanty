@@ -1,0 +1,37 @@
+name: AVANTY Quality Gate
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-check
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Types, lint, tests and site build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 26
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Verify formatting, lint, types and tests
+        run: npm run verify
+
+      - name: Build the complete static site
+        run: npm run build:site
