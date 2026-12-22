@@ -45,8 +45,73 @@ async function parseProviderResponse(response: Response): Promise<unknown> {
   const payload = await response.json().catch(() => ({}));
   if (!response.ok) {
     const object =
-      payload && typeof payload === "object" ? (payload as Record<string, unknown>) : {};
+      payload && typeof payload === "object"
+        ? (payload as Record<string, unknown>)
+        : {};
     const code =
       typeof object.code === "string"
         ? object.code
-        : typeof object.errֻǱ˞
+        : typeof object.error_code === "string"
+          ? object.error_code
+          : undefined;
+    throw new SupabaseRequestError(response.status, code);
+  }
+  return payload;
+}
+
+export async function supabaseAuthRequest<T>(
+  config: SupabaseConfig,
+  path: string,
+  options: {
+    method?: "GET" | "POST" | "PUT";
+    body?: unknown;
+    accessToken?: string;
+  } = {},
+): Promise<T> {
+  const headers = new Headers({
+    apikey: config.anonKey,
+    Accept: "application/json",
+  });
+
+  if (options.body !== undefined) headers.set("Content-Type", "application/json");
+  if (options.accessToken) {
+    headers.set("Authorization", `Bearer ${options.accessToken}`);
+  }
+
+  let response: Response;
+  try {
+    response = await fetch(new URL(`/auth/v1/${path}`, config.url), {
+      method: options.method ?? "POST",
+      headers,
+      ...(options.body !== undefined ? { body: JSON.stringify(options.body) } : {}),
+      signal: AbortSignal.timeout(8_000),
+    });
+  } catch {
+    throw new SupabaseRequestError(503, "provider_unavailable");
+  }
+
+  return (await parseProviderResponse(response)) as T;
+}
+
+export async function supabaseRestRequest<T>(
+  config: SupabaseConfig,
+  path: string,
+  accessToken: string,
+): Promise<T> {
+  let response: Response;
+  try {
+    response = await fetch(new URL(`/rest/v1/${path}`, config.url), {
+      method: "GET",
+      headers: {
+        apikey: config.anonKey,
+        Authorization: `Bearer ${accessToken}`,
+        Accept: "application/json",
+      },
+      signal: AbortSignal.timeout(8_000),
+    });
+  } catch {
+    throw new SupabaseRequestError(503, "provider_unavailable");
+  }
+
+  return (await parseProviderResponse(response)) as T;
+}
