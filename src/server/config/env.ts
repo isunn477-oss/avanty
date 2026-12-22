@@ -95,6 +95,9 @@ export function inspectEnvironment(
   const serviceDatabaseConfigured = Boolean(
     values?.AVANTY_SUPABASE_URL && values.AVANTY_SUPABASE_SERVICE_ROLE_KEY,
   );
+  const paymentConfigured = Boolean(
+    values?.MERCADO_PAGO_ACCESS_TOKEN && values.MERCADO_PAGO_WEBHOOK_SECRET,
+  );
 
   return {
     valid: issues.length === 0,
@@ -102,7 +105,7 @@ export function inspectEnvironment(
     capabilities: {
       authentication: supabaseConfigured,
       database: Boolean(values?.DATABASE_URL) || serviceDatabaseConfigured,
-      payments: Boolean(values?.MERCADO_PAGO_ACCESS_TOKEN && values.MERCADO_PAGO_WEBHOOK_SECRET),
+      payments: paymentConfigured,
       email: Boolean(values?.RESEND_API_KEY),
       ai: Boolean(values?.AI_GATEWAY_API_KEY),
       errorMonitoring: Boolean(values?.SENTRY_DSN),
