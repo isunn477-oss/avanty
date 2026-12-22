@@ -81,6 +81,12 @@ if(!source.includes(oldResearchDeskOrder))throw new Error('Expected legacy Resea
 source=source.replace(oldResearchDeskOrder,newResearchDeskOrder);
 if(source.includes(oldResearchDeskOrder))throw new Error('Legacy Research Desk ten-tab order assertion remains.');
 console.log('AVANTY_LEGACY_RESEARCH_DESK_ORDER=UPDATED tabs=8');
+const oldResearchPanelOrder="if (orderedPanels.some((id,index)=>scopedPanels[index]!==id)) throw new Error('Research Desk panels are not in tab order');";
+const newResearchPanelOrder="if (scopedPanels.length!==8 || ['compare','question','reference','focus','briefing','hypothesis','country-profile','report'].some((id,index)=>scopedPanels[index]!==id)) throw new Error('Research Desk panels are not in the intended eight-panel order');";
+if(!source.includes(oldResearchPanelOrder))throw new Error('Expected legacy Research Desk panel order assertion was not found.');
+source=source.replace(oldResearchPanelOrder,newResearchPanelOrder);
+if(source.includes(oldResearchPanelOrder))throw new Error('Legacy Research Desk panel order assertion remains.');
+console.log('AVANTY_LEGACY_RESEARCH_DESK_PANEL_ORDER=UPDATED panels=8');
 console.log('AVANTY_LEGACY_RESEARCH_DESK_GUARD=UPDATED tabs=8 panels=8');
 const archivedRouteBundleVersions='avanty-route-bundles-20261216-1|avanty-research-maps-20261218-1|avanty-research-maps-20261218-2';
 const currentRouteBundleVersion='avanty-formation-20261221-3';
