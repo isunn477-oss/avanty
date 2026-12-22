@@ -16,8 +16,8 @@ walk(root);
 
 const accessLink = '<a class="avanty-access-link" href="/acesso/" aria-label="Entrar ou criar uma conta">Acesso <span aria-hidden="true">↗</span></a>';
 const accessCssTag = '<link rel="stylesheet" href="/assets/avanty-access.css?v=avanty-access-20261222-1">';
-const authConfigTag = '<script src="/assets/avanty-auth-config.js?v=avanty-access-20261222-1"></script>';
-const accessJsTag = '<script defer src="/assets/avanty-access.js?v=avanty-access-20261222-1"></script>';
+
+const accessJsTag = '<script defer src="/assets/avanty-access.js?v=avanty-auth-20261222-2"></script>';
 const assetsDir = path.join(root, 'assets');
 fs.mkdirSync(assetsDir, { recursive: true });
 fs.copyFileSync(path.resolve('experiences/avanty-access.css'), path.join(assetsDir, 'avanty-access.css'));
@@ -59,9 +59,11 @@ const portalMain = `<main id="main-content">
 <input id="auth-email" name="email" type="email" autocomplete="email" placeholder="seu@email.com" required>
 <label for="auth-password" data-field="password">Senha</label>
 <input id="auth-password" name="password" type="password" autocomplete="current-password" minlength="8" placeholder="Mínimo de 8 caracteres" data-field="password" required>
+<label for="auth-new-password" data-field="new-password" hidden>Nova senha</label>
+<input id="auth-new-password" name="newPassword" type="password" autocomplete="new-password" minlength="12" placeholder="Mínimo de 12 caracteres" data-field="new-password" hidden>
 <button class="access-submit" type="submit" id="auth-submit">Entrar na AVANTY <span aria-hidden="true">→</span></button>
-<p class="access-status" id="auth-status" role="status" aria-live="polite">A autenticação é feita pelo provedor conectado; nenhum acesso é simulado.</p>
 </form>
+<p class="access-status" id="auth-status" role="status" aria-live="polite">A autenticação é feita pelo servidor; nenhum acesso é simulado.</p>
 <div class="access-session" id="auth-session" hidden>
 <div><span class="access-session-label">Sessão ativa</span><strong id="auth-user"></strong><span id="auth-role">Perfil: leitor</span></div>
 <button type="button" id="auth-signout">Encerrar sessão</button>
@@ -84,16 +86,11 @@ portal = portal.replace(/<title>[\s\S]*?<\/title>/i, '<title>AVANTY · Acesso e 
 portal = portal.replace(/<meta\s+name=["']description["'][^>]*>/i, '<meta name="description" content="Acesso AVANTY: autenticação, perfil e permissões governadas.">');
 portal = portal.replace(/<link\s+rel=["']canonical["'][^>]*>/i, '<link rel="canonical" href="https://avanty-chi.vercel.app/acesso/">');
 portal = portal.replace(/<html\b[^>]*>/i, opening => opening.replace(/data-av-page=["'][^"']*["']/i, '').replace(/>$/, ' data-av-page="access">'));
-portal = portal.replace('</head>', accessCssTag + authConfigTag + accessJsTag + '</head>');
+portal = portal.replace('</head>', accessCssTag + accessJsTag + '</head>');
 const accessDir = path.join(root, 'acesso');
 fs.mkdirSync(accessDir, { recursive: true });
 fs.writeFileSync(path.join(accessDir, 'index.html'), portal);
-const config = {
-  supabaseUrl: process.env.AVANTY_SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || '',
-  anonKey: process.env.AVANTY_SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || ''
-};
-fs.writeFileSync(path.join(root, 'assets', 'avanty-auth-config.js'), 'window.AVANTY_AUTH_CONFIG = Object.freeze(' + JSON.stringify(config) + ');\\n');
 const builtPortal = fs.readFileSync(path.join(accessDir, 'index.html'), 'utf8');
-if (!builtPortal.includes('id="avanty-auth-form"') || !builtPortal.includes('data-av-page="access"') || !builtPortal.includes('/assets/avanty-access.js?v=avanty-access-20261222-1')) throw new Error('AVANTY_ACCESS: login form, route identity, or auth runtime missing.');
+if (!builtPortal.includes('id="avanty-auth-form"') || !builtPortal.includes('data-av-page="access"') || !builtPortal.includes('/assets/avanty-access.js?v=avanty-auth-20261222-2')) throw new Error('AVANTY_ACCESS: login form, route identity, or auth runtime missing.');
 if (!fs.existsSync(path.join(assetsDir, 'avanty-access.css')) || !fs.existsSync(path.join(assetsDir, 'avanty-access.js'))) throw new Error('AVANTY_ACCESS: portal assets were not emitted.');
-console.log('AVANTY_ACCESS_PORTAL=OK page=/acesso/ linked_pages=' + linkedPages + ' auth_provider=' + (config.supabaseUrl && config.anonKey ? 'configured' : 'not-configured') + ' fake_auth=none');
+console.log('AVANTY_ACCESS_PORTAL=OK page=/acesso/ linked_pages=' + linkedPages + ' auth_transport=same-origin-server-cookie fake_auth=none');
