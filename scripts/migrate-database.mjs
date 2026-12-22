@@ -21,7 +21,45 @@ const client = postgres(connectionString, {
   connect_timeout: 10,
 });
 
-async function main() {
+async function listMigrationFiles() {
+  const files = (await readdir(migrationsDirectory))
+    .filter((file) => /^\d{14}_[a-z0-9_-]+\.sql$/i.test(file))
+    .sort();
+
+  if (files.length === 0) {
+    throw new Error("No timestamped SQL migrations were found.");
+  }
+
+  return files;
+}
+
+async function readAppliedMigrations() {
+  const [ledger] = await client`
+    select to_regclass('private.schema_migrations') as ledger
+  `;
+
+  if (!ledger?.ledger) {
+    return new Map();
+  }
+
+  const rows = await client`
+    select version, checksum, applied_at
+    from private.schema_migrations
+    order by version
+  `;
+
+  return new Map(rows.map((row) => [row.version, row]));
+}
+
+async function showMigrationStatus(files) {
+  const applied = await readAppliedMigrations();
+
+  for (const file of files) {
+    process.stdout.write(`${applied.has(file) ? "APPLIED" : "PENDING"} ${file}\n`);
+  }
+}
+
+async function ensureMigrationLedger() {
   await client.unsafe("create schema if not exists private");
   await client.unsafe("revoke all on schema private from public, anon, authenticated");
   await client.unsafe(`
@@ -31,32 +69,11 @@ async function main() {
       applied_at timestamptz not null default now()
     )
   `);
+}
 
-  const files = (await readdir(migrationsDirectory))
-    .filter((file) => /^\d{14}_[a-z0-9_-]+\.sql$/i.test(file))
-    .sort();
-
-  if (files.length === 0) {
-    throw new Error("No timestamped SQL migrations were found.");
-  }
-
-  const appliedRows = await client`
-    select version, checksum, applied_at
-    from private.schema_migrations
-    order by version
-  `;
-  const applied = new Map(appliedRows.map((row) => [row.version, row]));
-
-  if (process.argv.includes("--status")) {
-    for (const file of files) {
-      const row = applied.get(file);
-      process.stdout.write(`${applied.has(file) ? "APPLIED" : "PENDING"} ${file}\n`);
-      if (row && row.checksum === undefined) {
-        throw new Error(`Migration ledger row is invalid: ${file}`);
-      }
-    }
-    return;
-  }
+async function applyMigrations(files) {
+  await ensureMigrationLedger();
+  const applied = await readAppliedMigrations();
 
   for (const file of files) {
     const source = await readFile(join(migrationsDirectory, file), "utf8");
@@ -88,7 +105,7 @@ async function main() {
         return;
       }
 
-      await transaction.unsafe(source);
+      await transaction.unsafe(source, [], { simple: true });
       await transaction`
         insert into private.schema_migrations (version, checksum)
         values (${file}, ${checksum})
@@ -97,6 +114,17 @@ async function main() {
 
     process.stdout.write(`APPLIED ${file}\n`);
   }
+}
+
+async function main() {
+  const files = await listMigrationFiles();
+
+  if (process.argv.includes("--status")) {
+    await showMigrationStatus(files);
+    return;
+  }
+
+  await applyMigrations(files);
 }
 
 try {
