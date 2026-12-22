@@ -121,6 +121,13 @@ export async function handleProfile(request: Request): Promise<Response> {
       return errorResponse(request, "Invalid profile update", 400, "VALIDATION_ERROR");
     }
     update = parsed.data;
+    if (
+      typeof update.avatarUrl === "string" &&
+      update.avatarUrl.startsWith("storage://") &&
+      !update.avatarUrl.startsWith(`storage://${principal.userId}/`)
+    ) {
+      return errorResponse(request, "Avatar object belongs to another account", 403, "AVATAR_OWNER_MISMATCH");
+    }
   }
 
   try {
