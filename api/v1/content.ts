@@ -198,9 +198,9 @@ export async function handleContent(request: Request): Promise<Response> {
       const query = async (transaction: Parameters<Parameters<typeof withAuthenticatedTransaction>[1]>[0]) => {
         const conditions = [
           requestedStatus
-            ? eq(editorialContent.status, requestedStatus)
+            ? eq(editorialContent.status, StatusSchema.parse(requestedStatus))
             : eq(editorialContent.status, "published"),
-          type ? eq(editorialContent.contentType, type) : undefined,
+          type ? eq(editorialContent.contentType, ContentTypeSchema.parse(type)) : undefined,
           url.searchParams.get("locale")
             ? eq(editorialContent.locale, url.searchParams.get("locale")!)
             : undefined,
