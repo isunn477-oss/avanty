@@ -16,7 +16,8 @@ walk(root);
 
 const accessLink = '<a class="avanty-access-link" href="/acesso/" aria-label="Entrar ou criar uma conta">Acesso <span aria-hidden="true">↗</span></a>';
 const accessCssTag = '<link rel="stylesheet" href="/assets/avanty-access.css?v=avanty-access-20261222-1">';
-const authConfigTag = '<script src="/assets/avanty-auth-config.js?v=avanty-access-20261222-1"></script>';\nconst accessJsTag = '<script defer src="/assets/avanty-access.js?v=avanty-access-20261222-1"></script>';
+const authConfigTag = '<script src="/assets/avanty-auth-config.js?v=avanty-access-20261222-1"></script>';
+const accessJsTag = '<script defer src="/assets/avanty-access.js?v=avanty-access-20261222-1"></script>';
 const assetsDir = path.join(root, 'assets');
 fs.mkdirSync(assetsDir, { recursive: true });
 fs.copyFileSync(path.resolve('experiences/avanty-access.css'), path.join(assetsDir, 'avanty-access.css'));
