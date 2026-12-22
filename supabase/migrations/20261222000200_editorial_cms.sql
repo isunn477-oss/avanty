@@ -194,8 +194,16 @@ create policy "editorial_tags_editor_delete"
   on public.editorial_tags for delete to authenticated
   using (public.has_permission('content.delete'));
 
-create policy "editorial_content_categories_public_or_editor_select"
-  on public.editorial_content_categories for select to anon, authenticated
+create policy "editorial_content_categories_public_select"
+  on public.editorial_content_categories for select to anon
+  using (
+    exists (
+      select 1 from public.editorial_content c
+      where c.id = content_id and c.status = 'published'
+    )
+  );
+create policy "editorial_content_categories_authenticated_select"
+  on public.editorial_content_categories for select to authenticated
   using (
     exists (
       select 1 from public.editorial_content c
@@ -208,8 +216,16 @@ create policy "editorial_content_categories_editor_manage"
   using (public.has_permission('content.update'))
   with check (public.has_permission('content.update'));
 
-create policy "editorial_content_tags_public_or_editor_select"
-  on public.editorial_content_tags for select to anon, authenticated
+create policy "editorial_content_tags_public_select"
+  on public.editorial_content_tags for select to anon
+  using (
+    exists (
+      select 1 from public.editorial_content c
+      where c.id = content_id and c.status = 'published'
+    )
+  );
+create policy "editorial_content_tags_authenticated_select"
+  on public.editorial_content_tags for select to authenticated
   using (
     exists (
       select 1 from public.editorial_content c
@@ -222,16 +238,35 @@ create policy "editorial_content_tags_editor_manage"
   using (public.has_permission('content.update'))
   with check (public.has_permission('content.update'));
 
-create or replace function public.editorial_content_set_updated_at()
+create or replace function public.editorial_content_guard_transition()
 returns trigger
 language plpgsql
 set search_path = ''
 as $$
 begin
+  if new.status = 'published' and old.status <> 'published'
+    and not public.has_permission('content.publish') then
+    raise exception 'AVANTY publish permission required';
+  end if;
+
+  if old.status = 'published' and new.status <> 'published'
+    and not public.has_permission('content.publish')
+    and not public.has_permission('content.delete') then
+    raise exception 'AVANTY unpublish permission required';
+  end if;
+
+  if new.status = 'archived' and not public.has_permission('content.delete') then
+    raise exception 'AVANTY archive permission required';
+  end if;
+
+  new.id = old.id;
+  new.created_by = old.created_by;
+  new.created_at = old.created_at;
   new.updated_at = now();
   new.updated_by = auth.uid();
+
   if new.status = 'published' then
-    new.published_at = coalesce(new.published_at, now());
+    new.published_at = coalesce(old.published_at, now());
   else
     new.published_at = null;
   end if;
@@ -239,9 +274,9 @@ begin
 end;
 $$;
 
-create trigger editorial_content_set_updated_at
+create trigger editorial_content_guard_transition
   before update on public.editorial_content
-  for each row execute procedure public.editorial_content_set_updated_at();
+  for each row execute procedure public.editorial_content_guard_transition();
 
 create or replace function public.editorial_content_snapshot()
 returns trigger
