@@ -28,10 +28,7 @@ async function createAuthUser(id: string, displayName: string): Promise<void> {
 
 async function assumeUser(userId: string): Promise<void> {
   await database.exec("set role authenticated");
-  await database.query(
-    "select set_config('request.jwt.claim.sub', $1, false)",
-    [userId],
-  );
+  await database.query("select set_config('request.jwt.claim.sub', $1, false)", [userId]);
 }
 
 async function resetUser(): Promise<void> {
@@ -83,9 +80,9 @@ describe("PostgreSQL identity and RLS migrations", () => {
     `);
 
     expect(profiles.rows).toHaveLength(3);
-    expect(profiles.rows.find((profile) => profile.id === USER_A)?.display_name).toBe(
-      "Leitor A",
-    );
+    expect(
+      profiles.rows.find((profile) => profile.id === USER_A)?.display_name,
+    ).toBe("Leitor A");
     expect(grants.rows).toHaveLength(3);
     expect(grants.rows.every((grant) => grant.role_key === "reader")).toBe(true);
   });
