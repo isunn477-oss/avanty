@@ -100,8 +100,12 @@ async function readJson(request: Request): Promise<unknown | null> {
 }
 
 function safePath(value: string, userId: string): boolean {
-  if (value.length > 300 || value.startsWith("/") || value.includes("\\") || /[\u0000-\u001f\u007f]/.test(value)) {
+  if (value.length > 300 || value.startsWith("/") || value.includes("\\")) {
     return false;
+  }
+  for (const character of value) {
+    const code = character.charCodeAt(0);
+    if (code <= 31 || code === 127) return false;
   }
   const segments = value.split("/");
   return segments.length === 2 &&
@@ -169,6 +173,7 @@ export async function handleUploads(request: Request): Promise<Response> {
 
   let path: string;
   let providerPath: string;
+  let requestedContentType: string | undefined;
   let body: unknown;
   let expiresIn: number;
 
@@ -177,6 +182,7 @@ export async function handleUploads(request: Request): Promise<Response> {
     if (!parsed.success) {
       return errorResponse(request, "Invalid upload request", 400, "VALIDATION_ERROR");
     }
+    requestedContentType = parsed.data.contentType;
     const extension = {
       "image/jpeg": "jpg",
       "image/png": "png",
@@ -215,7 +221,7 @@ export async function handleUploads(request: Request): Promise<Response> {
       url: signedUrl(config.url, rawUrl),
       ...(request.method === "POST" && parsed.data.token ? { token: parsed.data.token } : {}),
       expiresIn,
-      ...(request.method === "POST" ? { maxBytes: MAX_FILE_BYTES, contentType: "image/*" } : {}),
+      ...(request.method === "POST" ? { maxBytes: MAX_FILE_BYTES, contentType: requestedContentType } : {}),
     }, 200, principal.sessionCookie);
   } catch (error) {
     if (error instanceof SupabaseRequestError && error.status === 401) {
