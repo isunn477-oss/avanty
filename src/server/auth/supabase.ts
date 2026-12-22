@@ -3,6 +3,7 @@ import { z } from "zod";
 const SupabaseConfigSchema = z.object({
   url: z.string().url(),
   anonKey: z.string().min(1),
+  cookieSecret: z.string().min(32),
 });
 
 export interface SupabaseConfig {
@@ -33,10 +34,11 @@ export function getSupabaseConfig(
   const parsed = SupabaseConfigSchema.safeParse({
     url: source.AVANTY_SUPABASE_URL,
     anonKey: source.AVANTY_SUPABASE_ANON_KEY,
+    cookieSecret: source.AVANTY_AUTH_COOKIE_SECRET,
   });
 
   if (!parsed.success) throw new SupabaseConfigurationError();
-  return parsed.data;
+  return { url: parsed.data.url, anonKey: parsed.data.anonKey };
 }
 
 async function parseProviderResponse(response: Response): Promise<unknown> {
