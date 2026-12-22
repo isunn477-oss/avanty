@@ -6,6 +6,8 @@
 
   var nameInput = document.getElementById('account-profile-name');
   var avatarInput = document.getElementById('account-profile-avatar');
+  var avatarFileInput = document.getElementById('account-profile-avatar-file');
+  var avatarPreview = document.getElementById('account-profile-avatar-preview');
   var status = document.getElementById('account-profile-status');
   var submit = document.getElementById('account-profile-submit');
   var notificationList = document.getElementById('account-notification-list');
@@ -62,10 +64,106 @@
     return request('/api/v1/profile', method, body);
   }
 
+  function renderAvatarPreview(url) {
+    if (!avatarPreview) return;
+    if (typeof url !== 'string' || !url) {
+      avatarPreview.removeAttribute('src');
+      avatarPreview.hidden = true;
+      return;
+    }
+    avatarPreview.onload = function () { avatarPreview.hidden = false; };
+    avatarPreview.onerror = function () {
+      avatarPreview.removeAttribute('src');
+      avatarPreview.hidden = true;
+    };
+    avatarPreview.src = url;
+  }
+
   function renderProfile(profile) {
     nameInput.value = profile.displayName || '';
-    avatarInput.value = profile.avatarUrl || '';
+    var avatar = typeof profile.avatarUrl === 'string' ? profile.avatarUrl : '';
+    if (avatar.indexOf('storage://') === 0) {
+      avatarInput.value = '';
+      var path = avatar.slice('storage://'.length);
+      request('/api/v1/uploads?path=' + encodeURIComponent(path), 'GET')
+        .then(function (payload) { renderAvatarPreview(payload.url); })
+        .catch(function () { renderAvatarPreview(''); });
+    } else {
+      avatarInput.value = avatar;
+      renderAvatarPreview(avatar);
+    }
+    if (avatarFileInput) avatarFileInput.value = '';
     form.hidden = false;
+  }
+
+  function hasValidImageSignature(file, bytes) {
+    if (file.type === 'image/jpeg') {
+      return bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
+    }
+    if (file.type === 'image/png') {
+      return bytes.length >= 8 &&
+        bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47 &&
+        bytes[4] === 0x0d && bytes[5] === 0x0a && bytes[6] === 0x1a && bytes[7] === 0x0a;
+    }
+    if (file.type === 'image/webp') {
+      return bytes.length >= 12 &&
+        bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46 &&
+        bytes[8] === 0x57 && bytes[9] === 0x45 && bytes[10] === 0x42 && bytes[11] === 0x50;
+    }
+    return false;
+  }
+
+  function uploadAvatar(file) {
+    if (!file) return;
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size < 1 || file.size > 5 * 1024 * 1024) {
+      setStatus('Escolha uma imagem JPEG, PNG ou WebP de até 5 MB.', 'error');
+      avatarFileInput.value = '';
+      return;
+    }
+
+    submit.disabled = true;
+    avatarFileInput.disabled = true;
+    setStatus('Verificando o arquivo e preparando o envio privado…');
+
+    file.slice(0, 12).arrayBuffer().then(function (buffer) {
+      if (!hasValidImageSignature(file, new Uint8Array(buffer))) {
+        throw new Error('O conteúdo do arquivo não corresponde a uma imagem JPEG, PNG ou WebP válida.');
+      }
+      return request('/api/v1/uploads', 'POST', {
+        fileName: file.name,
+        contentType: file.type,
+        size: file.size
+      });
+    }).then(function (intent) {
+      if (!intent || typeof intent.url !== 'string' || typeof intent.token !== 'string' ||
+          typeof intent.path !== 'string') {
+        throw new Error('O serviço de armazenamento não retornou uma autorização válida.');
+      }
+      var target = new URL(intent.url);
+      if (target.protocol !== 'https:') {
+        throw new Error('O endereço seguro de armazenamento é inválido.');
+      }
+      target.searchParams.set('token', intent.token);
+      return fetch(target.toString(), {
+        method: 'PUT',
+        headers: { 'Content-Type': file.type },
+        body: file
+      }).then(function (response) {
+        if (!response.ok) throw new Error('O armazenamento recusou o arquivo. Tente novamente.');
+        return request('/api/v1/profile', 'PATCH', {
+          avatarUrl: 'storage://' + intent.path
+        });
+      });
+    }).then(function (payload) {
+      renderProfile(payload.data);
+      setStatus('Imagem de perfil enviada e salva em armazenamento privado.', 'success');
+    }).catch(function (error) {
+      setStatus(error.message || 'Não foi possível enviar a imagem. Tente novamente.', 'error');
+      avatarFileInput.value = '';
+    }).finally(function () {
+      submit.disabled = false;
+      avatarFileInput.disabled = false;
+    });
   }
 
   function safeInternalHref(value) {
@@ -272,6 +370,14 @@
   notificationRetry.addEventListener('click', function () {
     loadNotifications(false);
   });
+
+  if (avatarFileInput) {
+    avatarFileInput.addEventListener('change', function () {
+      if (avatarFileInput.files && avatarFileInput.files[0]) {
+        uploadAvatar(avatarFileInput.files[0]);
+      }
+    });
+  }
 
   form.addEventListener('submit', function (event) {
     event.preventDefault();
