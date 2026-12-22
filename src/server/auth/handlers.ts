@@ -1173,12 +1173,13 @@ export async function handleLogout(request: Request): Promise<Response> {
   const originError = checkSameOrigin(request);
   if (originError) return originError;
 
-  let session: AuthSession | null = null;
-  try {
-    session = readSessionCookie(request);
-  } catch {
-    session = null;
-  }
+  const session: AuthSession | null = (() => {
+    try {
+      return readSessionCookie(request);
+    } catch {
+      return null;
+    }
+  })();
   const pending = readPendingMfaCookie(request);
   const revocationSession = session ?? pending?.session;
 
