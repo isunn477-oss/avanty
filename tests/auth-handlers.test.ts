@@ -110,10 +110,10 @@ beforeEach(() => {
     ) {
       return jsonResponse(providerSession);
     }
-    if (/\\/auth\\/v1\\/factors\\/[^/]+\\/challenge$/.test(url.pathname)) {
+    if (/\/auth\/v1\/factors\/[^/]+\/challenge$/.test(url.pathname)) {
       return jsonResponse({ id: MFA_CHALLENGE_ID });
     }
-    if (/\\/auth\\/v1\\/factors\\/[^/]+\\/verify$/.test(url.pathname)) {
+    if (/\/auth\/v1\/factors\/[^/]+\/verify$/.test(url.pathname)) {
       mockFactors = mockFactors.map((factor) => ({ ...factor, status: "verified" }));
       return jsonResponse(providerSession);
     }
@@ -135,7 +135,7 @@ beforeEach(() => {
         },
       });
     }
-    if (/\\/auth\\/v1\\/factors\\/[^/]+$/.test(url.pathname) && method === "DELETE") {
+    if (/\/auth\/v1\/factors\/[^/]+$/.test(url.pathname) && method === "DELETE") {
       mockFactors = [];
       return jsonResponse({ id: MFA_FACTOR_ID });
     }
