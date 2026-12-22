@@ -18,7 +18,7 @@ const AuthenticatedPrincipalSchema = z.object({
 });
 
 type Database = ReturnType<typeof createDatabase>;
-type DatabaseTransaction = Parameters<Parameters<Database["transaction"]>[0]>[0];
+export type DatabaseTransaction = Parameters<Parameters<Database["transaction"]>[0]>[0];
 
 let connection: ReturnType<typeof postgres> | undefined;
 let database: Database | undefined;
@@ -59,6 +59,15 @@ export async function withAuthenticatedTransaction<T>(
   return getDatabase().transaction(async (transaction) => {
     await transaction.execute(sql.raw("set local role authenticated"));
     await transaction.execute(sql`select set_config('request.jwt.claim.sub', ${userId}, true)`);
+    return operation(transaction);
+  });
+}
+
+export async function withAnonymousTransaction<T>(
+  operation: (transaction: DatabaseTransaction) => Promise<T>,
+): Promise<T> {
+  return getDatabase().transaction(async (transaction) => {
+    await transaction.execute(sql.raw("set local role anon"));
     return operation(transaction);
   });
 }
