@@ -30,7 +30,7 @@ interface SearchRow {
   locale: string;
   title: string;
   summary: string;
-  published_at: string;
+  published_at: Date | string;
   relevance: number | string;
 }
 
@@ -74,14 +74,12 @@ export async function handleSearch(request: Request): Promise<Response> {
   }
 
   const { query, type, locale, limit, offset } = parsed.data;
-  const typeFilter = type ? sql\`AND content.content_type = \${type}\` : sql\`\`;
-  const localeFilter = locale ? sql\`AND content.locale = \${locale}\` : sql\`\`;
 
   try {
     const rows = await withAnonymousTransaction(async (transaction) =>
-      transaction.execute(sql<SearchRow>\`
+      transaction.execute(sql<SearchRow>`
         WITH terms AS (
-          SELECT plainto_tsquery('simple', \${query}) AS tsquery
+          SELECT plainto_tsquery('simple', ${query}) AS tsquery
         )
         SELECT
           content.id,
@@ -96,12 +94,12 @@ export async function handleSearch(request: Request): Promise<Response> {
         CROSS JOIN terms
         WHERE content.status = 'published'
           AND content.search_document @@ terms.tsquery
-          \${typeFilter}
-          \${localeFilter}
+          AND (${type === undefined} OR content.content_type = ${type ?? ""})
+          AND (${locale === undefined} OR content.locale = ${locale ?? ""})
         ORDER BY relevance DESC, content.published_at DESC, content.title ASC
-        LIMIT \${limit + 1}
-        OFFSET \${offset}
-      \`),
+        LIMIT ${limit + 1}
+        OFFSET ${offset}
+      `),
     );
 
     const hasMore = rows.length > limit;
@@ -112,7 +110,10 @@ export async function handleSearch(request: Request): Promise<Response> {
       locale: row.locale,
       title: row.title,
       summary: row.summary,
-      publishedAt: row.published_at,
+      publishedAt:
+        row.published_at instanceof Date
+          ? row.published_at.toISOString()
+          : row.published_at,
       relevance: Number(row.relevance),
     }));
 

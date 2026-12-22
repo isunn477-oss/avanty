@@ -28,13 +28,13 @@ async function assumeUser(userId: string): Promise<void> {
 
 async function assumeAnonymous(): Promise<void> {
   await database.exec("set role anon");
-  await database.query("select set_config('request.jwt.claim.sub', '', false)", []);
+  await database.query("select set_config('request.jwt.claim.sub', '', false)");
   await database.query("select set_config('request.jwt.claim.role', 'anon', false)");
 }
 
 async function resetUser(): Promise<void> {
   await database.exec("reset role");
-  await database.query("select set_config('request.jwt.claim.sub', '', false)", []);
+  await database.query("select set_config('request.jwt.claim.sub', '', false)");
   await database.query("select set_config('request.jwt.claim.role', '', false)");
 }
 
@@ -51,23 +51,34 @@ async function createDraft(slug: string, title: string, body: string): Promise<s
 describe("editorial full-text search", () => {
   beforeEach(async () => {
     database = new PGlite();
-    await database.exec(
-      "create role anon nologin; " +
-      "create role authenticated nologin; " +
-      "create role service_role nologin bypassrls; " +
-      "create schema auth; " +
-      "grant usage on schema auth to anon, authenticated; " +
-      "create table auth.users (id uuid primary key, raw_user_meta_data jsonb not null default '{}'::jsonb); " +
-      "create function auth.uid() returns uuid language sql stable as $$ " +
-      "select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$; " +
-      "grant execute on function auth.uid() to anon, authenticated;",
-    );
+    await database.exec(`
+      create role anon nologin;
+      create role authenticated nologin;
+      create role service_role nologin bypassrls;
+      create schema auth;
+      grant usage on schema auth to anon, authenticated;
+      create table auth.users (
+        id uuid primary key,
+        raw_user_meta_data jsonb not null default '{}'::jsonb
+      );
+      create function auth.uid()
+      returns uuid
+      language sql
+      stable
+      as $$
+        select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid
+      $$;
+      grant execute on function auth.uid() to anon, authenticated;
+    `);
 
     await database.exec(migrations[0]!);
     await database.exec(migrations[1]!);
     await database.exec(migrations[2]!);
 
-    for (const [id, name] of [[EDITOR, "Editor"], [ADMIN, "Administrator"]]) {
+    for (const [id, name] of [
+      [EDITOR, "Editor"],
+      [ADMIN, "Administrator"],
+    ]) {
       await database.query(
         "insert into auth.users (id, raw_user_meta_data) values ($1, $2::jsonb)",
         [id, JSON.stringify({ display_name: name })],
@@ -76,12 +87,14 @@ describe("editorial full-text search", () => {
 
     await database.query("delete from public.user_roles where user_id = $1", [EDITOR]);
     await database.query(
-      "insert into public.user_roles (user_id, role_id) select $1, id from public.roles where key = 'editor'",
+      "insert into public.user_roles (user_id, role_id) " +
+        "select $1, id from public.roles where key = 'editor'",
       [EDITOR],
     );
     await database.query("delete from public.user_roles where user_id = $1", [ADMIN]);
     await database.query(
-      "insert into public.user_roles (user_id, role_id) select $1, id from public.roles where key = 'admin'",
+      "insert into public.user_roles (user_id, role_id) " +
+        "select $1, id from public.roles where key = 'admin'",
       [ADMIN],
     );
   });
@@ -100,11 +113,15 @@ describe("editorial full-text search", () => {
     await resetUser();
 
     await assumeUser(ADMIN);
-    await database.query("update public.editorial_content set status = 'published' where id = $1", [id]);
+    await database.query(
+      "update public.editorial_content set status = 'published' where id = $1",
+      [id],
+    );
     await resetUser();
 
     const indexed = await database.query<{ search_document: string }>(
-      "select search_document::text as search_document from public.editorial_content where id = $1",
+      "select search_document::text as search_document " +
+        "from public.editorial_content where id = $1",
       [id],
     );
     expect(indexed.rows[0]?.search_document).toContain("economia");
@@ -126,15 +143,17 @@ describe("editorial full-text search", () => {
     await resetUser();
 
     await assumeUser(ADMIN);
-    await database.query("update public.editorial_content set status = 'published' where id = $1", [
-      publishedId,
-    ]);
+    await database.query(
+      "update public.editorial_content set status = 'published' where id = $1",
+      [publishedId],
+    );
     await resetUser();
 
     await assumeAnonymous();
     const results = await database.query<{ slug: string }>(
       "select slug from public.editorial_content " +
-        "where status = 'published' and search_document @@ plainto_tsquery('simple', $1) order by slug",
+        "where status = 'published' " +
+        "and search_document @@ plainto_tsquery('simple', $1) order by slug",
       ["economia"],
     );
     const hiddenDrafts = await database.query<{ slug: string }>(
@@ -151,7 +170,8 @@ describe("editorial full-text search", () => {
 
   it("creates a GIN index restricted to published editorial records", async () => {
     const indexes = await database.query<{ indexdef: string }>(
-      "select indexdef from pg_indexes where indexname = 'editorial_content_search_published_idx'",
+      "select indexdef from pg_indexes " +
+        "where indexname = 'editorial_content_search_published_idx'",
     );
     expect(indexes.rows[0]?.indexdef).toContain("USING gin");
   });

@@ -1,6 +1,9 @@
 import { z } from "zod";
 import { withAuthenticatedTransaction } from "../../db/client.js";
-import { createProfileRepository, ProfileUpdateSchema } from "../../db/repositories/profiles.js";
+import {
+  createProfileRepository,
+  ProfileUpdateSchema,
+} from "../../db/repositories/profiles.js";
 import {
   resolveVerifiedPrincipal,
   AuthPrincipalUnavailableError,
@@ -10,7 +13,11 @@ import { createVercelNodeHandler } from "../../src/server/http/vercel-node.js";
 
 const MAX_BODY_BYTES = 8_192;
 
-function jsonResponse(body: unknown, status = 200, extraHeaders: Record<string, string> = {}): Response {
+function jsonResponse(
+  body: unknown,
+  status = 200,
+  extraHeaders: Record<string, string> = {},
+): Response {
   return new Response(JSON.stringify(body), {
     status,
     headers: {
@@ -24,7 +31,12 @@ function jsonResponse(body: unknown, status = 200, extraHeaders: Record<string, 
   });
 }
 
-function errorResponse(request: Request, title: string, status: number, code: string): Response {
+function errorResponse(
+  request: Request,
+  title: string,
+  status: number,
+  code: string,
+): Response {
   return problemResponse({
     title,
     status,
@@ -45,18 +57,18 @@ function isSameOrigin(request: Request): boolean {
 }
 
 async function readJson(request: Request): Promise<unknown | null> {
-  if ((request.headers.get("content-type") ?? "").split(";")[0]?.trim().toLowerCase() !== "application/json") {
-    return null;
-  }
+  const contentType = request.headers.get("content-type") ?? "";
+  const mediaType = contentType.split(";")[0]?.trim().toLowerCase();
+  if (mediaType !== "application/json") return null;
 
   const declaredLength = Number(request.headers.get("content-length") ?? "0");
   if (Number.isFinite(declaredLength) && declaredLength > MAX_BODY_BYTES) return null;
 
   const reader = request.body?.getReader();
   if (!reader) return null;
+
   const chunks: Uint8Array[] = [];
   let totalBytes = 0;
-
   try {
     while (true) {
       const { done, value } = await reader.read();
@@ -91,6 +103,7 @@ export async function handleProfile(request: Request): Promise<Response> {
   if (request.method !== "GET" && request.method !== "PATCH") {
     return errorResponse(request, "Method not allowed", 405, "METHOD_NOT_ALLOWED");
   }
+
   if (request.method === "PATCH" && !isSameOrigin(request)) {
     return errorResponse(request, "Cross-origin request rejected", 403, "CSRF_ORIGIN_REJECTED");
   }
@@ -102,7 +115,12 @@ export async function handleProfile(request: Request): Promise<Response> {
     if (error instanceof AuthPrincipalUnavailableError) {
       return errorResponse(request, "Authentication unavailable", error.status, error.code);
     }
-    return errorResponse(request, "Authentication unavailable", 503, "AUTH_PROVIDER_UNAVAILABLE");
+    return errorResponse(
+      request,
+      "Authentication unavailable",
+      503,
+      "AUTH_PROVIDER_UNAVAILABLE",
+    );
   }
 
   if (!principal) {
@@ -129,7 +147,9 @@ export async function handleProfile(request: Request): Promise<Response> {
       },
     );
 
-    if (!profile) return errorResponse(request, "Profile not found", 404, "PROFILE_NOT_FOUND");
+    if (!profile) {
+      return errorResponse(request, "Profile not found", 404, "PROFILE_NOT_FOUND");
+    }
 
     return jsonResponse(
       { data: profile },
@@ -137,7 +157,12 @@ export async function handleProfile(request: Request): Promise<Response> {
       principal.sessionCookie ? { "Set-Cookie": principal.sessionCookie } : {},
     );
   } catch {
-    return errorResponse(request, "Profile service unavailable", 503, "PROFILE_SERVICE_UNAVAILABLE");
+    return errorResponse(
+      request,
+      "Profile service unavailable",
+      503,
+      "PROFILE_SERVICE_UNAVAILABLE",
+    );
   }
 }
 
