@@ -1,6 +1,6 @@
 # AVANTY — Plataforma, arquitetura e plano de entrega
 
-**Status:** Fase 0 concluída; Fase 1 em implementação incremental.  
+**Status:** Fases 0 e 1 concluídas. A Fase 2 (schema PostgreSQL, Drizzle, migrações e RLS) passou pela validação em PostgreSQL embutido; a aplicação em Supabase externo aguarda provisionamento e credenciais.  
 **Aplicação:** site editorial AVANTY existente.  
 **Produção:** https://avanty-chi.vercel.app.  
 **Repositório:** isunn477-oss/avanty.
@@ -14,7 +14,7 @@ A evolução será híbrida:
 - **Tipagem:** TypeScript strict para serviços novos, contratos e API.
 - **Backend:** Vercel Functions em api/, com handlers Web API.
 - **Dados:** PostgreSQL gerenciado pelo Supabase.
-- **ORM/migrações:** Drizzle ORM e migrações SQL versionadas (fase 2).
+- **ORM/migrações:** Drizzle ORM para schema e queries tipadas; runner SQL próprio com checksum SHA-256, transações, advisory lock e ledger privado (fase 2).
 - **Validação:** Zod em fronteiras de entrada e configuração.
 - **Identidade:** Supabase Auth, com sessão mantida em cookie HttpOnly/Secure/SameSite via camada de servidor (fase 3).
 - **Arquivos:** Supabase Storage privado e URLs assinadas (fase 5).
@@ -52,7 +52,7 @@ As URLs atuais são preservadas; novas áreas são adicionadas sem alterar os en
 - user_roles(user_id, role_id, granted_by, granted_at)
 - sessions e fatores de autenticação geridos pelo provedor; não persistir senha ou token em tabela própria.
 
-Papéis iniciais: reader, member, editor, admin. Atribuição de privilégios exige operação administrativa confiável. RLS complementa a autorização no servidor; ocultar controles na interface não é autorização.
+Papéis iniciais: reader, member, editor, admin. A migração inicial cria profiles, roles, permissions, role_permissions e user_roles, sem misturar papéis ao perfil. Atribuições são concedidas pelo backend administrativo (service role), não pelo cliente. RLS limita perfis a seu próprio usuário e atribuições à identidade atual. A função has_permission consulta as relações no banco. RLS complementa a autorização no servidor; ocultar controles na interface não é autorização.
 
 ### Editorial e conhecimento
 - content, content_versions, categories, tags
@@ -76,6 +76,10 @@ Valores monetários serão inteiros em unidade mínima da moeda e sempre associa
 - assets, upload_policies, metadados de armazenamento.
 
 Logs não devem conter senhas, tokens, dados completos de cartão ou conteúdo privado desnecessário.
+
+### Estado da Fase 2
+
+O schema Drizzle e a migração inicial estão versionados em `db/schema/` e `supabase/migrations/`. O runner `scripts/migrate-database.mjs` mantém um ledger privado com checksum SHA-256, bloqueio advisory e execução transacional; o modo `--status` é somente leitura. `DATABASE_URL` é a conexão da aplicação; `DATABASE_MIGRATION_URL` é uma credencial privilegiada usada somente para alterações de schema. O teste automatizado usa PGlite e valida isolamento entre identidades, criação de perfil e papel reader, prevenção de autoelevação e avaliação de permissões. Isso não substitui a execução da migração e os testes com duas contas reais em um projeto Supabase.
 
 ## 4. Integrações
 
@@ -121,8 +125,8 @@ Essas métricas são metas, não resultados declarados. A validação exige Ligh
 | Fase | Escopo | Gate obrigatório |
 |---|---|---|
 | 0 | Arquitetura e diagnóstico | Desenho, rotas, entidades, integrações |
-| 1 | TypeScript strict, ambiente, API base, testes, CI | Format, lint, tipos, testes e build estático |
-| 2 | PostgreSQL, Drizzle, migrações, repositórios, RLS | Migrações limpas e teste de isolamento |
+| 1 | TypeScript strict, ambiente, API base, testes, CI | **Concluída:** format, lint, tipos, testes e build estático aprovados |
+| 2 | PostgreSQL, Drizzle, migrações, repositórios, RLS | **Código e testes PGlite aprovados;** falta aplicar e testar no Supabase provisionado |
 | 3 | Contas, cookies, MFA, OAuth, passkeys | Fluxos reais, rotação, revogação e testes de abuso |
 | 4 | CMS e governança editorial | Rascunho, preview, revisão e publicação |
 | 5 | Perfil, busca, notificações e arquivos | Testes de permissão, armazenamento e entrega |
