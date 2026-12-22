@@ -58,10 +58,7 @@ const ProfileSchema = z.array(
 
 const RoleRowsSchema = z.array(
   z.object({
-    roles: z.union([
-      z.object({ key: z.string() }),
-      z.array(z.object({ key: z.string() })).min(1),
-    ]),
+    roles: z.union([z.object({ key: z.string() }), z.array(z.object({ key: z.string() })).min(1)]),
   }),
 );
 
@@ -187,10 +184,7 @@ function toPublicUser(
   };
 }
 
-async function getPublicUser(
-  config: SupabaseConfig,
-  accessToken: string,
-): Promise<PublicUser> {
+async function getPublicUser(config: SupabaseConfig, accessToken: string): Promise<PublicUser> {
   const userPayload = await supabaseAuthRequest<unknown>(config, "user", {
     method: "GET",
     accessToken,
@@ -305,11 +299,9 @@ async function createAuthenticatedResponse(
 ): Promise<Response> {
   const session = toAuthSession(providerPayload);
   const user = await getPublicUser(config, session.accessToken);
-  return jsonResponse(
-    { authenticated: true, user },
-    200,
-    { "Set-Cookie": createSessionCookie(session) },
-  );
+  return jsonResponse({ authenticated: true, user }, 200, {
+    "Set-Cookie": createSessionCookie(session),
+  });
 }
 
 export async function handleLogin(request: Request): Promise<Response> {
@@ -431,15 +423,10 @@ export async function handleRecovery(request: Request): Promise<Response> {
   }
 }
 
-async function refreshSession(
-  config: SupabaseConfig,
-  session: AuthSession,
-): Promise<AuthSession> {
-  const payload = await supabaseAuthRequest<unknown>(
-    config,
-    "token?grant_type=refresh_token",
-    { body: { refresh_token: session.refreshToken } },
-  );
+async function refreshSession(config: SupabaseConfig, session: AuthSession): Promise<AuthSession> {
+  const payload = await supabaseAuthRequest<unknown>(config, "token?grant_type=refresh_token", {
+    body: { refresh_token: session.refreshToken },
+  });
   return toAuthSession(payload);
 }
 
@@ -471,11 +458,9 @@ export async function handleVerify(request: Request): Promise<Response> {
     });
     const session = toAuthSession(providerPayload);
     const user = await getPublicUser(config, session.accessToken);
-    return jsonResponse(
-      { authenticated: true, user, verificationType: input.data.type },
-      200,
-      { "Set-Cookie": createSessionCookie(session) },
-    );
+    return jsonResponse({ authenticated: true, user, verificationType: input.data.type }, 200, {
+      "Set-Cookie": createSessionCookie(session),
+    });
   } catch (error) {
     return providerFailure(request, error);
   }
@@ -543,11 +528,9 @@ export async function handlePasswordUpdate(request: Request): Promise<Response> 
     }
 
     const user = await getPublicUser(config, activeSession.accessToken);
-    return jsonResponse(
-      { updated: true, user },
-      200,
-      { "Set-Cookie": createSessionCookie(activeSession) },
-    );
+    return jsonResponse({ updated: true, user }, 200, {
+      "Set-Cookie": createSessionCookie(activeSession),
+    });
   } catch (error) {
     if (error instanceof SupabaseRequestError && error.status === 422) {
       return errorResponse(
@@ -559,14 +542,11 @@ export async function handlePasswordUpdate(request: Request): Promise<Response> 
       );
     }
     if (error instanceof SupabaseRequestError && [400, 401].includes(error.status)) {
-      return withClearedCookie(
-        errorResponse(request, "Session expired", 401, "SESSION_EXPIRED"),
-      );
+      return withClearedCookie(errorResponse(request, "Session expired", 401, "SESSION_EXPIRED"));
     }
     return providerFailure(request, error);
   }
 }
-
 
 export async function handleSession(request: Request): Promise<Response> {
   if (request.method !== "GET") {
@@ -608,11 +588,9 @@ export async function handleSession(request: Request): Promise<Response> {
       user = await getPublicUser(config, activeSession.accessToken);
     }
 
-    return jsonResponse(
-      { authenticated: true, user },
-      200,
-      { "Set-Cookie": createSessionCookie(activeSession) },
-    );
+    return jsonResponse({ authenticated: true, user }, 200, {
+      "Set-Cookie": createSessionCookie(activeSession),
+    });
   } catch (error) {
     if (error instanceof SupabaseRequestError && [400, 401].includes(error.status)) {
       return withClearedCookie(jsonResponse({ authenticated: false }, 200));
