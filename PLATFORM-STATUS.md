@@ -2,102 +2,111 @@
 
 **Atualizado:** 22/12/2026  
 **Branch:** `feat/avanty-platform-phase-2-postgres-drizzle-rls`  
+**HEAD auditado:** `e3ba8a8b10283cbea9ed7e2b78c43fb59b72e0f0`  
 **Pull request:** [#55 — plataforma AVANTY](https://github.com/isunn477-oss/avanty/pull/55)
 
-> Este relatório separa implementação em código, teste local, CI, preview e integração real. Nenhuma dessas etapas é usada como substituta de outra.
+> Implementação em código, teste local, CI, Preview e integração de produção são etapas diferentes. Este relatório não confunde uma com outra.
 
 ## Resultado executivo
 
-A arquitetura incremental e a base da plataforma estão no repositório. O build local completo foi executado com Node 26 no snapshot de código `62b7aba`: **36 arquivos de teste, 92 testes aprovados e zero falhas**, além de OpenAPI, Prettier, ESLint, TypeScript e build estático.
+A AVANTY preserva o projeto e sua stack existentes. O build completo no snapshot local `62b7aba`, executado com Node 26, passou com **36 arquivos de teste, 92 testes aprovados e zero falhas**, além de OpenAPI, Prettier, ESLint, TypeScript e build estático.
 
-O GitHub Actions #179 para o HEAD sincronizado `9fa3c13` estava **pendente** na última consulta. A última versão Vercel em estado `READY` continua sendo o preview antigo do commit `bf94d7c`; o HEAD atual não possui preview visual aprovado. A Vercel reportou `build-rate-limit` nos deployments posteriores.
+O GitHub Actions **#180 passou no HEAD atual `e3ba8a8`**: instalação, verificação completa e build do site aprovados. O workflow reportou 18 arquivos de teste aprovados, OpenAPI com 20 caminhos/26 operações, Prettier e os marcadores de integridade dos builds Academy, Laboratório, CMS e perfil.
 
-**A AVANTY ainda não está pronta para produção.** O projeto Supabase não foi provisionado/conectado, as migrations não foram aplicadas a uma base real e faltam configurações externas e gates de lançamento.
+O status Vercel permanece com falha de deployment por **`build-rate-limit`**. O último preview em `READY` continua no commit anterior `bf94d7c`, não no HEAD atual. Não houve validação visual remota das alterações recentes nem publicação em produção.
 
-## Auditoria da lista original
+**Conclusão:** a base e os módulos editoriais/conta estão substancialmente implementados e o CI atual está verde. A plataforma completa ainda não está pronta para produção.
 
-| Bloco | Situação | Evidência / falta |
+## Auditoria dos 11 requisitos
+
+| Requisito | Situação atual | O que falta |
 |---|---|---|
-| 1. Arquitetura | Implementada em código e documentação | Stack existente preservada: HTML/CSS/JS estático, TypeScript strict, Vercel Functions, PostgreSQL/Drizzle e migrations. Rotas e domínios documentados. |
-| 2. Performance | Não comprovada | Não há medição Lighthouse mobile, LCP/INP/CLS p75, orçamento de bundle ou teste de carga que comprove as metas. |
-| 3. Interface | Parcial | Site existente preservado; perfil, notificações e upload de avatar integrados à página de conta. WCAG 2.2 AA, navegação completa por teclado, temas e estados de todas as rotas ainda precisam de auditoria sistemática. |
-| 4. SEO | Parcial / não auditado integralmente | O site estático mantém metadados existentes; sitemap, hreflang, JSON-LD, canonical e redirects precisam de validação completa por rota. |
-| 5. Backend e dados | Base implementada | APIs tipadas, Zod, Problem Details, OpenAPI 3.1 (20 caminhos/26 operações), Drizzle, migrations, transações, paginação e RLS em código. Filas duráveis, retry operacional, webhooks idempotentes e testes em banco real pendentes. |
-| 6. Contas | Parcial | Cadastro/login, sessão cifrada, renovação, recuperação, OAuth e MFA têm handlers; provedor foi simulado nos testes. Supabase Auth real, SMTP e WebAuthn/passkeys não validados/implementados. |
-| 7. Módulos | Parcial | CMS, perfil, busca, notificações e Storage privado em código. Administração/auditoria estão parciais; catálogo comercial, estoque, carrinho, frete, cupons, pedidos, reembolsos, Pix/cartão/assinaturas não implementados. |
-| 8. Segurança | Parcial | Cookies HttpOnly/cifrados, RLS, CSP, HSTS, validação e proteção same-origin implementados em código. WAF, DDoS, rate limiting distribuído, auditoria externa e pentest pendentes. |
-| 9. LGPD | Pendente/parcial | Minimização e base técnica existem; consentimento, exportação, exclusão, retenção e trilhas de privacidade ainda não estão fechados como fluxo testado. |
-| 10. Testes | Testes automatizados locais aprovados | 36 arquivos/92 testes passaram no snapshot indicado. E2E em navegadores, WCAG automatizada/manual, segurança externa e carga não foram executados. |
-| 11. Infraestrutura | Parcial | GitHub Actions e build estático aprovados localmente; Supabase, ambientes e segredos, backups/restauração, monitoramento, alertas, RPO/RTO, incidentes e rollback ainda pendentes. |
+| 1. Arquitetura | Implementada em código e documentação | Validação integrada em ambientes reais |
+| 2. Performance | Não comprovada | Lighthouse mobile, LCP/INP/CLS p75, bundle budget e carga |
+| 3. Interface | Parcial | Auditoria WCAG 2.2 AA, teclado, contraste, temas e estados em todas as rotas |
+| 4. SEO | Parcial | Auditar sitemap, hreflang, JSON-LD, canonical, redirects e 404 por rota |
+| 5. Backend/dados | Base implementada | Filas duráveis, retries operacionais, webhooks idempotentes e banco real |
+| 6. Contas | Parcial | Supabase Auth real, SMTP, OAuth/MFA reais e WebAuthn/passkeys |
+| 7. Módulos | Parcial | E-commerce, pagamentos, admin/auditoria completos, e-mail/push |
+| 8. Segurança | Parcial | Rate limit distribuído, WAF, anti-DDoS, pentest e auditoria externa |
+| 9. LGPD | Pendente/parcial | Consentimento, exportação, exclusão e retenção testados |
+| 10. Testes | CI #180 aprovado | E2E browser, WCAG manual, carga e segurança externa |
+| 11. Infraestrutura | Parcial | Supabase, backups/restore, RPO/RTO, observabilidade, alertas e rollback |
 
-## Módulos já implementados no branch
+## Módulos implementados no branch
 
 ### Fundação, banco e identidade
-- TypeScript strict, Zod, Vercel Functions, erros padronizados, lint, Prettier, Vitest e CI.
-- Drizzle, schema PostgreSQL, migrations versionadas, RBAC e RLS.
-- Runner de migrations com checksum, transação e advisory lock.
-- Handlers de cadastro, login, sessão, renovação, confirmação, recuperação, senha, logout, OAuth e MFA.
-- Cookie de sessão cifrado e protegido; nenhum token de sessão é gravado no Web Storage do navegador.
+- TypeScript strict, Zod, Vercel Functions, Problem Details, OpenAPI 3.1, ESLint, Prettier, Vitest e GitHub Actions.
+- PostgreSQL/Drizzle, migrations versionadas, RBAC/RLS e runner com checksum, transação e advisory lock.
+- Cadastro, login, sessão, renovação, confirmação, recuperação, senha, logout, OAuth e MFA em código.
+- Sessão cifrada em cookie HttpOnly; tokens de sessão não são gravados no Web Storage.
 
-### Produto editorial e conta
+### Conteúdo, perfil e busca
 - CMS com rascunho, revisão, publicação, arquivamento e histórico de versões.
-- Perfil em `/conta/perfil/`, busca full-text em conteúdo publicado e notificações internas com eventos de revisão/publicação.
-- Notificações paginadas, contador de não lidas e marcação de leitura com RLS e destinatário imutável.
-- Storage privado `avanty-private`, limite de 5 MiB, allowlist JPEG/PNG/WebP e políticas RLS por pasta UUID.
-- API de intenção de upload e URLs assinadas temporárias de download.
-- Upload de avatar conectado à interface de perfil: assinatura básica do arquivo no cliente, URL de upload assinada, referência privada persistida e link temporário resolvido quando a página carrega. A remoção também está ligada à interface.
+- Perfil em `/conta/perfil/` e busca full-text em conteúdo publicado.
+- Notificações internas com eventos editoriais, paginação, contador de não lidas, marcação de leitura, RLS e destinatário imutável.
+- Upload privado de avatar integrado ao perfil; referência do objeto vinculada à conta e URL temporária para visualização/remover.
 
-**Limite do Storage:** o fluxo foi testado com mocks/PGlite, não com um projeto Supabase real. A assinatura de arquivo no cliente não substitui inspeção de conteúdo no servidor. Upload binário, download, CORS e validação MIME efetiva precisam de teste em homologação.
+### Storage
+- Bucket `avanty-private` não público, limite de 5 MiB, allowlist JPEG/PNG/WebP e RLS por pasta UUID.
+- APIs para intenção de upload e download assinado temporário.
+- Cliente valida assinatura básica do arquivo; isso não substitui inspeção de MIME/conteúdo no servidor.
 
-## Evidências de qualidade
+**Limite:** notificações e Storage foram testados com PGlite/mocks. Nenhuma migration foi aplicada a um projeto Supabase real; upload binário, download, CORS e isolamento precisam de homologação real.
+
+## Evidências confirmadas
 
 | Verificação | Resultado |
 |---|---|
+| GitHub Actions #180 | **Success** no HEAD `e3ba8a8` |
+| Arquivos de teste no CI | 18 aprovados |
+| Teste local completo | 36 arquivos / 92 testes / zero falhas no snapshot `62b7aba` |
 | OpenAPI | `AVANTY_OPENAPI=OK paths=20 operations=26 authRoutes=14` |
-| Prettier | Aprovado no build local |
-| ESLint | Aprovado no build local |
-| TypeScript | Aprovado no build local |
-| Testes | 36 arquivos / 92 testes aprovados / 0 falhas |
-| Build estático | Aprovado no build local |
-| GitHub Actions #179 | Pendente na última consulta para o HEAD `9fa3c13` |
-| Vercel Preview | Último `READY` observado em `bf94d7c`, anterior ao HEAD |
-| Produção | Não alterada por esta PR |
+| Prettier | Aprovado |
+| ESLint | Aprovado |
+| TypeScript | Aprovado |
+| Build estático | `AVANTY_BUILD_OK` |
+| Academy | `AVANTY_ACADEMY_BUILD_OK` |
+| Laboratório | `AVANTY_LAB_BUILD_INTEGRITY=OK` |
+| CMS | `AVANTY_CMS_BUILD=OK` |
+| Perfil | `AVANTY_PROFILE_BUILD=OK` |
+| Vercel | Build bloqueado por `build-rate-limit`; último READY em SHA anterior |
+| Produção | Não alterada |
 
-A execução local completa foi feita no snapshot `62b7aba`; depois, arquivos TypeScript foram sincronizados com formatação Prettier em commits subsequentes. O CI #179 deve ser considerado a validação remota decisiva desse HEAD. Não declarar o CI atual como verde antes da conclusão do run.
+**Lockfile:** `package-lock.json` ainda não está versionado. Foi gerado localmente, mas não sincronizado para o branch; o CI ainda usa `npm install`, sem congelamento transitivo completo.
 
-**Lockfile:** ainda não há `package-lock.json` versionado. O CI usa `npm install`; a resolução transitiva não está totalmente congelada.
+## Bloqueadores externos
 
-## Bloqueadores externos — configuração necessária
-
-1. **Supabase:** criar projeto(s) separados para homologação e produção; registrar URL, publishable/anon key e segredo de cookie na Vercel.
-2. **PostgreSQL:** configurar `DATABASE_URL` e `DATABASE_MIGRATION_URL`; aplicar as cinco migrations no projeto de homologação e conferir estado/rollback.
-3. **RLS:** testar com duas ou mais contas reais, inclusive acesso cruzado negado a perfil, notificações e objetos.
-4. **Auth/e-mail:** configurar templates, SMTP/domínio, SPF, DKIM, DMARC, callback OAuth e política MFA; testar cadastro, recuperação, revogação e logout.
-5. **Storage:** verificar bucket privado, CORS, upload real, download assinado, limite de tamanho, MIME real e leitura negada entre contas.
-6. **Vercel:** resolver o limite de builds `build-rate-limit` ou executar novo preview aprovado; validar visualmente as rotas alteradas.
-7. **Operação:** configurar logs, alertas, uptime, erros, Web Vitals, backups e restauração comprovada; definir RPO/RTO e resposta a incidentes.
-8. **Lançamento:** rodar testes E2E, acessibilidade, segurança e carga; conferir DNS, HTTPS, CSP e rollback.
+1. Provisionar Supabase para homologação e produção e configurar URL, anon/publishable key e segredo de sessão na Vercel.
+2. Configurar `DATABASE_URL` e `DATABASE_MIGRATION_URL`; aplicar migrations e validar rollback.
+3. Testar RLS com contas reais distintas, incluindo negações de acesso cruzado a perfis, notificações e arquivos.
+4. Configurar Supabase Auth, SMTP, domínio e SPF/DKIM/DMARC; cadastrar callbacks OAuth e MFA e testar recuperação/revogação.
+5. Testar upload binário real, validação MIME/conteúdo, download assinado, CORS e limites de tamanho.
+6. Resolver o limite Vercel `build-rate-limit`, gerar Preview do HEAD e fazer inspeção visual/funcional.
+7. Configurar logs, alertas, uptime, erros, Web Vitals, backups e restauração real; definir RPO/RTO e plano de incidentes.
+8. Executar E2E, acessibilidade, segurança, carga e smoke tests antes de produção.
 
 ## Fases ainda não entregues
 
-- **Comércio/pagamentos:** catálogo comercial, estoque, carrinho, cupom, frete, pedido, reembolso, Pix, cartão e assinatura com provedor sandbox.
-- **Administração:** painel operacional completo, gestão de usuários e trilha de auditoria ponta a ponta.
-- **E-mail/push e filas:** outbox, worker, retry, dead-letter, SPF/DKIM/DMARC e push.
-- **IA:** limites de custo, isolamento de contexto, defesa contra prompt injection, fallback e monitoramento.
-- **PWA/i18n/LGPD:** instalação offline, estratégias de cache, idiomas/moedas e fluxos de consentimento/exportação/exclusão.
-- **Qualidade final:** Lighthouse mobile ≥90 nas quatro categorias, LCP/INP/CLS p75, WCAG 2.2 AA, testes E2E/segurança/carga e restore testado.
+- **Comércio/pagamentos:** catálogo, estoque, carrinho, cupons, frete, pedidos, reembolsos, Pix/cartão/assinaturas e webhooks.
+- **Administração:** gestão operacional completa, gestão de usuários e trilha de auditoria integral.
+- **Comunicação:** SMTP/e-mail transacional, push, outbox, worker, retry e dead-letter.
+- **IA:** orçamento de custo, prompt-injection defense, isolamento e fallback.
+- **PWA/i18n/LGPD:** offline, instalação, localização de datas/moedas, consentimento, exportação, exclusão e retenção.
+- **Lançamento:** Lighthouse mobile ≥90, métricas Core Web Vitals p75, WCAG 2.2 AA, pentest, testes de carga e restore testado.
 
-## Portões de liberação
+## Gates de liberação
 
-- [x] Arquitetura incremental e mapa de rotas documentados.
-- [x] Fundação, CMS, perfil, busca, notificações e base de Storage implementados em código.
+- [x] Arquitetura e mapa de rotas documentados.
+- [x] Fundação, CMS, perfil, busca, notificações e Storage implementados em código.
 - [x] Build local completo e 92 testes aprovados no snapshot auditado.
-- [ ] CI #179 concluído com sucesso no HEAD sincronizado.
-- [ ] Preview Vercel do HEAD atual em `READY` e inspeção visual.
-- [ ] Supabase real configurado, migrations aplicadas e RLS testada com contas reais.
+- [x] GitHub Actions #180 aprovado no HEAD atual.
+- [ ] Versionar lockfile e migrar CI para `npm ci`.
+- [ ] Preview Vercel do HEAD em `READY` e inspeção visual.
+- [ ] Supabase real, migrations aplicadas e RLS com contas reais.
 - [ ] Serviços externos, backups, observabilidade e segurança operacional configurados.
 - [ ] Lighthouse, WCAG, E2E, carga e restauração aprovados.
-- [ ] Revisão final e merge da PR.
-- [ ] Deploy e smoke tests de produção.
+- [ ] Revisão, aprovação e merge da PR.
+- [ ] Deploy de produção e smoke tests.
 
-**Conclusão:** a fundação técnica e os módulos editoriais/conta avançaram substancialmente, mas não é tecnicamente honesto declarar concluída a plataforma inteira ou liberar produção enquanto os portões acima estiverem abertos.
+**Conclusão:** o CI do HEAD está verde, mas AVANTY não está integralmente concluída nem liberada para lançamento. Não promover a branch até fechar os gates externos e de produção.
