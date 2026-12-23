@@ -156,13 +156,13 @@ html body :is(.home-section-heading p,.section-head>p,.academy-section-intro,.la
   .av-feature-head>p,.institution-grid p){color:var(--pr-copy)!important;line-height:1.8!important}
 html body :is(.home-topic-card,.card,.home-pillar,.home-path-panel,.path-card,.academy-course,
   .portrait-card,.institution-principle,.av-lab-feature,.av-studio-panel,.compare-panel,.article,
-  .source-grid>article,.shelf-panel,.av-trilogy-node){
+  .source-grid>article,.av-trilogy-node){
   border:1px solid var(--pr-line)!important;border-radius:3px!important;
   box-shadow:0 10px 28px rgba(0,0,0,.08)!important;transition:transform .25s var(--pr-ease),border-color .25s,box-shadow .25s!important;
 }
 html body :is(.home-topic-card,.card,.home-pillar,.home-path-panel,.path-card,.academy-course,
   .portrait-card,.institution-principle,.av-lab-feature,.av-studio-panel,.compare-panel,.article,
-  .source-grid>article,.shelf-panel,.av-trilogy-node){
+  .source-grid>article,.av-trilogy-node){
   background:var(--pr-surface)!important;color:var(--pr-ink)!important;
 }
 html body :is(.home-topic-card,.card,.home-pillar,.path-card,.academy-course,.portrait-card,.institution-principle):hover{
@@ -211,7 +211,7 @@ html[data-av-theme="light"] body :is(.home-explorer,.home-pillars,.home-trust-ri
   .institution-grid,.section,.av-constellation-section,.av-timeline-section) p{color:#514840!important}
 html[data-av-theme="light"] body :is(.home-topic-card,.card,.home-pillar,.home-path-panel,.path-card,.academy-course,
   .portrait-card,.institution-principle,.av-lab-feature,.av-studio-panel,.compare-panel,.article,
-  .source-grid>article,.shelf-panel,.av-trilogy-node){
+  .source-grid>article,.av-trilogy-node){
   background:#faf7f1!important;color:#28221f!important;border-color:rgba(84,56,39,.19)!important;
   box-shadow:0 9px 24px rgba(56,39,26,.055)!important;
 }
@@ -2140,72 +2140,15 @@ html body main .lab-content>.lab-legacy-compare-head,
 html body main .lab-content>.lab-legacy-compare-panel{
   display:none!important;
 }
-html body main .lab-legacy-note-area{display:none!important}
 html body main .lab-section-head.paths-head{margin-top:clamp(42px,5vw,62px)!important}
 html body main .lab-section-head.paths-head h2,
-html body main .lab-section-head.glossary-head h2,
-html body main .lab-section-head.shelf-head h2{
+html body main .lab-section-head.glossary-head h2{
   color:var(--pr-ink)!important;
 }
 html body main .lab-section-head.paths-head h2 em,
-html body main .lab-section-head.glossary-head h2 em,
-html body main .lab-section-head.shelf-head h2 em{color:#c2839b!important}
+html body main .lab-section-head.glossary-head h2 em{color:#c2839b!important}
 html[data-av-theme="light"] body main .lab-section-head.paths-head h2 em,
-html[data-av-theme="light"] body main .lab-section-head.glossary-head h2 em,
-html[data-av-theme="light"] body main .lab-section-head.shelf-head h2 em{color:#71364c!important}
-
-/* The canonical reading queue is distinct from the one research notebook. */
-html body main .shelf-panel{
-  position:relative!important;overflow:hidden!important;
-  padding:clamp(22px,3vw,34px)!important;
-  border:1px solid rgba(195,163,124,.2)!important;border-top:2px solid #71364c!important;
-  border-radius:4px!important;
-  background:
-    radial-gradient(ellipse at 100% 0%,rgba(113,54,76,.2),transparent 46%),
-    linear-gradient(145deg,#1c191e,#121619 74%)!important;
-  box-shadow:0 16px 34px rgba(0,0,0,.14)!important;
-}
-html body main .shelf-symbol{
-  display:grid!important;place-items:center!important;
-  background:linear-gradient(145deg,#783d54,#482033)!important;
-  border:1px solid rgba(193,129,153,.48)!important;color:#f0dce0!important;
-}
-html body main .custom-reading input{
-  min-height:44px!important;border:1px solid rgba(195,163,124,.24)!important;
-  border-bottom-color:rgba(173,113,141,.6)!important;border-radius:3px!important;
-  background:#111518!important;color:#f0e8df!important;
-}
-html body main .shelf-actions .lab-button{
-  border:1px solid rgba(173,113,141,.48)!important;border-radius:3px!important;
-  background:linear-gradient(120deg,#71364c,#542536)!important;color:#fff1ee!important;
-}
-html body main .shelf-actions .lab-button.secondary,
-html body main .shelf-actions .text-button{
-  background:rgba(113,54,76,.12)!important;border-color:rgba(173,113,141,.28)!important;color:#e2cad2!important;
-}
-html body main .shelf-entry{
-  border:1px solid rgba(195,163,124,.13)!important;border-left:2px solid rgba(113,54,76,.74)!important;
-  background:rgba(255,255,255,.018)!important;border-radius:2px!important;
-}
-html[data-av-theme="light"] body main .shelf-panel{
-  background:radial-gradient(ellipse at 100% 0%,rgba(120,61,81,.08),transparent 46%),linear-gradient(145deg,#f8f3eb,#ece5dc)!important;
-  border-color:rgba(84,56,39,.2)!important;border-top-color:#783d51!important;
-  box-shadow:0 12px 28px rgba(56,39,26,.07)!important;
-}
-html[data-av-theme="light"] body main .shelf-panel :is(h3,p,.shelf-entry strong,.shelf-entry small){color:#28221f!important}
-html[data-av-theme="light"] body main .custom-reading input{
-  background:#fffdf8!important;color:#28221f!important;border-color:rgba(84,56,39,.22)!important;
-}
-html[data-av-theme="light"] body main .shelf-actions .lab-button{
-  background:linear-gradient(120deg,#783d51,#542536)!important;color:#fff2ef!important;
-}
-html[data-av-theme="light"] body main .shelf-actions .lab-button.secondary,
-html[data-av-theme="light"] body main .shelf-actions .text-button{
-  background:rgba(120,61,81,.06)!important;color:#542536!important;
-}
-html[data-av-theme="light"] body main .shelf-entry{
-  background:rgba(255,255,255,.55)!important;border-color:rgba(84,56,39,.16)!important;color:#28221f!important;
-}
+html[data-av-theme="light"] body main .lab-section-head.glossary-head h2 em{color:#71364c!important}
 
 /* Research Desk navigation and all 10 panels: richer burgundy, sharper states. */
 html body main .av-study-studio{
