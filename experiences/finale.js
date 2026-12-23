@@ -122,7 +122,7 @@
   var pend = null, pendingNodes = [];
   function queueSubtree(node) {
     if (!node || node.nodeType !== 1 || /^(SCRIPT|STYLE)$/.test(node.tagName)) return;
-    if (node.closest && node.closest('.fn-progress,.av-cursor-light')) return;
+    if (node.closest && node.closest('.fn-progress')) return;
     for (var i = 0; i < pendingNodes.length; i++) {
       if (pendingNodes[i] === node || pendingNodes[i].contains(node)) return;
     }
