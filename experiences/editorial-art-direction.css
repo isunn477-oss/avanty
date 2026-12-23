@@ -1,920 +1,269 @@
-/* AVANTY — art direction: less interface theatre, more editorial culture. */
-
-/* Quiet the global effects that made every hero look like a synthetic dashboard. */
-.fn-grain,
-.fn-progress,
-.fn-spot,
-.fn-hero-diagram,
-.fn-hero-plate {
-  display: none !important;
-}
-html body .header {
-  backdrop-filter: none !important;
-  background: #110d11 !important;
-  box-shadow: none !important;
-}
-html body :is(.home-hero,.lab-hero,.academy-hero,.institution-hero,.currents-hero,.page-head)::before,
-html body :is(.home-hero,.lab-hero,.academy-hero,.institution-hero,.currents-hero,.page-head)::after {
-  content: none !important;
-  display: none !important;
-  background: none !important;
-  box-shadow: none !important;
-}
-
-/* One image, one caption, one title. No nested frames or duplicate section labels. */
-html body .av-editorial-hero {
-  min-height: 0 !important;
-  padding: clamp(48px, 6.4vw, 78px) 0 clamp(46px, 5.5vw, 64px) !important;
-  overflow: visible !important;
-  background: #181418 !important;
-  border-bottom: 1px solid rgba(208,175,134,.14) !important;
-  box-shadow: none !important;
-}
-html body .av-editorial-hero-shell {
-  display: grid !important;
-  grid-template-columns: minmax(0, 1fr) minmax(300px, .92fr) !important;
-  align-items: center !important;
-  gap: clamp(30px, 5.2vw, 76px) !important;
-  width: min(1160px, calc(100% - 56px)) !important;
-  max-width: 1160px !important;
-  min-width: 0 !important;
-  margin: 0 auto !important;
-  padding: 0 !important;
-}
-html body .av-editorial-hero-copy {
-  min-width: 0 !important;
-  max-width: 680px !important;
-  padding: 0 !important;
-}
-html body .av-editorial-hero-copy h1 {
-  max-width: 760px !important;
-  margin: 0 0 20px !important;
-  color: #f2ece3 !important;
-  font-family: 'Instrument Serif','Newsreader',Georgia,serif !important;
-  font-size: clamp(42px, 5.2vw, 68px) !important;
-  font-weight: 400 !important;
-  line-height: .99 !important;
-  letter-spacing: -.035em !important;
-  text-wrap: balance !important;
-}
-html body .av-editorial-hero-copy h1 em {
-  color: #d7b0b8 !important;
-  background: none !important;
-  -webkit-text-fill-color: currentColor !important;
-}
-html body .av-editorial-hero-copy p {
-  max-width: 550px !important;
-  margin: 0 0 14px !important;
-  color: #c8bfb6 !important;
-  font-size: 13px !important;
-  line-height: 1.85 !important;
-}
-html body .av-editorial-hero-art {
-  display: block !important;
-  width: 100% !important;
-  max-width: 540px !important;
-  min-width: 0 !important;
-  justify-self: end !important;
-  align-self: center !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-}
-html body .av-editorial-hero-art img {
-  display: block !important;
-  width: 100% !important;
-  height: auto !important;
-  max-height: 390px !important;
-  aspect-ratio: 1.48 !important;
-  object-fit: cover !important;
-  object-position: center !important;
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  filter: none !important;
-  transform: none !important;
-}
-html body .av-editorial-hero-art[data-fit="wide"] img {
-  aspect-ratio: 2.05 !important;
-  object-fit: contain !important;
-  background: #e9e2d8 !important;
-}
-html body .av-editorial-hero-art[data-fit="contain"] img {
-  aspect-ratio: 1.45 !important;
-  object-fit: contain !important;
-  background: #e9e2d8 !important;
-}
-html body .av-editorial-hero-art figcaption {
-  display: flex !important;
-  align-items: baseline !important;
-  justify-content: space-between !important;
-  gap: 12px !important;
-  margin: 10px 0 0 !important;
-  padding: 0 0 8px !important;
-  border: 0 !important;
-  border-bottom: 1px solid rgba(208,175,134,.16) !important;
-  color: #b8ada2 !important;
-  font: 500 10px/1.5 'DM Sans',Arial,sans-serif !important;
-  letter-spacing: .025em !important;
-  text-transform: none !important;
-}
-html body .av-editorial-hero-art figcaption a {
-  flex: 0 0 auto !important;
-  color: #c8aa86 !important;
-  font-size: 9px !important;
-  text-decoration: none !important;
-}
-html body .av-editorial-hero-art figcaption a:hover {
-  color: #f0dfc6 !important;
-  text-decoration: underline !important;
-  text-underline-offset: 3px !important;
-}
-html body .av-editorial-hero-art.is-image-unavailable {
-  display: none !important;
-}
-
-/* Homepage: preserve the existing Raphael artwork, but remove the oversized picture frame. */
-html body.av-home-editorial .home-hero {
-  min-height: 0 !important;
-  overflow: visible !important;
-  background: linear-gradient(112deg,#160d12 0%,#1d1419 58%,#171216 100%) !important;
-  border-bottom: 1px solid rgba(208,175,134,.14) !important;
-}
-html body.av-home-editorial .home-hero-shell {
-  grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr) !important;
-  min-height: min(650px, calc(100svh - 78px)) !important;
-  gap: clamp(28px, 4.5vw, 64px) !important;
-  padding: clamp(42px, 5.5vw, 72px) 0 42px !important;
-}
-html body.av-home-editorial .home-hero-copy {
-  max-width: 690px !important;
-  padding: 0 !important;
-}
-html body.av-home-editorial .home-kicker {
-  margin-top: 20px !important;
-}
-html body.av-home-editorial .home-hero h1 {
-  font-size: clamp(48px, 5.25vw, 74px) !important;
-  line-height: 1.01 !important;
-}
-html body.av-home-editorial .av-home-artwork {
-  max-width: 620px !important;
-  margin: 0 0 0 auto !important;
-  transform: none !important;
-  will-change: auto !important;
-}
-html body.av-home-editorial .av-home-artwork-index,
-html body.av-home-editorial .av-home-artwork-foot,
-html body.av-home-editorial .av-home-artwork-seal,
-html body.av-home-editorial .home-hero-bottomline {
-  display: none !important;
-}
-html body.av-home-editorial .av-home-artwork-frame {
-  margin: 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-}
-html body.av-home-editorial .av-home-artwork-frame::before,
-html body.av-home-editorial .av-home-artwork-frame::after {
-  content: none !important;
-  display: none !important;
-}
-html body.av-home-editorial .av-home-artwork-frame img {
-  position: relative !important;
-  inset: auto !important;
-  display: block !important;
-  width: 100% !important;
-  height: auto !important;
-  max-height: 520px !important;
-  aspect-ratio: 1.38 !important;
-  object-fit: cover !important;
-  object-position: center 42% !important;
-  padding: 0 !important;
-  border: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  filter: saturate(.96) contrast(1.02) !important;
-  transform: none !important;
-}
-html body.av-home-editorial .av-home-artwork figcaption {
-  display: flex !important;
-  align-items: baseline !important;
-  justify-content: space-between !important;
-  flex-wrap: wrap !important;
-  gap: 6px 14px !important;
-  margin: 11px 0 0 !important;
-  padding: 0 0 8px 1px !important;
-  border-bottom: 1px solid rgba(208,175,134,.16) !important;
-}
-html body.av-home-editorial .av-home-artwork figcaption strong {
-  font-size: 15px !important;
-}
-html body.av-home-editorial .av-home-artwork figcaption span {
-  color: #a99d91 !important;
-  font-size: 9px !important;
-  letter-spacing: .015em !important;
-}
-html body.av-home-editorial .home-hero-note {
-  margin-top: 20px !important;
-}
-
-/* Responsive art direction: keep title and art together without squeezing either. */
-@media (max-width: 900px) {
-  html body .av-editorial-hero-shell {
-    grid-template-columns: minmax(0, 1fr) minmax(250px, .88fr) !important;
-    gap: 28px !important;
-    width: calc(100% - 40px) !important; max-width: 1160px !important;
-  }
-  html body.av-home-editorial .home-hero-shell {
-    grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr) !important;
-    min-height: 0 !important;
-  }
-}
-@media (max-width: 680px) {
-  html body .av-editorial-hero {
-    padding: 38px 0 34px !important;
-  }
-  html body .av-editorial-hero-shell {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) !important;
-    gap: 25px !important;
-    width: calc(100% - 36px) !important;
-  }
-  html body .av-editorial-hero-copy h1 {
-    margin-bottom: 14px !important;
-    font-size: clamp(39px, 11vw, 52px) !important;
-  }
-  html body .av-editorial-hero-art {
-    max-width: 100% !important;
-    justify-self: stretch !important;
-  }
-  html body .av-editorial-hero-art img {
-    max-height: 280px !important;
-  }
-  html body .av-editorial-hero-art[data-fit="wide"] img {
-    aspect-ratio: 1.8 !important;
-  }
-  html body.av-home-editorial .home-hero-shell {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) !important;
-    width: calc(100% - 36px) !important;
-    gap: 26px !important;
-    padding: 42px 0 32px !important;
-  }
-  html body.av-home-editorial .home-hero h1 {
-    font-size: clamp(42px, 11vw, 56px) !important;
-  }
-  html body.av-home-editorial .av-home-artwork {
-    max-width: none !important;
-    margin: 0 !important;
-  }
-  html body.av-home-editorial .av-home-artwork-frame img {
-    max-height: 330px !important;
-    aspect-ratio: 1.35 !important;
-  }
-}
-
-
-/* Keep the restrained editorial treatment in the optional light theme as well. */
-html[data-av-theme="light"] body .av-editorial-hero {
-  background: #eee8df !important;
-  border-bottom-color: rgba(84,56,39,.18) !important;
-}
-html[data-av-theme="light"] body .av-editorial-hero-copy h1 {
-  color: #28221f !important;
-}
-html[data-av-theme="light"] body .av-editorial-hero-copy h1 em {
-  color: #783d51 !important;
-}
-html[data-av-theme="light"] body .av-editorial-hero-copy p {
-  color: #514840 !important;
-}
-html[data-av-theme="light"] body .av-editorial-hero-art figcaption {
-  color: #5e554b !important;
-  border-bottom-color: rgba(84,56,39,.18) !important;
-}
-html[data-av-theme="light"] body .av-editorial-hero-art figcaption a {
-  color: #765c3d !important;
-}
-html[data-av-theme="light"] body.av-home-editorial .home-hero {
-  background: linear-gradient(112deg,#eee7dd 0%,#e8ddd2 58%,#f1ece4 100%) !important;
-  border-bottom-color: rgba(84,56,39,.18) !important;
-}
-html[data-av-theme="light"] body.av-home-editorial .home-hero h1 {
-  color: #28221f !important;
-}
-html[data-av-theme="light"] body.av-home-editorial .home-hero h1 em {
-  color: #783d51 !important;
-  -webkit-text-fill-color: currentColor !important;
-  background: none !important;
-}
-html[data-av-theme="light"] body.av-home-editorial .home-lead,
-html[data-av-theme="light"] body.av-home-editorial .home-kicker {
-  color: #514840 !important;
-}
-html[data-av-theme="light"] body.av-home-editorial .av-home-artwork figcaption strong {
-  color: #28221f !important;
-}
-html[data-av-theme="light"] body.av-home-editorial .av-home-artwork figcaption span {
-  color: #665c52 !important;
-}
-
-
-/* AVANTY — palette refinement: deep wine layered over charcoal, champagne only as punctuation. */
-:root {
-  --pr-bg: #100e11; --pr-bg-soft: #191216; --pr-surface: #21171d; --pr-surface-2: #2a1b23;
-  --pr-ink: #f1eae3; --pr-copy: #d0c4bb; --pr-muted: #a99a95;
-  --pr-accent: #c9a77e; --pr-accent-strong: #a9825d; --pr-wine: #762b48; --pr-rose: #d7aab8;
-  --pr-line: rgba(157,83,111,.28);
-  --fn-bg: #100e11; --fn-wine: #762b48; --fn-rose: #d7aab8; --fn-line: rgba(157,83,111,.25);
-  --avx-wine: #762b48; --avx-panel: #21171d; --avx-deep: #100e11; --avx-line: rgba(157,83,111,.26);
-  color-scheme: dark;
-}
-html[data-av-theme="light"] {
-  --pr-bg: #f0eae4; --pr-bg-soft: #e8ded9; --pr-surface: #f7f1eb; --pr-surface-2: #e7d9d8;
-  --pr-ink: #282126; --pr-copy: #51464a; --pr-muted: #706269;
-  --pr-accent: #80613f; --pr-accent-strong: #684b35; --pr-wine: #762b48; --pr-rose: #783d51;
-  --pr-line: rgba(118,43,72,.2);
-  --fn-bg: #f0eae4; --fn-wine: #762b48; --fn-rose: #783d51; --fn-line: rgba(118,43,72,.2);
-  --avx-wine: #762b48; --avx-panel: #f7f1eb; --avx-deep: #e8ded9; --avx-line: rgba(118,43,72,.2);
-  color-scheme: light;
-}
-
-/* A quiet wine undertone across the site; charcoal remains the reading ground. */
-html body, html body main { background-color: #100e11 !important; }
-html body .header {
-  background: linear-gradient(90deg,#100e11 0%,#1b1118 52%,#100e11 100%) !important;
-  border-bottom-color: rgba(157,83,111,.28) !important;
-}
-html body .nav a:hover, html body .nav a.active {
-  background: rgba(118,43,72,.19) !important; border-color: rgba(157,83,111,.22) !important;
-}
-html body :is(.home-explorer,.home-pillars,.home-trust-ribbon,.home-pathways,.academy-section,
-  .academy-faq,.academy-close,.lab-content,.source-section,.av-archive-section,
-  .av-constellation-section,.av-timeline-section,.institution-grid,.section) {
-  background-color: #151116 !important;
-}
-html body :is(.home-explorer,.home-pillars,.home-pathways,.academy-section,.lab-content,.source-section,
-  .av-archive-section,.av-constellation-section,.av-timeline-section,.institution-grid,.section) {
-  border-color: rgba(157,83,111,.22) !important;
-}
-html body :is(button,.button,.btn,.utility-btn,.fn-theme-toggle,[role="button"]) { accent-color: #8a3856; }
-html body :is(.button,.btn,.utility-btn):hover { border-color: rgba(190,119,145,.65) !important; }
-html body :is(.av-editorial-hero,.home-hero) {
-  background: linear-gradient(112deg,#1b1118 0%,#171116 54%,#100e11 100%) !important;
-  border-bottom-color: rgba(157,83,111,.24) !important;
-}
-html body .av-editorial-hero-copy h1 em, html body.av-home-editorial .home-hero h1 em {
-  color: #d7aab8 !important; background: none !important; -webkit-text-fill-color: currentColor !important;
-}
-html body :is(.av-method-note,.av-detail-question) {
-  border-left-color: #8a3856 !important; background: rgba(118,43,72,.12) !important;
-}
-html body :is(.av-field-node.is-active,.av-field-node:hover) {
-  border-color: rgba(190,119,145,.72) !important; background: linear-gradient(125deg,#713049,#2a1b23) !important;
-}
-html body ::selection { background: #762b48 !important; color: #fff7f1 !important; }
-
-/* Light mode stays warm and readable, with the same wine identity. */
-html[data-av-theme="light"] body, html[data-av-theme="light"] body main { background-color: #f0eae4 !important; }
-html[data-av-theme="light"] body .header {
-  background: linear-gradient(90deg,#f0eae4 0%,#e8dfe0 52%,#f0eae4 100%) !important;
-}
-html[data-av-theme="light"] body :is(.home-explorer,.home-pillars,.home-pathways,.academy-section,
-  .lab-content,.source-section,.av-archive-section,.av-constellation-section,
-  .av-timeline-section,.institution-grid,.section) { background-color: #f7f1eb !important; }
-html[data-av-theme="light"] body :is(.av-editorial-hero,.home-hero) {
-  background: linear-gradient(112deg,#eadfe0 0%,#f0eae4 58%,#e8ded9 100%) !important;
-}
-html[data-av-theme="light"] body .av-editorial-hero-copy h1 em,
-html[data-av-theme="light"] body.av-home-editorial .home-hero h1 em {
-  color: #783d51 !important; -webkit-text-fill-color: currentColor !important;
-}
-html[data-av-theme="light"] body ::selection { background: #762b48 !important; color: #fff7f1 !important; }
-
-
-/* AVANTY — reduce blush/pink to near zero; use ivory and restrained champagne instead. */
-:root {
-  --pr-rose: #cbbda9;
-  --fn-rose: #cbbda9;
-  --av-spectral-rose: #895064;
-}
-html[data-av-theme="light"] {
-  --pr-rose: #80613f;
-  --fn-rose: #80613f;
-  --av-spectral-rose: #762b48;
-}
-
-/* Emphasis is now warm ivory, never pink; wine remains the chromatic highlight. */
-html body h1 em,
-html body h2 em,
-html body h3 em,
-html body #home-title em,
-html body .av-editorial-hero-copy h1 em,
-html body.av-home-editorial .home-hero h1 em {
-  color: #cbbda9 !important;
-  background: none !important;
-  -webkit-text-fill-color: currentColor !important;
-}
-html body .av-editorial-hero-copy h1 em,
-html body.av-home-editorial .home-hero h1 em {
-  color: #d2c2ad !important;
-}
-html body :is(.av-method-note,.av-detail-question) {
-  border-left-color: #762b48 !important;
-  background: rgba(118,43,72,.10) !important;
-}
-html body :is(.button,.btn,.utility-btn):hover {
-  border-color: rgba(157,83,111,.62) !important;
-}
-html body :is(.av-field-node.is-active,.av-field-node:hover) {
-  border-color: rgba(157,83,111,.72) !important;
-}
-
-/* Light theme emphasis uses dark wine, not mauve. */
-html[data-av-theme="light"] body h1 em,
-html[data-av-theme="light"] body h2 em,
-html[data-av-theme="light"] body h3 em,
-html[data-av-theme="light"] body #home-title em,
-html[data-av-theme="light"] body .av-editorial-hero-copy h1 em,
-html[data-av-theme="light"] body.av-home-editorial .home-hero h1 em {
-  color: #762b48 !important;
-  -webkit-text-fill-color: currentColor !important;
-  background: none !important;
-}
-
-/* =========================================================
-   AVANTY_MINIMAL_FRAME_SYSTEM_V1
-   Moldura dupla nos heróis; filetes longos; superfícies limpas.
-   ========================================================= */
+/* AVANTY_SITEWIDE_MINIMAL_ART_DIRECTION_V2
+   Single restrained visual layer for every route.
+   Replaces accumulated ornamental frames with hierarchy, whitespace and one-line separators.
+*/
 :root{
-  --av-frame-line:rgba(211,179,139,.34);
-  --av-frame-hair:rgba(211,179,139,.14);
-  --av-frame-surface:rgba(255,255,255,.018);
-  --av-frame-divider:rgba(211,179,139,.17);
+  --av-min-bg:#100e11;
+  --av-min-surface:#171317;
+  --av-min-ink:#f1eae3;
+  --av-min-copy:#c9beb5;
+  --av-min-muted:#a39790;
+  --av-min-line:rgba(203,189,169,.16);
+  --av-min-accent:#cbbda9;
+  --av-min-wine:#762b48;
 }
 html[data-av-theme="light"]{
-  --av-frame-line:rgba(93,67,49,.34);
-  --av-frame-hair:rgba(93,67,49,.14);
-  --av-frame-surface:rgba(255,255,255,.46);
-  --av-frame-divider:rgba(93,67,49,.18);
+  --av-min-bg:#f0eae4;
+  --av-min-surface:#f7f1eb;
+  --av-min-ink:#28221f;
+  --av-min-copy:#514840;
+  --av-min-muted:#706269;
+  --av-min-line:rgba(84,56,39,.16);
+  --av-min-accent:#80613f;
+  --av-min-wine:#762b48;
 }
-html,body{max-width:100%;overflow-x:clip}
-.fn-grain,.fn-rail,.fn-runhead,.fn-folio{display:none!important}
-.fn-progress{height:1px!important;opacity:.62!important}
-html body main>section:not([class*="hero"]):not(.lab-hero){box-shadow:none!important}
-html:not([data-av-theme="light"]):not(#fn) body main>section:not([class*="hero"]):not([class*="closing"]):not([class*="final"]):not(.lab-hero){background:transparent!important;box-shadow:none!important}
-html body main>section+section{border-top:1px solid var(--av-frame-divider)}
-html body :is(.eyebrow,.home-eyebrow,.av-eyebrow,.av-academy-eyebrow)::before{width:clamp(48px,5.2vw,76px)!important;height:2px!important;opacity:.92!important}
-html body :is(.home-hero,.academy-hero,.lab-hero,.institution-hero,.currents-hero,.page-head){
- position:relative!important;isolation:isolate!important;overflow:hidden!important;border:0!important;
- border-bottom:1px solid var(--av-frame-line)!important;box-shadow:none!important;
-}
-html body :is(.home-hero,.academy-hero,.lab-hero,.institution-hero,.currents-hero,.page-head)::before{opacity:.18!important}
-html body :is(.home-hero,.academy-hero,.lab-hero,.institution-hero,.currents-hero,.page-head)::after{
- content:"";position:absolute;inset:18px;z-index:2;pointer-events:none;
- border:1px solid var(--av-frame-line);outline:1px solid var(--av-frame-hair);outline-offset:6px;
-}
-html body :is(.home-hero,.academy-hero,.lab-hero,.institution-hero,.currents-hero,.page-head)>*{position:relative;z-index:3}
-html body.av-home-editorial .home-hero{min-height:clamp(580px,calc(100svh - 72px),760px)!important}
-html body.av-home-editorial .home-hero-shell{
- box-sizing:border-box!important;width:min(calc(100% - 88px),1280px)!important;max-width:1280px!important;
- margin-inline:auto!important;padding-block:clamp(60px,8vh,90px)!important;
-}
-html body.av-home-editorial .home-hero-copy{max-width:720px!important;min-width:0!important}
-html body.av-home-editorial #home-title{max-width:760px!important;text-wrap:balance!important}
-html body.av-home-editorial .home-hero-actions{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:12px 18px!important}
-html body.av-home-editorial .av-home-artwork{
- border:1px solid var(--av-frame-line)!important;outline:1px solid var(--av-frame-hair)!important;
- outline-offset:5px!important;box-shadow:none!important;
-}
-html body.av-home-editorial .av-home-artwork img{box-shadow:none!important}
-html body :is(.home-topic-card,.card,.home-pillar,.home-path-panel,.path-card,.academy-course,
- .portrait-card,.institution-principle,.av-lab-feature,.av-studio-panel,.compare-panel,
- .article,.source-grid>article,.av-trilogy-node){
- border:1px solid var(--av-frame-hair)!important;border-radius:0!important;box-shadow:none!important;
- background-image:none!important;background-color:var(--av-frame-surface)!important;
- transition:border-color .22s ease,background-color .22s ease!important;
-}
-html body :is(.home-topic-card,.card,.home-pillar,.home-path-panel,.path-card,.academy-course,
- .portrait-card,.institution-principle,.av-lab-feature,.av-studio-panel,.compare-panel,
- .article,.source-grid>article,.av-trilogy-node):hover{
- transform:none!important;border-color:var(--av-frame-line)!important;box-shadow:none!important;
-}
-html body main figure:not([data-kind="ebook"]):not(.av-author-portrait) img{
- box-shadow:none!important;filter:sepia(.12) saturate(.88) contrast(1.04)!important;
-}
-html body :is(.home-trust-ribbon,.home-pathways,.home-final-cta){
- border-block:1px solid var(--av-frame-divider)!important;box-shadow:none!important;
-}
-html body hr{
- height:2px!important;border:0!important;
- background:linear-gradient(90deg,transparent,var(--av-frame-line) 12%,var(--av-frame-line) 88%,transparent)!important;
-}
-.av-cursor-light{
- position:fixed;left:0;top:0;z-index:45;width:340px;height:340px;margin:0;border-radius:50%;
- pointer-events:none;opacity:0;transform:translate3d(-9999px,-9999px,0);
- background:radial-gradient(circle,rgba(211,179,139,.18) 0%,rgba(113,54,76,.10) 30%,rgba(113,54,76,0) 70%);
- mix-blend-mode:soft-light;filter:blur(7px);will-change:transform,opacity;transition:opacity .32s ease;
-}
-.av-cursor-light.is-visible{opacity:.54}
-@media(max-width:760px){
- html body :is(.home-hero,.academy-hero,.lab-hero,.institution-hero,.currents-hero,.page-head)::after{inset:11px;outline-offset:3px}
- html body.av-home-editorial .home-hero{min-height:0!important}
- html body.av-home-editorial .home-hero-shell{width:calc(100% - 42px)!important;padding-block:58px 48px!important}
- html body.av-home-editorial .home-hero-actions{align-items:stretch!important}
-}
-@media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.av-cursor-light{display:none!important}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.fn-progress{transition:none!important}}
-@media(max-width:420px){
- html body :is(.home-hero,.academy-hero,.lab-hero,.institution-hero,.currents-hero,.page-head)::after{inset:8px;outline-offset:2px}
- html body.av-home-editorial .home-hero-shell{width:calc(100% - 32px)!important}
-}
-/* END AVANTY_MINIMAL_FRAME_SYSTEM_V1 */
 
-
-/* =========================================================
-   AVANTY_HOME_ACTUAL_MARKUP_FRAMES_V1
-   Applied to the real production homepage: .hero / .art / .fr / .ticker.
-   Double and triple architectural rules, editorial spacing and flat surfaces.
-   ========================================================= */
-html[data-av-page="home"] {
-  --av-home-line:rgba(211,179,139,.48);
-  --av-home-hair:rgba(211,179,139,.22);
-  --av-home-wine:rgba(113,54,76,.34);
+/* No decorative overlays, double frames, fake dashboard grids or layered shadows. */
+html body :is(.home-hero,.hero,.lab-hero,.academy-hero,.institution-hero,
+.currents-hero,.page-head,.course-hero,.av-library-head,.av-editorial-hero)::before,
+html body :is(.home-hero,.hero,.lab-hero,.academy-hero,.institution-hero,
+.currents-hero,.page-head,.course-hero,.av-library-head,.av-editorial-hero)::after{
+  content:none!important;
+  display:none!important;
+  box-shadow:none!important;
+  outline:0!important;
 }
-html[data-av-page="home"] body .hd {
-  border-top:1px solid var(--av-home-hair)!important;
-  border-bottom:2px solid var(--av-home-line)!important;
-  box-shadow:0 4px 0 rgba(211,179,139,.08)!important;
+html body :is(.home-hero,.hero,.lab-hero,.academy-hero,.institution-hero,
+.currents-hero,.page-head,.course-hero,.av-library-head,.av-editorial-hero){
+  min-height:0!important;
+  overflow:visible!important;
+  border:0!important;
+  border-bottom:1px solid var(--av-min-line)!important;
+  outline:0!important;
+  box-shadow:none!important;
+  background:var(--av-min-bg)!important;
 }
-html[data-av-page="home"] body .hero {
-  position:relative!important;
-  isolation:isolate!important;
-  overflow:hidden!important;
-  padding:clamp(56px,7vw,104px) 0 0!important;
-  border-block:1px solid var(--av-home-line)!important;
-  background:
-    linear-gradient(90deg,transparent 0 50%,rgba(211,179,139,.035) 50.05%,transparent 50.1%),
-    radial-gradient(ellipse 45% 65% at 88% 20%,rgba(113,54,76,.16),transparent 76%)!important;
-  box-shadow:inset 0 0 0 7px rgba(211,179,139,.035),inset 0 0 0 8px var(--av-home-hair)!important;
+html body :is(.home-hero-shell,.hero>.wrap,.av-editorial-hero-shell){
+  min-width:0!important;
+  max-width:1200px!important;
+  margin-inline:auto!important;
 }
-html[data-av-page="home"] body .hero::before {
-  content:"";
-  position:absolute;
-  inset:17px;
-  z-index:0;
-  pointer-events:none;
-  border:1px solid var(--av-home-line);
-  outline:1px solid var(--av-home-hair);
-  outline-offset:6px;
-  background:
-    linear-gradient(90deg,transparent 0 49.94%,rgba(211,179,139,.10) 50%,transparent 50.06%),
-    linear-gradient(0deg,transparent 0 49.92%,rgba(211,179,139,.055) 50%,transparent 50.08%);
-  opacity:.82;
-}
-html[data-av-page="home"] body .hero::after {
-  content:"AVANTY  /  IDEIAS · FONTES · INSTITUIÇÕES";
-  position:absolute;
-  right:clamp(26px,5.2vw,76px);
-  bottom:clamp(104px,11vw,160px);
-  z-index:4;
-  pointer-events:none;
-  color:rgba(211,179,139,.55);
-  font:500 9px/1.5 var(--fn-mono);
-  letter-spacing:.22em;
-  writing-mode:vertical-rl;
-  text-orientation:mixed;
-}
-html[data-av-page="home"] body .hero > .wrap,
-html[data-av-page="home"] body .hero > .ticker {
-  position:relative!important;
-  z-index:2!important;
-}
-html[data-av-page="home"] body .hero > .wrap {
-  width:min(var(--w),calc(100% - 112px))!important;
-  max-width:1440px!important;
-  padding:clamp(22px,3vw,46px)!important;
-  border:1px solid var(--av-home-hair);
-  outline:1px solid rgba(211,179,139,.08);
-  outline-offset:6px;
-  background:linear-gradient(125deg,rgba(20,13,17,.26),rgba(20,13,17,.06))!important;
-  box-shadow:inset 0 0 0 8px rgba(211,179,139,.025)!important;
-}
-html[data-av-page="home"] body .hero > .wrap::before {
-  content:"01  /  CAMPO DE INVESTIGAÇÃO";
-  position:absolute;
-  top:-12px;
-  left:24px;
-  z-index:5;
-  padding:3px 12px;
-  color:var(--av-home-line);
-  background:#13090f;
-  border-inline:1px solid var(--av-home-hair);
-  font:500 8px/1.4 var(--fn-mono);
-  letter-spacing:.2em;
-}
-html[data-av-page="home"] body .hero .eyebrow {
-  display:inline-flex!important;
-  align-items:center!important;
-  gap:16px!important;
-  padding-bottom:12px!important;
-  border-bottom:1px solid var(--av-home-hair);
-}
-html[data-av-page="home"] body .hero .eyebrow::before {
-  content:"";
-  display:inline-block;
-  width:clamp(54px,7vw,104px)!important;
-  height:2px!important;
-  background:linear-gradient(90deg,var(--av-home-line),transparent)!important;
-}
-html[data-av-page="home"] body .hero h1 {
-  max-width:12ch!important;
-  margin:clamp(24px,3.2vw,44px) 0!important;
-  font-size:clamp(3.3rem,7vw,6.8rem)!important;
-  line-height:.93!important;
-  letter-spacing:-.045em!important;
+html body :is(.home-hero,.hero,.lab-hero,.academy-hero,.institution-hero,
+.currents-hero,.page-head,.course-hero,.av-library-head,.av-editorial-hero) :is(h1,h2){
   text-wrap:balance!important;
+  text-shadow:none!important;
 }
-html[data-av-page="home"] body .hero h1 em {
-  color:#d7c4a8!important;
-  -webkit-text-fill-color:currentColor!important;
+html body :is(.home-hero,.hero,.lab-hero,.academy-hero,.institution-hero,
+.currents-hero,.page-head,.course-hero,.av-library-head,.av-editorial-hero) :is(p,.lead,.home-lead){
+  max-width:62ch!important;
+  line-height:1.75!important;
 }
-html[data-av-page="home"] body .hero .lead {
-  max-width:34em!important;
-  padding-left:20px!important;
-  border-left:2px solid var(--av-home-line);
-  color:#d7cbc0!important;
-  line-height:1.9!important;
-}
-html[data-av-page="home"] body .hero .cta {
-  align-items:center!important;
-  gap:12px!important;
-  margin-top:clamp(28px,3vw,42px)!important;
-  padding-top:18px!important;
-  border-top:1px solid var(--av-home-hair);
-}
-html[data-av-page="home"] body .hero .btn {
-  min-height:48px!important;
-  padding-inline:22px!important;
+
+/* Artwork: one image, no nested border/outline/frame stack. */
+html body :is(.av-editorial-hero-art,.av-home-artwork,.hero .art){
+  position:relative!important;
+  max-width:100%!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  outline:0!important;
   border-radius:0!important;
+  background:transparent!important;
   box-shadow:none!important;
+  transform:none!important;
+  filter:none!important;
 }
-html[data-av-page="home"] body .hero .btn.p {
-  border:1px solid var(--av-home-line)!important;
-  outline:1px solid rgba(211,179,139,.14);
-  outline-offset:4px;
+html body :is(.av-editorial-hero-art,.av-home-artwork,.hero .art)::before,
+html body :is(.av-editorial-hero-art,.av-home-artwork,.hero .art)::after,
+html body :is(.av-editorial-hero-art .fr,.av-home-artwork-frame,.hero .art .fr)::before,
+html body :is(.av-editorial-hero-art .fr,.av-home-artwork-frame,.hero .art .fr)::after{
+  content:none!important;
+  display:none!important;
 }
-html[data-av-page="home"] body .hero .btn.g {
-  border-bottom:1px solid var(--av-home-line)!important;
-}
-html[data-av-page="home"] body .hero .note {
-  gap:16px!important;
-  margin-top:28px!important;
-  padding-top:14px!important;
-  border-top:1px solid rgba(211,179,139,.12);
-  font-size:12px!important;
-  letter-spacing:.025em;
-}
-html[data-av-page="home"] body .hero .note i {
-  width:clamp(50px,7vw,100px)!important;
-  height:2px!important;
-  background:linear-gradient(90deg,var(--av-home-line),transparent)!important;
-}
-html[data-av-page="home"] body .hero .art {
-  position:relative!important;
-  margin:10px 0 18px!important;
-  padding:16px!important;
-  border:1px solid var(--av-home-line)!important;
-  outline:1px solid var(--av-home-hair)!important;
-  outline-offset:7px!important;
-  background:linear-gradient(145deg,rgba(42,19,32,.55),rgba(19,9,15,.32))!important;
-  box-shadow:0 0 0 8px rgba(211,179,139,.035),0 0 0 9px rgba(211,179,139,.12)!important;
-}
-html[data-av-page="home"] body .hero .art::before {
-  content:"";
-  position:absolute!important;
-  inset:7px!important;
-  z-index:2!important;
-  border:1px solid rgba(211,179,139,.22)!important;
-  pointer-events:none!important;
-}
-html[data-av-page="home"] body .hero .art::after {
-  content:"";
-  position:absolute!important;
-  inset:-13px!important;
-  z-index:-1!important;
-  border:1px solid rgba(211,179,139,.15)!important;
-  pointer-events:none!important;
-}
-html[data-av-page="home"] body .hero .art .fr {
-  position:relative!important;
-  z-index:1!important;
-  padding:10px!important;
-  border:1px solid var(--av-home-line)!important;
-  outline:1px solid rgba(211,179,139,.22)!important;
-  outline-offset:3px!important;
-  background:#170b11!important;
-  box-shadow:none!important;
-}
-html[data-av-page="home"] body .hero .art .fr::before {
-  content:"";
-  position:absolute;
-  inset:5px;
-  z-index:2;
-  border:1px solid rgba(211,179,139,.18);
-  pointer-events:none;
-}
-html[data-av-page="home"] body .hero .art img {
+html body :is(.av-editorial-hero-art img,.av-home-artwork img,.hero .art img){
   display:block!important;
   width:100%!important;
   height:auto!important;
-  aspect-ratio:4/3.2!important;
-  object-fit:cover!important;
-  border:1px solid rgba(211,179,139,.15);
+  max-height:480px!important;
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
   box-shadow:none!important;
-  filter:sepia(.12) saturate(.84) contrast(1.04)!important;
+  transform:none!important;
+  filter:none!important;
+  object-fit:cover!important;
 }
-html[data-av-page="home"] body .hero .art .tag {
-  top:-12px!important;
-  left:26px!important;
-  padding:6px 14px!important;
-  border:1px solid var(--av-home-line)!important;
-  outline:1px solid rgba(211,179,139,.15);
-  outline-offset:3px;
-  background:#1b0e16!important;
+html body :is(.av-editorial-hero-art figcaption,.av-home-artwork figcaption,.hero .art figcaption){
+  display:flex!important;
+  align-items:baseline!important;
+  justify-content:space-between!important;
+  flex-wrap:wrap!important;
+  gap:8px 14px!important;
+  margin:12px 0 0!important;
+  padding:10px 0 0!important;
+  border-top:1px solid var(--av-min-line)!important;
+  border-bottom:0!important;
+  outline:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  color:var(--av-min-muted)!important;
+  font-size:10px!important;
+  letter-spacing:.02em!important;
 }
-html[data-av-page="home"] body .hero .art figcaption {
-  display:grid!important;
-  grid-template-columns:1fr!important;
-  gap:6px!important;
-  margin-top:12px!important;
-  padding:14px 8px 2px!important;
-  border-top:1px solid var(--av-home-line);
-  color:#b9aaa0!important;
-  font:500 10px/1.7 var(--fn-mono)!important;
-  letter-spacing:.07em;
+html body :is(.av-editorial-hero-art figcaption a,.av-home-artwork figcaption a,.hero .art figcaption a){
+  color:var(--av-min-accent)!important;
+  text-decoration:none!important;
 }
-html[data-av-page="home"] body .hero .art figcaption strong {
-  color:#f2ece3!important;
-  font:400 21px/1.2 var(--fn-display)!important;
-  letter-spacing:0!important;
+
+/* One separator per content section; no stacked borders or inset decoration. */
+html body main>section+section,
+html body main>.sec,
+html body main .section,
+html body main .home-explorer,
+html body main .home-pillars,
+html body main .home-pathways,
+html body main .academy-section,
+html body main .lab-content,
+html body main .source-section,
+html body main .institution-grid{
+  border-top:1px solid var(--av-min-line)!important;
+  box-shadow:none!important;
 }
-html[data-av-page="home"] body .hero .art figcaption a {
-  color:#d7c4a8!important;
-  text-decoration:underline;
-  text-decoration-color:rgba(211,179,139,.4);
-  text-underline-offset:4px;
+html body main :is(.atlas,.pn,.pl,.ar figure,.home-explorer,.home-pillars,
+.home-pathways,.academy-course,.lab-feature,.av-study-studio,.av-studio-panel,
+.av-graph-stage,.av-graph-detail,.av-political-archive,.av-political-tools){
+  outline:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
 }
-html[data-av-page="home"] body .hero .ticker {
-  margin-top:clamp(42px,6vw,80px)!important;
-  padding:18px 0!important;
-  border-top:2px solid var(--av-home-line)!important;
-  border-bottom:2px solid var(--av-home-line)!important;
-  outline:1px solid var(--av-home-hair);
-  outline-offset:-6px;
-  background:linear-gradient(90deg,rgba(90,24,46,.32),rgba(19,9,15,.12) 50%,rgba(90,24,46,.32))!important;
+html body main :is(.atlas,.pn,.pl,.ar figure,.academy-course,.lab-feature,
+.av-study-studio,.av-studio-panel,.av-political-archive,.av-political-tools){
+  border-color:var(--av-min-line)!important;
+}
+html body main :is(.atlas,.pn,.pl,.ar figure,.academy-course,.lab-feature,
+.av-study-studio,.av-studio-panel,.av-political-archive,.av-political-tools){
+  background-image:none!important;
+}
+html body main :is(.atlas,.pn,.pl,.ar figure) *{
+  text-shadow:none!important;
+}
+html body :is(.header,.header-inner){
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+}
+html body :is(.nav a:hover,.nav a.active){
+  box-shadow:none!important;
+}
+html body :is(button,.button,.btn,.utility-btn,[role="button"]){
+  box-shadow:none!important;
+  text-shadow:none!important;
+}
+html body :is(button,.button,.btn,.utility-btn,[role="button"]):hover{
+  transform:none!important;
+}
+
+/* Home: retain the existing content layout, reduce ornament to a single hairline. */
+html[data-av-page="home"] body .hero{
+  padding-block:clamp(42px,6vw,76px)!important;
+  background:var(--av-min-bg)!important;
+  border-bottom:1px solid var(--av-min-line)!important;
+}
+html[data-av-page="home"] body .hero>.wrap{
+  width:min(1200px,calc(100% - 56px))!important;
+  padding:0!important;
+  outline:0!important;
+  border:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+}
+html[data-av-page="home"] body .hero>.wrap::before,
+html[data-av-page="home"] body .hero>.wrap::after{
+  content:none!important;
+  display:none!important;
+}
+html[data-av-page="home"] body .hero .art .fr{
+  padding:0!important;
+  border:0!important;
+  outline:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+html[data-av-page="home"] body .hero .art .tag{
+  position:static!important;
+  display:inline-block!important;
+  margin:0 0 10px!important;
+  padding:0!important;
+  border:0!important;
+  outline:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+html[data-av-page="home"] body .hero .ticker{
+  margin-top:clamp(28px,4vw,48px)!important;
+  padding:14px 0!important;
+  border-block:1px solid var(--av-min-line)!important;
+  outline:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
 }
 html[data-av-page="home"] body .hero .ticker::before,
-html[data-av-page="home"] body .hero .ticker::after {
-  content:"";
-  position:absolute;
-  left:0;
-  right:0;
-  height:1px;
-  background:var(--av-home-hair);
-  pointer-events:none;
+html[data-av-page="home"] body .hero .ticker::after{
+  content:none!important;
+  display:none!important;
 }
-html[data-av-page="home"] body .hero .ticker::before { top:4px; }
-html[data-av-page="home"] body .hero .ticker::after { bottom:4px; }
-html[data-av-page="home"] body .pr {
-  position:relative!important;
-  margin-top:0!important;
-  border-top:1px solid var(--av-home-line)!important;
-  border-bottom:2px solid var(--av-home-line)!important;
-  background:linear-gradient(180deg,rgba(113,54,76,.13),transparent)!important;
-  box-shadow:inset 0 0 0 7px rgba(211,179,139,.025)!important;
+html[data-av-page="home"] body .pr{
+  border-block:1px solid var(--av-min-line)!important;
+  background:transparent!important;
+  box-shadow:none!important;
 }
-html[data-av-page="home"] body .pr div {
-  border-right:1px solid var(--av-home-hair)!important;
-  padding:30px clamp(14px,2.2vw,30px)!important;
+html[data-av-page="home"] body .pr div{
+  border-right:1px solid var(--av-min-line)!important;
+  box-shadow:none!important;
 }
-html[data-av-page="home"] body .pr b {
-  font-size:clamp(30px,3.2vw,42px)!important;
+html[data-av-page="home"] body main>.sec::before{
+  content:none!important;
+  display:none!important;
 }
-html[data-av-page="home"] body main > .sec {
-  position:relative!important;
-  border-top:1px solid var(--av-home-line)!important;
-  border-bottom:1px solid var(--av-home-hair)!important;
-}
-html[data-av-page="home"] body main > .sec::before {
-  content:"";
-  position:absolute;
-  left:clamp(18px,4vw,58px);
-  right:clamp(18px,4vw,58px);
-  top:14px;
-  height:1px;
-  pointer-events:none;
-  background:linear-gradient(90deg,transparent,var(--av-home-hair) 9%,var(--av-home-hair) 91%,transparent);
-}
-html[data-av-page="home"] body .sh {
-  position:relative!important;
-  padding-top:clamp(16px,2vw,28px)!important;
-  border-top:1px solid var(--av-home-hair);
+html[data-av-page="home"] body .sh{
+  border-top:0!important;
 }
 html[data-av-page="home"] body .atlas,
 html[data-av-page="home"] body .pn,
 html[data-av-page="home"] body .pl,
 html[data-av-page="home"] body .pl a,
-html[data-av-page="home"] body .ar figure {
+html[data-av-page="home"] body .ar figure{
+  border:1px solid var(--av-min-line)!important;
+  outline:0!important;
   border-radius:0!important;
-  border:1px solid var(--av-home-hair)!important;
+  background-image:none!important;
   box-shadow:none!important;
 }
-html[data-av-page="home"] body .atlas {
-  outline:1px solid rgba(211,179,139,.12);
-  outline-offset:6px;
-  background:linear-gradient(145deg,rgba(42,19,32,.56),rgba(19,9,15,.35))!important;
+html[data-av-page="home"] body .pl{
+  padding:0!important;
 }
-html[data-av-page="home"] body .pn {
-  outline:1px solid rgba(211,179,139,.10);
-  outline-offset:5px;
-}
-html[data-av-page="home"] body .pn::after {
-  width:180px!important;
-  height:180px!important;
-  opacity:.16!important;
-}
-html[data-av-page="home"] body .pl {
-  gap:0!important;
-  padding:7px!important;
-  outline:1px solid rgba(211,179,139,.13);
-  outline-offset:5px;
-  background:rgba(211,179,139,.16)!important;
-}
-html[data-av-page="home"] body .pl a {
+html[data-av-page="home"] body .pl a{
   margin:0!important;
-  background:linear-gradient(180deg,#24111b,#160b11)!important;
-}
-html[data-av-page="home"] body .pl a:hover {
   transform:none!important;
-  background:linear-gradient(180deg,#2b1420,#180c12)!important;
 }
-html[data-av-page="home"] body .ar figure {
-  padding:12px!important;
-  outline:1px solid rgba(211,179,139,.12);
-  outline-offset:5px;
-  background:#180b12!important;
+html[data-av-page="home"] body .ar figure{
+  padding:0!important;
 }
-html[data-av-page="home"] body .ar figure img {
-  border:1px solid rgba(211,179,139,.16);
+html[data-av-page="home"] body .fin,
+html[data-av-page="home"] body .ft{
+  border:0!important;
+  border-top:1px solid var(--av-min-line)!important;
   box-shadow:none!important;
 }
-html[data-av-page="home"] body .fin {
-  border-block:1px solid var(--av-home-line)!important;
-  box-shadow:inset 0 0 0 7px rgba(211,179,139,.025)!important;
-}
-html[data-av-page="home"] body .ft {
-  border-top:2px solid var(--av-home-line)!important;
-  box-shadow:inset 0 6px 0 rgba(211,179,139,.035)!important;
-}
-@media(max-width:980px) {
-  html[data-av-page="home"] body .hero > .wrap {
-    width:calc(100% - 72px)!important;
-    padding:clamp(18px,3vw,34px)!important;
+
+@media(max-width:760px){
+  html body :is(.home-hero-shell,.hero>.wrap,.av-editorial-hero-shell){
+    width:calc(100% - 36px)!important;
   }
-  html[data-av-page="home"] body .hero::after { right:18px; bottom:110px; }
-  html[data-av-page="home"] body .hero .art { max-width:min(100%,720px); margin-inline:auto!important; }
-}
-@media(max-width:760px) {
-  html[data-av-page="home"] body .hero { padding-top:38px!important; }
-  html[data-av-page="home"] body .hero::before { inset:10px; outline-offset:3px; }
-  html[data-av-page="home"] body .hero > .wrap {
-    width:calc(100% - 42px)!important;
-    padding:24px 18px!important;
+  html body :is(.av-editorial-hero-art img,.av-home-artwork img,.hero .art img){
+    max-height:320px!important;
   }
-  html[data-av-page="home"] body .hero > .wrap::before { left:14px; font-size:7px; }
-  html[data-av-page="home"] body .hero h1 { max-width:11ch!important; font-size:clamp(3rem,12vw,4.6rem)!important; }
-  html[data-av-page="home"] body .hero::after { display:none!important; }
-  html[data-av-page="home"] body .hero .art { margin:26px 8px 18px!important; padding:10px!important; }
-  html[data-av-page="home"] body .hero .art .fr { padding:7px!important; }
-  html[data-av-page="home"] body .hero .ticker { margin-top:32px!important; }
-  html[data-av-page="home"] body .pr { grid-template-columns:1fr 1fr!important; }
-  html[data-av-page="home"] body .pr div { border-bottom:1px solid var(--av-home-hair)!important; }
-  html[data-av-page="home"] body .pr div:nth-child(2n) { border-right:0!important; }
-  html[data-av-page="home"] body .pr div:nth-last-child(-n+2) { border-bottom:0!important; }
-  html[data-av-page="home"] body main > .sec { padding-inline:0!important; }
 }
-@media(max-width:420px) {
-  html[data-av-page="home"] body .hero::before { inset:7px; }
-  html[data-av-page="home"] body .hero > .wrap { width:calc(100% - 30px)!important; padding:20px 14px!important; }
-  html[data-av-page="home"] body .hero .art { margin-inline:5px!important; }
+@media(prefers-reduced-motion:reduce){
+  html body *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
-/* END AVANTY_HOME_ACTUAL_MARKUP_FRAMES_V1 */
+/* END AVANTY_SITEWIDE_MINIMAL_ART_DIRECTION_V2 */
