@@ -98,9 +98,13 @@ const finaleJsPath=path.resolve('experiences/finale.js');
 if(!fs.existsSync(finaleJsPath))throw new Error('AVANTY finale source file is missing.');
 execFileSync(process.execPath,['--check',finaleJsPath],{stdio:'inherit'});
 const finaleJs=fs.readFileSync(finaleJsPath,'utf8');
-for(const marker of ['AVANTY_CURSOR_SPOTLIGHT_DISABLED','AVANTY_THEME_NO_INLINE_COLOR_LOCK'])
+for(const marker of ['AVANTY_CURSOR_SPOTLIGHT_ACTIVE','AVANTY_THEME_NO_INLINE_COLOR_LOCK'])
   if(!finaleJs.includes(marker))throw new Error('AVANTY finale runtime check missing '+marker);
-console.log('AVANTY_FINALE_JS_SYNTAX=OK cursor_spotlight=off theme_colors=css');
+console.log('AVANTY_FINALE_JS_SYNTAX=OK cursor_spotlight=adaptive theme_colors=css');
+const editorialArtCssSource=fs.readFileSync(path.resolve('experiences/editorial-art-direction.css'),'utf8');
+if(!editorialArtCssSource.includes('AVANTY_MINIMAL_FRAME_SYSTEM_V1'))throw new Error('AVANTY minimal frame system is missing from final visual CSS.');
+if(!editorialArtCssSource.includes('.av-cursor-light.is-visible'))throw new Error('AVANTY cursor light styles are missing.');
+
 let pages=0,headers=0,missing=[];
 const routeMeta={
 '/':{id:'home',title:'AVANTY — Ideias para compreender o mundo',h1:'Compreender o mundo começa pelas ideias.',desc:'Uma instituição intelectual independente para investigar política, filosofia, economia, história e as ideias que moldam a vida coletiva.'},
@@ -221,6 +225,21 @@ if(pages<18)throw new Error('AVANTY premium layer expected on at least 18 HTML r
 if(missing.length)throw new Error('AVANTY premium assets missing from: '+missing.join(', '));
 const libraryHtmlPath=path.join(root,'biblioteca','index.html');
 const libraryHtml=fs.readFileSync(libraryHtmlPath,'utf8');
+
+const renderedHtmlFiles=[];
+(function walkRenderedHtml(dir){
+ for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
+  const file=path.join(dir,entry.name);
+  if(entry.isDirectory()){walkRenderedHtml(file);continue;}
+  if(entry.isFile()&&entry.name.endsWith('.html'))renderedHtmlFiles.push(file);
+ }
+})(root);
+const retiredCadernoPattern=/Caderno\s+(?:de\s+autores|da\s+Oficina)|formation-notebook|data-formation-notebook|av-studio-notebook|data-studio-(?:tab|panel)=["']notebook["']/i;
+for(const file of renderedHtmlFiles){
+ const html=fs.readFileSync(file,'utf8');
+ if(retiredCadernoPattern.test(html))throw new Error('Retired Caderno UI remains in rendered route: '+path.relative(root,file));
+}
+console.log('AVANTY_CADERNO_REMOVAL=OK rendered_routes='+renderedHtmlFiles.length);
 if(/CADERNO\s+DE\s+AUTORES/i.test(libraryHtml))
  throw new Error('Retired Caderno label was reintroduced into the generated Library route.');
 const laboratoryHtmlPath=path.join(root,'laboratorio','index.html');
