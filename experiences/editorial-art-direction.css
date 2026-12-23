@@ -115,20 +115,34 @@ html body :is(.av-editorial-hero-art figcaption a,.av-home-artwork figcaption a,
   text-decoration:none!important;
 }
 
-/* One separator per content section; no stacked borders or inset decoration. */
+/* Dividers belong to outer sections only; nested content must not stack lines. */
 html body main>section+section,
-html body main>.sec,
-html body main .section,
-html body main .home-explorer,
-html body main .home-pillars,
-html body main .home-pathways,
-html body main .academy-section,
-html body main .lab-content,
-html body main .source-section,
-html body main .institution-grid{
+html[data-av-page="home"] body main>.sec{
   border-top:1px solid var(--av-min-line)!important;
   box-shadow:none!important;
 }
+html body main>section:not([class*="hero"]){
+  background-image:none!important;
+  box-shadow:none!important;
+}
+
+/* Flatten decorative surfaces without touching maps, SVG diagrams or data plots. */
+html body main :is(.home-topic-card,.card,.home-pillar,.home-path-panel,
+.av-field-node,.thinker-group,.concept-card,.path-card,.glossary-item,
+.institution-principle,.av-trilogy-node,.compare-panel,.academy-course,
+.lab-feature,.av-study-studio,.av-studio-panel,.av-graph-detail,
+.av-political-archive,.av-political-tools){
+  outline:0!important;
+  box-shadow:none!important;
+  border-radius:2px!important;
+  border-color:var(--av-min-line)!important;
+  background-image:none!important;
+}
+html body main :is(.av-atlas-map,.av-graph-stage,.av-system-stage,.av-graph-canvas),
+html body main :is(.av-atlas-map,.av-graph-stage,.av-system-stage,.av-graph-canvas) *{
+  box-shadow:none!important;
+}
+
 html body main :is(.atlas,.pn,.pl,.ar figure,.home-explorer,.home-pillars,
 .home-pathways,.academy-course,.lab-feature,.av-study-studio,.av-studio-panel,
 .av-graph-stage,.av-graph-detail,.av-political-archive,.av-political-tools){
@@ -265,5 +279,24 @@ html[data-av-page="home"] body .ft{
 }
 @media(prefers-reduced-motion:reduce){
   html body *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+
+/* Quiet shared chrome and the reading-progress indicator. */
+html body :is(.header,.header-inner){
+  background:var(--av-min-bg)!important;
+  border-bottom:1px solid var(--av-min-line)!important;
+}
+html body .fn-progress{
+  height:1px!important;
+  background:var(--av-min-accent)!important;
+  opacity:.46!important;
+  box-shadow:none!important;
+}
+html body .fn-grain,
+html body .fn-spot,
+html body .fn-rail,
+html body .fn-runhead,
+html body .fn-folio{
+  display:none!important;
 }
 /* END AVANTY_SITEWIDE_MINIMAL_ART_DIRECTION_V2 */
