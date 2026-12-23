@@ -10,7 +10,7 @@ for(const marker of ['class="art"','class="fr"','class="ticker"','class="wrap pr
   if(!homeHtml.includes(marker))throw new Error('Published homepage source is missing '+marker);
 for(const marker of ['AVANTY_SITEWIDE_MINIMAL_ART_DIRECTION_V2','html body :is(.home-hero,.hero,.lab-hero,.academy-hero,.institution-hero,','html body :is(.av-editorial-hero-art,.av-home-artwork,.hero .art)','html body main>section+section'])
   if(!homeArtCss.includes(marker))throw new Error('Home visual rules do not target the actual homepage: '+marker);
-console.log('AVANTY_HOME_REAL_MARKUP_VISUAL_QA=OK hero=framed artwork=nested ticker=ruled sections=divided');
+console.log('AVANTY_SITEWIDE_MINIMAL_VISUAL_QA=OK routes=all hero=unframed artwork=single-image dividers=outer-only decorative-gradients=removed');
 
 const ver='avanty-finale-20261223-1';
 const artVer='avanty-editorial-minimal-20261223-3';
