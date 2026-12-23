@@ -30,7 +30,7 @@ function removeTimelineSections(doc) {
 function removeSectionContainingText(doc, needle) {
  const source=doc.html, lower=source.toLowerCase(), target=lower.indexOf(needle.toLowerCase());
  if(target<0)return false;
- const mask=source.replace(/<!--[\s\S]*?-->|<(script|style)\b[\s\S]*?<\/\\1\s*>/gi,match=>' '.repeat(match.length));
+ const mask=source.replace(/<!--[\s\S]*?-->|<(script|style)\b[\s\S]*?<\/\1\s*>/gi,match=>' '.repeat(match.length));
  const openTags=/<section\b[^>]*>|<\/section\s*>/gi,stack=[];
  let token;
  while((token=openTags.exec(mask))&&token.index<target){
