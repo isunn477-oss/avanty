@@ -200,7 +200,7 @@ function walk(dir){
       html=html.replace('O antigo Acervo passa a fazer parte da Biblioteca.','A Formação integra repertório, fontes e caminhos de pesquisa.');
       html=html.replace('Acervo integrado / fontes e referências','FORMAÇÃO · FONTES E REFERÊNCIAS');
       html=html.replace('Acervo intelectual','Formação intelectual');
-      html=html.replace('Autores em perspectiva · Formação','CADERNO DE AUTORES · FORMAÇÃO');
+      html=html.replace('Autores em perspectiva · Formação','AUTORES EM PERSPECTIVA · FORMAÇÃO');
       html=html.replace('Continuar na Biblioteca ↗','Continuar na Formação ↗');
     }
 
@@ -221,6 +221,11 @@ if(pages<18)throw new Error('AVANTY premium layer expected on at least 18 HTML r
 if(missing.length)throw new Error('AVANTY premium assets missing from: '+missing.join(', '));
 const libraryHtmlPath=path.join(root,'biblioteca','index.html');
 const libraryHtml=fs.readFileSync(libraryHtmlPath,'utf8');
+if(/CADERNO\\s+DE\\s+AUTORES/i.test(libraryHtml))
+ throw new Error('Retired Caderno label was reintroduced into the generated Library route.');
+const visualQaSource=fs.readFileSync(path.resolve('experiences/visual-qa.css'),'utf8');
+if(visualQaSource.includes('formation-notebook'))
+ throw new Error('Retired formation-notebook styles remain in the visual QA stylesheet.');
 const formationFieldCount=(libraryHtml.match(/data-formation-field/g)||[]).length;
 if(formationFieldCount!==9)throw new Error('Formation map must contain exactly nine study fields; found '+formationFieldCount);
 for(const marker of ['data-formation-map','data-formation-sequence','data-formation-filter="all"','id="historia"','id="direito"','id="formation-sequence-progress-fill"','<span>Estudos</span>','<span>University</span>'])
@@ -243,7 +248,7 @@ const academyHtml=fs.readFileSync(academyHtmlPath,'utf8');
 const labTabs=[...labHtml.matchAll(/data-studio-tab="([^"]+)"/g)].map(m=>m[1]);
 const labPanels=[...labHtml.matchAll(/data-studio-panel="([^"]+)"/g)].map(m=>m[1]);
 if(labTabs.length!==8||labPanels.length!==8||new Set(labTabs).size!==8||new Set(labPanels).size!==8)
-  throw new Error('AVANTY Research Desk must have 10 unique tabs and panels.');
+  throw new Error('AVANTY Research Desk must have eight unique tabs and panels.');
 if(labTabs.some(id=>!labPanels.includes(id))||labPanels.some(id=>!labTabs.includes(id)))
   throw new Error('AVANTY Research Desk tab/panel parity failed.');
 for(const marker of ['lab-legacy-compare-head','lab-legacy-compare-panel','id="concept-a"','id="av-country-profile-results"','id="av-report-preview"'])
