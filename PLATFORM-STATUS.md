@@ -1,112 +1,79 @@
 # AVANTY — auditoria de entrega e prontidão
 
-**Atualizado:** 22/12/2026  
+**Atualizado:** 23/12/2026  
 **Branch:** `feat/avanty-platform-phase-2-postgres-drizzle-rls`  
-**HEAD auditado:** `1181ed7a4b73d78932c41ea7ea345d969e339cfb`  
+**Baseline de código auditada:** `b477e26c45d560b0564fa56609864d9f9ae92c3a`  
 **Pull request:** [#55 — plataforma AVANTY](https://github.com/isunn477-oss/avanty/pull/55)
 
-> Implementação em código, teste local, CI, Preview e integração de produção são etapas diferentes. Este relatório não confunde uma com outra.
+> Código implementado, CI aprovado, Preview READY e operação real são etapas diferentes. Este documento separa evidências de código dos requisitos externos ainda não atendidos.
 
 ## Resultado executivo
 
-A AVANTY preserva o projeto e sua stack existentes. Na sessão isolada de validação, o runtime **Node 26.15.1** executou `npm ci` e `npm run build` com **exit code 0** e confirmou **36 arquivos de teste, 92 testes aprovados, zero falhas e zero pendências**. Após a atualização para ESLint 10 e a mudança do Vitest para configuração ESM `.mts`, o **GitHub Actions #184 passou no commit `a6c37c5`**: 18 arquivos de teste, **92 testes aprovados**, OpenAPI, Prettier, lint, tipagem e build integral aprovados. Os marcadores de build da Academy, Laboratório, CMS e perfil também passaram.
+A fundação técnica da plataforma AVANTY e os módulos de autenticação, CMS, perfil, busca, notificações e Storage estão implementados no branch. O projeto editorial existente foi preservado.
 
-O workflow #183 havia falhado inicialmente por uma regra mais rigorosa do ESLint 10 sobre uma atribuição redundante no logout. Essa condição foi corrigida e #184 aprovou o código corrigido. O run #184 valida o HEAD atual do branch.
+O bloqueio do lockfile foi resolvido: `package-lock.json` npm v3 está versionado, com 171 entradas de pacote. O workflow gera e valida o lockfile somente quando ausente; nas execuções seguintes, instala dependências com `npm ci`. A Vercel também está configurada com `installCommand: npm ci --no-audit --no-fund`.
 
-O Preview Vercel do commit `008b1ac` está **`READY`**, mas antecede o HEAD atual. O deployment do HEAD `1181ed7` está **`QUEUED`**. A Vercel informou no PR que o workspace excedeu o limite de **100 deployments no dia**, com janela de liberação de aproximadamente 24 horas. O HEAD atual ainda não foi visualmente homologado; nenhuma alteração foi promovida à produção.
+**Evidências no baseline `b477e26`:**
+- GitHub Actions run **#192 — SUCCESS**: Node 26, `npm ci`, Prettier, ESLint, TypeScript, testes e build do site.
+- Testes: **18 arquivos / 92 testes aprovados**.
+- OpenAPI: **20 paths / 26 operações / 14 rotas de autenticação**.
+- Build estático: `AVANTY_BUILD_OK`.
+- Build da Academy, Laboratório, CMS, perfil e portal de acesso aprovado.
+- Auditoria HTML: 27 páginas, 71 imagens, zero IDs duplicados, controles e referências ARIA validados.
+- Vercel Preview: deployment **READY** no commit `b477e26`, ID `dpl_F9eeYrRo1oDQAT9kMwijZtqtEJGa`.
 
-**Conclusão:** a base e os módulos editoriais/conta estão substancialmente implementados e o CI atual está verde. A plataforma completa ainda não está pronta para produção.
+**Preview:** https://avanty-4ddq9df1x-synesis4.vercel.app
 
-## Auditoria dos 11 requisitos
-
-| Requisito | Situação atual | O que falta |
-|---|---|---|
-| 1. Arquitetura | Implementada em código e documentação | Validação integrada em ambientes reais |
-| 2. Performance | Não comprovada | Lighthouse mobile, LCP/INP/CLS p75, bundle budget e carga |
-| 3. Interface | Parcial | Auditoria WCAG 2.2 AA, teclado, contraste, temas e estados em todas as rotas |
-| 4. SEO | Parcial | Auditar sitemap, hreflang, JSON-LD, canonical, redirects e 404 por rota |
-| 5. Backend/dados | Base implementada | Filas duráveis, retries operacionais, webhooks idempotentes e banco real |
-| 6. Contas | Parcial | Supabase Auth real, SMTP, OAuth/MFA reais e WebAuthn/passkeys |
-| 7. Módulos | Parcial | E-commerce, pagamentos, admin/auditoria completos, e-mail/push |
-| 8. Segurança | Parcial | Rate limit distribuído, WAF, anti-DDoS, pentest e auditoria externa |
-| 9. LGPD | Pendente/parcial | Consentimento, exportação, exclusão e retenção testados |
-| 10. Testes | CI #180 aprovado | E2E browser, WCAG manual, carga e segurança externa |
-| 11. Infraestrutura | Parcial | Supabase, backups/restore, RPO/RTO, observabilidade, alertas e rollback |
+A inspeção visual manual por navegador não foi concluída nesta execução: o navegador de pesquisa não conseguiu abrir o domínio do Preview. Os gates automatizados de estrutura e build passaram, mas isso não substitui a homologação visual e funcional.
 
 ## Módulos implementados no branch
 
-### Fundação, banco e identidade
-- TypeScript strict, Zod, Vercel Functions, Problem Details, OpenAPI 3.1, ESLint, Prettier, Vitest e GitHub Actions.
-- PostgreSQL/Drizzle, migrations versionadas, RBAC/RLS e runner com checksum, transação e advisory lock.
-- Cadastro, login, sessão, renovação, confirmação, recuperação, senha, logout, OAuth e MFA em código.
-- Sessão cifrada em cookie HttpOnly; tokens de sessão não são gravados no Web Storage.
+### Fundação e segurança de aplicação
+- TypeScript strict, Zod, Vercel Functions, respostas Problem Details e OpenAPI 3.1.
+- PostgreSQL/Drizzle, migrations SQL versionadas, RBAC/RLS e runner com checksum, transação e advisory lock.
+- Cookies de sessão cifrados e HttpOnly; tokens não são persistidos no Web Storage.
+- CSP, HSTS, headers de segurança, validação de payload e verificações de Origin/CSRF.
 
-### Conteúdo, perfil e busca
-- CMS com rascunho, revisão, publicação, arquivamento e histórico de versões.
-- Perfil em `/conta/perfil/` e busca full-text em conteúdo publicado.
-- Notificações internas com eventos editoriais, paginação, contador de não lidas, marcação de leitura, RLS e destinatário imutável.
-- Upload privado de avatar integrado ao perfil; referência do objeto vinculada à conta e URL temporária para visualização/remover.
+### Identidade e experiência de conta
+- Cadastro, login, leitura/renovação de sessão, confirmação, recuperação, alteração de senha, logout e handlers de OAuth/MFA.
+- Perfil privado com autorização server-side e referência de avatar em Storage privado.
 
-### Storage
-- Bucket `avanty-private` não público, limite de 5 MiB, allowlist JPEG/PNG/WebP e RLS por pasta UUID.
-- APIs para intenção de upload e download assinado temporário.
-- Cliente valida assinatura básica do arquivo; isso não substitui inspeção de MIME/conteúdo no servidor.
+### Conteúdo e descoberta
+- CMS com rascunho, revisão, publicação, arquivamento e histórico imutável de revisões.
+- Busca full-text restrita a conteúdo publicado.
+- Notificações internas com isolamento de usuário, paginação e marcação de leitura.
+- Storage privado com bucket não público, limite de 5 MiB, allowlist JPEG/PNG/WebP, RLS por pasta UUID e URLs assinadas temporárias.
 
-**Limite:** notificações e Storage foram testados com PGlite/mocks. Nenhuma migration foi aplicada a um projeto Supabase real; upload binário, download, CORS e isolamento precisam de homologação real.
+### Site editorial existente
+- Pipeline preserva 27 páginas; 18 rotas canônicas auditadas.
+- Academy, Biblioteca, Laboratório, Atlas, Instituição e portal de acesso preservados no build.
+- QA estrutural de navegação, tema, CSS/JS, assets, sitemap, headings e acessibilidade automatizada aprovado.
 
-## Evidências confirmadas
+## Bloqueadores reais de produção
 
-| Verificação | Resultado |
-|---|---|
-| GitHub Actions #180 | **Success** no HEAD `e3ba8a8` |
-| Arquivos de teste no CI | 18 aprovados; 92 testes aprovados |
-| Teste local completo | Node 26.15.1, `npm ci` + `npm run build` com exit 0; 36 arquivos / 92 testes / zero falhas no checkout `ff1c0a8`; CI #184 atual: 18 arquivos / 92 testes |
-| OpenAPI | `AVANTY_OPENAPI=OK paths=20 operations=26 authRoutes=14` |
-| Prettier | Aprovado |
-| ESLint | Aprovado |
-| TypeScript | Aprovado |
-| Build estático | `AVANTY_BUILD_OK` |
-| Academy | `AVANTY_ACADEMY_BUILD_OK` |
-| Laboratório | `AVANTY_LAB_BUILD_INTEGRITY=OK` |
-| CMS | `AVANTY_CMS_BUILD=OK` |
-| Perfil | `AVANTY_PROFILE_BUILD=OK` |
-| Vercel | Preview `008b1ac` READY; deployment do HEAD `1181ed7` QUEUED por quota diária (100 deployments) |
-| Produção | Não alterada |
+A consulta de variáveis do projeto Vercel retornou **zero variáveis configuradas** e zero variáveis ocultas de produção. Portanto, nenhuma integração externa pode ser considerada ativa ou homologada.
 
-**Lockfile:** `package-lock.json` foi gerado somente dentro do sandbox de validação; `npm ci` passou com ele, mas o arquivo **não foi versionado** no branch. Portanto, a instalação reproduzível foi comprovada em sandbox, mas ainda não está garantida para todos os clones. O CI do branch ainda usa `npm install`. A atualização de ESLint 10.17.0, `@eslint/js` 10.0.1 e `typescript-eslint` 8.76.0 está versionada e aprovada pelo CI #184.
+1. **Supabase e banco real:** provisionar projeto; cadastrar URL, publishable/anon key, segredo de sessão e conexões de banco na Vercel; aplicar as seis migrations; validar backup e rollback.
+2. **Autenticação real:** configurar e-mail transacional/SMTP, domínio e DNS de remetente, callbacks OAuth e MFA; testar confirmação, recuperação, renovação e revogação com contas reais distintas.
+3. **RLS e Storage real:** testar isolamento entre usuários em banco Supabase real; validar upload binário, MIME/conteúdo, limite de tamanho, download assinado, CORS e remoção.
+4. **Módulos de produto ainda ausentes:** comércio e pagamentos completos, pedidos, estoque, carrinho, cupons, frete, reembolsos e webhooks; administração operacional integral e trilha de auditoria completa.
+5. **Operação:** filas duráveis, retry/dead-letter, e-mail/push, rate limiting distribuído, WAF, observabilidade, alertas, backups e restauração com RPO/RTO definidos.
+6. **Privacidade e conformidade:** consentimento, exportação/exclusão e retenção LGPD; auditoria de segurança/pentest, WCAG 2.2 AA, E2E em navegador, carga, Lighthouse e Web Vitals.
+7. **Lançamento:** homologação final, revisão e aprovação da PR, merge deliberado, configuração de produção e smoke tests.
 
-## Bloqueadores externos
+## Estado da publicação
 
-1. Provisionar Supabase para homologação e produção e configurar URL, anon/publishable key e segredo de sessão na Vercel.
-2. Configurar `DATABASE_URL` e `DATABASE_MIGRATION_URL`; aplicar migrations e validar rollback.
-3. Testar RLS com contas reais distintas, incluindo negações de acesso cruzado a perfis, notificações e arquivos.
-4. Configurar Supabase Auth, SMTP, domínio e SPF/DKIM/DMARC; cadastrar callbacks OAuth e MFA e testar recuperação/revogação.
-5. Testar upload binário real, validação MIME/conteúdo, download assinado, CORS e limites de tamanho.
-6. Resolver o limite Vercel `build-rate-limit`, gerar Preview do HEAD e fazer inspeção visual/funcional.
-7. Configurar logs, alertas, uptime, erros, Web Vitals, backups e restauração real; definir RPO/RTO e plano de incidentes.
-8. Executar E2E, acessibilidade, segurança, carga e smoke tests antes de produção.
+- [x] Lockfile v3 versionado.
+- [x] CI usa `npm ci` e passou no baseline.
+- [x] Build Vercel do baseline em `READY`.
+- [x] Módulos de base implementados e cobertos pelos testes existentes.
+- [ ] Inspeção visual manual do Preview.
+- [ ] Projeto Supabase real e variáveis de ambiente.
+- [ ] Migrations aplicadas e RLS testado com usuários reais.
+- [ ] SMTP/OAuth/MFA/Storage homologados.
+- [ ] Comércio, pagamentos e administração integral.
+- [ ] Segurança operacional, backups, observabilidade, LGPD e testes externos.
+- [ ] Aprovação e merge da PR.
+- [ ] Publicação de produção e smoke tests.
 
-## Fases ainda não entregues
-
-- **Comércio/pagamentos:** catálogo, estoque, carrinho, cupons, frete, pedidos, reembolsos, Pix/cartão/assinaturas e webhooks.
-- **Administração:** gestão operacional completa, gestão de usuários e trilha de auditoria integral.
-- **Comunicação:** SMTP/e-mail transacional, push, outbox, worker, retry e dead-letter.
-- **IA:** orçamento de custo, prompt-injection defense, isolamento e fallback.
-- **PWA/i18n/LGPD:** offline, instalação, localização de datas/moedas, consentimento, exportação, exclusão e retenção.
-- **Lançamento:** Lighthouse mobile ≥90, métricas Core Web Vitals p75, WCAG 2.2 AA, pentest, testes de carga e restore testado.
-
-## Gates de liberação
-
-- [x] Arquitetura e mapa de rotas documentados.
-- [x] Fundação, CMS, perfil, busca, notificações e Storage implementados em código.
-- [x] Build local completo e 92 testes aprovados no snapshot auditado.
-- [x] GitHub Actions #180 aprovado no HEAD atual.
-- [ ] Versionar `package-lock.json` e migrar CI para `npm ci` (prova local com lockfile transitório passou; CI atual ainda usa `npm install`).
-- [ ] Preview Vercel do HEAD atual em `READY` e inspeção visual (deployment em fila por quota diária da Vercel).
-- [ ] Supabase real, migrations aplicadas e RLS com contas reais.
-- [ ] Serviços externos, backups, observabilidade e segurança operacional configurados.
-- [ ] Lighthouse, WCAG, E2E, carga e restauração aprovados.
-- [ ] Revisão, aprovação e merge da PR.
-- [ ] Deploy de produção e smoke tests.
-
-**Conclusão:** o CI do HEAD está verde, mas AVANTY não está integralmente concluída nem liberada para lançamento. Não promover a branch até fechar os gates externos e de produção.
+**Conclusão:** a base técnica e o Preview estão validados no baseline acima. AVANTY ainda não está pronta para produção: faltam serviços externos reais, módulos de produto não implementados e gates de operação. A produção não foi alterada; a PR permanece aberta.
