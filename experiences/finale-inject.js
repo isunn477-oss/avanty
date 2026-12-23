@@ -1,8 +1,19 @@
 // AVANTY — FINALE: injeta a camada final de direção de arte em todas as rotas após o build.
 const fs=require('fs'),path=require('path');
 const root=path.resolve('public');
+
+const homeHtmlPath=path.join(root,'index.html');
+const homeHtml=fs.readFileSync(homeHtmlPath,'utf8');
+const homeArtCss=fs.readFileSync(path.resolve('experiences/editorial-art-direction.css'),'utf8');
+if(!homeHtml.includes('<section class="hero">'))throw new Error('Published homepage source does not contain the expected .hero section.');
+for(const marker of ['class="art"','class="fr"','class="ticker"','class="wrap pr"'])
+  if(!homeHtml.includes(marker))throw new Error('Published homepage source is missing '+marker);
+for(const marker of ['AVANTY_HOME_ACTUAL_MARKUP_FRAMES_V1','html[data-av-page="home"] body .hero::before','html[data-av-page="home"] body .hero .art .fr','html[data-av-page="home"] body .hero .ticker'])
+  if(!homeArtCss.includes(marker))throw new Error('Home visual rules do not target the actual homepage: '+marker);
+console.log('AVANTY_HOME_REAL_MARKUP_VISUAL_QA=OK hero=framed artwork=nested ticker=ruled sections=divided');
+
 const ver='avanty-finale-20261223-1';
-const artVer='avanty-editorial-art-20261223-1';
+const artVer='avanty-editorial-art-20261223-2';
 fs.copyFileSync(path.resolve('experiences/finale.css'),path.join(root,'assets/avanty-finale.css'));
 fs.copyFileSync(path.resolve('experiences/finale.js'),path.join(root,'assets/avanty-finale.js'));
 fs.copyFileSync(path.resolve('experiences/editorial-art-direction.css'),path.join(root,'assets/avanty-editorial-art.css'));

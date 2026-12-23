@@ -105,6 +105,7 @@ const editorialArtCssSource=fs.readFileSync(path.resolve('experiences/editorial-
 if(!editorialArtCssSource.includes('AVANTY_MINIMAL_FRAME_SYSTEM_V1'))throw new Error('AVANTY minimal frame system is missing from final visual CSS.');
 if(!editorialArtCssSource.includes('.av-cursor-light.is-visible'))throw new Error('AVANTY cursor light styles are missing.');
 
+
 let pages=0,headers=0,missing=[];
 const routeMeta={
 '/':{id:'home',title:'AVANTY — Ideias para compreender o mundo',h1:'Compreender o mundo começa pelas ideias.',desc:'Uma instituição intelectual independente para investigar política, filosofia, economia, história e as ideias que moldam a vida coletiva.'},
