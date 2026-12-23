@@ -1,4 +1,6 @@
+import { console } from "node:console";
 import { readdir } from "node:fs/promises";
+import process from "node:process";
 import path from "node:path";
 
 const API_ROOT = path.resolve("api");
