@@ -1,10 +1,10 @@
-import { console } from "node:console";
 import { readdir } from "node:fs/promises";
 import process from "node:process";
 import path from "node:path";
 
 const API_ROOT = path.resolve("api");
 const MAX_SERVERLESS_FUNCTIONS = 12;
+const NEWLINE = String.fromCharCode(10);
 
 async function collectFunctions(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
@@ -25,15 +25,15 @@ async function collectFunctions(directory) {
 const functions = (await collectFunctions(API_ROOT)).sort();
 
 if (functions.length > MAX_SERVERLESS_FUNCTIONS) {
-  console.error(
+  process.stderr.write(
     "AVANTY_SERVERLESS_FUNCTION_LIMIT=FAILED " +
-      "functions=" + functions.length + " limit=" + MAX_SERVERLESS_FUNCTIONS,
+      "functions=" + functions.length + " limit=" + MAX_SERVERLESS_FUNCTIONS + NEWLINE,
   );
-  for (const file of functions) console.error(" - " + file);
+  for (const file of functions) process.stderr.write(" - " + file + NEWLINE);
   process.exit(1);
 }
 
-console.log(
+process.stdout.write(
   "AVANTY_SERVERLESS_FUNCTION_LIMIT=OK " +
-    "functions=" + functions.length + " limit=" + MAX_SERVERLESS_FUNCTIONS,
+    "functions=" + functions.length + " limit=" + MAX_SERVERLESS_FUNCTIONS + NEWLINE,
 );
