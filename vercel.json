@@ -66,6 +66,7 @@
       "destination": "/api/v1/auth?__avanty_auth_route=$1"
     }
   ],
+  "installCommand": "npm ci --no-audit --no-fund",
   "buildCommand": "npm run build",
   "outputDirectory": "public",
   "cleanUrls": false,
