@@ -1,6 +1,6 @@
 # AVANTY — Plataforma, arquitetura e plano de entrega
 
-**Status:** Fases 0–3 implementadas e verificadas localmente. Fase 2 validada em PostgreSQL embutido; Fase 3 validada com provedor simulado. Supabase externo ainda aguarda provisionamento, credenciais e testes com contas reais.  
+**Status verificado em 22/12/2026:** fases 0–5B com implementação de código e testes automatizados; fases 6–9 ainda ausentes ou parciais. As cinco migrations SQL e os módulos de identidade, CMS, perfil, busca, notificações e Storage foram exercitados em PGlite/mocks. Supabase externo, credenciais, e-mail transacional e homologação com contas reais permanecem pendentes.  
 **Aplicação:** site editorial AVANTY existente.  
 **Produção:** https://avanty-chi.vercel.app.  
 **Repositório:** isunn477-oss/avanty.
@@ -134,14 +134,14 @@ Essas métricas são metas, não resultados declarados. A validação exige Ligh
 |---|---|---|
 | 0 | Arquitetura e diagnóstico | Desenho, rotas, entidades, integrações |
 | 1 | TypeScript strict, ambiente, API base, testes, CI | **Concluída:** format, lint, tipos, testes e build estático aprovados |
-| 2 | PostgreSQL, Drizzle, migrações, repositórios, RLS | **Código e testes PGlite aprovados;** falta aplicar e testar no Supabase provisionado |
-| 3 | Contas, cookies e integração Supabase Auth | **Código e 32 testes automatizados aprovados;** OAuth, MFA, passkeys e validação externa pendentes |
-| 4 | CMS e governança editorial | Rascunho, preview, revisão e publicação |
-| 5 | Perfil e busca (5A); notificações e arquivos (5B) | Perfil/RLS e pesquisa pública implementados; armazenamento e entrega ainda pendentes |
-| 6 | E-commerce, pedidos e pagamentos | Sandbox, webhook, idempotência e reconciliação |
-| 7 | Administração e auditoria | RBAC servidor e logs de negócio |
-| 8 | IA, filas, PWA, i18n e LGPD | Quotas, retry, fallback, consentimento e exclusão |
-| 9 | Segurança, performance e lançamento | Lighthouse, WCAG, carga, backup/restore e rollback |
+| 2 | PostgreSQL, Drizzle, cinco migrations SQL, repositórios e RLS | **Código e testes PGlite aprovados;** falta aplicar e testar no Supabase provisionado |
+| 3 | Contas, cookies e integração Supabase Auth | **Handlers de cadastro, login, sessão, recuperação, OAuth e MFA implementados e testados com provedor simulado;** passkeys não implementadas e integração externa pendente |
+| 4 | CMS e governança editorial | **Código implementado:** rascunho, revisão, publicação, arquivamento, histórico, RBAC/RLS e UI de administração editorial; Supabase real pendente |
+| 5 | Perfil e busca (5A); notificações e arquivos privados (5B) | **5A e código de 5B implementados e testados:** perfil, busca, notificações, upload e Storage privado; Supabase real e entrega de e-mail transacional ainda pendentes |
+| 6 | E-commerce, pedidos e pagamentos | **Não implementada:** catálogo comercial, carrinho, checkout, pedidos, estoque, pagamentos, webhooks, reembolsos e reconciliação |
+| 7 | Administração e auditoria | **Parcial:** RBAC e administração editorial implementados; gestão integral de usuários/pedidos e trilha de auditoria completa pendentes |
+| 8 | IA, filas, PWA, i18n e LGPD | **Não implementada de forma integral:** AI Gateway, filas duráveis, PWA, i18n, consentimento, exportação, exclusão e retenção ainda pendentes |
+| 9 | Segurança, performance e lançamento | **Parcial:** headers, CSP, Origin/CSRF e testes automatizados implementados; pentest, WAF/rate limit distribuído, Lighthouse, WCAG 2.2 AA, carga e backup/restore pendentes |
 
 Nenhuma fase seguinte começa até o gate da fase atual passar.
 
@@ -173,7 +173,7 @@ Backups, teste de restauração, RPO/RTO e alertas de custo serão definidos ant
 - A migração foi testada no PGlite com casos de RLS, histórico, visibilidade pública, bloqueio de publicação pelo editor, publicação pelo admin e proteção da autoria. **Não foi aplicada em Supabase externo.**
 
 ### Gate de qualidade
-GitHub Actions em Node 26: Prettier, ESLint, TypeScript strict, **55 testes em 10 arquivos** e build estático completo passaram no commit `be42d6ee24545dca56b9210736a59bec5d5ab4cf`, com workflow read-only e sem etapa de autoformatação. O log de build confirma `AVANTY_ACCESS_PORTAL=OK` e `AVANTY_CMS_BUILD=OK`; o HEAD atual `4f86585f4c7823cf85eda168a054a6a36943362b` acrescenta apenas documentação.
+GitHub Actions em Node 26: no HEAD documental `10df81c`, a execução **#195 passou com 18 arquivos / 92 testes**, OpenAPI, Prettier, ESLint, TypeScript e build estático integral. O build confirmou `AVANTY_BUILD_OK`, 27 páginas, 71 imagens auditadas e zero IDs duplicados. A revisão seguinte do workflow exige checkout do merge ref da PR para testar a união com a `main`, e não somente o head da branch.
 
 ### Limitações externas ainda abertas
 - Projeto Supabase real, migrações externas e testes com duas contas reais.
@@ -191,4 +191,4 @@ GitHub Actions em Node 26: Prettier, ESLint, TypeScript strict, **55 testes em 1
 - `GET /api/v1/search`: pesquisa full-text em conteúdo publicado, com filtros por tipo/idioma, limite e offset. A busca usa `plainto_tsquery`, vetor gerado com pesos por título/resumo/corpo e índice GIN parcial para registros publicados.
 - O endpoint de pesquisa executa sob o papel `anon` e não expõe rascunhos, mesmo quando a consulta contém termos presentes em conteúdo não publicado.
 - A URL do Supabase exige HTTPS; HTTP só é aceito para hosts locais em desenvolvimento.
-- Notificações, Supabase Storage, URLs assinadas, upload e entrega de e-mail continuam na subfase 5B. A Fase 5 como um todo não está concluída.
+- **5B — notificações e Storage:** tabelas, políticas RLS, gatilhos editoriais, endpoints de notificações, bucket privado `avanty-private`, allowlist MIME/tamanho, upload/download assinados e integração de avatar estão implementados e cobertos por testes automatizados. **Não foram homologados em Supabase externo.** Envio de e-mail transacional/Resend e push continuam pendentes; portanto a fase 5 está implementada em código, mas não homologada operacionalmente.
