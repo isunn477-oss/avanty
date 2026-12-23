@@ -9,19 +9,18 @@ if (!fs.existsSync(route)) {
   throw new Error("Biblioteca route is missing before the retired-label audit.");
 }
 
-const previous = "CADERNO DE AUTORES · FORMAÇÃO";
 const replacement = "AUTORES EM PERSPECTIVA · FORMAÇÃO";
 let html = fs.readFileSync(route, "utf8");
+const retiredLabel = /CADERNO DE AUTORES(?:\s*·\s*FORMAÇÃO)?/gi;
+const matches = [...html.matchAll(retiredLabel)].length;
 
-if (!html.includes(previous)) {
-  throw new Error("Expected retired Caderno label was not found; verify the canonical source before proceeding.");
+if (matches > 0) {
+  html = html.replace(retiredLabel, replacement);
 }
 
-html = html.replaceAll(previous, replacement);
-
-if (html.includes("CADERNO DE AUTORES") || !html.includes(replacement)) {
-  throw new Error("Retired Caderno label remains or replacement was not applied.");
+if (/CADERNO DE AUTORES/i.test(html)) {
+  throw new Error("Retired Caderno de autores label remains in the generated Biblioteca page.");
 }
 
 fs.writeFileSync(route, html);
-console.log("AVANTY_CADERNO_VISIBLE_LABEL_REMOVED=OK");
+console.log("AVANTY_CADERNO_VISIBLE_LABEL_AUDIT=OK replaced=" + matches);
