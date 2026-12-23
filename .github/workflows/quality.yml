@@ -7,7 +7,7 @@ on:
     branches: [main]
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: quality-${{ github.event.pull_request.number || github.ref }}
@@ -15,7 +15,6 @@ concurrency:
 
 jobs:
   quality:
-    if: github.actor != 'github-actions[bot]'
     name: Types, lint, tests and site build
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -25,7 +24,7 @@ jobs:
         with:
           repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
           ref: ${{ github.event.pull_request.head.ref || github.ref }}
-          persist-credentials: true
+          persist-credentials: false
 
       - name: Configure Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -33,27 +32,7 @@ jobs:
           node-version: 26
           package-manager-cache: false
 
-      - name: Bootstrap and commit npm lockfile
-        env:
-          TARGET_BRANCH: ${{ github.event.pull_request.head.ref || github.ref_name }}
-          PR_HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
-        run: |
-          set -euo pipefail
-          if [ ! -f package-lock.json ]; then
-            npm install --package-lock-only --ignore-scripts --no-audit --no-fund --lockfile-version=3
-            node --input-type=module -e "import fs from 'node:fs'; const pkg=JSON.parse(fs.readFileSync('package.json','utf8')); const lock=JSON.parse(fs.readFileSync('package-lock.json','utf8')); if(lock.lockfileVersion!==3) throw new Error('Expected npm lockfileVersion 3'); if(lock.name!==pkg.name||lock.version!==pkg.version) throw new Error('Lockfile package identity mismatch'); for(const section of ['dependencies','devDependencies','optionalDependencies']) for(const [name,version] of Object.entries(pkg[section]??{})) if(lock.packages?.['']?.[section]?.[name]!==version) throw new Error('Lockfile mismatch: '+section+'.'+name); console.log('AVANTY_LOCKFILE_BOOTSTRAP=OK');"
-            if [ "${GITHUB_EVENT_NAME}" = "pull_request" ] && [ "${PR_HEAD_REPO}" != "${GITHUB_REPOSITORY}" ]; then
-              echo "::notice::Lockfile generated for fork validation only; write access is intentionally not requested."
-            else
-              git config user.name "github-actions[bot]"
-              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-              git add package-lock.json
-              git commit -m "chore: add reproducible npm lockfile"
-              git push origin "HEAD:${TARGET_BRANCH}"
-            fi
-          fi
-
-      - name: Install dependencies reproducibly
+      - name: Install locked dependencies
         run: npm ci --no-audit --no-fund
 
       - name: Verify and build the complete site
