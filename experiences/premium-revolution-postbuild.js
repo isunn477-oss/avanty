@@ -102,8 +102,9 @@ for(const marker of ['AVANTY_CURSOR_SPOTLIGHT_ACTIVE','AVANTY_THEME_NO_INLINE_CO
   if(!finaleJs.includes(marker))throw new Error('AVANTY finale runtime check missing '+marker);
 console.log('AVANTY_FINALE_JS_SYNTAX=OK cursor_spotlight=adaptive theme_colors=css');
 const editorialArtCssSource=fs.readFileSync(path.resolve('experiences/editorial-art-direction.css'),'utf8');
-if(!editorialArtCssSource.includes('AVANTY_MINIMAL_FRAME_SYSTEM_V1'))throw new Error('AVANTY minimal frame system is missing from final visual CSS.');
-if(!editorialArtCssSource.includes('.av-cursor-light.is-visible'))throw new Error('AVANTY cursor light styles are missing.');
+if(!editorialArtCssSource.includes('AVANTY_SITEWIDE_MINIMAL_ART_DIRECTION_V2'))throw new Error('AVANTY sitewide minimal art direction is missing from final visual CSS.');
+const finaleCssSource=fs.readFileSync(path.resolve('experiences/finale.css'),'utf8');
+if(!finaleCssSource.includes('.av-cursor-light.is-visible'))throw new Error('AVANTY cursor light styles are missing from the core final CSS.');
 
 
 let pages=0,headers=0,missing=[];
