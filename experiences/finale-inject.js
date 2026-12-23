@@ -6,7 +6,7 @@ const homeHtmlPath=path.join(root,'index.html');
 const homeHtml=fs.readFileSync(homeHtmlPath,'utf8');
 const homeArtCss=fs.readFileSync(path.resolve('experiences/editorial-art-direction.css'),'utf8');
 if(!homeHtml.includes('<section class="hero">'))throw new Error('Published homepage source does not contain the expected .hero section.');
-for(const marker of ['class="art"','class="fr"','class="ticker"','class="pr"'])
+for(const marker of ['class="art"','class="fr"','class="ticker"','class="wrap pr"'])
   if(!homeHtml.includes(marker))throw new Error('Published homepage source is missing '+marker);
 for(const marker of ['AVANTY_HOME_ACTUAL_MARKUP_FRAMES_V1','html[data-av-page="home"] body .hero::before','html[data-av-page="home"] body .hero .art .fr','html[data-av-page="home"] body .hero .ticker'])
   if(!homeArtCss.includes(marker))throw new Error('Home visual rules do not target the actual homepage: '+marker);
