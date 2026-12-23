@@ -33,7 +33,7 @@ A sequência completa de build foi executada localmente no ambiente de compilaç
 - Navegação: cinco rótulos, cinco ícones e 85 links auditados.
 - QA da nova direção minimalista: `routes=all`, hero sem moldura, imagem simples, divisores apenas externos.
 
-A compilação também conferiu 27 páginas HTML e a inclusão única do novo asset nas cinco rotas principais, com um H1 por rota.
+A compilação também conferiu 27 páginas HTML e a inclusão única do novo asset nas cinco rotas principais, com um H1 por rota. O estado de código validado foi consolidado no commit-base `86952eaa3b0c4e0328bb7c7202a0d718b532e82b` e no registro de auditoria atualizado deste release.
 
 ## Pendências e limites
 
