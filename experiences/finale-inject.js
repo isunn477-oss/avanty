@@ -2,7 +2,7 @@
 const fs=require('fs'),path=require('path');
 const root=path.resolve('public');
 const ver='avanty-finale-20261223-1';
-const artVer='avanty-editorial-art-20261223-1';
+const artVer='avanty-editorial-art-20261223-2';
 fs.copyFileSync(path.resolve('experiences/finale.css'),path.join(root,'assets/avanty-finale.css'));
 fs.copyFileSync(path.resolve('experiences/finale.js'),path.join(root,'assets/avanty-finale.js'));
 fs.copyFileSync(path.resolve('experiences/editorial-art-direction.css'),path.join(root,'assets/avanty-editorial-art.css'));
