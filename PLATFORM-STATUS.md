@@ -1,87 +1,88 @@
 # AVANTY — checklist de implementação, integração e prontidão
 
-**Verificado:** 22/12/2026 (horário de Brasília)  
+**Verificação:** 22/12/2026 (horário de Brasília)  
 **Branch:** `feat/avanty-platform-phase-2-postgres-drizzle-rls`  
-**HEAD da auditoria:** `10df81c07e76e3a3597f04d72cc9a32e9c8785a4`  
-**PR:** [#55 — plataforma AVANTY](https://github.com/isunn477-oss/avanty/pull/55)  
-**Main verificada:** `0c83ed78a353074bf26e110d557508b7b192f141`
+**HEAD sincronizado:** `d08531b0551286bcc9124998ce1b2c64430623d3`  
+**Main incorporada:** `0c83ed78a353074bf26e110d557508b7b192f141`  
+**PR:** [#55 — plataforma AVANTY](https://github.com/isunn477-oss/avanty/pull/55)
 
-> Este checklist distingue implementação no repositório, validação automatizada, homologação externa e publicação. Um build verde não comprova integração real com serviços sem credenciais.
+> Este checklist separa implementação no repositório, validação automatizada, homologação externa e publicação. Um build verde não comprova integração real com serviços sem credenciais.
 
-## Resultado executivo
+## Veredito
 
-A fundação técnica e os módulos centrais das fases 0–5B estão implementados no branch e passam pelos testes automatizados existentes. As fases comerciais e operacionais 6–9 permanecem ausentes ou parciais. A branch está 25 commits atrás da `main`, mas o GitHub atualmente informa que a PR pode ser mesclada. O CI foi ajustado para testar o merge ref da PR e validar a árvore combinada.
+A fundação técnica e os módulos das fases 0–5B estão implementados em código. A branch foi sincronizada com a `main` atual por um merge commit; o GitHub confirma `behind_by=0` e a PR continua `mergeable`. O CI #199 validou o merge ref com 92 testes e build completo. O antigo recurso Caderno foi removido do Laboratório, seus controles legados são bloqueados por guardas de build e o rótulo editorial “CADERNO DE AUTORES” é substituído por “AUTORES EM PERSPECTIVA”.
+
+As fases 6–9 não estão completas. A consulta autenticada ao Vercel continua retornando zero variáveis de ambiente e zero variáveis ocultas de produção. Portanto, a plataforma ainda não está homologada para operação integral.
 
 ## Checklist por fase
 
 | Fase | Escopo | Estado verificado |
 |---|---|---|
-| 0 | Arquitetura e diagnóstico | Implementada e documentada |
-| 1 | TypeScript strict, API base, validação, CI e build | Concluída; CI #195: 18 arquivos / 92 testes aprovados |
+| 0 | Arquitetura e diagnóstico | Concluída e documentada |
+| 1 | TypeScript strict, API base, validação, CI e build | Concluída; CI #199 aprovado |
 | 2 | PostgreSQL, Drizzle, migrations, repositórios e RBAC/RLS | Código concluído; **cinco migrations SQL**; testes PGlite aprovados; Supabase externo pendente |
 | 3 | Contas, sessão server-side, OAuth e MFA | Handlers implementados e testados com provedor simulado; credenciais e homologação reais pendentes; passkeys não implementadas |
-| 4 | CMS e governança editorial | Implementada no código: rascunho, revisão, publicação, arquivo, versões, permissões e UI editorial; banco real pendente |
-| 5A | Perfil e busca | Implementada no código e coberta por testes |
-| 5B | Notificações e Storage privado | Implementados no código e cobertos por testes; Supabase real e e-mail transacional/push pendentes |
+| 4 | CMS e governança editorial | Código implementado: rascunho, revisão, publicação, arquivamento, versões, RBAC/RLS e UI editorial; banco real pendente |
+| 5A | Perfil e busca | Implementados e cobertos por testes automatizados |
+| 5B | Notificações e Storage privado | Implementados e testados; Supabase real, e-mail transacional e push pendentes |
 | 6 | Comércio, pagamentos, pedidos, estoque e webhooks | Não implementada |
-| 7 | Administração integral e auditoria | Parcial: RBAC e CMS editorial existem; gestão operacional completa e trilha de auditoria pendentes |
+| 7 | Administração integral e auditoria | Parcial: RBAC e CMS editorial existem; gestão operacional de usuários/pedidos e trilha de auditoria completa pendentes |
 | 8 | IA, filas duráveis, PWA, i18n e LGPD integral | Não implementada de forma integral |
-| 9 | Segurança operacional, performance e lançamento | Parcial: hardening e testes de código existentes; pentest, WAF/rate limit distribuído, WCAG 2.2 AA, Lighthouse, carga, backup/restore pendentes |
+| 9 | Segurança operacional, performance e lançamento | Parcial: CSP/headers/Origin/CSRF e testes de código existentes; pentest, WAF/rate limit distribuído, WCAG 2.2 AA, Lighthouse, carga e backup/restore pendentes |
 
-## Evidências técnicas verificadas
+## Evidências atuais
 
-- `package-lock.json` npm lockfile v3 está versionado; `npm ci --no-audit --no-fund` passou em CI e no build Vercel.
-- O GitHub Actions foi endurecido: `contents: read`, `persist-credentials: false`, sem auto-commit do bot.
-- **Correção de CI:** o workflow agora usa o checkout padrão do evento. Em `pull_request`, isso testa o merge ref GitHub (branch + base `main`), não somente a branch isolada.
-- CI #195 no commit `10df81c`: 18 arquivos de teste, 92 testes aprovados; OpenAPI, Prettier, ESLint, TypeScript e build integral aprovados.
-- OpenAPI: 20 paths, 26 operações, 14 rotas de autenticação.
-- Build: `AVANTY_BUILD_OK`; 27 páginas; 18 rotas canônicas; 71 imagens; zero IDs HTML duplicados; controles nomeados e referências ARIA aprovados.
-- Vercel Preview do commit `10df81c`: `READY` em https://avanty-g8xs0778a-synesis4.vercel.app.
-- Produção atual da `main`: `READY` em https://avanty-chi.vercel.app, commit `0c83ed7`. Esta execução não publicou nem modificou produção.
-- Revisão da PR #55: aberta, não mesclada; sem review threads ou reviews registrados; `mergeable=true` na última consulta.
+- `package-lock.json` npm v3 está versionado; GitHub Actions e Vercel usam `npm ci`.
+- GitHub Actions com `contents: read`, `persist-credentials: false` e sem auto-commit do bot.
+- Checkout padrão do workflow usa `refs/pull/55/merge`; a execução valida a árvore integrada, não apenas a branch isolada.
+- **GitHub Actions #199: SUCCESS**, job `Types, lint, tests and site build`, merge ref `ce391a4f6dcf6280b00dfdf7e5db88a42b0af29b`.
+- **18 arquivos / 92 testes aprovados**; OpenAPI 20 paths / 26 operações / 14 rotas de autenticação; Prettier, ESLint, TypeScript e build completo aprovados.
+- Build: `AVANTY_BUILD_OK`; 27 páginas; 18 rotas canônicas; 71 imagens; zero IDs HTML duplicados.
+- Laboratório: `AVANTY_RESEARCH_DESK_TABS=8`, `AVANTY_LAB_BUILD_INTEGRITY=OK tabs=8 panels=8`.
+- Remoção Caderno: `AVANTY_CADERNO_VISIBLE_LABEL_AUDIT=OK replaced=1`; o rótulo CADERNO DE AUTORES foi substituído no build por AUTORES EM PERSPECTIVA. Guardas negativas bloqueiam os antigos controles, CSS e rotinas.
+- A expressão “Cadernos do cárcere” permanece somente como título bibliográfico da obra de Antonio Gramsci, não como ferramenta ou opção do site.
+- Comparação Git atual: merge base é o HEAD da `main` `0c83ed7`; `behind_by=0`. A branch contém a `main` atual.
+- PR #55: aberta, não mesclada, `mergeable=true`; sem reviews ou review threads registrados.
+- Produção da `main`: `READY` em https://avanty-chi.vercel.app. Nenhuma publicação em produção foi feita nesta execução.
+- Preview da branch sincronizada: deployment `dpl_8uXMYyL3STabhM2ywbFsMx864R1a`, commit `d08531b`; estado `BUILDING` na última consulta. O Preview anterior do código `10df81c` estava `READY`.
 
-## Verificação específica da remoção do Caderno
+## Pendências externas e módulos ausentes
 
-- Na `main` atual, os oito separadores e painéis do Research Desk estão na ordem definida: comparar, pergunta, referência, foco, briefing, hipótese, perfil de país e relatório.
-- `build.sh` mantém verificações negativas para impedir que rotinas, CSS e controles antigos de Caderno/coleções reapareçam no bundle do Laboratório.
-- A rotina antiga `initFormationNotebook` é removida do bundle legado durante o build; os marcadores `formation-notebook` também são bloqueados pela auditoria.
-- Na experiência de pensadores, “Cadernos do cárcere” aparece apenas como título bibliográfico da obra de Antonio Gramsci, não como ferramenta ou opção do site.
-- A PR #55 não altera `build.sh`, `experiences/research-desk.js` nem `experiences/av-experiences.js`; o merge de três vias deve preservar as alterações correspondentes que já estão na `main`. O CI atualizado deve confirmar o resultado combinado.
+A consulta ao projeto Vercel retornou **zero variáveis de ambiente e zero variáveis ocultas de produção**.
 
-## Bloqueadores externos e módulos ainda não entregues
-
-A consulta autenticada ao projeto Vercel retornou **zero variáveis de ambiente e zero variáveis ocultas de produção**. Consequentemente, não há evidência de integração externa operacional.
-
-1. Provisionar Supabase de desenvolvimento/preview/produção; configurar URL, chave pública, segredo de sessão e conexões PostgreSQL.
-2. Aplicar as cinco migrations existentes no Supabase e executar `db:status`; testar RLS, rollback e isolamento com contas reais distintas.
-3. Configurar Supabase Auth, templates de e-mail, SMTP/Resend, SPF/DKIM/DMARC, callbacks OAuth Google/GitHub, MFA e redirect allowlist; validar recuperação, renovação e revogação.
-4. Homologar Storage externo com arquivos reais: MIME/conteúdo, tamanho, upload, URLs assinadas, CORS e isolamento por usuário.
-5. Implementar comércio: produtos/variantes, carrinho, checkout, pedidos, inventário, cupons/frete, integração Mercado Pago, webhooks idempotentes, reembolsos e reconciliação.
-6. Implementar administração de usuários/pedidos e trilha de auditoria integral.
+1. Provisionar Supabase e cadastrar URL, chave pública, segredo de sessão e conexões PostgreSQL nos ambientes adequados.
+2. Aplicar as cinco migrations no Supabase e executar `db:status`; testar rollback, RLS e isolamento entre contas reais.
+3. Configurar Supabase Auth, templates, SMTP/Resend, SPF/DKIM/DMARC, callbacks OAuth, MFA e allowlist de redirect.
+4. Homologar Storage real com upload binário, MIME/conteúdo, tamanho, CORS, URLs assinadas e isolamento entre usuários.
+5. Implementar catálogo comercial, variantes, carrinho, checkout, pedidos, estoque, cupons/frete, Mercado Pago, webhooks idempotentes, reembolsos e reconciliação.
+6. Implementar administração operacional de usuários/pedidos e trilha de auditoria integral.
 7. Implementar e operar e-mail transacional, push, filas/retries/dead-letter e observabilidade.
 8. Implementar AI Gateway, PWA, i18n e governança LGPD integral (consentimento, exportação, exclusão, retenção e solicitações do titular).
-9. Configurar rate limiting distribuído, WAF, backups e testes de restauração; definir RPO/RTO e alertas.
-10. Fazer pentest, E2E real em navegador, teste de carga, WCAG 2.2 AA, Lighthouse/Web Vitals e inspeção visual manual.
-11. Revisar o resultado combinado com a `main` e o CI do merge ref; somente depois aprovar e mesclar a PR. Publicação de produção e smoke tests precisam ser uma etapa deliberada separada.
+9. Configurar rate limiting distribuído, WAF, backups, restauração, RPO/RTO e alertas.
+10. Realizar pentest, E2E real em navegador, carga, WCAG 2.2 AA, Lighthouse/Web Vitals e inspeção visual manual.
+11. Aprovar a PR e executar o merge deliberadamente; depois realizar publicação controlada e smoke tests. Esses passos permanecem separados da validação automatizada.
 
 ## Estado dos itens
 
 - [x] Base TypeScript/Zod/API/OpenAPI.
-- [x] CI read-only e instalação reproduzível com `npm ci`.
+- [x] Lockfile v3 e instalação reproduzível com `npm ci`.
+- [x] Workflow de CI endurecido e checkout do merge ref.
 - [x] Cinco migrations SQL, Drizzle, runner com checksum e testes PGlite.
-- [x] Código de autenticação e sessão server-side, OAuth/MFA handlers.
-- [x] CMS e RBAC/RLS em código.
-- [x] Perfil e busca full-text.
+- [x] Código de autenticação, sessão server-side, OAuth/MFA handlers.
+- [x] CMS, RBAC/RLS, perfil e busca full-text em código.
 - [x] Notificações internas e Storage privado em código.
-- [x] Build estrutural das 27 páginas e teste automatizado de acessibilidade HTML básica.
-- [x] Remoção e guardas contra retorno do antigo Caderno verificadas na `main`.
-- [ ] CI do merge ref após o ajuste de checkout do workflow.
-- [ ] Sincronização/revisão final da PR contra a `main` (25 commits posteriores).
-- [ ] Provisionar/configurar Supabase e homologar as migrations em banco real.
+- [x] Build estrutural das 27 páginas e auditoria HTML básica.
+- [x] Branch sincronizada com a `main`; zero commits atrás.
+- [x] CI #199 aprovou a árvore integrada com 92/92 testes.
+- [x] Remoção do Caderno e dos controles antigos; oito abas do Laboratório verificadas.
+- [x] Rótulo “CADERNO DE AUTORES” removido do HTML gerado.
+- [ ] Preview do commit sincronizado concluir deployment em `READY`.
+- [ ] Inspeção visual manual do Preview e testes E2E em navegador.
+- [ ] Provisionar Supabase e homologar migrations/RLS em banco real.
 - [ ] Homologar Auth/OAuth/MFA/SMTP/Storage com provedores reais.
 - [ ] Comércio, pagamentos, operação administrativa e auditoria integral.
 - [ ] IA, filas, PWA, i18n e LGPD integral.
-- [ ] Pentest, WAF/rate limit distribuído, backups/restore, observabilidade, E2E, carga, WCAG e Web Vitals.
-- [ ] Aprovação e merge deliberado; publicação controlada e smoke tests.
+- [ ] Pentest, WAF/rate limit distribuído, backups/restore, observabilidade, carga, WCAG e Web Vitals.
+- [ ] Aprovação/merge da PR e publicação controlada.
 
-**Conclusão:** as fases 0–5B estão implementadas em código, mas não homologadas em provedores reais. As fases 6–9 não estão completas. A plataforma não está 100% concluída nem pronta para lançamento integral. O site de produção atual continua `READY`; a PR permanece aberta e não mesclada.
+**Conclusão:** a base técnica 0–5B está implementada e testada em ambiente automatizado/simulado; a branch está sincronizada e a integração com a `main` passou no CI. O antigo Caderno foi retirado do Laboratório e o rótulo visível de Caderno de Autores foi corrigido. As fases 6–9 e as integrações reais continuam pendentes. A produção atual segue intacta e `READY`; a PR #55 permanece aberta.
