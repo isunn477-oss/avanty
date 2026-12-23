@@ -137,3 +137,75 @@ export async function supabaseRestRequest<T>(
 
   return (await parseProviderResponse(response)) as T;
 }
+
+
+export async function supabaseRpcRequest<T>(
+  config: SupabaseConfig,
+  functionName: string,
+  body: unknown,
+  accessToken: string,
+): Promise<T> {
+  if (!/^[a-z][a-z0-9_]{1,63}$/.test(functionName)) {
+    throw new SupabaseConfigurationError();
+  }
+
+  let response: Response;
+  try {
+    response = await fetch(new URL("/rest/v1/rpc/" + functionName, config.url), {
+      method: "POST",
+      headers: {
+        apikey: config.anonKey,
+        Authorization: "Bearer " + accessToken,
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(10_000),
+    });
+  } catch {
+    throw new SupabaseRequestError(503, "provider_unavailable");
+  }
+
+  return (await parseProviderResponse(response)) as T;
+}
+
+export async function supabaseServiceRpcRequest<T>(
+  functionName: string,
+  body: unknown,
+  source: Record<string, string | undefined> = process.env,
+): Promise<T> {
+  if (!/^[a-z][a-z0-9_]{1,63}$/.test(functionName)) {
+    throw new SupabaseConfigurationError();
+  }
+
+  const baseUrl = source.AVANTY_SUPABASE_URL;
+  const serviceRoleKey = source.AVANTY_SUPABASE_SERVICE_ROLE_KEY;
+  if (!baseUrl || !serviceRoleKey) throw new SupabaseConfigurationError();
+
+  let parsedUrl: URL;
+  try {
+    parsedUrl = new URL(baseUrl);
+  } catch {
+    throw new SupabaseConfigurationError();
+  }
+  if (parsedUrl.protocol !== "https:") throw new SupabaseConfigurationError();
+
+  let response: Response;
+  try {
+    response = await fetch(new URL("/rest/v1/rpc/" + functionName, parsedUrl), {
+      method: "POST",
+      headers: {
+        apikey: serviceRoleKey,
+        Authorization: "Bearer " + serviceRoleKey,
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(10_000),
+    });
+  } catch {
+    throw new SupabaseRequestError(503, "provider_unavailable");
+  }
+
+  return (await parseProviderResponse(response)) as T;
+}

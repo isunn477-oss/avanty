@@ -31,6 +31,22 @@
     {
       "name": "Search",
       "description": "Pesquisa em conteúdo publicado."
+    },
+    {
+      "name": "Commerce",
+      "description": "Catálogo, carrinho e criação de checkout."
+    },
+    {
+      "name": "Payments",
+      "description": "Confirmação de pagamentos via webhook autenticado."
+    },
+    {
+      "name": "Privacy",
+      "description": "Consentimentos e solicitações de titulares."
+    },
+    {
+      "name": "Administration",
+      "description": "Consultas operacionais restritas por permissão."
     }
   ],
   "paths": {
@@ -1274,6 +1290,484 @@
           }
         }
       }
+    },
+    "/api/v1/commerce": {
+      "get": {
+        "tags": [
+          "Commerce"
+        ],
+        "operationId": "getCommerce",
+        "summary": "Consultar catálogo público ou carrinho da conta",
+        "description": "Sem view=cart retorna apenas produtos ativos. Com view=cart exige sessão e retorna somente o carrinho da própria conta.",
+        "parameters": [
+          {
+            "name": "view",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "cart"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Catálogo ou carrinho."
+          },
+          "400": {
+            "description": "Consulta inválida."
+          },
+          "401": {
+            "description": "Sessão necessária para o carrinho."
+          },
+          "503": {
+            "description": "Serviço indisponível."
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Commerce"
+        ],
+        "operationId": "addCartItem",
+        "summary": "Adicionar uma variante ao carrinho",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Origin",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "variantId"
+                ],
+                "properties": {
+                  "variantId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "quantity": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 20,
+                    "default": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Item adicionado."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "403": {
+            "description": "Origem rejeitada."
+          },
+          "404": {
+            "description": "Variante indisponível."
+          },
+          "409": {
+            "description": "Conflito ao atualizar carrinho."
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Commerce"
+        ],
+        "operationId": "removeCartItem",
+        "summary": "Remover uma variante do carrinho",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Origin",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "variantId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resultado da remoção."
+          },
+          "400": {
+            "description": "Identificador inválido."
+          },
+          "401": {
+            "description": "Sessão necessária."
+          },
+          "403": {
+            "description": "Origem rejeitada."
+          }
+        }
+      }
+    },
+    "/api/v1/checkout": {
+      "post": {
+        "tags": [
+          "Commerce"
+        ],
+        "operationId": "createCheckout",
+        "summary": "Criar pedido idempotente e preferência de pagamento",
+        "description": "O servidor calcula preços e reserva estoque a partir do banco. O cliente nunca envia valores monetários nem pode marcar um pedido como pago.",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Origin",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 128
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Checkout já criado para a mesma chave de idempotência."
+          },
+          "201": {
+            "description": "Checkout criado."
+          },
+          "400": {
+            "description": "Chave de idempotência inválida."
+          },
+          "401": {
+            "description": "Sessão necessária."
+          },
+          "403": {
+            "description": "Origem rejeitada."
+          },
+          "409": {
+            "description": "Pedido não pode mais ser pago."
+          },
+          "503": {
+            "description": "Provedor ou serviços externos não configurados."
+          }
+        }
+      }
+    },
+    "/api/v1/webhooks/mercado-pago": {
+      "post": {
+        "tags": [
+          "Payments"
+        ],
+        "operationId": "receiveMercadoPagoWebhook",
+        "summary": "Validar notificação e reconciliar estado do pagamento",
+        "description": "Valida x-signature e x-request-id, consulta o pagamento diretamente ao Mercado Pago e delega a transição de pedido a uma RPC exclusiva de service_role.",
+        "parameters": [
+          {
+            "name": "data.id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9]+$"
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-signature",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-request-id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Notificação processada ou duplicada."
+          },
+          "204": {
+            "description": "Notificação não relacionada a pagamento ignorada."
+          },
+          "400": {
+            "description": "Identificador de pagamento inválido."
+          },
+          "401": {
+            "description": "Assinatura inválida."
+          },
+          "503": {
+            "description": "Integração externa indisponível."
+          }
+        }
+      }
+    },
+    "/api/v1/privacy": {
+      "get": {
+        "tags": [
+          "Privacy"
+        ],
+        "operationId": "getPrivacyRecords",
+        "summary": "Consultar consentimentos e solicitações da própria conta",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Histórico privado de consentimentos e solicitações."
+          },
+          "401": {
+            "description": "Sessão necessária."
+          },
+          "503": {
+            "description": "Serviço indisponível."
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Privacy"
+        ],
+        "operationId": "createPrivacyRecord",
+        "summary": "Registrar consentimento ou solicitação de titular",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Origin",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "type",
+                      "purpose",
+                      "policyVersion",
+                      "granted"
+                    ],
+                    "properties": {
+                      "type": {
+                        "const": "consent"
+                      },
+                      "purpose": {
+                        "type": "string"
+                      },
+                      "policyVersion": {
+                        "type": "string"
+                      },
+                      "granted": {
+                        "type": "boolean"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "type",
+                      "requestType"
+                    ],
+                    "properties": {
+                      "type": {
+                        "const": "request"
+                      },
+                      "requestType": {
+                        "type": "string",
+                        "enum": [
+                          "export",
+                          "deletion"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Registro criado ou solicitação pendente recuperada."
+          },
+          "400": {
+            "description": "Dados inválidos."
+          },
+          "401": {
+            "description": "Sessão necessária."
+          },
+          "403": {
+            "description": "Origem rejeitada."
+          },
+          "409": {
+            "description": "Solicitação não registrada."
+          }
+        }
+      }
+    },
+    "/api/v1/admin/audit": {
+      "get": {
+        "tags": [
+          "Administration"
+        ],
+        "operationId": "getAdminAudit",
+        "summary": "Consultar trilha de auditoria",
+        "description": "Exige a permissão audit.read e retorna uma página recente de eventos.",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Eventos auditáveis."
+          },
+          "401": {
+            "description": "Sessão necessária."
+          },
+          "403": {
+            "description": "Permissão insuficiente."
+          },
+          "503": {
+            "description": "Serviço indisponível."
+          }
+        }
+      }
+    },
+    "/api/v1/admin/orders": {
+      "get": {
+        "tags": [
+          "Administration"
+        ],
+        "operationId": "getAdminOrders",
+        "summary": "Consultar pedidos para operação administrativa",
+        "description": "Exige a permissão orders.read; usuários comuns não recebem pedidos de outras contas.",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Pedidos e itens."
+          },
+          "401": {
+            "description": "Sessão necessária."
+          },
+          "403": {
+            "description": "Permissão insuficiente."
+          },
+          "503": {
+            "description": "Serviço indisponível."
+          }
+        }
+      }
     }
   },
   "components": {
@@ -2340,6 +2834,89 @@
           "expiresIn": {
             "type": "integer",
             "const": 300
+          }
+        }
+      },
+      "CommerceVariant": {
+        "type": "object",
+        "required": [
+          "productId",
+          "slug",
+          "productName",
+          "variantId",
+          "variantName",
+          "sku",
+          "unitPriceMinor",
+          "currency",
+          "inventory"
+        ],
+        "properties": {
+          "productId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "productName": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "variantId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "variantName": {
+            "type": "string"
+          },
+          "sku": {
+            "type": "string"
+          },
+          "unitPriceMinor": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "inventory": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "CheckoutResult": {
+        "type": "object",
+        "required": [
+          "orderId",
+          "amountMinor",
+          "currency",
+          "checkoutUrl",
+          "status"
+        ],
+        "properties": {
+          "orderId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "amountMinor": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "checkoutUrl": {
+            "type": "string",
+            "format": "uri"
+          },
+          "status": {
+            "type": "string",
+            "const": "pending_payment"
           }
         }
       }

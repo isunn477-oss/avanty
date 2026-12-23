@@ -1,6 +1,6 @@
 # AVANTY — Plataforma, arquitetura e plano de entrega
 
-**Status verificado em 22/12/2026:** fases 0–5B com implementação de código e testes automatizados; fases 6–9 ainda ausentes ou parciais. As cinco migrations SQL e os módulos de identidade, CMS, perfil, busca, notificações e Storage foram exercitados em PGlite/mocks. Branch sincronizada com a `main`; CI #199 passou no merge ref. Supabase externo, credenciais, e-mail transacional e homologação com contas reais permanecem pendentes.  
+**Status verificado em 22/12/2026:** fases 0–5B com implementação de código e testes automatizados; fases 6–9 parciais; a Fase 6 recebeu implementação base nesta atualização. As seis migrations SQL e os módulos de identidade, CMS, perfil, busca, notificações e Storage foram exercitados em PGlite/mocks. Branch sincronizada com a `main`; CI #199 passou no merge ref. Supabase externo, credenciais, e-mail transacional e homologação com contas reais permanecem pendentes.  
 **Aplicação:** site editorial AVANTY existente.  
 **Produção:** https://avanty-chi.vercel.app.  
 **Repositório:** isunn477-oss/avanty.
@@ -41,7 +41,7 @@ As URLs atuais são preservadas; novas áreas são adicionadas sem alterar os en
 | Comércio | /loja/, /produto/[slug]/, /carrinho/, /checkout/, /pedidos/[id]/ | Híbrida |
 | Privacidade | /privacidade/, /cookies/, /termos/ | Estática e versionada |
 | Sistema | /404, /offline/, /sitemap.xml, /robots.txt | Estática |
-| API | /api/v1/health, /api/v1/auth/*, /api/v1/profile, /api/v1/search, /api/v1/content/* | Dinâmica |
+| API | /api/v1/health, /api/v1/auth/*, /api/v1/profile, /api/v1/search, /api/v1/content/*, /api/v1/commerce, /api/v1/checkout, /api/v1/webhooks/mercado-pago, /api/v1/privacy, /api/v1/admin/audit, /api/v1/admin/orders | Dinâmica |
 | API (futuras) | /api/v1/users/*, /api/v1/orders/*, /api/v1/payments/*, /api/v1/admin/* | Dinâmica |
 
 ## 3. Domínios e modelo de dados
@@ -138,9 +138,9 @@ Essas métricas são metas, não resultados declarados. A validação exige Ligh
 | 3 | Contas, cookies e integração Supabase Auth | **Handlers de cadastro, login, sessão, recuperação, OAuth e MFA implementados e testados com provedor simulado;** passkeys não implementadas e integração externa pendente |
 | 4 | CMS e governança editorial | **Código implementado:** rascunho, revisão, publicação, arquivamento, histórico, RBAC/RLS e UI de administração editorial; Supabase real pendente |
 | 5 | Perfil e busca (5A); notificações e arquivos privados (5B) | **5A e código de 5B implementados e testados:** perfil, busca, notificações, upload e Storage privado; Supabase real e entrega de e-mail transacional ainda pendentes |
-| 6 | E-commerce, pedidos e pagamentos | **Não implementada:** catálogo comercial, carrinho, checkout, pedidos, estoque, pagamentos, webhooks, reembolsos e reconciliação |
-| 7 | Administração e auditoria | **Parcial:** RBAC e administração editorial implementados; gestão integral de usuários/pedidos e trilha de auditoria completa pendentes |
-| 8 | IA, filas, PWA, i18n e LGPD | **Não implementada de forma integral:** AI Gateway, filas duráveis, PWA, i18n, consentimento, exportação, exclusão e retenção ainda pendentes |
+| 6 | E-commerce, pedidos e pagamentos | **Parcial em código:** catálogo, carrinho, checkout idempotente, reserva de estoque, preferência Mercado Pago, webhook HMAC e RPC de confirmação. Faltam credenciais, Supabase real, reembolsos, conciliação e liberação de reservas expiradas |
+| 7 | Administração e auditoria | **Parcial:** endpoints com permissão para ler pedidos e auditoria; gestão integral de usuários/pedidos, mutações operacionais e trilha de auditoria completa pendentes |
+| 8 | IA, filas, PWA, i18n e LGPD | **Parcial:** histórico de consentimento, pedidos de exportação/exclusão e outbox persistente; falta worker e processamento LGPD, além de AI Gateway, PWA e i18n |
 | 9 | Segurança, performance e lançamento | **Parcial:** headers, CSP, Origin/CSRF e testes automatizados implementados; pentest, WAF/rate limit distribuído, Lighthouse, WCAG 2.2 AA, carga e backup/restore pendentes |
 
 Nenhuma fase seguinte começa até o gate da fase atual passar.
@@ -192,3 +192,14 @@ GitHub Actions em Node 26: a execução **#199 passou no merge ref `ce391a4`**, 
 - O endpoint de pesquisa executa sob o papel `anon` e não expõe rascunhos, mesmo quando a consulta contém termos presentes em conteúdo não publicado.
 - A URL do Supabase exige HTTPS; HTTP só é aceito para hosts locais em desenvolvimento.
 - **5B — notificações e Storage:** tabelas, políticas RLS, gatilhos editoriais, endpoints de notificações, bucket privado `avanty-private`, allowlist MIME/tamanho, upload/download assinados e integração de avatar estão implementados e cobertos por testes automatizados. **Não foram homologados em Supabase externo.** Envio de e-mail transacional/Resend e push continuam pendentes; portanto a fase 5 está implementada em código, mas não homologada operacionalmente.
+
+
+## Incremento técnico — Fase 6 e governança operacional (23/12/2026)
+
+A sexta migration cria catálogo e variantes, carrinho, pedidos, snapshots de itens, eventos de pagamento, logs de auditoria, consentimentos, solicitações de privacidade e outbox. O checkout é criado por função PostgreSQL SECURITY DEFINER executável por usuários autenticados, usa auth.uid(), lê valores exclusivamente do banco, reserva estoque em transação e aplica idempotência por usuário. O status do pedido não é gravável pelo cliente.
+
+A API de commerce permite consultar itens ativos, manter carrinho próprio e iniciar checkout. A integração Mercado Pago gera a preferência no servidor. O webhook aplica a validação HMAC-SHA256 documentada pelo provedor, busca o pagamento com credencial do servidor e confirma apenas quando pedido, moeda e valor conferem. A função de reconciliação e a atualização de preferência são exclusivas do papel service_role, com eventos repetidos deduplicados.
+
+A administração recebe endpoints de leitura de pedidos e auditoria, ambos com verificação de permissões orders.read e audit.read. A privacidade recebe endpoints para consultar histórico, registrar consentimentos e abrir solicitações de exportação/exclusão. O processo efetivo de exportação/exclusão, o worker de outbox, entrega de notificações, reembolsos, conciliação, expiração/liberação automática de estoque, Supabase externo e credenciais continuam pendentes.
+
+O contrato OpenAPI foi ampliado para 26 paths e 35 operações. A nova migration, os endpoints e os novos testes ainda precisam passar pelo CI após o commit e ser aplicados em um projeto de homologação antes de qualquer promoção para produção.

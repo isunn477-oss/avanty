@@ -49,6 +49,12 @@ const expectedMethods = new Map([
   ["/api/v1/search", ["get"]],
   ["/api/v1/notifications", ["get", "patch"]],
   ["/api/v1/uploads", ["get", "post"]],
+  ["/api/v1/commerce", ["get", "post", "delete"]],
+  ["/api/v1/checkout", ["post"]],
+  ["/api/v1/webhooks/mercado-pago", ["post"]],
+  ["/api/v1/privacy", ["get", "post"]],
+  ["/api/v1/admin/audit", ["get"]],
+  ["/api/v1/admin/orders", ["get"]],
   ["/api/v1/notifications", ["get", "patch"]],
   ...[...declaredAuthRoutes].map((route) => {
     const isReadOnly =
