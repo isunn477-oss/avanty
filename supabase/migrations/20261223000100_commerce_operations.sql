@@ -26,7 +26,7 @@ create table public.product_variants (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   constraint product_variants_price_nonnegative check (price_minor between 0 and 9007199254740991),
-  constraint product_variants_currency_format check (currency ~ '^[A-Z]{3}$'),
+  constraint product_variants_currency_format check (currency = 'BRL'),
   constraint product_variants_inventory_nonnegative check (inventory >= 0),
   constraint product_variants_name_length check (length(trim(name)) between 1 and 120)
 );
@@ -65,7 +65,7 @@ create table public.orders (
   updated_at timestamptz not null default now(),
   constraint orders_status_check check (status in ('pending_payment', 'paid', 'payment_failed', 'cancelled', 'refunded')),
   constraint orders_total_positive check (total_minor between 1 and 9007199254740991),
-  constraint orders_currency_format check (currency ~ '^[A-Z]{3}$'),
+  constraint orders_currency_format check (currency = 'BRL'),
   constraint orders_idempotency_unique unique (user_id, idempotency_key),
   constraint orders_preference_unique unique (mp_preference_id),
   constraint orders_payment_unique unique (payment_id)
@@ -291,6 +291,9 @@ begin
      or p_idempotency_key !~ '^[A-Za-z0-9._:-]+$' then
     raise exception 'AVANTY invalid idempotency key' using errcode = '22023';
   end if;
+
+  -- Serialize checkout attempts for the same account before the idempotency lookup.
+  perform 1 from public.carts c where c.user_id = v_user_id for update;
 
   select o.id into v_existing_id
   from public.orders o

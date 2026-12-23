@@ -23,18 +23,29 @@ function failure(request: Request, title: string, status: number, code: string):
 }
 
 export async function handleMercadoPagoWebhook(request: Request): Promise<Response> {
-  if (request.method !== "POST") return failure(request, "Method not allowed", 405, "METHOD_NOT_ALLOWED");
+  if (request.method !== "POST") {
+    return failure(request, "Method not allowed", 405, "METHOD_NOT_ALLOWED");
+  }
 
   const url = new URL(request.url);
   const notificationType = url.searchParams.get("type");
+
   if (notificationType && notificationType !== "payment") {
-    return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
+    return new Response(null, {
+      status: 204,
+      headers: { "Cache-Control": "no-store" },
+    });
   }
 
   const dataId = url.searchParams.get("data.id");
   const accessToken = process.env.MERCADO_PAGO_ACCESS_TOKEN;
   const webhookSecret = process.env.MERCADO_PAGO_WEBHOOK_SECRET;
-  if (!accessToken || !webhookSecret || !process.env.AVANTY_SUPABASE_SERVICE_ROLE_KEY) {
+
+  if (
+    !accessToken ||
+    !webhookSecret ||
+    !process.env.AVANTY_SUPABASE_SERVICE_ROLE_KEY
+  ) {
     return failure(request, "Payment webhook is not configured", 503, "PAYMENT_WEBHOOK_NOT_CONFIGURED");
   }
 
@@ -44,7 +55,11 @@ export async function handleMercadoPagoWebhook(request: Request): Promise<Respon
     dataId,
     secret: webhookSecret,
   });
-  if (!validSignature) return failure(request, "Invalid webhook signature", 401, "WEBHOOK_SIGNATURE_INVALID");
+
+  if (!validSignature) {
+    return failure(request, "Invalid webhook signature", 401, "WEBHOOK_SIGNATURE_INVALID");
+  }
+
   if (!dataId || !/^[0-9]+$/.test(dataId)) {
     return failure(request, "Invalid payment identifier", 400, "PAYMENT_ID_INVALID");
   }
@@ -61,14 +76,17 @@ export async function handleMercadoPagoWebhook(request: Request): Promise<Respon
         signal: AbortSignal.timeout(10_000),
       },
     );
+
     if (!providerResponse.ok) {
       return failure(request, "Payment provider could not verify the payment", 503, "PAYMENT_LOOKUP_FAILED");
     }
 
     const payment = PaymentSchema.parse(await providerResponse.json());
+
     if (payment.id !== dataId) {
       return failure(request, "Payment identifier mismatch", 400, "PAYMENT_ID_MISMATCH");
     }
+
     const amountMinor = Math.round(payment.transaction_amount * 100);
     if (!Number.isSafeInteger(amountMinor)) {
       return failure(request, "Invalid payment amount", 400, "PAYMENT_AMOUNT_INVALID");

@@ -1,4 +1,15 @@
-import { boolean, index, integer, jsonb, pgTable, text, timestamp, uuid, varchar } from "drizzle-orm/pg-core";
+import {
+  bigint,
+  boolean,
+  index,
+  integer,
+  jsonb,
+  pgTable,
+  text,
+  timestamp,
+  uuid,
+  varchar,
+} from "drizzle-orm/pg-core";
 import { profiles } from "./identity.js";
 import { orders } from "./commerce.js";
 
@@ -11,7 +22,9 @@ export const auditLogs = pgTable(
     targetType: varchar("target_type", { length: 80 }).notNull(),
     targetId: text("target_id"),
     metadata: jsonb("metadata").$type<Record<string, unknown>>().notNull().default({}),
-    createdAt: timestamp("created_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
+    createdAt: timestamp("created_at", { withTimezone: true, mode: "date" })
+      .notNull()
+      .defaultNow(),
   },
   (table) => [
     index("audit_logs_created_idx").on(table.createdAt),
@@ -23,11 +36,15 @@ export const privacyConsents = pgTable(
   "privacy_consents",
   {
     id: uuid("id").defaultRandom().primaryKey(),
-    userId: uuid("user_id").notNull().references(() => profiles.id, { onDelete: "cascade" }),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => profiles.id, { onDelete: "cascade" }),
     purpose: varchar("purpose", { length: 80 }).notNull(),
     policyVersion: varchar("policy_version", { length: 40 }).notNull(),
     granted: boolean("granted").notNull(),
-    recordedAt: timestamp("recorded_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
+    recordedAt: timestamp("recorded_at", { withTimezone: true, mode: "date" })
+      .notNull()
+      .defaultNow(),
   },
   (table) => [index("privacy_consents_user_recorded_idx").on(table.userId, table.recordedAt)],
 );
@@ -36,10 +53,14 @@ export const privacyRequests = pgTable(
   "privacy_requests",
   {
     id: uuid("id").defaultRandom().primaryKey(),
-    userId: uuid("user_id").notNull().references(() => profiles.id, { onDelete: "cascade" }),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => profiles.id, { onDelete: "cascade" }),
     requestType: varchar("request_type", { length: 16 }).notNull(),
     status: varchar("status", { length: 16 }).notNull().default("pending"),
-    requestedAt: timestamp("requested_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
+    requestedAt: timestamp("requested_at", { withTimezone: true, mode: "date" })
+      .notNull()
+      .defaultNow(),
     processedAt: timestamp("processed_at", { withTimezone: true, mode: "date" }),
     resolutionNote: text("resolution_note"),
   },
@@ -57,7 +78,9 @@ export const paymentEvents = pgTable(
     currency: varchar("currency", { length: 3 }).notNull(),
     payload: jsonb("payload").$type<Record<string, unknown>>().notNull().default({}),
     processingResult: varchar("processing_result", { length: 40 }).notNull().default("received"),
-    receivedAt: timestamp("received_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
+    receivedAt: timestamp("received_at", { withTimezone: true, mode: "date" })
+      .notNull()
+      .defaultNow(),
     processedAt: timestamp("processed_at", { withTimezone: true, mode: "date" }),
   },
   (table) => [index("payment_events_order_received_idx").on(table.orderId, table.receivedAt)],
@@ -71,11 +94,15 @@ export const outboxJobs = pgTable(
     payload: jsonb("payload").$type<Record<string, unknown>>().notNull().default({}),
     status: varchar("status", { length: 16 }).notNull().default("pending"),
     attempts: integer("attempts").notNull().default(0),
-    availableAt: timestamp("available_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
+    availableAt: timestamp("available_at", { withTimezone: true, mode: "date" })
+      .notNull()
+      .defaultNow(),
     lockedAt: timestamp("locked_at", { withTimezone: true, mode: "date" }),
     completedAt: timestamp("completed_at", { withTimezone: true, mode: "date" }),
     lastError: text("last_error"),
-    createdAt: timestamp("created_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
+    createdAt: timestamp("created_at", { withTimezone: true, mode: "date" })
+      .notNull()
+      .defaultNow(),
   },
   (table) => [index("outbox_jobs_due_idx").on(table.availableAt, table.createdAt)],
 );

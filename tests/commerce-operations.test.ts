@@ -52,29 +52,37 @@ async function resetRole(): Promise<void> {
 describe("Commerce, payments, audit and privacy migration", () => {
   beforeEach(async () => {
     database = new PGlite();
+
     await database.exec(
       "create role anon nologin; " +
-      "create role authenticated nologin; " +
-      "create role service_role nologin bypassrls; " +
-      "create schema auth; " +
-      "grant usage on schema auth to anon, authenticated; " +
-      "create table auth.users (id uuid primary key, raw_user_meta_data jsonb not null default '{}'::jsonb); " +
-      "create function auth.uid() returns uuid language sql stable as $$ " +
-      "select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$; " +
-      "grant execute on function auth.uid() to anon, authenticated;"
+        "create role authenticated nologin; " +
+        "create role service_role nologin bypassrls; " +
+        "create schema auth; " +
+        "grant usage on schema auth to anon, authenticated; " +
+        "create table auth.users (id uuid primary key, raw_user_meta_data jsonb not null default '{}'::jsonb); " +
+        "create function auth.uid() returns uuid language sql stable as $$ " +
+        "select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$; " +
+        "grant execute on function auth.uid() to anon, authenticated;",
     );
-    for (const migration of migrationSql) await database.exec(migration);
+
+    for (const migration of migrationSql) {
+      await database.exec(migration);
+    }
+
     await createAuthUser(USER_A, "Customer A");
     await createAuthUser(USER_B, "Customer B");
     await createAuthUser(ADMIN, "Administrator");
+
     await database.query(
       "insert into public.user_roles (user_id, role_id) select $1, id from public.roles where key = 'admin'",
       [ADMIN],
     );
+
     await database.query(
       "insert into public.products (id, slug, name, description, active) values ($1, 'strategic-guide', 'Strategic Guide', 'Editorial product', true)",
       [PRODUCT],
     );
+
     await database.query(
       "insert into public.product_variants (id, product_id, sku, name, price_minor, currency, inventory, active) values ($1, $2, 'GUIDE-001', 'Digital edition', 1250, 'BRL', 5, true)",
       [VARIANT, PRODUCT],
@@ -91,12 +99,14 @@ describe("Commerce, payments, audit and privacy migration", () => {
     );
 
     await database.exec("set role anon");
+
     const visible = await database.query<{ slug: string }>(
       "select slug from public.products order by slug",
     );
     const variants = await database.query<{ sku: string }>(
       "select sku from public.product_variants",
     );
+
     await resetRole();
 
     expect(visible.rows).toEqual([{ slug: "strategic-guide" }]);
@@ -115,25 +125,27 @@ describe("Commerce, payments, audit and privacy migration", () => {
       "select user_id from public.carts where user_id = $1",
       [USER_B],
     );
+
     await expect(
       database.query("insert into public.carts (user_id) values ($1)", [USER_B]),
     ).rejects.toThrow(/row-level security/i);
 
-    const checkout = await database.query<{ result: {
-      orderId: string;
-      totalMinor: number;
-      currency: string;
-      status: string;
-      preferenceId: string | null;
-      checkoutUrl: string | null;
-      items: Array<{ quantity: number; unitPriceMinor: number }>;
-    } }>(
-      "select public.avanty_create_checkout_order('checkout-key-0001') as result",
-    );
+    const checkout = await database.query<{
+      result: {
+        orderId: string;
+        totalMinor: number;
+        currency: string;
+        status: string;
+        preferenceId: string | null;
+        checkoutUrl: string | null;
+        items: Array<{ quantity: number; unitPriceMinor: number }>;
+      };
+    }>("select public.avanty_create_checkout_order('checkout-key-0001') as result");
+
     const order = checkout.rows[0]!.result;
-    const retry = await database.query<{ result: { orderId: string; totalMinor: number; status: string } }>(
-      "select public.avanty_create_checkout_order('checkout-key-0001') as result",
-    );
+    const retry = await database.query<{
+      result: { orderId: string; totalMinor: number; status: string };
+    }>("select public.avanty_create_checkout_order('checkout-key-0001') as result");
     const stock = await database.query<{ inventory: number }>(
       "select inventory from public.product_variants where id = $1",
       [VARIANT],
@@ -165,6 +177,7 @@ describe("Commerce, payments, audit and privacy migration", () => {
       "insert into public.cart_items (user_id, variant_id, quantity) values ($1, $2, 1)",
       [USER_A, VARIANT],
     );
+
     const checkout = await database.query<{ result: { orderId: string } }>(
       "select public.avanty_create_checkout_order('checkout-key-0002') as result",
     );
@@ -173,16 +186,19 @@ describe("Commerce, payments, audit and privacy migration", () => {
       "select id from public.orders where id = $1",
       [orderId],
     );
+
     await expect(
       database.query("update public.orders set status = 'paid' where id = $1", [orderId]),
     ).rejects.toThrow(/permission denied/i);
-    await resetRole();
 
+    await resetRole();
     await assumeUser(USER_B);
+
     const hidden = await database.query<{ id: string }>(
       "select id from public.orders where id = $1",
       [orderId],
     );
+
     await resetRole();
 
     expect(own.rows).toHaveLength(1);
@@ -196,6 +212,7 @@ describe("Commerce, payments, audit and privacy migration", () => {
       "insert into public.cart_items (user_id, variant_id, quantity) values ($1, $2, 2)",
       [USER_A, VARIANT],
     );
+
     const checkout = await database.query<{ result: { orderId: string } }>(
       "select public.avanty_create_checkout_order('checkout-key-0003') as result",
     );
@@ -207,9 +224,10 @@ describe("Commerce, payments, audit and privacy migration", () => {
         [orderId],
       ),
     ).rejects.toThrow(/permission denied/i);
-    await resetRole();
 
+    await resetRole();
     await assumeServiceRole();
+
     const processed = await database.query<{ result: string }>(
       "select public.avanty_record_mercado_pago_event('event-001', 'payment-001', $1, 'approved', 2500, 'BRL', '{}'::jsonb) as result",
       [orderId],
@@ -218,6 +236,7 @@ describe("Commerce, payments, audit and privacy migration", () => {
       "select public.avanty_record_mercado_pago_event('event-001', 'payment-001', $1, 'approved', 2500, 'BRL', '{}'::jsonb) as result",
       [orderId],
     );
+
     await resetRole();
 
     const order = await database.query<{ status: string; payment_id: string }>(
@@ -245,21 +264,25 @@ describe("Commerce, payments, audit and privacy migration", () => {
       "insert into public.privacy_requests (user_id, request_type) values ($1, 'export')",
       [USER_A],
     );
+
     const own = await database.query<{ request_type: string }>(
       "select request_type from public.privacy_requests",
     );
+
     await expect(
       database.query(
         "insert into public.privacy_requests (user_id, request_type) values ($1, 'deletion')",
         [USER_B],
       ),
     ).rejects.toThrow(/row-level security/i);
-    await resetRole();
 
+    await resetRole();
     await assumeUser(USER_B);
+
     const hidden = await database.query<{ request_type: string }>(
       "select request_type from public.privacy_requests",
     );
+
     await resetRole();
 
     expect(own.rows).toEqual([{ request_type: "export" }]);

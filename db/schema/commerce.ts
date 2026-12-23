@@ -21,8 +21,12 @@ export const products = pgTable(
     name: varchar("name", { length: 200 }).notNull(),
     description: text("description").notNull().default(""),
     active: boolean("active").notNull().default(false),
-    createdAt: timestamp("created_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
-    updatedAt: timestamp("updated_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
+    createdAt: timestamp("created_at", { withTimezone: true, mode: "date" })
+      .notNull()
+      .defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true, mode: "date" })
+      .notNull()
+      .defaultNow(),
   },
   (table) => [uniqueIndex("products_slug_unique").on(table.slug)],
 );
@@ -40,8 +44,12 @@ export const productVariants = pgTable(
     currency: varchar("currency", { length: 3 }).notNull().default("BRL"),
     inventory: integer("inventory").notNull().default(0),
     active: boolean("active").notNull().default(false),
-    createdAt: timestamp("created_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
-    updatedAt: timestamp("updated_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
+    createdAt: timestamp("created_at", { withTimezone: true, mode: "date" })
+      .notNull()
+      .defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true, mode: "date" })
+      .notNull()
+      .defaultNow(),
   },
   (table) => [
     uniqueIndex("product_variants_sku_unique").on(table.sku),
@@ -55,8 +63,12 @@ export const carts = pgTable(
     userId: uuid("user_id")
       .primaryKey()
       .references(() => profiles.id, { onDelete: "cascade" }),
-    createdAt: timestamp("created_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
-    updatedAt: timestamp("updated_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
+    createdAt: timestamp("created_at", { withTimezone: true, mode: "date" })
+      .notNull()
+      .defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true, mode: "date" })
+      .notNull()
+      .defaultNow(),
   },
 );
 
@@ -70,11 +82,18 @@ export const cartItems = pgTable(
       .notNull()
       .references(() => productVariants.id, { onDelete: "restrict" }),
     quantity: integer("quantity").notNull(),
-    createdAt: timestamp("created_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
-    updatedAt: timestamp("updated_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
+    createdAt: timestamp("created_at", { withTimezone: true, mode: "date" })
+      .notNull()
+      .defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true, mode: "date" })
+      .notNull()
+      .defaultNow(),
   },
   (table) => [
-    primaryKey({ columns: [table.userId, table.variantId] }),
+    primaryKey({
+      name: "cart_items_pk",
+      columns: [table.userId, table.variantId],
+    }),
     index("cart_items_variant_idx").on(table.variantId),
   ],
 );
@@ -94,8 +113,12 @@ export const orders = pgTable(
     checkoutUrl: text("checkout_url"),
     paymentId: varchar("payment_id", { length: 120 }),
     inventoryReserved: boolean("inventory_reserved").notNull().default(true),
-    createdAt: timestamp("created_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
-    updatedAt: timestamp("updated_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
+    createdAt: timestamp("created_at", { withTimezone: true, mode: "date" })
+      .notNull()
+      .defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true, mode: "date" })
+      .notNull()
+      .defaultNow(),
   },
   (table) => [
     uniqueIndex("orders_idempotency_unique").on(table.userId, table.idempotencyKey),

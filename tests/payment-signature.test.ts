@@ -11,41 +11,53 @@ describe("Mercado Pago webhook signature", () => {
   const signature = createHmac("sha256", secret).update(manifest).digest("hex");
 
   it("validates the documented HMAC-SHA256 manifest", () => {
-    expect(verifyMercadoPagoSignature({
-      signature: "ts=" + timestamp + ",v1=" + signature,
-      requestId,
-      dataId,
-      secret,
-    })).toBe(true);
+    expect(
+      verifyMercadoPagoSignature({
+        signature: "ts=" + timestamp + ",v1=" + signature,
+        requestId,
+        dataId,
+        secret,
+      }),
+    ).toBe(true);
   });
 
   it("rejects altered payload identifiers and forged digests", () => {
-    expect(verifyMercadoPagoSignature({
-      signature: "ts=" + timestamp + ",v1=" + signature,
-      requestId,
-      dataId: "123456788",
-      secret,
-    })).toBe(false);
-    expect(verifyMercadoPagoSignature({
-      signature: "ts=" + timestamp + ",v1=" + "0".repeat(64),
-      requestId,
-      dataId,
-      secret,
-    })).toBe(false);
+    expect(
+      verifyMercadoPagoSignature({
+        signature: "ts=" + timestamp + ",v1=" + signature,
+        requestId,
+        dataId: "123456788",
+        secret,
+      }),
+    ).toBe(false);
+
+    expect(
+      verifyMercadoPagoSignature({
+        signature: "ts=" + timestamp + ",v1=" + "0".repeat(64),
+        requestId,
+        dataId,
+        secret,
+      }),
+    ).toBe(false);
   });
 
   it("rejects missing fields and malformed signatures", () => {
-    expect(verifyMercadoPagoSignature({
-      signature: null,
-      requestId,
-      dataId,
-      secret,
-    })).toBe(false);
-    expect(verifyMercadoPagoSignature({
-      signature: "ts=abc,v1=not-a-digest",
-      requestId,
-      dataId,
-      secret,
-    })).toBe(false);
+    expect(
+      verifyMercadoPagoSignature({
+        signature: null,
+        requestId,
+        dataId,
+        secret,
+      }),
+    ).toBe(false);
+
+    expect(
+      verifyMercadoPagoSignature({
+        signature: "ts=abc,v1=not-a-digest",
+        requestId,
+        dataId,
+        secret,
+      }),
+    ).toBe(false);
   });
 });

@@ -1,28 +1,25 @@
 import { z } from "zod";
 
-const SupabaseUrlSchema = z
-  .string()
-  .url()
-  .superRefine((value, context) => {
-    const parsed = new URL(value);
-    const localHost = ["localhost", "127.0.0.1", "[::1]"].includes(parsed.hostname);
-    const localDevelopmentHttp =
-      process.env.NODE_ENV !== "production" && localHost && parsed.protocol === "http:";
+const SupabaseUrlSchema = z.string().url().superRefine((value, context) => {
+  const parsed = new URL(value);
+  const localHost = ["localhost", "127.0.0.1", "[::1]"].includes(parsed.hostname);
+  const localDevelopmentHttp =
+    process.env.NODE_ENV !== "production" && localHost && parsed.protocol === "http:";
 
-    if (parsed.protocol !== "https:" && !localDevelopmentHttp) {
-      context.addIssue({
-        code: "custom",
-        message: "Supabase must use HTTPS outside local development.",
-      });
-    }
+  if (parsed.protocol !== "https:" && !localDevelopmentHttp) {
+    context.addIssue({
+      code: "custom",
+      message: "Supabase must use HTTPS outside local development.",
+    });
+  }
 
-    if (parsed.username || parsed.password || parsed.search || parsed.hash) {
-      context.addIssue({
-        code: "custom",
-        message: "Supabase URL cannot contain credentials, query parameters or fragments.",
-      });
-    }
-  });
+  if (parsed.username || parsed.password || parsed.search || parsed.hash) {
+    context.addIssue({
+      code: "custom",
+      message: "Supabase URL cannot contain credentials, query parameters or fragments.",
+    });
+  }
+});
 
 const SupabaseConfigSchema = z.object({
   url: SupabaseUrlSchema,
@@ -67,6 +64,7 @@ export function getSupabaseConfig(
 
 async function parseProviderResponse(response: Response): Promise<unknown> {
   const payload = await response.json().catch(() => ({}));
+
   if (!response.ok) {
     const object =
       payload && typeof payload === "object" ? (payload as Record<string, unknown>) : {};
@@ -76,8 +74,10 @@ async function parseProviderResponse(response: Response): Promise<unknown> {
         : typeof object.error_code === "string"
           ? object.error_code
           : undefined;
+
     throw new SupabaseRequestError(response.status, code);
   }
+
   return payload;
 }
 
@@ -97,12 +97,13 @@ export async function supabaseAuthRequest<T>(
 
   if (options.body !== undefined) headers.set("Content-Type", "application/json");
   if (options.accessToken) {
-    headers.set("Authorization", `Bearer ${options.accessToken}`);
+    headers.set("Authorization", \`Bearer \${options.accessToken}\`);
   }
 
   let response: Response;
+
   try {
-    response = await fetch(new URL(`/auth/v1/${path}`, config.url), {
+    response = await fetch(new URL(\`/auth/v1/\${path}\`, config.url), {
       method: options.method ?? "POST",
       headers,
       ...(options.body !== undefined ? { body: JSON.stringify(options.body) } : {}),
@@ -121,12 +122,13 @@ export async function supabaseRestRequest<T>(
   accessToken: string,
 ): Promise<T> {
   let response: Response;
+
   try {
-    response = await fetch(new URL(`/rest/v1/${path}`, config.url), {
+    response = await fetch(new URL(\`/rest/v1/\${path}\`, config.url), {
       method: "GET",
       headers: {
         apikey: config.anonKey,
-        Authorization: `Bearer ${accessToken}`,
+        Authorization: \`Bearer \${accessToken}\`,
         Accept: "application/json",
       },
       signal: AbortSignal.timeout(8_000),
@@ -137,7 +139,6 @@ export async function supabaseRestRequest<T>(
 
   return (await parseProviderResponse(response)) as T;
 }
-
 
 export async function supabaseRpcRequest<T>(
   config: SupabaseConfig,
@@ -150,6 +151,7 @@ export async function supabaseRpcRequest<T>(
   }
 
   let response: Response;
+
   try {
     response = await fetch(new URL("/rest/v1/rpc/" + functionName, config.url), {
       method: "POST",
@@ -180,17 +182,21 @@ export async function supabaseServiceRpcRequest<T>(
 
   const baseUrl = source.AVANTY_SUPABASE_URL;
   const serviceRoleKey = source.AVANTY_SUPABASE_SERVICE_ROLE_KEY;
+
   if (!baseUrl || !serviceRoleKey) throw new SupabaseConfigurationError();
 
   let parsedUrl: URL;
+
   try {
     parsedUrl = new URL(baseUrl);
   } catch {
     throw new SupabaseConfigurationError();
   }
+
   if (parsedUrl.protocol !== "https:") throw new SupabaseConfigurationError();
 
   let response: Response;
+
   try {
     response = await fetch(new URL("/rest/v1/rpc/" + functionName, parsedUrl), {
       method: "POST",

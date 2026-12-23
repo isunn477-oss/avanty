@@ -32,21 +32,31 @@ export function verifyMercadoPagoSignature(input: {
   if (!input.signature || !input.requestId || !input.dataId || !input.secret) return false;
 
   const fields = new Map<string, string>();
+
   for (const part of input.signature.split(",")) {
     const separator = part.indexOf("=");
     if (separator < 1) continue;
+
     fields.set(part.slice(0, separator).trim(), part.slice(separator + 1).trim());
   }
 
   const timestamp = fields.get("ts");
   const suppliedHash = fields.get("v1");
-  if (!timestamp || !/^[0-9]+$/.test(timestamp) || !suppliedHash || !/^[a-f0-9]{64}$/i.test(suppliedHash)) {
+
+  if (
+    !timestamp ||
+    !/^[0-9]+$/.test(timestamp) ||
+    !suppliedHash ||
+    !/^[a-f0-9]{64}$/i.test(suppliedHash)
+  ) {
     return false;
   }
 
-  const manifest = "id:" + input.dataId + ";request-id:" + input.requestId + ";ts:" + timestamp + ";";
+  const manifest =
+    "id:" + input.dataId + ";request-id:" + input.requestId + ";ts:" + timestamp + ";";
   const expected = createHmac("sha256", input.secret).update(manifest).digest();
   const received = Buffer.from(suppliedHash, "hex");
+
   return received.length === expected.length && timingSafeEqual(expected, received);
 }
 
@@ -56,7 +66,10 @@ export async function createMercadoPagoPreference(input: {
   publicBaseUrl: string;
 }): Promise<{ id: string; checkoutUrl: string }> {
   const baseUrl = new URL(input.publicBaseUrl);
-  if (baseUrl.protocol !== "https:") throw new Error("AVANTY public URL must use HTTPS.");
+
+  if (baseUrl.protocol !== "https:") {
+    throw new Error("AVANTY public URL must use HTTPS.");
+  }
 
   const response = await fetch("https://api.mercadopago.com/checkout/preferences", {
     method: "POST",
@@ -92,8 +105,14 @@ export async function createMercadoPagoPreference(input: {
   const payload = PreferenceSchema.parse(await response.json());
   const checkoutUrl = payload.init_point;
   const checkoutHost = new URL(checkoutUrl).hostname;
+
   if (
-    !["www.mercadopago.com.br", "sandbox.mercadopago.com.br", "www.mercadopago.com", "sandbox.mercadopago.com"].includes(checkoutHost)
+    ![
+      "www.mercadopago.com.br",
+      "sandbox.mercadopago.com.br",
+      "www.mercadopago.com",
+      "sandbox.mercadopago.com",
+    ].includes(checkoutHost)
   ) {
     throw new Error("Mercado Pago returned an unexpected checkout host.");
   }
