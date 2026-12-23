@@ -27,30 +27,33 @@ function removeTimelineSections(doc) {
 // Remove the complete semantic section that owns a retired feature, including
 // its heading, controls, inputs and cards. The mask keeps offsets stable while
 // ignoring HTML-looking text inside scripts, styles and comments.
-function removeSectionContainingText(doc, needle) {
- const source=doc.html, lower=source.toLowerCase(), target=lower.indexOf(needle.toLowerCase());
- if(target<0)return false;
- const mask=source.replace(/<!--[\s\S]*?-->|<(script|style)\b[\s\S]*?<\/\1\s*>/gi,match=>' '.repeat(match.length));
- const openTags=/<section\b[^>]*>|<\/section\s*>/gi,stack=[];
- let token;
- while((token=openTags.exec(mask))&&token.index<target){
-  if(/^<\//.test(token[0]))stack.pop();
-  else stack.push({start:token.index});
+function removeDivsWithClass(doc, className) {
+ let count=0;
+ while(true){
+  const opens=/<div\b[^>]*>/gi;
+  let opening,start=-1,openEnd=-1;
+  while((opening=opens.exec(doc.html))){
+   const cls=/\bclass=(["'])(.*?)\1/i.exec(opening[0]);
+   if(cls&&cls[2].split(/\s+/).includes(className)){
+    start=opening.index;openEnd=opens.lastIndex;break;
+   }
+  }
+  if(start<0)break;
+  const tokens=/<div\b[^>]*>|<\/div\s*>/gi;
+  tokens.lastIndex=start;
+  let depth=0,end=-1,token;
+  while((token=tokens.exec(doc.html))){
+   if(/^<\//.test(token[0]))depth--;
+   else if(!/\/>$/.test(token[0]))depth++;
+   if(depth===0){end=tokens.lastIndex;break;}
+  }
+  if(end<0)throw new Error('Retired Laboratory block is not closed: '+className);
+  doc.html=doc.html.slice(0,start)+doc.html.slice(end);
+  count++;
  }
- const owner=stack[stack.length-1];
- if(!owner)throw new Error('Retired study section has no enclosing section: '+needle);
- const bounds=/<section\b[^>]*>|<\/section\s*>/gi;
- bounds.lastIndex=owner.start;
- let depth=0,end=-1;
- while((token=bounds.exec(mask))){
-  if(/^<\//.test(token[0]))depth--;
-  else depth++;
-  if(depth===0){end=bounds.lastIndex;break;}
- }
- if(end<0)throw new Error('Retired study section is not properly closed: '+needle);
- doc.html=source.slice(0,owner.start)+source.slice(end);
- return true;
+ return count;
 }
+
 function addAssets(doc) {
  if(!doc.html.includes('/assets/av-experiences.css'))doc.html=doc.html.replace('</head>','<link rel="stylesheet" href="/assets/av-experiences.css?v=avanty-visual-atlas-20261218-1"></head>');
  if(!doc.html.includes('/assets/av-experiences.js'))doc.html=doc.html.replace('</body>','<script src="/assets/av-experiences.js?v=avanty-visual-atlas-20261218-1" defer></script></body>');
@@ -269,15 +272,14 @@ constellation = `<section class="av-constellation-section section" data-av-exper
 </section>`
 insertOnce(library,'<section class="section thinkers-library"',constellation,'thinker-constellation');
 const lab=read('laboratorio/index.html');
-// Retire the complete notebook/personal-library section, not merely its styling.
-let removedStudyNotebookSections=0;
-for(const heading of ['Seu caderno de','Biblioteca pessoal']){
- while(lab.html.toLowerCase().includes(heading.toLowerCase())){
-  if(!removeSectionContainingText(lab,heading))break;
-  removedStudyNotebookSections++;
- }
-}
-if(!removedStudyNotebookSections)throw new Error('Retired study section was not found; refusing to publish it again.');
+// Remove only the retired notebook's own header and personal-library panel.
+// The surrounding Laboratory container also holds active tools and must remain intact.
+const removedNotebookHeader=removeDivsWithClass(lab,'shelf-head');
+const removedNotebookPanel=removeDivsWithClass(lab,'shelf-panel');
+removeDivsWithClass(lab,'custom-reading');
+removeDivsWithClass(lab,'note-area');
+if(!removedNotebookHeader||!removedNotebookPanel)
+ throw new Error('Retired personal notebook header/panel was not found; refusing to publish it.');
 if(/seu\s+caderno\s+de|biblioteca\s+pessoal|caderno\s+da\s+oficina/i.test(lab.html))
  throw new Error('Retired personal study interface remains in the Laboratory route.');
 const legacyCompareHeading='<div class="lab-section-head"><div><div class="eyebrow">01 / Comparação conceitual</div>';
