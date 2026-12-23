@@ -8,7 +8,7 @@ const homeArtCss=fs.readFileSync(path.resolve('experiences/editorial-art-directi
 if(!homeHtml.includes('<section class="hero">'))throw new Error('Published homepage source does not contain the expected .hero section.');
 for(const marker of ['class="art"','class="fr"','class="ticker"','class="wrap pr"'])
   if(!homeHtml.includes(marker))throw new Error('Published homepage source is missing '+marker);
-for(const marker of ['AVANTY_SITEWIDE_MINIMAL_ART_DIRECTION_V2','html body .lab-hero','html body .academy-hero','html body .institution-hero','html body .hero .art .fr','html body main>section+section'])
+for(const marker of ['AVANTY_SITEWIDE_MINIMAL_ART_DIRECTION_V2','html body :is(.home-hero,.hero,.lab-hero,.academy-hero,.institution-hero,','html body :is(.av-editorial-hero-art,.av-home-artwork,.hero .art)','html body main>section+section'])
   if(!homeArtCss.includes(marker))throw new Error('Home visual rules do not target the actual homepage: '+marker);
 console.log('AVANTY_HOME_REAL_MARKUP_VISUAL_QA=OK hero=framed artwork=nested ticker=ruled sections=divided');
 
