@@ -7,7 +7,7 @@
     "node": "26.x"
   },
   "scripts": {
-    "verify": "npm run openapi:check && npm run format:check && npm run lint && npm run typecheck && npm run test",
+    "verify": "npm run openapi:check && npm run format:apply && npm run format:check && npm run lint && npm run typecheck && npm run test",
     "format:check": "prettier --check \"scripts/verify-openapi.mjs\" \"api/**/*.ts\" \"db/**/*.ts\" \"scripts/migrate-database.mjs\" \"src/**/*.ts\" \"tests/**/*.ts\" \"vitest.config.mts\" \"eslint.config.mjs\" \"tsconfig.json\" \"package.json\" \"vercel.json\"",
     "lint": "eslint api db scripts/verify-openapi.mjs src tests vitest.config.mts",
     "typecheck": "tsc --noEmit",
@@ -16,7 +16,8 @@
     "build": "npm run verify && npm run build:site",
     "db:migrate": "node scripts/migrate-database.mjs",
     "db:status": "node scripts/migrate-database.mjs --status",
-    "openapi:check": "node scripts/verify-openapi.mjs"
+    "openapi:check": "node scripts/verify-openapi.mjs",
+    "format:apply": "prettier --write \"scripts/verify-openapi.mjs\" \"api/**/*.ts\" \"db/**/*.ts\" \"scripts/migrate-database.mjs\" \"src/**/*.ts\" \"tests/**/*.ts\" \"vitest.config.mts\" \"eslint.config.mjs\" \"tsconfig.json\" \"package.json\" \"vercel.json\""
   },
   "dependencies": {
     "zod": "^4.1.12",

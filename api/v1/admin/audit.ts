@@ -2,6 +2,7 @@ import { desc, sql } from "drizzle-orm";
 import { z } from "zod";
 import { withAuthenticatedTransaction } from "../../../db/client.js";
 import { auditLogs } from "../../../db/schema/operations.js";
+import { profiles } from "../../../db/schema/identity.js";
 import {
   AuthPrincipalUnavailableError,
   resolveVerifiedPrincipal,
@@ -51,9 +52,12 @@ export async function handleAdminAudit(request: Request): Promise<Response> {
     const result = await withAuthenticatedTransaction(
       { userId: principal.userId },
       async (transaction) => {
-        const [permission] = await transaction.select({
-          allowed: sql.raw("public.has_permission('audit.read')").mapWith(Boolean),
-        });
+        const [permission] = await transaction
+          .select({
+            allowed: sql.raw("public.has_permission('audit.read')").mapWith(Boolean),
+          })
+          .from(profiles)
+          .limit(1);
 
         if (!permission?.allowed) return null;
 
