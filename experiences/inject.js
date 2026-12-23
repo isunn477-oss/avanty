@@ -24,6 +24,36 @@ function removeTimelineSections(doc) {
  doc.html=doc.html.replace(pattern,'');
  return count;
 }
+// Remove the complete semantic section that owns a retired feature, including
+// its heading, controls, inputs and cards. The mask keeps offsets stable while
+// ignoring HTML-looking text inside scripts, styles and comments.
+function removeDivsWithClass(doc, className) {
+ let count=0;
+ while(true){
+  const opens=/<div\b[^>]*>/gi;
+  let opening,start=-1,openEnd=-1;
+  while((opening=opens.exec(doc.html))){
+   const cls=/\bclass=(["'])(.*?)\1/i.exec(opening[0]);
+   if(cls&&cls[2].split(/\s+/).includes(className)){
+    start=opening.index;openEnd=opens.lastIndex;break;
+   }
+  }
+  if(start<0)break;
+  const tokens=/<div\b[^>]*>|<\/div\s*>/gi;
+  tokens.lastIndex=start;
+  let depth=0,end=-1,token;
+  while((token=tokens.exec(doc.html))){
+   if(/^<\//.test(token[0]))depth--;
+   else if(!/\/>$/.test(token[0]))depth++;
+   if(depth===0){end=tokens.lastIndex;break;}
+  }
+  if(end<0)throw new Error('Retired Laboratory block is not closed: '+className);
+  doc.html=doc.html.slice(0,start)+doc.html.slice(end);
+  count++;
+ }
+ return count;
+}
+
 function addAssets(doc) {
  if(!doc.html.includes('/assets/av-experiences.css'))doc.html=doc.html.replace('</head>','<link rel="stylesheet" href="/assets/av-experiences.css?v=avanty-visual-atlas-20261218-1"></head>');
  if(!doc.html.includes('/assets/av-experiences.js'))doc.html=doc.html.replace('</body>','<script src="/assets/av-experiences.js?v=avanty-visual-atlas-20261218-1" defer></script></body>');
@@ -138,6 +168,7 @@ const timeline = `
 
 
 const library=read('biblioteca/index.html');
+library.html=library.html.replace(/Caderno\s+de\s+autores/gi,'Autores em perspectiva');
 const formationFields=[
  {id:'filosofia',domain:'ideas',n:'01',kicker:'FUNDAMENTOS · IDEIAS',title:'Filosofia política',summary:'Justiça, autoridade, liberdade, igualdade, legitimidade e bem comum: as perguntas que atravessam a vida coletiva.',question:'O que torna o poder legítimo?',meta:'AUTORES',detail:'Platão, Aristóteles, Maquiavel, Hobbes, Locke, Rousseau, Kant, Mill, Arendt e Rawls.',href:'/biblioteca/#pensadores-na-biblioteca',cta:'Explorar pensadores',icon:'<svg viewBox="0 0 48 48"><path d="M7 10.5c6-2.5 11.7-1.6 17 2.3v27c-5.3-3.9-11-4.8-17-2.3zM41 10.5c-6-2.5-11.7-1.6-17 2.3v27c5.3-3.9 11-4.8 17-2.3z"/><path d="M12 17c3-.8 6-.3 8.5 1.2M12 23c3-.8 6-.3 8.5 1.2M36 17c-3-.8-6-.3-8.5 1.2M36 23c-3-.8-6-.3-8.5 1.2"/></svg>'},
  {id:'teorias',domain:'ideas',n:'02',kicker:'TRADIÇÕES · DISPUTAS',title:'Teorias políticas',summary:'Liberalismos, conservadorismos, socialismos, anarquismos, republicanismos, feminismos e teorias críticas em diálogo e disputa.',question:'Que sociedade cada tradição procura construir?',meta:'CHAVES DE LEITURA',detail:'Liberdade, igualdade, propriedade, autoridade, comunidade e transformação social.',href:'/biblioteca/teorias-politicas.html',cta:'Comparar correntes',icon:'<svg viewBox="0 0 48 48"><path d="M8 12h32M8 24h32M8 36h32"/><circle cx="17" cy="12" r="5"/><circle cx="31" cy="24" r="5"/><circle cx="20" cy="36" r="5"/></svg>'},
@@ -170,7 +201,7 @@ if(sequenceStart<0||constellationStart<0)throw new Error('Study sequence section
 library.html=library.html.slice(0,sequenceStart)+formationSequenceMarkup+library.html.slice(constellationStart);
 library.html=library.html.replace(' / Acervo',' / Formação');
 library.html=library.html.replace('Acervo integrado / fontes e referências','Formação / fontes e referências');
-library.html=library.html.replace('Autores em perspectiva · Formação','Caderno de autores · Formação');
+
 library.html=library.html.replace('O antigo Acervo passa a fazer parte da Biblioteca. As referências, fontes e caminhos de pesquisa permanecem acessíveis em continuidade com os temas e autores.','A Formação reúne campos de estudo, autores, tradições, documentos e caminhos de pesquisa em um percurso integrado.');
 
 constellation = `<section class="av-constellation-section section" data-av-experience="thinker-constellation" id="constelacao-intelectual" aria-labelledby="av-constellation-title">
@@ -242,6 +273,16 @@ constellation = `<section class="av-constellation-section section" data-av-exper
 </section>`
 insertOnce(library,'<section class="section thinkers-library"',constellation,'thinker-constellation');
 const lab=read('laboratorio/index.html');
+// Remove only the retired notebook's own header and personal-library panel.
+// The surrounding Laboratory container also holds active tools and must remain intact.
+const removedNotebookHeader=removeDivsWithClass(lab,'shelf-head');
+const removedNotebookPanel=removeDivsWithClass(lab,'shelf-panel');
+removeDivsWithClass(lab,'custom-reading');
+removeDivsWithClass(lab,'note-area');
+if(!removedNotebookHeader||!removedNotebookPanel)
+ throw new Error('Retired personal notebook header/panel was not found; refusing to publish it.');
+if(/seu\s+caderno\s+de|biblioteca\s+pessoal|caderno\s+da\s+oficina/i.test(lab.html))
+ throw new Error('Retired personal study interface remains in the Laboratory route.');
 const legacyCompareHeading='<div class="lab-section-head"><div><div class="eyebrow">01 / Comparação conceitual</div>';
 if(!lab.html.includes(legacyCompareHeading))throw new Error('Legacy comparison heading changed; audit before modifying its compatibility layer.');
 lab.html=lab.html.replace(legacyCompareHeading,legacyCompareHeading.replace('class="lab-section-head"','class="lab-section-head lab-legacy-compare-head"').replace('01 / Comparação conceitual','COMPARADOR ANTERIOR · MANTIDO PARA COMPATIBILIDADE'));
@@ -251,21 +292,8 @@ lab.html=lab.html.replace('05 / Instrumentos de investigação','CENTRO DE INVES
 lab.html=lab.html.replace('06 / Método e investigação','MÉTODO VISUAL · ANÁLISE DE EVIDÊNCIAS');
 lab.html=lab.html.replaceAll('thumbnail?width=360','thumbnail&width=360');
 lab.html=lab.html.replace('Sua fila de <em>leituras.</em>','Sua fila de <em>leituras.</em>');
-lab.html=lab.html.replace('Reúna livros, artigos, documentos e aulas para consultar depois. Sua lista de leituras permanece disponível neste navegador.','Reúna livros, artigos, documentos e aulas para consultar depois. Suas anotações de pesquisa ficam em um único caderno, na Oficina de Investigação.');
-lab.html=lab.html.replace('<h3>Leituras guardadas</h3><p>Uma fila de materiais para consultar depois.</p>','<h3>Leituras guardadas</h3><p>Uma fila de materiais para consultar. Hipóteses e notas de pesquisa ficam na aba Caderno da Oficina.</p>');
 lab.html=lab.html.replace('Exportar lista de leituras','Exportar leituras');
 lab.html=lab.html.replace('Limpar lista','Limpar lista');
-const legacyNoteAreaOpen=/<div\b[^>]*class="[^"]*\bnote-area\b[^"]*"[^>]*>/i.exec(lab.html);
-if(legacyNoteAreaOpen){
- const divTokens=/<\/?div\b[^>]*>/gi;divTokens.lastIndex=legacyNoteAreaOpen.index+legacyNoteAreaOpen[0].length;
- let depth=1,token,end=-1;
- while((token=divTokens.exec(lab.html))){
-  if(/^<\/div/i.test(token[0]))depth--;else if(!/\/>$/.test(token[0]))depth++;
-  if(depth===0){end=divTokens.lastIndex;break;}
- }
- if(end<0)throw new Error('Legacy note area is not closed.');
- lab.html=lab.html.slice(0,legacyNoteAreaOpen.index)+lab.html.slice(end);
-}
 lab.html=lab.html.replace('02 / Percursos guiados','04 / TRILHAS DE ESTUDO');
 lab.html=lab.html.replace('03 / Vocabulário essencial','05 / GLOSSÁRIO CONCEITUAL');
 lab.html=lab.html.replace('04 / Organização pessoal','06 / ORGANIZAÇÃO PESSOAL');

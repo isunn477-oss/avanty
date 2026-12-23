@@ -834,3 +834,55 @@ html[data-av-page="biblioteca"] body main .study-library-card{
   grid-template-columns:minmax(0,1fr)!important;
  }
 }
+
+
+/* AVANTY 2026-12-23 — the affected page is Laboratory (data-av-page="lab").
+   Bound its reading/glossary workspace to the viewport and reflow it on zoom. */
+html[data-av-page="lab"] body main .lab-content{
+ width:min(calc(100% - 36px),1320px)!important;
+ max-width:1320px!important;
+ min-width:0!important;
+ margin-inline:auto!important;
+ box-sizing:border-box!important;
+}
+html[data-av-page="lab"] body main .lab-content>*,
+html[data-av-page="lab"] body main .lab-content img,
+html[data-av-page="lab"] body main .lab-content svg,
+html[data-av-page="lab"] body main .lab-content canvas,
+html[data-av-page="lab"] body main .lab-content video{
+ max-width:100%!important;
+ min-width:0!important;
+ box-sizing:border-box!important;
+}
+html[data-av-page="lab"] body main .lab-content .glossary-search,
+html[data-av-page="lab"] body main .lab-content [class*="glossary"],
+html[data-av-page="lab"] body main .lab-content [class*="term"]{
+ min-width:0!important;
+ max-width:100%!important;
+ box-sizing:border-box!important;
+}
+html[data-av-page="lab"] body main .lab-content input,
+html[data-av-page="lab"] body main .lab-content select,
+html[data-av-page="lab"] body main .lab-content textarea{
+ min-width:0!important;
+ max-width:100%!important;
+ box-sizing:border-box!important;
+}
+html[data-av-page="lab"] body main .lab-content :is(.glossary-grid,.glossary-list,.glossary-results,.glossary-cards,.term-grid){
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:12px!important;
+}
+html[data-av-page="lab"] body main .lab-content :is(.glossary-grid,.glossary-list,.glossary-results,.glossary-cards,.term-grid)>*{
+ min-width:0!important;
+ max-width:100%!important;
+ overflow-wrap:anywhere!important;
+}
+@media(max-width:760px){
+ html[data-av-page="lab"] body main .lab-content{
+  width:calc(100% - 22px)!important;
+ }
+ html[data-av-page="lab"] body main .lab-content :is(.glossary-grid,.glossary-list,.glossary-results,.glossary-cards,.term-grid){
+  grid-template-columns:minmax(0,1fr)!important;
+ }
+}

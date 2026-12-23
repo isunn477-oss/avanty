@@ -221,11 +221,18 @@ if(pages<18)throw new Error('AVANTY premium layer expected on at least 18 HTML r
 if(missing.length)throw new Error('AVANTY premium assets missing from: '+missing.join(', '));
 const libraryHtmlPath=path.join(root,'biblioteca','index.html');
 const libraryHtml=fs.readFileSync(libraryHtmlPath,'utf8');
-if(/CADERNO\\s+DE\\s+AUTORES/i.test(libraryHtml))
+if(/CADERNO\s+DE\s+AUTORES/i.test(libraryHtml))
  throw new Error('Retired Caderno label was reintroduced into the generated Library route.');
+const laboratoryHtmlPath=path.join(root,'laboratorio','index.html');
+const laboratoryHtml=fs.readFileSync(laboratoryHtmlPath,'utf8');
+for(const marker of [/seu\s+caderno\s+de/i,/biblioteca\s+pessoal/i,/caderno\s+da\s+oficina/i,/class=["'][^"']*(?:shelf-panel|custom-reading|note-area)/i,/id=["']av-note-/i])
+ if(marker.test(laboratoryHtml))throw new Error('Retired personal notebook UI remains in the generated Laboratory route: '+marker);
 const visualQaSource=fs.readFileSync(path.resolve('experiences/visual-qa.css'),'utf8');
 if(visualQaSource.includes('formation-notebook'))
  throw new Error('Retired formation-notebook styles remain in the visual QA stylesheet.');
+const premiumCssSource=fs.readFileSync(path.resolve('experiences/premium-revolution.css'),'utf8');
+if(/\.shelf-panel|\.shelf-symbol|\.shelf-actions|\.shelf-entry|\.custom-reading|\.shelf-head|\.lab-legacy-note-area/i.test(premiumCssSource))
+ throw new Error('Retired personal notebook styles remain in the premium stylesheet.');
 const formationFieldCount=(libraryHtml.match(/data-formation-field/g)||[]).length;
 if(formationFieldCount!==9)throw new Error('Formation map must contain exactly nine study fields; found '+formationFieldCount);
 for(const marker of ['data-formation-map','data-formation-sequence','data-formation-filter="all"','id="historia"','id="direito"','id="formation-sequence-progress-fill"','<span>Estudos</span>','<span>University</span>'])
