@@ -1,25 +1,43 @@
 # AVANTY — auditoria visual e de cascata CSS
 
 **Data:** 23/12/2026  
-**Escopo:** CSS editorial, CSS premium, CSS visual QA, injeção final de assets e estilos compartilhados em todas as páginas.
+**Escopo:** camada visual compartilhada, CSS editorial/premium/QA, injeção dos assets finais e rotas internas.
 
-## Problemas encontrados antes da correção
+## Diagnóstico estático da base anterior
 
-- `experiences/editorial-art-direction.css`: 921 linhas, 452 declarações `!important`, seletores repetidos para os mesmos componentes e dois sistemas ornamentais que se contradiziam.
-- `experiences/premium-revolution.css`: 2.990 linhas, 188.612 bytes, 2.713 declarações `!important`, 948 blocos de seletores e 12 marcadores de camadas/revisões sucessivas. Há diversos componentes redefinidos 4–5 vezes.
-- `experiences/visual-qa.css`: 889 linhas, 73.978 bytes, 1.013 declarações `!important`; regras de layout e de experiências reescritas em blocos posteriores.
-- A direção de arte anterior removia pseudo-elementos e molduras em uma parte da folha e os reintroduzia em blocos seguintes; as últimas regras podiam vencer sem que a intenção inicial fosse evidente.
-- A aplicação do acabamento dependia de múltiplas folhas e de ordem de carregamento, elevando o risco de diferenças entre Home e páginas internas, tema claro/escuro e breakpoints.
-- O JS de direção editorial injeta uma imagem contextual nos heróis internos; o CSS antigo adicionava molduras, legendas e ornamentos a essa imagem, amplificando a decoração.
+- `experiences/editorial-art-direction.css`: 921 linhas, 452 declarações `!important`, seletores repetidos para os mesmos componentes. Existiam instruções contraditórias: blocos removiam molduras e pseudo-elementos, enquanto blocos posteriores reintroduziam molduras compostas.
+- `experiences/premium-revolution.css`: 2.990 linhas, 188.612 bytes, 2.713 declarações `!important`, 948 blocos de seletores. Diversos componentes eram redefinidos quatro ou cinco vezes e havia marcadores de várias revisões sobrepostas.
+- `experiences/visual-qa.css`: 889 linhas, 73.978 bytes, 1.013 declarações `!important`, com regras repetidas em elementos de grafo, linha do tempo e ferramentas.
+- O acabamento dependia da ordem entre várias folhas e da especificidade acumulada, aumentando o risco de diferenças entre Home, páginas internas, temas e breakpoints.
+- A direção anterior criava efeitos visuais redundantes nos heróis, imagens, cartões e divisores, contrariando o requisito de minimalismo.
 
-## Correção aplicada nesta revisão
+## Correções aplicadas
 
-- Substituída a folha final de direção de arte por uma camada global única, curta e sem molduras empilhadas, sombras decorativas, gradientes ornamentais ou pseudo-elementos em cascata.
-- Tratamento uniforme para Home, Estudos, University, Laboratório, Instituição e páginas internas: hierarquia tipográfica, imagem sem moldura dupla, uma linha de separação e espaços responsivos.
-- Preservadas as estruturas e interações de conteúdo; o ajuste é visual, não uma reescrita funcional dos módulos.
-- Atualizada a versão do asset e o preflight para exigir a nova direção minimalista e confirmar seletores reais de páginas internas.
-- A camada final foi mantida depois da folha premium na ordem de carregamento, para que o acabamento minimalista prevaleça sem apagar os estilos estruturais e funcionais dos módulos.
+- A camada final `editorial-art-direction.css` foi substituída por uma folha global compacta, com uma única direção visual: superfícies limpas, hierarquia tipográfica, imagem sem molduras empilhadas e separadores discretos.
+- Aplicação global aos heróis das rotas Home, Estudos, University, Laboratório, Instituição e páginas internas.
+- Pseudo-elementos de moldura, contornos aninhados, sombras decorativas e gradientes de cartões foram neutralizados na camada final.
+- Divisores limitados às seções externas; blocos internos deixam de acrescentar linhas umas sobre as outras.
+- Mapas, gráficos e SVGs de dados foram excluídos da remoção geral de imagens de fundo e efeitos estruturais.
+- Efeito luminoso do cursor removido do JS e de suas referências órfãs, em coerência com a direção minimalista.
+- O versionamento do asset final foi alterado para `avanty-editorial-minimal-20261223-3`; o preflight confere os seletores combinados reais, e não classes antigas.
+- As alterações estão integradas em `main`. PR de referência: https://github.com/isunn477-oss/avanty/pull/61. Commits posteriores completaram o preflight, eliminaram referências órfãs e corrigiram o escopo das divisórias.
 
-## Limites da auditoria
+## Verificações realizadas
 
-A auditoria estática identifica duplicação, sobreposição e cascata CSS. Ela não substitui inspeção visual real em navegador de desktop/mobile, teste de teclado, contraste calculado em cada estado, nem validação de todas as interações. A publicação só deve ser declarada após o build e a conferência do asset no domínio de produção.
+A sequência completa de build foi executada localmente no ambiente de compilação, com saída zero. Foram aprovados:
+- Build geral e QA editorial de cinco páginas (10/10).
+- Camada premium em 27 páginas, tema claro/escuro e breakpoints 390/680/820/1100.
+- Remoção do Caderno em 27 rotas.
+- Laboratório: oito abas e oito painéis com correspondência.
+- Academia: três capas e os testes dos materiais/currículo.
+- Navegação: cinco rótulos, cinco ícones e 85 links auditados.
+- QA da nova direção minimalista: `routes=all`, hero sem moldura, imagem simples, divisores apenas externos.
+
+A compilação também conferiu 27 páginas HTML e a inclusão única do novo asset nas cinco rotas principais, com um H1 por rota.
+
+## Pendências e limites
+
+- A auditoria das folhas base identificou duplicações estruturais no CSS premium e no CSS de QA. A camada final neutraliza os efeitos visuais conflitantes, mas **não foi feita uma reescrita integral dessas duas folhas grandes**. Essa refatoração estrutural exigiria revisão por módulo para não quebrar os gráficos, mapas e estados interativos.
+- Não foi realizada inspeção pixel a pixel num navegador real; as verificações foram estáticas e de build.
+- **A publicação em produção não foi concluída.** A Vercel respondeu HTTP 402 com o limite diário do plano Hobby (`api-deployments-free-per-day`, `retryAfter=86400`). O fallback do CLI foi verificado, mas a sessão do CLI no ambiente estava desconectada (`vercel whoami: Logged out`). Portanto, a versão de produção ainda não deve ser considerada atualizada.
+
