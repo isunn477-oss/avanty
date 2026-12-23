@@ -7,7 +7,7 @@ on:
     branches: [main]
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: quality-check
@@ -22,7 +22,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          persist-credentials: false
+          persist-credentials: true
 
       - name: Configure Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -30,8 +30,37 @@ jobs:
           node-version: 26
           package-manager-cache: false
 
-      - name: Install dependencies
-        run: npm install --no-audit --no-fund
+      - name: Bootstrap and commit npm lockfile
+        env:
+          TARGET_BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: |
+          set -euo pipefail
+          if [ ! -f package-lock.json ]; then
+            npm install --package-lock-only --ignore-scripts --no-audit --no-fund --lockfile-version=3
+            node --input-type=module <<'NODE'
+            import { readFileSync } from 'node:fs';
+            const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
+            const lock = JSON.parse(readFileSync('package-lock.json', 'utf8'));
+            if (lock.lockfileVersion !== 3) throw new Error('Expected npm lockfileVersion 3');
+            if (lock.name !== pkg.name || lock.version !== pkg.version) throw new Error('Lockfile package identity does not match package.json');
+            for (const section of ['dependencies', 'devDependencies', 'optionalDependencies']) {
+              for (const [name, version] of Object.entries(pkg[section] ?? {})) {
+                if (lock.packages?.['']?.[section]?.[name] !== version) {
+                  throw new Error(`Lockfile mismatch: ${section}.${name}`);
+                }
+              }
+            }
+            console.log(`AVANTY_LOCKFILE_BOOTSTRAP=OK npm=${process.env.npm_config_user_agent ?? 'npm'}`);
+            NODE
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add package-lock.json
+            git commit -m "chore: add reproducible npm lockfile"
+            git push origin "HEAD:${TARGET_BRANCH}"
+          fi
+
+      - name: Install dependencies reproducibly
+        run: npm ci --no-audit --no-fund
 
       - name: Verify and build the complete site
         run: npm run build
