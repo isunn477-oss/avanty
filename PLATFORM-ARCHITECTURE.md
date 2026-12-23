@@ -1,6 +1,6 @@
 # AVANTY — Plataforma, arquitetura e plano de entrega
 
-**Status verificado em 22/12/2026:** fases 0–5B com implementação de código e testes automatizados; fases 6–9 ainda ausentes ou parciais. As cinco migrations SQL e os módulos de identidade, CMS, perfil, busca, notificações e Storage foram exercitados em PGlite/mocks. Supabase externo, credenciais, e-mail transacional e homologação com contas reais permanecem pendentes.  
+**Status verificado em 22/12/2026:** fases 0–5B com implementação de código e testes automatizados; fases 6–9 ainda ausentes ou parciais. As cinco migrations SQL e os módulos de identidade, CMS, perfil, busca, notificações e Storage foram exercitados em PGlite/mocks. Branch sincronizada com a `main`; CI #199 passou no merge ref. Supabase externo, credenciais, e-mail transacional e homologação com contas reais permanecem pendentes.  
 **Aplicação:** site editorial AVANTY existente.  
 **Produção:** https://avanty-chi.vercel.app.  
 **Repositório:** isunn477-oss/avanty.
@@ -173,7 +173,7 @@ Backups, teste de restauração, RPO/RTO e alertas de custo serão definidos ant
 - A migração foi testada no PGlite com casos de RLS, histórico, visibilidade pública, bloqueio de publicação pelo editor, publicação pelo admin e proteção da autoria. **Não foi aplicada em Supabase externo.**
 
 ### Gate de qualidade
-GitHub Actions em Node 26: no HEAD documental `10df81c`, a execução **#195 passou com 18 arquivos / 92 testes**, OpenAPI, Prettier, ESLint, TypeScript e build estático integral. O build confirmou `AVANTY_BUILD_OK`, 27 páginas, 71 imagens auditadas e zero IDs duplicados. A revisão seguinte do workflow exige checkout do merge ref da PR para testar a união com a `main`, e não somente o head da branch.
+GitHub Actions em Node 26: a execução **#199 passou no merge ref `ce391a4`**, após a branch ter sido sincronizada com a `main` no commit `0c83ed7`. Foram aprovados **18 arquivos / 92 testes**, OpenAPI, Prettier, ESLint, TypeScript e build integral. O build confirmou `AVANTY_BUILD_OK`, 27 páginas, 71 imagens auditadas, zero IDs duplicados e oito abas/painéis no Laboratório. A verificação `AVANTY_CADERNO_VISIBLE_LABEL_AUDIT=OK replaced=1` confirma a substituição do rótulo editorial antigo; os guards também bloqueiam controles e rotinas legadas.
 
 ### Limitações externas ainda abertas
 - Projeto Supabase real, migrações externas e testes com duas contas reais.
