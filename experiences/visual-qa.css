@@ -743,3 +743,94 @@ html body main [data-av-experience="systems-causality"] .av-system-builder>span{
  .av-graph-detail{padding:17px!important}.av-graph-detail h3{font-size:25px!important}.av-graph-legend{gap:8px 10px!important}.av-graph-legend>span{font-size:7px!important}.av-graph-foot{display:grid!important;gap:6px;font-size:7px!important}
 }
 @media(prefers-reduced-motion:reduce){.av-constellation-section *,.av-constellation-section *:before,.av-constellation-section *:after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+
+/* AVANTY 2026-12-23 — system diagram frame repair + stable study-library sizing. */
+html body main [data-av-experience="systems-causality"] .av-system-layout{
+ display:grid!important;
+ grid-template-columns:minmax(0,1.65fr) minmax(270px,.8fr)!important;
+ align-items:start!important;
+ gap:16px!important;
+}
+html body main [data-av-experience="systems-causality"] .av-system-stage{
+ position:relative!important;
+ display:block!important;
+ width:100%!important;
+ min-width:0!important;
+ min-height:0!important;
+ height:auto!important;
+ overflow:hidden!important;
+ box-sizing:border-box!important;
+}
+html body main [data-av-experience="systems-causality"] #av-system-graph{
+ position:relative!important;
+ display:block!important;
+ width:100%!important;
+ min-width:0!important;
+ max-width:100%!important;
+ height:auto!important;
+ min-height:0!important;
+ max-height:none!important;
+ aspect-ratio:1200 / 650!important;
+ box-sizing:border-box!important;
+ preserveAspectRatio:xMidYMid meet;
+}
+html body main [data-av-experience="systems-causality"] .av-system-stage svg text{
+ pointer-events:none;
+}
+html body main [data-av-experience="systems-causality"] .av-system-stage svg .av-system-node,
+html body main [data-av-experience="systems-causality"] .av-system-stage svg .av-system-edge-group{
+ pointer-events:auto!important;
+}
+@media(max-width:900px){
+ html body main [data-av-experience="systems-causality"] .av-system-layout{
+  grid-template-columns:minmax(0,1fr)!important;
+ }
+ html body main [data-av-experience="systems-causality"] .av-system-stage{
+  width:100%!important;
+ }
+}
+
+/* Keep the study/library interface centered and prevent cards from stretching
+   into oversized panels on wide viewports; browser zoom remains user-controlled. */
+html[data-av-page="study"] body main,
+html[data-av-page="biblioteca"] body main{
+ width:100%!important;
+ max-width:1440px!important;
+ margin-inline:auto!important;
+ box-sizing:border-box!important;
+}
+html[data-av-page="study"] body main .wrap,
+html[data-av-page="biblioteca"] body main .wrap{
+ width:min(100% - 32px,1360px)!important;
+ max-width:1360px!important;
+ margin-inline:auto!important;
+ box-sizing:border-box!important;
+}
+html[data-av-page="study"] body main .library-grid,
+html[data-av-page="biblioteca"] body main .library-grid,
+html[data-av-page="study"] body main .study-library-grid,
+html[data-av-page="biblioteca"] body main .study-library-grid{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:12px!important;
+ width:100%!important;
+ max-width:1360px!important;
+ margin-inline:auto!important;
+}
+html[data-av-page="study"] body main .library-card,
+html[data-av-page="biblioteca"] body main .library-card,
+html[data-av-page="study"] body main .study-library-card,
+html[data-av-page="biblioteca"] body main .study-library-card{
+ min-width:0!important;
+ max-width:none!important;
+ box-sizing:border-box!important;
+}
+@media(max-width:760px){
+ html[data-av-page="study"] body main .library-grid,
+ html[data-av-page="biblioteca"] body main .library-grid,
+ html[data-av-page="study"] body main .study-library-grid,
+ html[data-av-page="biblioteca"] body main .study-library-grid{
+  grid-template-columns:minmax(0,1fr)!important;
+ }
+}
