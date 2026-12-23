@@ -98,13 +98,14 @@ const finaleJsPath=path.resolve('experiences/finale.js');
 if(!fs.existsSync(finaleJsPath))throw new Error('AVANTY finale source file is missing.');
 execFileSync(process.execPath,['--check',finaleJsPath],{stdio:'inherit'});
 const finaleJs=fs.readFileSync(finaleJsPath,'utf8');
-for(const marker of ['AVANTY_CURSOR_SPOTLIGHT_ACTIVE','AVANTY_THEME_NO_INLINE_COLOR_LOCK'])
-  if(!finaleJs.includes(marker))throw new Error('AVANTY finale runtime check missing '+marker);
-console.log('AVANTY_FINALE_JS_SYNTAX=OK cursor_spotlight=adaptive theme_colors=css');
+if(!finaleJs.includes('AVANTY_THEME_NO_INLINE_COLOR_LOCK'))throw new Error('AVANTY theme contrast guard is missing.');
+if(finaleJs.includes('AVANTY_CURSOR_SPOTLIGHT_ACTIVE')||finaleJs.includes('av-cursor-light'))
+  throw new Error('Obsolete cursor spotlight runtime remains in the minimal visual system.');
+console.log('AVANTY_FINALE_JS_SYNTAX=OK cursor_spotlight=removed theme_colors=css');
 const editorialArtCssSource=fs.readFileSync(path.resolve('experiences/editorial-art-direction.css'),'utf8');
 if(!editorialArtCssSource.includes('AVANTY_SITEWIDE_MINIMAL_ART_DIRECTION_V2'))throw new Error('AVANTY sitewide minimal art direction is missing from final visual CSS.');
-const finaleCssSource=fs.readFileSync(path.resolve('experiences/finale.css'),'utf8');
-if(!finaleCssSource.includes('.av-cursor-light.is-visible'))throw new Error('AVANTY cursor light styles are missing from the core final CSS.');
+if(editorialArtCssSource.includes('.av-cursor-light'))
+  throw new Error('Obsolete cursor spotlight styling remains in the minimal visual system.');
 
 
 let pages=0,headers=0,missing=[];
