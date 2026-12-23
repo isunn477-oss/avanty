@@ -49,28 +49,7 @@
     Array.prototype.forEach.call(d.querySelectorAll('main aside.av-contextual'), function (n) { n.remove(); });
   }
   dropContextBanners();
-  /* AVANTY_CURSOR_SPOTLIGHT_ACTIVE: halo discreto, apenas mouse/trackpad e sem movimento reduzido. */
-  if (!reduce && window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
-    var cursorLight = el('div', 'av-cursor-light');
-    d.body.appendChild(cursorLight);
-    var cursorFrame = 0, cursorX = 0, cursorY = 0;
-    function moveCursorLight(event) {
-      if (!event || event.pointerType === 'touch') return;
-      cursorX = event.clientX;
-      cursorY = event.clientY;
-      cursorLight.classList.add('is-visible');
-      if (cursorFrame) return;
-      cursorFrame = requestAnimationFrame(function () {
-        cursorLight.style.transform = 'translate3d(' + cursorX + 'px,' + cursorY + 'px,0) translate(-50%,-50%)';
-        cursorFrame = 0;
-      });
-    }
-    function hideCursorLight() { cursorLight.classList.remove('is-visible'); }
-    d.addEventListener('pointermove', moveCursorLight, { passive: true });
-    d.addEventListener('pointerout', function (event) { if (event && !event.relatedTarget) hideCursorLight(); }, { passive: true });
-    window.addEventListener('blur', hideCursorLight);
-  }
-
+  /* Interactive cursor illumination removed for the restrained minimal direction. */
   /* AVANTY_THEME_NO_INLINE_COLOR_LOCK:
      O reparo de contraste é aplicado por elemento (data-fn-tc) e SEMPRE limpo e
      recalculado a cada troca de tema claro/escuro, então nunca fica preso a um tema. */
