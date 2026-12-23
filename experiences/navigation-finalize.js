@@ -315,3 +315,4 @@ console.log('AVANTY_ACADEMY_SCROLL=OK route=/academia/ viewport=scrollable body=
 
 // The final route pass also emits the account entry and provider-backed access portal.
 require('./access-portal-build.js');
+require('./cms-build.js');

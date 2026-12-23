@@ -1,0 +1,38 @@
+{
+  "name": "avanty",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AVANTY — plataforma editorial de história, filosofia, política e economia.",
+  "engines": {
+    "node": "26.x"
+  },
+  "scripts": {
+    "verify": "npm run openapi:check && npm run vercel:functions:check && npm run format:apply && npm run format:check && npm run lint && npm run typecheck && npm run test",
+    "format:check": "prettier --check \"scripts/verify-openapi.mjs\" \"scripts/verify-vercel-function-limit.mjs\" \"api/**/*.ts\" \"db/**/*.ts\" \"scripts/migrate-database.mjs\" \"src/**/*.ts\" \"tests/**/*.ts\" \"vitest.config.mts\" \"eslint.config.mjs\" \"tsconfig.json\" \"package.json\" \"vercel.json\"",
+    "lint": "eslint api db scripts/verify-openapi.mjs scripts/verify-vercel-function-limit.mjs src tests vitest.config.mts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build:site": "bash scripts/site-build.sh",
+    "build": "npm run verify && npm run build:site",
+    "db:migrate": "node scripts/migrate-database.mjs",
+    "db:status": "node scripts/migrate-database.mjs --status",
+    "openapi:check": "node scripts/verify-openapi.mjs",
+    "format:apply": "prettier --write \"scripts/verify-openapi.mjs\" \"scripts/verify-vercel-function-limit.mjs\" \"api/**/*.ts\" \"db/**/*.ts\" \"scripts/migrate-database.mjs\" \"src/**/*.ts\" \"tests/**/*.ts\" \"vitest.config.mts\" \"eslint.config.mjs\" \"tsconfig.json\" \"package.json\" \"vercel.json\"",
+    "vercel:functions:check": "node scripts/verify-vercel-function-limit.mjs"
+  },
+  "dependencies": {
+    "zod": "^4.1.12",
+    "drizzle-orm": "^0.45.4",
+    "postgres": "^3.4.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.19.1",
+    "eslint": "^10.17.0",
+    "prettier": "^3.7.4",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^4.0.18",
+    "@electric-sql/pglite": "^0.6.3"
+  }
+}
