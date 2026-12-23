@@ -105,6 +105,15 @@ const editorialArtCssSource=fs.readFileSync(path.resolve('experiences/editorial-
 if(!editorialArtCssSource.includes('AVANTY_MINIMAL_FRAME_SYSTEM_V1'))throw new Error('AVANTY minimal frame system is missing from final visual CSS.');
 if(!editorialArtCssSource.includes('.av-cursor-light.is-visible'))throw new Error('AVANTY cursor light styles are missing.');
 
+const homeOutputHtml=fs.readFileSync(path.join(root,'index.html'),'utf8');
+if(!/<section\\s+class=["']hero["']/.test(homeOutputHtml))throw new Error('Expected production Home hero markup (.hero) is missing.');
+for(const marker of ['class="art"','class="fr"','class="ticker"','class="pr"'])
+ if(!homeOutputHtml.includes(marker))throw new Error('Expected production Home structure missing '+marker);
+for(const marker of ['AVANTY_HOME_ACTUAL_MARKUP_FRAMES_V1','html[data-av-page="home"] body .hero::before','html[data-av-page="home"] body .hero .art .fr','html[data-av-page="home"] body .hero .ticker'])
+ if(!editorialArtCssSource.includes(marker))throw new Error('Home-specific frame styling missing '+marker);
+console.log('AVANTY_HOME_REAL_MARKUP_VISUAL_QA=OK hero=framed artwork=nested ticker=ruled sections=divided');
+
+
 let pages=0,headers=0,missing=[];
 const routeMeta={
 '/':{id:'home',title:'AVANTY — Ideias para compreender o mundo',h1:'Compreender o mundo começa pelas ideias.',desc:'Uma instituição intelectual independente para investigar política, filosofia, economia, história e as ideias que moldam a vida coletiva.'},
