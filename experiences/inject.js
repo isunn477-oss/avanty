@@ -24,6 +24,33 @@ function removeTimelineSections(doc) {
  doc.html=doc.html.replace(pattern,'');
  return count;
 }
+// Remove the complete semantic section that owns a retired feature, including
+// its heading, controls, inputs and cards. The mask keeps offsets stable while
+// ignoring HTML-looking text inside scripts, styles and comments.
+function removeSectionContainingText(doc, needle) {
+ const source=doc.html, lower=source.toLowerCase(), target=lower.indexOf(needle.toLowerCase());
+ if(target<0)return false;
+ const mask=source.replace(/<!--[\s\S]*?-->|<(script|style)\b[\s\S]*?<\/\\1\s*>/gi,match=>' '.repeat(match.length));
+ const openTags=/<section\b[^>]*>|<\/section\s*>/gi,stack=[];
+ let token;
+ while((token=openTags.exec(mask))&&token.index<target){
+  if(/^<\//.test(token[0]))stack.pop();
+  else stack.push({start:token.index});
+ }
+ const owner=stack[stack.length-1];
+ if(!owner)throw new Error('Retired study section has no enclosing section: '+needle);
+ const bounds=/<section\b[^>]*>|<\/section\s*>/gi;
+ bounds.lastIndex=owner.start;
+ let depth=0,end=-1;
+ while((token=bounds.exec(mask))){
+  if(/^<\//.test(token[0]))depth--;
+  else depth++;
+  if(depth===0){end=bounds.lastIndex;break;}
+ }
+ if(end<0)throw new Error('Retired study section is not properly closed: '+needle);
+ doc.html=source.slice(0,owner.start)+source.slice(end);
+ return true;
+}
 function addAssets(doc) {
  if(!doc.html.includes('/assets/av-experiences.css'))doc.html=doc.html.replace('</head>','<link rel="stylesheet" href="/assets/av-experiences.css?v=avanty-visual-atlas-20261218-1"></head>');
  if(!doc.html.includes('/assets/av-experiences.js'))doc.html=doc.html.replace('</body>','<script src="/assets/av-experiences.js?v=avanty-visual-atlas-20261218-1" defer></script></body>');
@@ -170,7 +197,7 @@ if(sequenceStart<0||constellationStart<0)throw new Error('Study sequence section
 library.html=library.html.slice(0,sequenceStart)+formationSequenceMarkup+library.html.slice(constellationStart);
 library.html=library.html.replace(' / Acervo',' / Formação');
 library.html=library.html.replace('Acervo integrado / fontes e referências','Formação / fontes e referências');
-library.html=library.html.replace('Autores em perspectiva · Formação','Caderno de autores · Formação');
+
 library.html=library.html.replace('O antigo Acervo passa a fazer parte da Biblioteca. As referências, fontes e caminhos de pesquisa permanecem acessíveis em continuidade com os temas e autores.','A Formação reúne campos de estudo, autores, tradições, documentos e caminhos de pesquisa em um percurso integrado.');
 
 constellation = `<section class="av-constellation-section section" data-av-experience="thinker-constellation" id="constelacao-intelectual" aria-labelledby="av-constellation-title">
@@ -242,6 +269,17 @@ constellation = `<section class="av-constellation-section section" data-av-exper
 </section>`
 insertOnce(library,'<section class="section thinkers-library"',constellation,'thinker-constellation');
 const lab=read('laboratorio/index.html');
+// Retire the complete notebook/personal-library section, not merely its styling.
+let removedStudyNotebookSections=0;
+for(const heading of ['Seu caderno de','Biblioteca pessoal']){
+ while(lab.html.toLowerCase().includes(heading.toLowerCase())){
+  if(!removeSectionContainingText(lab,heading))break;
+  removedStudyNotebookSections++;
+ }
+}
+if(!removedStudyNotebookSections)throw new Error('Retired study section was not found; refusing to publish it again.');
+if(/seu\s+caderno\s+de|biblioteca\s+pessoal|caderno\s+da\s+oficina/i.test(lab.html))
+ throw new Error('Retired personal study interface remains in the Laboratory route.');
 const legacyCompareHeading='<div class="lab-section-head"><div><div class="eyebrow">01 / Comparação conceitual</div>';
 if(!lab.html.includes(legacyCompareHeading))throw new Error('Legacy comparison heading changed; audit before modifying its compatibility layer.');
 lab.html=lab.html.replace(legacyCompareHeading,legacyCompareHeading.replace('class="lab-section-head"','class="lab-section-head lab-legacy-compare-head"').replace('01 / Comparação conceitual','COMPARADOR ANTERIOR · MANTIDO PARA COMPATIBILIDADE'));
@@ -251,21 +289,8 @@ lab.html=lab.html.replace('05 / Instrumentos de investigação','CENTRO DE INVES
 lab.html=lab.html.replace('06 / Método e investigação','MÉTODO VISUAL · ANÁLISE DE EVIDÊNCIAS');
 lab.html=lab.html.replaceAll('thumbnail?width=360','thumbnail&width=360');
 lab.html=lab.html.replace('Sua fila de <em>leituras.</em>','Sua fila de <em>leituras.</em>');
-lab.html=lab.html.replace('Reúna livros, artigos, documentos e aulas para consultar depois. Sua lista de leituras permanece disponível neste navegador.','Reúna livros, artigos, documentos e aulas para consultar depois. Suas anotações de pesquisa ficam em um único caderno, na Oficina de Investigação.');
-lab.html=lab.html.replace('<h3>Leituras guardadas</h3><p>Uma fila de materiais para consultar depois.</p>','<h3>Leituras guardadas</h3><p>Uma fila de materiais para consultar. Hipóteses e notas de pesquisa ficam na aba Caderno da Oficina.</p>');
 lab.html=lab.html.replace('Exportar lista de leituras','Exportar leituras');
 lab.html=lab.html.replace('Limpar lista','Limpar lista');
-const legacyNoteAreaOpen=/<div\b[^>]*class="[^"]*\bnote-area\b[^"]*"[^>]*>/i.exec(lab.html);
-if(legacyNoteAreaOpen){
- const divTokens=/<\/?div\b[^>]*>/gi;divTokens.lastIndex=legacyNoteAreaOpen.index+legacyNoteAreaOpen[0].length;
- let depth=1,token,end=-1;
- while((token=divTokens.exec(lab.html))){
-  if(/^<\/div/i.test(token[0]))depth--;else if(!/\/>$/.test(token[0]))depth++;
-  if(depth===0){end=divTokens.lastIndex;break;}
- }
- if(end<0)throw new Error('Legacy note area is not closed.');
- lab.html=lab.html.slice(0,legacyNoteAreaOpen.index)+lab.html.slice(end);
-}
 lab.html=lab.html.replace('02 / Percursos guiados','04 / TRILHAS DE ESTUDO');
 lab.html=lab.html.replace('03 / Vocabulário essencial','05 / GLOSSÁRIO CONCEITUAL');
 lab.html=lab.html.replace('04 / Organização pessoal','06 / ORGANIZAÇÃO PESSOAL');
