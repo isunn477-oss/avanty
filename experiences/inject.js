@@ -168,6 +168,7 @@ const timeline = `
 
 
 const library=read('biblioteca/index.html');
+library.html=library.html.replace(/Caderno\s+de\s+autores/gi,'Autores em perspectiva');
 const formationFields=[
  {id:'filosofia',domain:'ideas',n:'01',kicker:'FUNDAMENTOS · IDEIAS',title:'Filosofia política',summary:'Justiça, autoridade, liberdade, igualdade, legitimidade e bem comum: as perguntas que atravessam a vida coletiva.',question:'O que torna o poder legítimo?',meta:'AUTORES',detail:'Platão, Aristóteles, Maquiavel, Hobbes, Locke, Rousseau, Kant, Mill, Arendt e Rawls.',href:'/biblioteca/#pensadores-na-biblioteca',cta:'Explorar pensadores',icon:'<svg viewBox="0 0 48 48"><path d="M7 10.5c6-2.5 11.7-1.6 17 2.3v27c-5.3-3.9-11-4.8-17-2.3zM41 10.5c-6-2.5-11.7-1.6-17 2.3v27c5.3-3.9 11-4.8 17-2.3z"/><path d="M12 17c3-.8 6-.3 8.5 1.2M12 23c3-.8 6-.3 8.5 1.2M36 17c-3-.8-6-.3-8.5 1.2M36 23c-3-.8-6-.3-8.5 1.2"/></svg>'},
  {id:'teorias',domain:'ideas',n:'02',kicker:'TRADIÇÕES · DISPUTAS',title:'Teorias políticas',summary:'Liberalismos, conservadorismos, socialismos, anarquismos, republicanismos, feminismos e teorias críticas em diálogo e disputa.',question:'Que sociedade cada tradição procura construir?',meta:'CHAVES DE LEITURA',detail:'Liberdade, igualdade, propriedade, autoridade, comunidade e transformação social.',href:'/biblioteca/teorias-politicas.html',cta:'Comparar correntes',icon:'<svg viewBox="0 0 48 48"><path d="M8 12h32M8 24h32M8 36h32"/><circle cx="17" cy="12" r="5"/><circle cx="31" cy="24" r="5"/><circle cx="20" cy="36" r="5"/></svg>'},
