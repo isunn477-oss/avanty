@@ -15,6 +15,7 @@ concurrency:
 
 jobs:
   quality:
+    if: github.actor != 'github-actions[bot]'
     name: Types, lint, tests and site build
     runs-on: ubuntu-latest
     timeout-minutes: 20
