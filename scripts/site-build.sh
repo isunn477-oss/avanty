@@ -11,3 +11,4 @@ node experiences/approved-home-postbuild.js
 node experiences/finale-inject.js
 node experiences/navigation-finalize.js
 node experiences/account-profile-build.js
+node experiences/retire-caderno-visible-label.js
